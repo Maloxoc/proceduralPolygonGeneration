@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d6ts0h83l5pf"]
+
+[ext_resource type="Script" uid="uid://sok8pnnxox22" path="res://scenes/TestScene/scripts/test_scene.gd" id="1_sasra"]
+[ext_resource type="Script" uid="uid://gfgwuanxk5yr" path="res://scenes/TestScene/scripts/button.gd" id="2_coq8p"]
+[ext_resource type="Script" uid="uid://dacts5k8kqdrl" path="res://scenes/TestScene/scripts/label.gd" id="3_2nij2"]
+[ext_resource type="Script" uid="uid://f8w0vh2cupla" path="res://scenes/TestScene/scripts/http_request.gd" id="4_coq8p"]
+[ext_resource type="Script" uid="uid://djkwaoxw0rd6h" path="res://scenes/TestScene/request_handler.gd" id="5_gtxra"]
+
+[node name="TestScene" type="Node2D" unique_id=599632613]
+script = ExtResource("1_sasra")
+
+[node name="StartButton" type="Button" parent="." unique_id=680034772]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Test Connection"
+script = ExtResource("2_coq8p")
+
+[node name="InfoLabel" type="Label" parent="." unique_id=498023134]
+offset_top = 39.0
+offset_right = 200.0
+offset_bottom = 62.0
+text = "Connection not tested yet"
+script = ExtResource("3_2nij2")
+
+[node name="ConnectionTester" type="HTTPRequest" parent="." unique_id=1117167521]
+script = ExtResource("4_coq8p")
+
+[node name="RequestHandler" type="Node" parent="." unique_id=1759632520]
+script = ExtResource("5_gtxra")
+
+[connection signal="new_request" from="StartButton" to="." method="_on_button_new_request"]
+[connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]
+[connection signal="request_received" from="RequestHandler" to="." method="_on_request_handler_request_received"]
