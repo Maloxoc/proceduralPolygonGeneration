@@ -31,14 +31,7 @@ public class FrontendCommunicationImpl extends FrontendCommunication {
         }
         else {
             try {
-                OutgoingCommand command;
-                if (id % 2 == 1){
-                    command = new OutgoingCommand(id, OutgoingCommandType.TEST);
-                }
-                else{
-                    command = new OutgoingCommand(id, OutgoingCommandType.DISPLAY);
-                }
-
+                OutgoingCommand command = new OutgoingCommand(id, OutgoingCommandType.TEST);
                 session.sendMessage(createBinaryMessage(command));
             } catch (IOException e) {
                 log.error("ERROR SENDING MESSAGE", e);

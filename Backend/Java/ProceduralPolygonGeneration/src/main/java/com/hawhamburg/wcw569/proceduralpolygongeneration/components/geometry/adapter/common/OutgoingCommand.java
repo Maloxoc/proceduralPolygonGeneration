@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.common;
 
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -11,7 +12,7 @@ public class OutgoingCommand {
     private final Map<String, Object> payload;
 
     public OutgoingCommand(int id, OutgoingCommandType type) {
-        this(id,  type, null);
+        this(id,  type, new HashMap<>());
     }
 
     public OutgoingCommand(int id, OutgoingCommandType type, Map<String, Object> payload) {

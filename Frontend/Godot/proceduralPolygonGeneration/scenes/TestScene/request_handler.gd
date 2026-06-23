@@ -3,6 +3,13 @@ extends Node
 ## emitted, when the backend sends a "test" command
 signal request_received(id: int)
 
+## Expected Message-Format
+var message_format := [
+	"id",
+	"type",
+	"payload"
+]
+
 ## The URL on which the backend exposes the Websocket connection
 @export
 var websocket_url := "ws://localhost:8080/ws/backToFront"
@@ -67,24 +74,44 @@ func process_socket():
 		try_connecting()
 
 ## reads and reacts to binary data sent over the socket connection
-func process_binary_data(data: PackedByteArray):
-	var json_string = data.get_string_from_utf8()
+func process_binary_data(bin_data: PackedByteArray):
+	var json_string = bin_data.get_string_from_utf8()
 	var deserializer = JSON.new()
 	var parse_result = deserializer.parse(json_string)
-	if parse_result == OK:
-		var id: int = int(deserializer.data["id"])
-		var type: String = deserializer.data["type"]
-		var payload: Dictionary = deserializer.data["payload"]
-		match type:
-			IncomingCommands.defined.TEST:
-				test_command(id)
-			IncomingCommands.defined.DISPLAY:
-				display_command(id, payload)
-			_ :
-				print("Received unknown command: " + type)
-		
-	else:
+	
+	if parse_result != OK:
 		print("FAILED TO PARSE JSON: ", deserializer.get_error_message())
+		return 
+	
+	var data: Dictionary = deserializer.data
+	if not data.has_all(message_format):
+		print("MALFORMED MESSAGE: Message does not fit format " + str(message_format))
+		print("message: " + str(data))
+		return
+	
+	if not data["id"] is float:
+		print("MALFORMED MESSAGE: field 'id' is not a float")
+		return
+		
+	if not data["type"] is String:
+		print("MALFORMED MESSAGE: field 'type' is not a String")
+		return
+		
+	if not data["payload"] is Dictionary:
+		print("MALFORMED MESSAGE: field 'payload' is not a Dict")
+		return
+	
+	var id: int = int(data["id"])
+	var type: String = data["type"]
+	var payload: Dictionary = data["payload"]
+	
+	match IncomingCommands.defined.get(type):
+		IncomingCommands.defined.TEST:
+			test_command(id)
+		IncomingCommands.defined.DISPLAY:
+			display_command(id, payload)
+		_ :
+			print("Received unknown command: " + type)
 
 ## emits the request_received signal
 func test_command(id: int):
