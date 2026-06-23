@@ -1,6 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.api.FrontendCommunication;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.common.OutgoingCommand;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.common.OutgoingCommandType;
 import jakarta.annotation.PreDestroy;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
@@ -29,7 +31,15 @@ public class FrontendCommunicationImpl extends FrontendCommunication {
         }
         else {
             try {
-                session.sendMessage(createBinaryMessageFromID(id));
+                OutgoingCommand command;
+                if (id % 2 == 1){
+                    command = new OutgoingCommand(id, OutgoingCommandType.TEST);
+                }
+                else{
+                    command = new OutgoingCommand(id, OutgoingCommandType.DISPLAY);
+                }
+
+                session.sendMessage(createBinaryMessage(command));
             } catch (IOException e) {
                 log.error("ERROR SENDING MESSAGE", e);
             }
@@ -38,10 +48,10 @@ public class FrontendCommunicationImpl extends FrontendCommunication {
 
     /**
      * creates a Binary representation of a Warning using MessagePack
-     * @param id a number to pack
+     * @param out the command to pack
      */
-    private BinaryMessage createBinaryMessageFromID(int id) {
-        byte[] bytes = serializer.writeValueAsBytes(id);
+    private BinaryMessage createBinaryMessage(OutgoingCommand out) {
+        byte[] bytes = serializer.writeValueAsBytes(out);
         return new BinaryMessage(bytes);
     }
 

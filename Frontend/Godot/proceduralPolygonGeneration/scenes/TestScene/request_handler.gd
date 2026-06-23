@@ -1,7 +1,9 @@
 extends Node
 
+## emitted, when the backend sends a "test" command
 signal request_received(id: int)
 
+## The URL on which the backend exposes the Websocket connection
 @export
 var websocket_url := "ws://localhost:8080/ws/backToFront"
 var ws := WebSocketPeer.new()
@@ -17,6 +19,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	process_socket()
 
+## tries to connect to the backend via websocket. Automatically retries, if the connection fails.
 func try_connecting() -> void:
 	print("trying to connect to " + websocket_url)
 	
@@ -28,7 +31,8 @@ func try_connecting() -> void:
 	else:
 		push_error("Unable to connect. ERR: " + str(err))
 		set_process(false)
-		
+
+## Processes the socket connection. If the connection fails, retries automatically.
 func process_socket():
 	# Data transfer and state updates will only happen when calling this function.
 	ws.poll()
@@ -62,13 +66,31 @@ func process_socket():
 		set_process(false) # Stop processing.
 		try_connecting()
 
+## reads and reacts to binary data sent over the socket connection
 func process_binary_data(data: PackedByteArray):
 	var json_string = data.get_string_from_utf8()
 	var deserializer = JSON.new()
 	var parse_result = deserializer.parse(json_string)
 	if parse_result == OK:
-		var id = int(deserializer.data)
-		request_received.emit(id)
+		var id: int = int(deserializer.data["id"])
+		var type: String = deserializer.data["type"]
+		var payload: Dictionary = deserializer.data["payload"]
+		match type:
+			IncomingCommands.defined.TEST:
+				test_command(id)
+			IncomingCommands.defined.DISPLAY:
+				display_command(id, payload)
+			_ :
+				print("Received unknown command: " + type)
 		
 	else:
 		print("FAILED TO PARSE JSON: ", deserializer.get_error_message())
+
+## emits the request_received signal
+func test_command(id: int):
+	request_received.emit(id)
+
+## displays a polygonal mesh defined in payload
+func display_command(id: int, payload: Dictionary):
+	print(id)
+	print(payload)

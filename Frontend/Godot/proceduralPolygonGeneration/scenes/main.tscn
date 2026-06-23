@@ -4,5 +4,14 @@
 
 [node name="Main" type="Node" unique_id=1114299666]
 
-[node name="TestScene" parent="." unique_id=599632613 instance=ExtResource("1_ig7tw")]
-position = Vector2(383, 272)
+[node name="Tabs" type="TabContainer" parent="." unique_id=1549497749]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 0
+
+[node name="TestScene" parent="Tabs" unique_id=599632613 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+metadata/_tab_index = 0

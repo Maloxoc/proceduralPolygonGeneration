@@ -1,4 +1,4 @@
-extends Node2D
+extends VBoxContainer
 
 var last_request_sent := Time.get_unix_time_from_system()
 var required_id := -1
