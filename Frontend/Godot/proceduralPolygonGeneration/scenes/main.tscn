@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0k04qcfbjr2w"]
 
 [ext_resource type="PackedScene" uid="uid://d6ts0h83l5pf" path="res://scenes/TestScene/test_scene.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://r2dbromw6352" path="res://scenes/PolygonView/polygon_view.tscn" id="2_0wfyh"]
 
 [node name="Main" type="Node" unique_id=1114299666]
 
@@ -10,8 +11,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-current_tab = 0
+current_tab = 1
 
 [node name="TestScene" parent="Tabs" unique_id=599632613 instance=ExtResource("1_ig7tw")]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
+
+[node name="PolygonView" parent="Tabs" unique_id=1062489208 instance=ExtResource("2_0wfyh")]
+layout_mode = 2
+metadata/_tab_index = 1
