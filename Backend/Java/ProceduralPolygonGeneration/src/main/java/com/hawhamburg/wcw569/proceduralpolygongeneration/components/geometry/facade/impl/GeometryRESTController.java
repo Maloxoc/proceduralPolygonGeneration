@@ -16,6 +16,7 @@ class GeometryRESTController implements GeometryFacade {
         this.geometryService = geometryService;
     }
 
+    @Override
     @PostMapping("test")
     public void testConnection(@RequestBody int responseID) {
         geometryService.testConnection(responseID);
