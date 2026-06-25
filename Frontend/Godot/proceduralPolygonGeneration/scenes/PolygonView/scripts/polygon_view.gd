@@ -1,62 +1,118 @@
 extends Control
 
+@export
+var zoom_factor := 0.9
+
+static var edge_representation := preload("res://scenes/PolygonView/SidePanel/edge_representation.tscn")
+
 var react := false
 var connected := false
 var is_drawing := false
 var starting := true
+var carrying_edge := false
 
-var starting_point := Vector2(0, 0)
+var panning := false
+var last_mouse_pos : Vector2
 
-var polygon := Polygon.new()
+@onready var current_polygon: Polygon = $PolygonContainer.get_best_polygon(Vector2.ZERO)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	last_mouse_pos = get_global_mouse_position()
 	if visible:
-		InputControl.draw_line_changed.connect(on_draw_line_changed)
-		connected = true
+		_connect_to_signals()
 		react = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	var current_mouse_pos := get_global_mouse_position()
 	if is_drawing:
-		$Test.set_point_position($Test.get_point_count() - 1, get_local_mouse_position())
+		current_polygon.reposition_last_point()
+	elif panning:
+		$PolygonContainer.move(current_mouse_pos - last_mouse_pos)
+	
+	last_mouse_pos = current_mouse_pos
+		
 
-func on_draw_line_changed():
-	if react:
+func _on_draw_line_changed():
+	if react and not panning:
+		if carrying_edge:
+			if InputControl.draw_line:
+				$PolygonContainer.place_polygon()
+				carrying_edge = false
+			
+			return
+			
 		if starting and InputControl.draw_line:
-			polygon.add_point(get_local_mouse_position())
-			$Test.add_point(get_local_mouse_position())
-			$Test.add_point(get_local_mouse_position())
+			current_polygon.add_point_at_mouse()
+			current_polygon.fixate_last_point()
+			
+			current_polygon.add_point_at_mouse()
 			$StartInfo.visible = false
 			starting = false
 			is_drawing = true
 			return
 		
 		# should start drawing
-		if InputControl.draw_line and mouse_at_legal_position():
-			starting_point = get_local_mouse_position()
-			$Test.add_point(get_local_mouse_position())
+		if InputControl.draw_line and $PolygonContainer.is_mouse_at_legal_point():
+			current_polygon.add_point_at_mouse()
 			is_drawing = true
 		
 		# should stop drawing
 		elif is_drawing and not InputControl.draw_line:
-			polygon.add_point(get_local_mouse_position())
 			is_drawing = false
-			print(polygon.get_angle_sum())
-			
-			
+			current_polygon.fixate_last_point()
+			print(current_polygon.get_angle_sum())
 
-func mouse_at_legal_position() -> bool:
-	return true
+func _on_pan_changed() -> void:
+	if not react:
+		return
+	
+	if is_drawing:
+		return
+	
+	if InputControl.pan:
+		Input.set_default_cursor_shape(Input.CURSOR_MOVE)
+		panning = true
+	else:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		panning = false
 
+func _on_zoom_in() -> void:
+	$PolygonContainer.scale /= Vector2(zoom_factor, zoom_factor)
+
+func _on_zoom_out() -> void:
+	$PolygonContainer.scale *= Vector2(zoom_factor, zoom_factor)
 
 func _on_visibility_changed() -> void:
 	if visible and not connected:
-		InputControl.draw_line_changed.connect(on_draw_line_changed)
-		connected = true
+		_connect_to_signals()
 	elif connected:
-		InputControl.draw_line_changed.disconnect(on_draw_line_changed)
-		connected = false
+		_disconnect_from_signals()
+
+func _connect_to_signals() -> void:
+	InputControl.draw_line_changed.connect(_on_draw_line_changed)
+	InputControl.pan_changed.connect(_on_pan_changed)
+	InputControl.zoom_in.connect(_on_zoom_in)
+	InputControl.zoom_out.connect(_on_zoom_out)
+	connected = true
+
+func _disconnect_from_signals() -> void:
+	InputControl.draw_line_changed.disconnect(_on_draw_line_changed)
+	InputControl.pan_changed.disconnect(_on_pan_changed)
+	InputControl.zoom_in.disconnect(_on_zoom_in)
+	InputControl.zoom_out.disconnect(_on_zoom_out)
+	connected = false
+
+
+func _handle_edge_selected(p1: Vector2, p2:Vector2) -> void:
+	$SideControls/knownEdgesControler._on_menu_toggle_toggled()
+	var edge := edge_representation.instantiate()
+	edge.set_points(p1, p2)
+	$PolygonContainer.set_edge(edge)
+	carrying_edge = true
+	
+	$StartInfo.visible = false
 
 
 func _on_mouse_entered() -> void:
@@ -64,5 +120,11 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	react = false
-	polygon.finish()
-	print(polygon.get_angle_sum())
+
+
+func _on_finish_polygon_pressed() -> void:
+	current_polygon.finish()
+	print(current_polygon.get_angle_sum())
+
+func _on_new_edge_created(p1: Vector2, p2: Vector2) -> void:
+	$SideControls/knownEdgesControler.create_new_edge(p1, p2)

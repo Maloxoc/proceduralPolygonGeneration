@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dyyyvs37lttfq"]
+
+[ext_resource type="Script" uid="uid://qpmmtl38ocyd" path="res://scenes/PolygonView/SidePanel/edge_container.gd" id="1_6bolu"]
+
+[node name="EdgeContainer" type="Control" unique_id=1063860569]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1002.0
+offset_bottom = -498.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6bolu")
+
+[node name="Button" type="Button" parent="." unique_id=455574481]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://tqwfhs3p0k"]
+
+[ext_resource type="Script" uid="uid://d3hix2eowlxv1" path="res://scenes/PolygonView/SidePanel/edge_container.tscn.gd" id="1_g0wer"]
+[ext_resource type="Script" uid="uid://clkg7v3tkfktq" path="res://scenes/PolygonView/SidePanel/edge_requester.gd" id="2_su837"]
+[ext_resource type="Script" uid="uid://cshwagt8rndiu" path="res://scenes/PolygonView/SidePanel/edge_registerer.gd" id="3_bh0wx"]
+
+[node name="knownEdgesControler" type="PanelContainer" unique_id=238016980]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 200)
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("1_g0wer")
+
+[node name="Seperator" type="VBoxContainer" parent="." unique_id=172219075]
+layout_mode = 2
+
+[node name="MenuToggle" type="Button" parent="Seperator" unique_id=256289899]
+layout_mode = 2
+text = "<"
+alignment = 0
+
+[node name="AvailableEdges" type="ScrollContainer" parent="Seperator" unique_id=1697516479]
+visible = false
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EdgeList" type="VBoxContainer" parent="Seperator/AvailableEdges" unique_id=1580293331]
+layout_mode = 2
+
+[node name="EdgeRequester" type="HTTPRequest" parent="." unique_id=1464437315]
+script = ExtResource("2_su837")
+
+[node name="EdgeRegisterer" type="HTTPRequest" parent="." unique_id=1516929413]
+script = ExtResource("3_bh0wx")
+
+[connection signal="pressed" from="Seperator/MenuToggle" to="." method="_on_menu_toggle_toggled"]
+[connection signal="request_completed" from="EdgeRequester" to="." method="_on_edge_requester_request_completed"]

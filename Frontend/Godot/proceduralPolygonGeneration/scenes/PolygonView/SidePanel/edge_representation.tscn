@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cl8mp80pa5a32"]
+
+[ext_resource type="Script" uid="uid://c12rlnywam37t" path="res://scenes/PolygonView/SidePanel/edge_representation.gd" id="1_3pe18"]
+[ext_resource type="PackedScene" uid="uid://qvq7wjwv4pw4" path="res://scenes/Polygon/Helper/ring.tscn" id="1_xyq1v"]
+
+[node name="EdgeRepresentation" type="Control" unique_id=1594967244]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_3pe18")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=155001154]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 2.0
+
+[node name="Point1" parent="Line2D" unique_id=1216414755 instance=ExtResource("1_xyq1v")]
+
+[node name="Point2" parent="Line2D" unique_id=1630279223 instance=ExtResource("1_xyq1v")]
