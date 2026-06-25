@@ -20,6 +20,9 @@ public class EdgeDTO {
     @Setter
     private double y2;
 
+
+    // Needed by Spring
+    @SuppressWarnings("unused")
     public EdgeDTO() {}
 
     public EdgeDTO(Edge edge) {
@@ -27,12 +30,5 @@ public class EdgeDTO {
         this.y1 = edge.getY1();
         this.x2 = edge.getX2();
         this.y2 = edge.getY2();
-    }
-
-    public EdgeDTO(double x1, double y1, double x2, double y2) {
-        this.x1 = x1;
-        this.y1 = y1;
-        this.x2 = x2;
-        this.y2 = y2;
     }
 }
