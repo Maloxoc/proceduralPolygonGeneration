@@ -15,7 +15,7 @@ import java.util.List;
 @RestController
 public class WFCFacadeImpl implements WFCFacade {
     private static final CoordinateVertex<Long> invalidCoordinateVertex = new CoordinateVertex<>(-1, -1);
-    private WFCService wfcService;
+    private final WFCService wfcService;
 
     @Autowired
     public WFCFacadeImpl(WFCService wfcService) {
@@ -51,6 +51,7 @@ public class WFCFacadeImpl implements WFCFacade {
         Graph<CoordinateVertex<Long>, DefaultEdge> generated;
         if (gridWidth <= 0 || gridHeight <= 0) {
             generated = generateFromExample(inputGraph);
+            return graphToGrid(generated);
         }
 
         generated = generateFromExample(inputGraph, outputGraph);
