@@ -26,9 +26,9 @@ public class EdgeDTO {
     public EdgeDTO() {}
 
     public EdgeDTO(Edge edge) {
-        this.x1 = edge.getX1();
-        this.y1 = edge.getY1();
-        this.x2 = edge.getX2();
-        this.y2 = edge.getY2();
+        this.x1 = 0;
+        this.y1 = 0;
+        this.x2 = edge.getDirectionX() * edge.getLength();
+        this.y2 = edge.getDirectionY() * edge.getLength();
     }
 }

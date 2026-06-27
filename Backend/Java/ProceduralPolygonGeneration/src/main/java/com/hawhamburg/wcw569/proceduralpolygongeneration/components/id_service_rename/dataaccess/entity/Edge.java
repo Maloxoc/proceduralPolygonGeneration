@@ -17,19 +17,20 @@ public class Edge {
     @Setter(AccessLevel.NONE)
     @GeneratedValue
     private Long id;
-    private double x1;
-    private double y1;
-    private double x2;
-    private double y2;
+    private double directionX;
+    private double directionY;
+    private double length;
 
     //@GeneratedValue
     //private long representationID;
 
     public Edge(double x1, double y1, double x2, double y2) {
-        this.x1 = x1;
-        this.y1 = y1;
-        this.x2 = x2;
-        this.y2 = y2;
+        this.directionX = x2 - x1;
+        this.directionY = y2 - y1;
+
+        this.length = Math.sqrt(Math.pow(this.directionX, 2) + Math.pow(this.directionY, 2));
+        this.directionX /= this.length;
+        this.directionY /= this.length;
     }
 
     public Edge(){
@@ -38,7 +39,7 @@ public class Edge {
 
     @Override
     public String toString() {
-        return "ID: %s (%s,%s)-(%s,%s)".formatted(getId(), x1, y1, x2, y2);
+        return "ID: %s direction: (%s, %s) with length %s".formatted(getId(), this.directionX, this.directionY,  this.length);
     }
 }
 
