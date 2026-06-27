@@ -36,8 +36,8 @@ class IdFacadeImpl implements IdFacade {
 
     @Override
     @PostMapping("/edges")
-    public void registerEdge(@RequestBody EdgeDTO edgeDTO) {
+    public boolean registerEdge(@RequestBody EdgeDTO edgeDTO) {
         Edge edge = new Edge(edgeDTO.getX1(),  edgeDTO.getX2(), edgeDTO.getY1(), edgeDTO.getY2());
-        idService.registerEdge(edge);
+        return idService.registerEdge(edge);
     }
 }

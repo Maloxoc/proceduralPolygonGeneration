@@ -6,5 +6,5 @@ import java.util.List;
 
 public interface IdService {
     List<Edge> getAllEdges();
-    void registerEdge(Edge edge);
+    boolean registerEdge(Edge edge);
 }

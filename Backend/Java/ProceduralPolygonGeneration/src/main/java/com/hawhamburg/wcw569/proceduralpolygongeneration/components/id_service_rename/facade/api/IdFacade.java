@@ -9,5 +9,5 @@ public interface IdFacade {
     List<EdgeDTO> getAllEdges();
 
     @SuppressWarnings("unused")
-    void registerEdge(EdgeDTO edgeDTO);
+    boolean registerEdge(EdgeDTO edgeDTO);
 }

@@ -27,8 +27,15 @@ public class IdServiceImpl implements IdService {
     }
 
     @Override
-    public void registerEdge(Edge edge) {
+    public boolean registerEdge(Edge edge) {
         log.info("Registering edge {}", edge);
+
+        if (edgeRepository.existsSimilarEdge(edge.getDirectionX(), edge.getDirectionY(), edge.getLength(), Edge.equalThreshold)) {
+            log.info("Edge {} already exists", edge);
+            return false;
+        }
+
         edgeRepository.save(edge);
+        return true;
     }
 }

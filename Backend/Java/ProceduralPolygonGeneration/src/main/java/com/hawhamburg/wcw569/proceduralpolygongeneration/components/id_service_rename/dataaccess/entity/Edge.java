@@ -7,10 +7,13 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.Objects;
+
 @Entity
 @Getter
 @Setter
 public class Edge {
+    static public double equalThreshold = 0.001;
 
 
     @Id
@@ -35,6 +38,19 @@ public class Edge {
 
     public Edge(){
         this(0, 0, 0, 0);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Edge edge)) return false;
+        return Math.abs(this.directionX - edge.getDirectionX()) < equalThreshold &&
+                Math.abs(this.directionY - edge.getDirectionY()) < equalThreshold &&
+                Math.abs(this.length - edge.getLength()) < equalThreshold;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getDirectionX(), getDirectionY(), getLength());
     }
 
     @Override
