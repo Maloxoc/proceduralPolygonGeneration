@@ -7,6 +7,7 @@
 - clean (removes artifacts from previous builds)
 
 ## Notes:
+- Uses a port of the WaveFunctionCollapse Algorithm (https://github.com/mxgmn/WaveFunctionCollapse). See com/hawhamburg/wcw569/proceduralpolygongeneration/components/proceduralGeneration/logic/wfc/LICENSE for the license
 - Uses the JGraphT Library due to the findings in this paper:
   @article{article,
   author = {Michail, Dimitrios and Kinable, Joris and Naveh, Barak and Sichi, John},
