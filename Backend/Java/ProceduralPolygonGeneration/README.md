@@ -5,3 +5,17 @@
 ## other useful tasks:
 - test (runs the tests)
 - clean (removes artifacts from previous builds)
+
+## Notes:
+- Uses the JGraphT Library due to the findings in this paper:
+  @article{article,
+  author = {Michail, Dimitrios and Kinable, Joris and Naveh, Barak and Sichi, John},
+  year = {2020},
+  month = {05},
+  pages = {1-29},
+  title = {JGraphT—A Java Library for Graph Data Structures and Algorithms},
+  volume = {46},
+  journal = {ACM Transactions on Mathematical Software},
+  doi = {10.1145/3381449},
+  link = https://dl.acm.org/doi/10.1145/3381449
+  }
