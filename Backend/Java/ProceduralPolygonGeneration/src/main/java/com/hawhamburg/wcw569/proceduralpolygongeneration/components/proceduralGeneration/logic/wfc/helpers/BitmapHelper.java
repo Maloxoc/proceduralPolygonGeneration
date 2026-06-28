@@ -1,3 +1,5 @@
+// Copyright (C) 2016 Maxim Gumin, The MIT License (MIT)
+
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.ImageStoreService;
