@@ -3,6 +3,9 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 import lombok.Getter;
 import org.jgrapht.alg.util.Triple;
 
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
 import java.util.function.Function;
 
 @Getter
@@ -11,10 +14,11 @@ public class Tile {
     private final String tileName;
     private final Symmetry symmetry;
     private final Function<Integer, Integer> rotationFunction;
-    private final Function<Integer, Integer> ReflectionFunction;
+    private final Function<Integer, Integer> reflectionFunction;
     private final int cardinality;
     private final boolean unique;
     private final double weight;
+    private final Set<Tile> rightNeighbours;
 
     Tile(String tileName) {
         this(tileName, 1.0, false, Symmetry.NONE);
@@ -49,11 +53,12 @@ public class Tile {
         this.symmetry = symmetry;
         Triple<Function<Integer, Integer>, Function<Integer, Integer>, Integer> symmetryFunctions = getSymmetryFunctions();
         this.rotationFunction = symmetryFunctions.getFirst();
-        this.ReflectionFunction = symmetryFunctions.getSecond();
+        this.reflectionFunction = symmetryFunctions.getSecond();
         this.cardinality = symmetryFunctions.getThird();
         this.unique = unique;
 
         this.weight = weight;
+        this.rightNeighbours = new HashSet<>();
     }
 
     private Triple<Function<Integer, Integer>, Function<Integer, Integer>, Integer> getSymmetryFunctions(){
@@ -94,5 +99,20 @@ public class Tile {
         }
 
         return Triple.of(a, b, cardinality);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Tile tile)) return false;
+        return getCardinality() == tile.getCardinality() && Objects.equals(getTileName(), tile.getTileName()) && getSymmetry() == tile.getSymmetry();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getTileName(), getSymmetry(), getCardinality());
+    }
+
+    public void addRightNeighbour(Tile tile){
+        rightNeighbours.add(tile);
     }
 }

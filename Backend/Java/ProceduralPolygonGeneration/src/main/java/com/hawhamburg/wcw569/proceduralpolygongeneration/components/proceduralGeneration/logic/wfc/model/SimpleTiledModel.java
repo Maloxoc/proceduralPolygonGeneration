@@ -20,13 +20,13 @@ import java.util.function.Function;
  */
 @Slf4j
 public class SimpleTiledModel extends Model{
-    List<int[]> tiles;
-    List<String> tileNames;
-    int tileSize;
-    boolean blackBackground;
+    private final List<int[]> tiles;
+    private final List<String> tileNames;
+    private int tileSize;
+    private final boolean blackBackground;
 
     public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, List<Tile> tilesParameter, BitmapHelper bitmapHelper) throws IOException {
-        this(name, width, height, periodic, blackBackground, heuristic, new ArrayList<>(), bitmapHelper, defaultOutPath);
+        this(name, width, height, periodic, blackBackground, heuristic, tilesParameter, bitmapHelper, defaultOutPath);
     }
 
     public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, List<Tile> tilesParameter, BitmapHelper bitmapHelper, String outPath) throws IOException {
@@ -72,24 +72,24 @@ public class SimpleTiledModel extends Model{
 
             if (tile.isUnique()){
                 for (int t = 0; t < tile.getCardinality(); t++){
-                    int[][] bitmapData = bitmapHelper.loadBitmap(name);
-                    int tileSize = bitmapData.length;
+                    int[][] bitmapData = bitmapHelper.loadBitmap("tilesets/%s/%s {t}.png".formatted(name, tileName));
+                    this.tileSize = bitmapData.length;
                     int length = tileSize * tileSize;
                     int offset = 0;
 
                     int[] bitmap = new int[length];
                     for (int[] x : bitmapData){
-                        System.arraycopy(x, 0, bitmap, offset, bitmapData.length);
+                        System.arraycopy(x, 0, bitmap, offset, this.tileSize);
                         offset += tileSize;
                     }
 
                     tiles.add(bitmap);
-                    tileNames.add(tile.getTileName() + t);
+                    tileNames.add(tile.getTileName() + " " + t);
                 }
             }
             else {
                 int[][] bitmapData = bitmapHelper.loadBitmap(name);
-                int tileSize = bitmapData.length;
+                this.tileSize = bitmapData.length;
                 int length = tileSize * tileSize;
                 int offset = 0;
 
@@ -105,6 +105,7 @@ public class SimpleTiledModel extends Model{
                 for (int t = 1; t < tile.getCardinality(); t++){
                     if (t <= 3) tiles.add(rotate(tiles.get(T + t - 1), tileSize));
                     if (t >= 4) tiles.add(reflect(tiles.get(T + t - 4), tileSize));
+                    tileNames.add(tile.getTileName() + " " + t);
                 }
             }
 
@@ -126,28 +127,22 @@ public class SimpleTiledModel extends Model{
             }
         }
 
-        /*
-        foreach (XElement xneighbor in xroot.Element("neighbors").Elements("neighbor"))
-        {
-            string[] left = xneighbor.Get<string>("left").Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            string[] right = xneighbor.Get<string>("right").Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+        for (Tile leftNeighbour : tilesParameter) {
+            for(Tile rightNeighbour : leftNeighbour.getRightNeighbours()){
+                int L = action.get(firstOccurrence.get(leftNeighbour.getTileName()))[0], D = action.get(L)[1];
+                int R = action.get(firstOccurrence.get(rightNeighbour.getTileName()))[0], U = action.get(R)[1];
 
-            if (subset != null && (!subset.Contains(left[0]) || !subset.Contains(right[0]))) continue;
+                densePropagator[0][R][L] = true;
+                densePropagator[0][action.get(R)[6]][action.get(L)[6]] = true;
+                densePropagator[0][action.get(L)[4]][action.get(R)[4]] = true;
+                densePropagator[0][action.get(L)[2]][action.get(R)[2]] = true;
 
-            int L = action[firstOccurrence[left[0]]][left.Length == 1 ? 0 : int.Parse(left[1])], D = action[L][1];
-            int R = action[firstOccurrence[right[0]]][right.Length == 1 ? 0 : int.Parse(right[1])], U = action[R][1];
-
-            densePropagator[0][R][L] = true;
-            densePropagator[0][action[R][6]][action[L][6]] = true;
-            densePropagator[0][action[L][4]][action[R][4]] = true;
-            densePropagator[0][action[L][2]][action[R][2]] = true;
-
-            densePropagator[1][U][D] = true;
-            densePropagator[1][action[D][6]][action[U][6]] = true;
-            densePropagator[1][action[U][4]][action[D][4]] = true;
-            densePropagator[1][action[D][2]][action[U][2]] = true;
+                densePropagator[1][U][D] = true;
+                densePropagator[1][action.get(D)[6]][action.get(U)[6]] = true;
+                densePropagator[1][action.get(U)[4]][action.get(D)[4]] = true;
+                densePropagator[1][action.get(D)[2]][action.get(U)[2]] = true;
+            }
         }
-         */
 
         for (int t2 = 0; t2 < T; t2++) {
             for (int t1 = 0; t1 < T; t1++) {
@@ -207,7 +202,7 @@ public class SimpleTiledModel extends Model{
 
     @Override
     public void save(String filename) {
-        int[] bitmapData = new int[MX * MY * tileSize];
+        int[] bitmapData = new int[MX * MY * tileSize * tileSize];
         if (observed[0] >= 0){
             for (int x = 0; x < MX; x++){
                 for (int y = 0; y < MY; y++){
@@ -256,8 +251,8 @@ public class SimpleTiledModel extends Model{
         int prev = 0;
         int counter = 0;
         for (int pack = MX * tileSize; counter < MY * tileSize ;pack += MX * tileSize){
-            counter++;
             System.arraycopy(bitmapData, prev, bitmap[counter], 0, MX * tileSize);
+            counter++;
             prev = pack;
         }
         try {

@@ -119,7 +119,7 @@ public class OverlappingModel extends Model{
         if (observed[0] >= 0){
             for (int y = 0; y < MY; y++){
                 int dy = y < MY - N + 1 ? 0 : N - 1;
-                for (int x = 0; x < MY; x++){
+                for (int x = 0; x < MX; x++){
                     int dx = x < MX - N + 1 ? 0 : N - 1;
                     bitmap[x + y * MX] = colors.get(patterns.get(observed[x - dx + (y - dy) * MX])[dx + dy * N]);
                 }
@@ -138,7 +138,7 @@ public class OverlappingModel extends Model{
                         if (sy < 0) sy += MY;
 
                         int s = sx + sy * MX;
-                        if (!periodic && (sx + N > MX || sy + N > MY || sx < 0)) continue;
+                        if (!periodic && (sx + N > MX || sy + N > MY || sx < 0 | sy < 0)) continue;
                         for (int t = 0; t < T; t++) {
                             if (wave[s][t]) {
                                 contributors++;
@@ -190,14 +190,14 @@ public class OverlappingModel extends Model{
     static long hash(byte[] p, int c){
         long result = 0, power = 1;
         for (int i = 0; i < p.length; i++){
-            result += p[p.length - 1 - i] * power;
+            result += (p[p.length - 1 - i] & 0xFFL) * power;    // Java bytes are signed
             power *= c;
         }
 
         return result;
     }
 
-    private boolean agrees(byte[] p1, byte[] p2, int dx, int dy, int N){
+    private static boolean agrees(byte[] p1, byte[] p2, int dx, int dy, int N){
         int xmin = Math.max(dx, 0), xmax = dx < 0 ? dx + N : N, ymin = Math.max(dy, 0), ymax = dy < 0 ? dy + N : N;
         for (int y = ymin; y < ymax; y++) {
             for (int x = xmin; x < xmax; x++) {
