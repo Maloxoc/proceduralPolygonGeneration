@@ -10,4 +10,5 @@ public interface WFCFacade {
     List<List<Long>> generateGridFromExample(List<List<Long>> inputGrid, int gridWidth, int gridHeight, boolean wrapX, boolean wrapY);
     Graph<CoordinateVertex<Long>, DefaultEdge> generateFromExample(Graph<CoordinateVertex<Long>, DefaultEdge> inputGraph, Graph<CoordinateVertex<Long>, DefaultEdge> outputGraph);
     Graph<CoordinateVertex<Long>, DefaultEdge> generateFromExample(Graph<CoordinateVertex<Long>, DefaultEdge> inputGraph);
+    boolean test(String img);
 }
