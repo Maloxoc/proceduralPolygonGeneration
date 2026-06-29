@@ -8,4 +8,5 @@ public interface WFCService {
     Graph<Long, DefaultEdge> generateFromExample(Graph<Long, DefaultEdge> inputGraph, Graph<Long, DefaultEdge> outputGraph);
     Graph<Long, DefaultEdge> generateFromExample(Graph<Long, DefaultEdge> inputGraph);
     boolean test(Image image);
+    boolean test2();
 }

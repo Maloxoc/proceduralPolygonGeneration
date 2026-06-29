@@ -109,7 +109,7 @@ public class WFCFacadeImpl implements WFCFacade {
         log.info("Testing WFC Facade");
         Image img = imageStoreService.getImage(imgName);
         if (img == null) throw new ImageNotAvailableException(imgName);
-        return wfcService.test(img);
+        return wfcService.test(img) && wfcService.test2();
     }
 
     @ExceptionHandler(ImageNotAvailableException.class)

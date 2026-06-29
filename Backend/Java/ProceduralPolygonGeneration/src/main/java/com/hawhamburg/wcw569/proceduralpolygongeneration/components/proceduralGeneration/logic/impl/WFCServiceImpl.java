@@ -35,12 +35,26 @@ public class WFCServiceImpl implements WFCService {
         return null;
     }
 
+
+    //TODO: implement generic, not fixed way.
     @Override
     public boolean test(Image image) {
         log.info("Testing Overlapping Model");
         try {
-            return entryPoint.run(Model.Available.OVERLAPPING, -1, 48, 48, 48, true, Heuristic.ENTROPY, 3, true, 2, true, image.getName(), -1);
+            return entryPoint.run(Model.Available.OVERLAPPING, -1, 100, 100, 100, true, Heuristic.ENTROPY, 3, true, 2, true, image.getName(), -1);
         } catch (IOException e) {
+            return false;
+        }
+    }
+
+
+    //TODO: implement generic, not fixed way.
+    @Override
+    public boolean test2() {
+        log.info("Testing Simple Model");
+        try {
+            return entryPoint.run(Model.Available.SIMPLE, -1, 10, 10, 10, false, Heuristic.ENTROPY, 1, false, 2, false, "Summer", -1);
+        } catch (IOException e){
             return false;
         }
     }

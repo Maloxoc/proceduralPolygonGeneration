@@ -25,11 +25,11 @@ public class SimpleTiledModel extends Model{
     private int tileSize;
     private final boolean blackBackground;
 
-    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, List<Tile> tilesParameter, BitmapHelper bitmapHelper) throws IOException {
-        this(name, width, height, periodic, blackBackground, heuristic, tilesParameter, bitmapHelper, defaultOutPath);
+    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, List<Tile> tilesParameter, Map<String, List<String>> neighbours, BitmapHelper bitmapHelper) throws IOException {
+        this(name, width, height, periodic, blackBackground, heuristic, tilesParameter, neighbours, bitmapHelper, defaultOutPath);
     }
 
-    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, List<Tile> tilesParameter, BitmapHelper bitmapHelper, String outPath) throws IOException {
+    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, List<Tile> tilesParameter, Map<String, List<String>> neighbours, BitmapHelper bitmapHelper, String outPath) throws IOException {
         super(width, height, 1, periodic, heuristic, bitmapHelper, outPath);
 
         this.blackBackground = blackBackground;
@@ -72,7 +72,7 @@ public class SimpleTiledModel extends Model{
 
             if (tile.isUnique()){
                 for (int t = 0; t < tile.getCardinality(); t++){
-                    int[][] bitmapData = bitmapHelper.loadBitmap("tilesets/%s/%s {t}.png".formatted(name, tileName));
+                    int[][] bitmapData = bitmapHelper.loadBitmap("tilesets/%s/%s %d.png".formatted(name, tileName, t));
                     this.tileSize = bitmapData.length;
                     int length = tileSize * tileSize;
                     int offset = 0;
@@ -127,10 +127,13 @@ public class SimpleTiledModel extends Model{
             }
         }
 
-        for (Tile leftNeighbour : tilesParameter) {
-            for(Tile rightNeighbour : leftNeighbour.getRightNeighbours()){
-                int L = action.get(firstOccurrence.get(leftNeighbour.getTileName()))[0], D = action.get(L)[1];
-                int R = action.get(firstOccurrence.get(rightNeighbour.getTileName()))[0], U = action.get(R)[1];
+        for (String leftNeighbour : neighbours.keySet()) {
+            for(String rightNeighbour : neighbours.get(leftNeighbour)) {
+                String[] left = leftNeighbour.split(" ");
+                String[] right = rightNeighbour.split(" ");
+
+                int L = action.get(firstOccurrence.get(left[0]))[left.length == 1 ? 0 : Integer.parseInt(left[1])], D = action.get(L)[1];
+                int R = action.get(firstOccurrence.get(right[0]))[right.length == 1 ? 0 : Integer.parseInt(right[1])], U = action.get(R)[1];
 
                 densePropagator[0][R][L] = true;
                 densePropagator[0][action.get(R)[6]][action.get(L)[6]] = true;

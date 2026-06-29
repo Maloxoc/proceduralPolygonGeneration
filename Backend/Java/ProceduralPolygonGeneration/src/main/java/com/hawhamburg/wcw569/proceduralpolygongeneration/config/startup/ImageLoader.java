@@ -34,5 +34,17 @@ public class ImageLoader implements CommandLineRunner {
 
             log.info("load image: {}", image.getName());
         }
+
+        //TODO: implement generic, not fixed way.
+        resources = resolver.getResources("classpath:wfc/tilesets/Summer/*.*");
+        for (Resource resource : resources) {
+            String fileName = "tilesets/Summer/" + resource.getFilename();
+            String path = "/wfc/" + fileName;
+            Image image = new Image();
+            image.setImagePath(path);
+            image.setName(fileName);
+            imageRepository.save(image);
+            log.info("load image: {}", image.getName());
+        }
     }
 }

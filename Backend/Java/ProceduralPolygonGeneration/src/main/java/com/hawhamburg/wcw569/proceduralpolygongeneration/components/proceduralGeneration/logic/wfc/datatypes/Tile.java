@@ -3,9 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 import lombok.Getter;
 import org.jgrapht.alg.util.Triple;
 
-import java.util.HashSet;
 import java.util.Objects;
-import java.util.Set;
 import java.util.function.Function;
 
 @Getter
@@ -18,33 +16,32 @@ public class Tile {
     private final int cardinality;
     private final boolean unique;
     private final double weight;
-    private final Set<Tile> rightNeighbours;
 
-    Tile(String tileName) {
-        this(tileName, 1.0, false, Symmetry.NONE);
+    public Tile(String tileName) {
+        this(tileName, 1.0, true, Symmetry.NONE);
     }
 
-    Tile(String tileName, boolean unique) {
+    public Tile(String tileName, boolean unique) {
         this(tileName, 1.0, unique, Symmetry.NONE);
     }
 
-    Tile(String tileName, Symmetry symmetry) {
-        this(tileName, 1.0, false, symmetry);
+    public Tile(String tileName, Symmetry symmetry) {
+        this(tileName, 1.0, true, symmetry);
     }
 
-    Tile(String tileName, double weight) {
-        this(tileName, weight, false, Symmetry.NONE);
+    public Tile(String tileName, double weight) {
+        this(tileName, weight, true, Symmetry.NONE);
     }
 
-    Tile(String tileName, boolean unique, Symmetry symmetry) {
+    public Tile(String tileName, boolean unique, Symmetry symmetry) {
         this(tileName, 1.0, unique, symmetry);
     }
 
-    Tile(String tileName, double weight, Symmetry symmetry) {
-        this(tileName, weight, false, symmetry);
+    public Tile(String tileName, double weight, Symmetry symmetry) {
+        this(tileName, weight, true, symmetry);
     }
 
-    Tile(String tileName, double weight, boolean unique) {
+    public Tile(String tileName, double weight, boolean unique) {
         this(tileName, weight, unique, Symmetry.NONE);
     }
 
@@ -58,7 +55,6 @@ public class Tile {
         this.unique = unique;
 
         this.weight = weight;
-        this.rightNeighbours = new HashSet<>();
     }
 
     private Triple<Function<Integer, Integer>, Function<Integer, Integer>, Integer> getSymmetryFunctions(){
@@ -110,9 +106,5 @@ public class Tile {
     @Override
     public int hashCode() {
         return Objects.hash(getTileName(), getSymmetry(), getCardinality());
-    }
-
-    public void addRightNeighbour(Tile tile){
-        rightNeighbours.add(tile);
     }
 }

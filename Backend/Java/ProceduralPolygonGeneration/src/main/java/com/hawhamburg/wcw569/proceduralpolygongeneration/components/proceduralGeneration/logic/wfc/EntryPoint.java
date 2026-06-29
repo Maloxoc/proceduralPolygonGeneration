@@ -2,7 +2,10 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.datatypes.Symmetry;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.datatypes.Tile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.Helper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Model;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.OverlappingModel;
@@ -11,15 +14,19 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StopWatch;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.xml.sax.SAXException;
 
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.Objects;
-import java.util.Random;
+import java.util.*;
 
 @Slf4j
 @Component
@@ -57,7 +64,7 @@ public class EntryPoint {
 
         Model model =
         switch (modelType){
-            case SIMPLE -> new SimpleTiledModel(name, width, height, periodic, true, heuristic, new ArrayList<>(), bitmapHelper);
+            case SIMPLE -> createSimpleModel(name, width, height, periodic, heuristic, bitmapHelper);
             case OVERLAPPING -> new OverlappingModel(name, N, width, height, periodicInput, periodic, symmetry, ground, heuristic, bitmapHelper);
             case GRAPH -> {
                 log.warn("GRAPH-Model not implemented yet");
@@ -80,6 +87,54 @@ public class EntryPoint {
         StopWatch.TaskInfo taskInfo = stopWatch.lastTaskInfo();
         log.info("Finished {} after {}s", taskInfo.getTaskName(), taskInfo.getTimeSeconds());
         return success;
+    }
+
+    private SimpleTiledModel createSimpleModel(String name, int width, int height, boolean periodic, Heuristic heuristic, BitmapHelper bitmapHelper) throws IOException {
+        ArrayList<Tile> tiles = new ArrayList<>();
+
+        //TODO: implement generic, not fixed way.
+        Path path = Paths.get("src/main/resources/wfc/tilesets/summer.xml");
+        Map<String, List<String>> neighbours = new HashMap<>();
+        Element root;
+
+        try {
+            File xmlFile = new File(path.toUri());
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            Document document = builder.parse(xmlFile);
+
+            document.getDocumentElement().normalize();
+
+            root = document.getDocumentElement();
+        } catch (ParserConfigurationException | SAXException e) {
+            throw new RuntimeException(e);
+        }
+
+        tiles.add(new Tile("cliff", Symmetry.T));
+        tiles.add(new Tile("cliffcorner", Symmetry.L));
+        tiles.add(new Tile("cliffturn", Symmetry.L));
+        tiles.add(new Tile("grass", Symmetry.NONE));
+        tiles.add(new Tile("grasscorner", 0.01, Symmetry.L));
+        tiles.add(new Tile("road", 0.05, Symmetry.T));
+        tiles.add(new Tile("roadturn", 0.05, Symmetry.L));
+        tiles.add(new Tile("water_a", Symmetry.NONE));
+        tiles.add(new Tile("water_b", Symmetry.NONE));
+        tiles.add(new Tile("water_c", Symmetry.NONE));
+        tiles.add(new Tile("watercorner", Symmetry.L));
+        tiles.add(new Tile("waterside", Symmetry.T));
+        tiles.add(new Tile("waterturn", Symmetry.L));
+        Element neighboursElement = Helper.elements(root, "neighbors").getFirst();
+
+        List<Element> neighbourList = Helper.elements(neighboursElement, "neighbor");
+        for (Element neighbour : neighbourList) {
+            String l = neighbour.getAttribute("left");
+            if (!neighbours.containsKey(l)) {
+                neighbours.put(l, new ArrayList<>());
+            }
+            neighbours.get(l).add(neighbour.getAttribute("right"));
+        }
+
+        return new SimpleTiledModel(name, width, height, periodic, false, heuristic, tiles, neighbours, bitmapHelper);
     }
 
     private  File createIfNotExists(String outPath){
