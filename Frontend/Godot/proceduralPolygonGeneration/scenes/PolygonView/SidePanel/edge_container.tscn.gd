@@ -15,7 +15,6 @@ func _process(_delta: float) -> void:
 	pass
 
 func create_new_edge(p1: Vector2, p2: Vector2) -> void:
-	add_edge(p1, p2)
 	$EdgeRegisterer.register_edge(p1, p2)
 
 func add_edge(p1: Vector2, p2: Vector2) -> void:
@@ -48,4 +47,12 @@ func _on_edge_requester_request_completed(_result: int, _response_code: int, _he
 		for elem in json.data:
 			var p1 := Vector2(elem["x1"], elem["y1"])
 			var p2 := Vector2(elem["x2"], elem["y2"])
+			add_edge(p1, p2)
+
+
+func _on_edge_registerer_edge_added(body: PackedByteArray, p1: Vector2, p2: Vector2) -> void:
+	var json = JSON.new()
+	var err := json.parse(body.get_string_from_utf8())
+	if err == OK:
+		if json.data:
 			add_edge(p1, p2)

@@ -40,3 +40,5 @@ script = ExtResource("3_bh0wx")
 
 [connection signal="pressed" from="Seperator/MenuToggle" to="." method="_on_menu_toggle_toggled"]
 [connection signal="request_completed" from="EdgeRequester" to="." method="_on_edge_requester_request_completed"]
+[connection signal="edge_added" from="EdgeRegisterer" to="." method="_on_edge_registerer_edge_added"]
+[connection signal="request_completed" from="EdgeRegisterer" to="EdgeRegisterer" method="_on_request_completed"]
