@@ -73,15 +73,21 @@ public class EntryPoint {
             }
         };
 
-        seed = seed < 0 ? random.nextInt(10000) : seed;
+        int retryCounter = seed < 0 ? 1 : 100;
+        boolean success = false;
 
-        boolean success = model.run(seed, limit);
-        if (success) {
-            model.save("%s-%s.png".formatted(name, seed));
-            log.info("Procedural generation completed successfully");
-        }
-        else {
-            log.error("Procedural generation failed due to contradiction");
+        while(retryCounter-- > 0) {
+            seed = seed < 0 ? random.nextInt(10000) : seed;
+
+            success = model.run(seed, limit);
+
+            if (success) {
+                model.save("%s-%s.png".formatted(name, seed));
+                log.info("Procedural generation completed successfully");
+                break;
+            } else {
+                log.error("Procedural generation failed due to contradiction");
+            }
         }
 
         stopWatch.stop();
