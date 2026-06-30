@@ -4,6 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.repo.ImageRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
@@ -18,6 +19,9 @@ public class ImageLoader extends WFCResourceLoader {
     private final ImageRepository imageRepository;
     private final ResourcePatternResolver resolver;
 
+    @Value("${image.base.load}")
+    private String[] loadOnStartup;
+
     public ImageLoader(ImageRepository imageRepository) {
         this.imageRepository = imageRepository;
         this.resolver = new PathMatchingResourcePatternResolver();
@@ -25,8 +29,9 @@ public class ImageLoader extends WFCResourceLoader {
 
     @Override
     public void run(String @NonNull ... args) throws IOException {
-        loadFrom("samples");
-        loadFrom("tilesets");
+        for (String path : loadOnStartup) {
+            loadFrom(path);
+        }
     }
 
     protected void loadFrom(String location) throws IOException {
