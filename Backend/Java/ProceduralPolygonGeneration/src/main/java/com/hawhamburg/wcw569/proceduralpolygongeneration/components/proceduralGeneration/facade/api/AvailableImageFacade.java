@@ -4,4 +4,5 @@ import java.util.List;
 
 public interface AvailableImageFacade {
     List<String> getAvailableImageNames();
+    byte[] getImage(String name);
 }
