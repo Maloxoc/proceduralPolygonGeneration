@@ -14,7 +14,7 @@ public final class TypeConverter{
     private TypeConverter(){}   //no instantiation
 
     public static <T> T convert(String value, T defaultValue){
-        if (value == null) return defaultValue;
+        if (value == null || value.isEmpty()) return defaultValue;
 
         if (defaultValue instanceof Number) {
             return (T) convertNumber(value, (Number) defaultValue);
@@ -55,22 +55,22 @@ public final class TypeConverter{
             Number number = NumberUtils.parseNumber(value, defaultValue.getClass());
             return (T) number;
         } catch (IllegalArgumentException e){
-            log.error(e.getMessage(), e);
+            log.error("{} {}", e.getCause(), e.getMessage(), e);
             return defaultValue;
         }
     }
 
     private static Heuristic convertHeuristic(String value, Heuristic defaultValue){
-        return switch (value){
-            case "Entropy" -> Heuristic.ENTROPY;
-            case "Scanline" -> Heuristic.SCANLINE;
-            case "MRV" -> Heuristic.MRV;
+        return switch (value.toLowerCase()){
+            case "entropy" -> Heuristic.ENTROPY;
+            case "scanline" -> Heuristic.SCANLINE;
+            case "mrv" -> Heuristic.MRV;
             default -> defaultValue;
         };
     }
 
     private static Model.Available convertAvailable(String value, Model.Available defaultValue){
-        return switch (value){
+        return switch (value.toLowerCase()){
             case "overlapping" -> Model.Available.OVERLAPPING;
             case "simpletiled" -> Model.Available.SIMPLE;
             case "graph" -> Model.Available.GRAPH;
