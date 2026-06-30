@@ -43,6 +43,14 @@ public class EntryPoint {
         this.bitmapHelper = bitmapHelper;
         directory = createIfNotExists(defaultOutPath);
         Model.setDefaultOutPath(defaultOutPath);
+
+
+        log.info("Deleting previous outputs");
+        for (File file : Objects.requireNonNull(directory.listFiles())){
+            log.info("deleting file: {}", file.getAbsolutePath());
+            //noinspection ResultOfMethodCallIgnored
+            file.delete();
+        }
     }
 
     // TODO: split run function into separate run functions
@@ -52,13 +60,6 @@ public class EntryPoint {
 
         StopWatch stopWatch = new StopWatch();
         stopWatch.start("procedural generation " +  generationCounter);
-
-        log.info("Deleting previous outputs");
-        for (File file : Objects.requireNonNull(directory.listFiles())){
-            log.info("deleting file: {}", file.getAbsolutePath());
-            //noinspection ResultOfMethodCallIgnored
-            file.delete();
-        }
 
         Random random = new Random();
 
