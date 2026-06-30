@@ -45,8 +45,10 @@ public class ImageLoader extends WFCResourceLoader {
             int start = fullPath.indexOf(root) + 1;
             int end = fullPath.lastIndexOf('.');
 
+            String extension = fullPath.substring(end);
+
             String fileName = fullPath.substring(start + root.length(), end);
-            String path = "/" + basePath + "/" + location + "/" + fileName;
+            String path = "/" + basePath + "/" + location + "/" + fileName + extension;
 
             Image image = new Image();
             image.setImagePath(path);

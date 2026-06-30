@@ -72,7 +72,7 @@ public class SimpleTiledModel extends Model{
 
             if (tile.isUnique()){
                 for (int t = 0; t < tile.getCardinality(); t++){
-                    int[][] bitmapData = bitmapHelper.loadBitmap("tilesets/%s/%s %d.png".formatted(name, tileName, t));
+                    int[][] bitmapData = bitmapHelper.loadBitmap("%s/%s %d".formatted(name, tileName, t));
                     this.tileSize = bitmapData.length;
                     int length = tileSize * tileSize;
                     int offset = 0;
