@@ -1,0 +1,11 @@
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.facade.api;
+
+
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.SampleDTO;
+
+import java.util.List;
+
+public interface SampleFacade {
+    List<SampleDTO> getSamples();
+    boolean storeSample(SampleDTO sample);
+}
