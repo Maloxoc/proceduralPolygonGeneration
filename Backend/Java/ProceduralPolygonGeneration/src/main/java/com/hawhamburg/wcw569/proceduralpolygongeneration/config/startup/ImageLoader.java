@@ -17,14 +17,12 @@ import java.io.IOException;
 public class ImageLoader extends WFCResourceLoader {
 
     private final ImageRepository imageRepository;
-    private final ResourcePatternResolver resolver;
 
     @Value("${image.base.load}")
     private String[] loadOnStartup;
 
     public ImageLoader(ImageRepository imageRepository) {
         this.imageRepository = imageRepository;
-        this.resolver = new PathMatchingResourcePatternResolver();
     }
 
     @Override
