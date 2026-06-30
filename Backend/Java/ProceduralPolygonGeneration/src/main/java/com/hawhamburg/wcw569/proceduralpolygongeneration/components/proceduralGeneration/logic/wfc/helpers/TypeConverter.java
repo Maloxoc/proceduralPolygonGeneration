@@ -1,5 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Heuristic;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Model;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.util.NumberUtils;
 
@@ -26,6 +28,14 @@ public final class TypeConverter{
             return (T) value;
         }
 
+        if (defaultValue instanceof Heuristic){
+            return (T) convertHeuristic(value, (Heuristic) defaultValue);
+        }
+
+        if (defaultValue instanceof Model.Available){
+            return (T) convertAvailable(value, (Model.Available) defaultValue);
+        }
+
         // no convertible Type found
         else {
             return defaultValue;
@@ -48,5 +58,23 @@ public final class TypeConverter{
             log.error(e.getMessage(), e);
             return defaultValue;
         }
+    }
+
+    private static Heuristic convertHeuristic(String value, Heuristic defaultValue){
+        return switch (value){
+            case "Entropy" -> Heuristic.ENTROPY;
+            case "Scanline" -> Heuristic.SCANLINE;
+            case "MRV" -> Heuristic.MRV;
+            default -> defaultValue;
+        };
+    }
+
+    private static Model.Available convertAvailable(String value, Model.Available defaultValue){
+        return switch (value){
+            case "overlapping" -> Model.Available.OVERLAPPING;
+            case "simpletiled" -> Model.Available.SIMPLE;
+            case "graph" -> Model.Available.GRAPH;
+            default -> defaultValue;
+        };
     }
 }
