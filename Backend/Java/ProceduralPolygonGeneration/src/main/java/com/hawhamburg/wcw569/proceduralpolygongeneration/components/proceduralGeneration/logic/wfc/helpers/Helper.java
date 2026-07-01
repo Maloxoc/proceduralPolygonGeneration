@@ -106,6 +106,13 @@ public final class Helper {
         return result;
     }
 
+    /**
+     * Parses an XML file and returns the root element
+     * @param xmlFile the file to parse
+     * @return the root node of the file
+     * @throws IOException if the File can not be read
+     * @throws SAXException if the file is malformed
+     */
     public static Element getRoot(File xmlFile) throws IOException, SAXException {
         Document document = builder.parse(xmlFile);
         document.getDocumentElement().normalize();
