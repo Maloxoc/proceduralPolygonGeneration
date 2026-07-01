@@ -1,10 +1,15 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.facade.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.CoordinateVertex;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.SampleDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.exception.ImageNotAvailableException;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.facade.api.WFCFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.SampleService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.WFCService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.TypeConverter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Heuristic;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Model;
 import lombok.extern.slf4j.Slf4j;
 import org.jgrapht.Graph;
 import org.jgrapht.graph.DefaultEdge;
@@ -83,6 +88,31 @@ public class WFCFacadeImpl implements WFCFacade {
     )
     public @ResponseBody byte[] generateFromSample(@PathVariable String sampleName) {
         return wfcService.generationFromSample(sampleService.getSample(sampleName));
+    }
+
+    @Override
+    @PostMapping(
+            value = "/generate/fromSample",
+            produces = MediaType.IMAGE_PNG_VALUE
+    )
+    public @ResponseBody byte[] generateFromSample(@RequestBody SampleDTO sampleDTO) {
+        Sample sample = new Sample();
+        sample.setName(sampleDTO.getName());
+        sample.setSampleName(sampleDTO.getSampleName());
+        sample.setN(sampleDTO.getN());
+        sample.setSeed(sampleDTO.getSeed());
+        sample.setSize(sampleDTO.getSize());
+        sample.setWidth(sampleDTO.getWidth());
+        sample.setHeight(sampleDTO.getHeight());
+        sample.setGround(sampleDTO.isGround());
+        sample.setPeriodic(sampleDTO.isPeriodic());
+        sample.setPeriodicInput(sampleDTO.isPeriodicInput());
+        sample.setBlackBackground(sampleDTO.isBlackBackground());
+        sample.setSampleLimit(sampleDTO.getLimit());
+        sample.setSymmetry(sampleDTO.getSymmetry());
+        sample.setModelType(TypeConverter.convert(sampleDTO.getModelType(), Model.Available.OVERLAPPING));
+        sample.setHeuristic(TypeConverter.convert(sampleDTO.getHeuristic(), Heuristic.ENTROPY));
+        return wfcService.generationFromSample(sample);
     }
 
     private List<List<Long>> graphToGrid(Graph<CoordinateVertex<Long>, DefaultEdge> generated) {
