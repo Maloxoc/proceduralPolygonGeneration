@@ -77,7 +77,7 @@ public class EntryPoint {
             }
         };
 
-        int retryCounter = sample.getSeed() < 0 ? 1 : 100;
+        int retryCounter = sample.getSeed() < 0 ? 100 : 1;
         int seed = sample.getSeed();
         boolean success;
 

@@ -56,7 +56,7 @@ public class SampleLoader extends WFCResourceLoader {
                 sampleDTO.setWidth(Helper.get(sample, "width", sampleDTO.getSize()));
                 sampleDTO.setSeed(Helper.get(sample, "seed", -1));
                 sampleDTO.setBlackBackground(Helper.get(sample, "blackBackground", false));
-                sampleDTO.setSymmetry(Helper.get(sample, "symmetry", 0));
+                sampleDTO.setSymmetry(Helper.get(sample, "symmetry", 8));
                 sampleDTO.setHeuristic(sample.getAttribute("heuristic"));
                 sampleDTO.setModelType(sample.getTagName());
 
