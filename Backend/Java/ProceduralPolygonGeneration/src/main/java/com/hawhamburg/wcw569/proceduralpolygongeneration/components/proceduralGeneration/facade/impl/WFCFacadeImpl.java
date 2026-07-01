@@ -2,15 +2,15 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.CoordinateVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.exception.ImageNotAvailableException;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Image;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.facade.api.WFCFacade;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.ImageStoreService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.SampleService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.WFCService;
 import lombok.extern.slf4j.Slf4j;
 import org.jgrapht.Graph;
 import org.jgrapht.graph.DefaultEdge;
 import org.jgrapht.graph.DefaultUndirectedGraph;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -22,12 +22,12 @@ import java.util.List;
 public class WFCFacadeImpl implements WFCFacade {
     private static final CoordinateVertex<Long> invalidCoordinateVertex = new CoordinateVertex<>(-1, -1);
     private final WFCService wfcService;
-    private final ImageStoreService imageStoreService;
+    private final SampleService sampleService;
 
     @Autowired
-    public WFCFacadeImpl(WFCService wfcService, ImageStoreService imageStoreService) {
+    public WFCFacadeImpl(WFCService wfcService, SampleService sampleService) {
         this.wfcService = wfcService;
-        this.imageStoreService = imageStoreService;
+        this.sampleService = sampleService;
     }
 
     @Override
@@ -76,6 +76,15 @@ public class WFCFacadeImpl implements WFCFacade {
         return null;
     }
 
+    @Override
+    @GetMapping(
+            value = "/generate/{sampleName}",
+            produces = MediaType.IMAGE_PNG_VALUE
+    )
+    public @ResponseBody byte[] generateFromSample(@PathVariable String sampleName) {
+        return wfcService.generationFromSample(sampleService.getSample(sampleName));
+    }
+
     private List<List<Long>> graphToGrid(Graph<CoordinateVertex<Long>, DefaultEdge> generated) {
         List<List<Long>> result = new ArrayList<>();
         CoordinateVertex<Long> maxVertex = generated.vertexSet().stream().max(CoordinateVertex::compareTo).orElse(invalidCoordinateVertex);
@@ -101,15 +110,6 @@ public class WFCFacadeImpl implements WFCFacade {
         });
 
         return result;
-    }
-
-    @Override
-    @GetMapping("test/{imgName}")
-    public boolean test(@PathVariable String imgName) {
-        log.info("Testing WFC Facade");
-        Image img = imageStoreService.getImage(imgName);
-        if (img == null) throw new ImageNotAvailableException(imgName);
-        return wfcService.test(img) && wfcService.test2();
     }
 
     @ExceptionHandler(ImageNotAvailableException.class)

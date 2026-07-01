@@ -3,6 +3,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Tile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Tileset;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.TilesetService;
@@ -51,7 +52,7 @@ public class EntryPoint {
     }
 
     // TODO: split run function into separate run functions
-    public boolean run(Model.Available modelType, int seed, int size, int width, int height, boolean periodic, Heuristic heuristic, int N, boolean periodicInput, int symmetry, boolean ground, String name, int limit) throws IOException {
+    public String run(Sample sample) throws IOException {
         generationCounter++;
         log.info("Starting procedural generation with WFC (Task {})",  generationCounter);
 
@@ -60,26 +61,35 @@ public class EntryPoint {
 
         Random random = new Random();
 
+        String name = sample.getName();
+        int width = sample.getWidth();
+        int height = sample.getHeight();
+        boolean periodic = sample.isPeriodic();
+        Heuristic heuristic = sample.getHeuristic();
+
         Model model =
-        switch (modelType){
+        switch (sample.getModelType()){
             case SIMPLE -> createSimpleModel(name, width, height, periodic, heuristic, bitmapHelper);
-            case OVERLAPPING -> new OverlappingModel(name, N, width, height, periodicInput, periodic, symmetry, ground, heuristic, bitmapHelper);
+            case OVERLAPPING -> new OverlappingModel(name, sample.getN(), width, height, sample.isPeriodicInput(), periodic, sample.getSymmetry(), sample.isGround(), heuristic, bitmapHelper);
             case GRAPH -> {
                 log.warn("GRAPH-Model not implemented yet");
                 throw new RuntimeException("GRAPH-Model not implemented yet");
             }
         };
 
-        int retryCounter = seed < 0 ? 1 : 100;
+        int retryCounter = sample.getSeed() < 0 ? 1 : 100;
+        int seed = sample.getSeed();
         boolean success = false;
 
+        String out = "";
         while(retryCounter-- > 0) {
             seed = seed < 0 ? random.nextInt(10000) : seed;
 
-            success = model.run(seed, limit);
+            success = model.run(seed, sample.getSampleLimit());
 
             if (success) {
-                model.save("%s-%s.png".formatted(name, seed));
+                out = "%s-%s.png".formatted(sample.getSampleName(), seed);
+                model.save(out);
                 log.info("Procedural generation completed successfully");
                 break;
             } else {
@@ -90,7 +100,8 @@ public class EntryPoint {
         stopWatch.stop();
         StopWatch.TaskInfo taskInfo = stopWatch.lastTaskInfo();
         log.info("Finished {} after {}s", taskInfo.getTaskName(), taskInfo.getTimeSeconds());
-        return success;
+
+        return out;
     }
 
     private SimpleTiledModel createSimpleModel(String name, int width, int height, boolean periodic, Heuristic heuristic, BitmapHelper bitmapHelper) throws IOException {
@@ -159,4 +170,3 @@ public class EntryPoint {
 }
 
 // TODO: clean up methods and Initializers, fix warnings, implement real Facade, testing, maybe sample-tests for overlapping and simple tiles
-// TODO: TypeConverter nur über Helper aufrufen lassen

@@ -40,7 +40,7 @@ class TilesetServiceImpl implements TilesetService {
     @Override
     public void storeTileset(TilesetDTO tileset, List<String> tiles, Map<String, List<String>> neighbours) {
         Tileset tilesetEntity = new Tileset();
-        tilesetEntity.setName(tilesetEntity.getName());
+        tilesetEntity.setName(tileset.getTilesetName());
         tilesetEntity.setUniqueField(tilesetEntity.isUniqueField());
 
         Set<NeighbourEntity> neighbourSet = new HashSet<>();

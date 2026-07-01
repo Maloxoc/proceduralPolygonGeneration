@@ -92,7 +92,6 @@ public class TilesetLoader extends WFCResourceLoader {
                 continue;
             }
 
-
             tilesetService.storeTileset(tileset, tileNames, neighbours);
         }
     }

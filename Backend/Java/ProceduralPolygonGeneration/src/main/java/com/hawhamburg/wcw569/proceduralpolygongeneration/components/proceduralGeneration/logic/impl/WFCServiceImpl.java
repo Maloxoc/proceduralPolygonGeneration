@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Image;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.WFCService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.EntryPoint;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Heuristic;
@@ -10,14 +11,22 @@ import org.jgrapht.graph.DefaultEdge;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
 
 @Service
 public class WFCServiceImpl implements WFCService {
     private static final Logger log = LoggerFactory.getLogger(WFCServiceImpl.class);
     private final EntryPoint entryPoint;
+
+    @Value("${image.storage}")
+    private String imageStorage;
 
     @Autowired
     public WFCServiceImpl(EntryPoint entryPoint) {
@@ -35,27 +44,19 @@ public class WFCServiceImpl implements WFCService {
         return null;
     }
 
-
-    //TODO: implement generic, not fixed way.
     @Override
-    public boolean test(Image image) {
-        log.info("Testing Overlapping Model");
+    public byte[] generationFromSample(Sample sample) {
         try {
-            return entryPoint.run(Model.Available.OVERLAPPING, -1, 100, 100, 100, true, Heuristic.ENTROPY, 3, true, 2, true, image.getName(), -1);
+            String storedIn = entryPoint.run(sample);
+
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            BufferedImage img = ImageIO.read(new File(imageStorage + "/" + storedIn));
+            ImageIO.write(img, "png", outputStream);
+
+            return outputStream.toByteArray();
+
         } catch (IOException e) {
-            return false;
-        }
-    }
-
-
-    //TODO: implement generic, not fixed way.
-    @Override
-    public boolean test2() {
-        log.info("Testing Simple Model");
-        try {
-            return entryPoint.run(Model.Available.SIMPLE, -1, 10, 10, 10, false, Heuristic.ENTROPY, 1, false, 2, false, "Summer", -1);
-        } catch (IOException e){
-            return false;
+            return new byte[0];
         }
     }
 }
