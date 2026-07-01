@@ -79,7 +79,7 @@ public class EntryPoint {
 
         int retryCounter = sample.getSeed() < 0 ? 1 : 100;
         int seed = sample.getSeed();
-        boolean success = false;
+        boolean success;
 
         String out = "";
         while(retryCounter-- > 0) {
@@ -108,48 +108,6 @@ public class EntryPoint {
         Tileset tileset = tilesetService.getTileset(name);
         Set<Tile> tiles = tileset.getTiles().stream().map(Tile::new).collect(Collectors.toSet());
         Set<NeighbourEntity> neighbours = tileset.getNeighbors();
-
-        //TODO: implement generic, not fixed way.
-        /*Path path = Paths.get("src/main/resources/wfc/tilesets/summer.xml");
-        Map<String, List<String>> neighbours = new HashMap<>();
-        Element root;
-
-        try {
-            File xmlFile = new File(path.toUri());
-            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-            DocumentBuilder builder = factory.newDocumentBuilder();
-            Document document = builder.parse(xmlFile);
-
-            document.getDocumentElement().normalize();
-
-            root = document.getDocumentElement();
-        } catch (ParserConfigurationException | SAXException e) {
-            throw new RuntimeException(e);
-        }
-
-        tiles.add(new Tile("cliff", Symmetry.T));
-        tiles.add(new Tile("cliffcorner", Symmetry.L));
-        tiles.add(new Tile("cliffturn", Symmetry.L));
-        tiles.add(new Tile("grass", Symmetry.NONE));
-        tiles.add(new Tile("grasscorner", 0.01, Symmetry.L));
-        tiles.add(new Tile("road", 0.05, Symmetry.T));
-        tiles.add(new Tile("roadturn", 0.05, Symmetry.L));
-        tiles.add(new Tile("water_a", Symmetry.NONE));
-        tiles.add(new Tile("water_b", Symmetry.NONE));
-        tiles.add(new Tile("water_c", Symmetry.NONE));
-        tiles.add(new Tile("watercorner", Symmetry.L));
-        tiles.add(new Tile("waterside", Symmetry.T));
-        tiles.add(new Tile("waterturn", Symmetry.L));
-        Element neighboursElement = Helper.elements(root, "neighbors").getFirst();
-
-        List<Element> neighbourList = Helper.elements(neighboursElement, "neighbor");
-        for (Element neighbour : neighbourList) {
-            String l = neighbour.getAttribute("left");
-            if (!neighbours.containsKey(l)) {
-                neighbours.put(l, new ArrayList<>());
-            }
-            neighbours.get(l).add(neighbour.getAttribute("right"));
-        }*/
 
         return new SimpleTiledModel(name, width, height, periodic, false, heuristic, tiles, neighbours, bitmapHelper);
     }
