@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Symmetry;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Model;
 import lombok.extern.slf4j.Slf4j;
@@ -34,6 +35,10 @@ public final class TypeConverter{
 
         if (defaultValue instanceof Model.Available){
             return (T) convertAvailable(value, (Model.Available) defaultValue);
+        }
+
+        if (defaultValue instanceof Symmetry){
+            return (T) convertSymmetry(value, (Symmetry) defaultValue);
         }
 
         // no convertible Type found
@@ -74,6 +79,18 @@ public final class TypeConverter{
             case "overlapping" -> Model.Available.OVERLAPPING;
             case "simpletiled" -> Model.Available.SIMPLE;
             case "graph" -> Model.Available.GRAPH;
+            default -> defaultValue;
+        };
+    }
+
+    private static Symmetry convertSymmetry(String value, Symmetry defaultValue){
+        return switch (value.toLowerCase()){
+            case "l" -> Symmetry.L;
+            case "t" -> Symmetry.T;
+            case "i" -> Symmetry.I;
+            case "f" -> Symmetry.F;
+            case "\\" -> Symmetry.DIAGONAL;
+            case "x" -> Symmetry.NONE;
             default -> defaultValue;
         };
     }
