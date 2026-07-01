@@ -22,6 +22,7 @@ class NeighbourServiceImpl implements NeighbourService {
         } else{
             NeighbourEntity neighbourEntity = new NeighbourEntity();
             neighbourEntity.setName(name);
+            neighbourEntity.setParentName(tilesetName);
             neighbourRepository.save(neighbourEntity);
             return neighbourEntity;
         }
