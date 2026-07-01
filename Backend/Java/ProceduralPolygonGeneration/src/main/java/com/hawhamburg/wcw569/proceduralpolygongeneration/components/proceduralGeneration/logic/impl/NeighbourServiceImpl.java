@@ -33,5 +33,6 @@ class NeighbourServiceImpl implements NeighbourService {
         NeighbourEntity self = getOrCreateNeighbour(name, tilesetName);
         NeighbourEntity neighbourEntity = getOrCreateNeighbour(neighbour, tilesetName);
         self.getNeighbours().add(neighbourEntity);
+        neighbourRepository.save(self);
     }
 }
