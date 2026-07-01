@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://dacts5k8kqdrl" path="res://scenes/TestScene/scripts/label.gd" id="3_2nij2"]
 [ext_resource type="Script" uid="uid://f8w0vh2cupla" path="res://scenes/TestScene/scripts/http_request.gd" id="4_coq8p"]
 [ext_resource type="Script" uid="uid://djkwaoxw0rd6h" path="res://scenes/TestScene/request_handler.gd" id="5_gtxra"]
+[ext_resource type="Script" uid="uid://b5i23ma2u4q4b" path="res://scenes/TestScene/test_functionality.gd" id="6_28ahb"]
+[ext_resource type="Texture2D" uid="uid://dwlmgj6tote01" path="res://icon.svg" id="6_d3i7k"]
 
 [node name="TestScene" type="VBoxContainer" unique_id=1541748576]
 anchors_preset = 15
@@ -30,6 +32,13 @@ script = ExtResource("4_coq8p")
 [node name="RequestHandler" type="Node" parent="." unique_id=1759632520]
 script = ExtResource("5_gtxra")
 
+[node name="TestFunctionality" type="Button" parent="." unique_id=761756906]
+layout_mode = 2
+text = "Test Functionality"
+icon = ExtResource("6_d3i7k")
+script = ExtResource("6_28ahb")
+
 [connection signal="new_request" from="StartButton" to="." method="_on_button_new_request"]
 [connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]
 [connection signal="request_received" from="RequestHandler" to="." method="_on_request_handler_request_received"]
+[connection signal="pressed" from="TestFunctionality" to="TestFunctionality" method="_on_pressed"]

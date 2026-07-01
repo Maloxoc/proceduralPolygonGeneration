@@ -16,3 +16,7 @@ func _on_request_handler_request_received(id: int) -> void:
 	if id == required_id:
 		var duration = Time.get_unix_time_from_system() - last_request_sent
 		$InfoLabel.change_text("Connection Successfully tested after %0.2fs" % duration)
+
+
+func _on_test_functionality_pressed() -> void:
+	pass # Replace with function body.
