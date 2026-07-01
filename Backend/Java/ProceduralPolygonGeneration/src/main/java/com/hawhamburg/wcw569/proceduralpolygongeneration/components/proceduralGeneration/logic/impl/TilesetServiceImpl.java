@@ -41,7 +41,7 @@ class TilesetServiceImpl implements TilesetService {
     public void storeTileset(TilesetDTO tileset, List<String> tiles, Map<String, List<String>> neighbours) {
         Tileset tilesetEntity = new Tileset();
         tilesetEntity.setName(tileset.getTilesetName());
-        tilesetEntity.setUniqueField(tilesetEntity.isUniqueField());
+        tilesetEntity.setUniqueField(tileset.isUnique());
 
         Set<NeighbourEntity> neighbourSet = new HashSet<>();
 
