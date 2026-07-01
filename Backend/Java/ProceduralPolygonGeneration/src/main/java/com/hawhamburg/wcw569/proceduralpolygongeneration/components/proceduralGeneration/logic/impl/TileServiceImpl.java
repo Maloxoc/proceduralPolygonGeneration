@@ -1,0 +1,34 @@
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.impl;
+
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.TileEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.repo.TileRepository;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.TileService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+class TileServiceImpl implements TileService {
+    private final TileRepository tileRepository;
+
+    @Autowired
+    public TileServiceImpl(TileRepository tileRepository) {
+        this.tileRepository = tileRepository;
+    }
+
+    @Override
+    public TileEntity getTileEntity(String name, String parentName) {
+        return tileRepository.findByTileNameAndParentName(name, parentName);
+    }
+
+    @Override
+    public boolean existsTileEntity(String name, String parentName) {
+        return tileRepository.existsByTileNameAndParentName(name, parentName);
+    }
+
+    @Override
+    public void createTileEntity(TileEntity tileEntity) {
+        if (!existsTileEntity(tileEntity.getTileName(), tileEntity.getParentName())) {
+            tileRepository.save(tileEntity);
+        }
+    }
+}

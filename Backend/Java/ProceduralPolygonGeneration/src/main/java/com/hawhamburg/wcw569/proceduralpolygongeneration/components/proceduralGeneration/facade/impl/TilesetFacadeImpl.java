@@ -1,0 +1,26 @@
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.facade.impl;
+
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.TilesetDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.TilesetService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/tilesets")
+class TilesetFacadeImpl {
+    private final TilesetService tilesetService;
+
+    @Autowired
+    public TilesetFacadeImpl(TilesetService tilesetService) {
+        this.tilesetService = tilesetService;
+    }
+
+    @GetMapping
+    public List<TilesetDTO> getTilesets() {
+        return tilesetService.getTilesets().stream().map(s -> new TilesetDTO(s.getName(), s.isUniqueField())).toList();
+    }
+}

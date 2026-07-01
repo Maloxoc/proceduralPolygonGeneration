@@ -2,10 +2,11 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Symmetry;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Tile;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Tileset;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.TilesetService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.Helper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Model;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.OverlappingModel;
@@ -14,19 +15,13 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StopWatch;
-import org.w3c.dom.Document;
-import org.w3c.dom.Element;
-import org.xml.sax.SAXException;
-
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Component
@@ -37,10 +32,12 @@ public class EntryPoint {
 
     private int generationCounter = 0;
     private final BitmapHelper bitmapHelper;    // needed for correct image interaction
+    private final TilesetService tilesetService;
 
     @Autowired
-    public EntryPoint(BitmapHelper bitmapHelper) {
+    public EntryPoint(BitmapHelper bitmapHelper, TilesetService tilesetService) {
         this.bitmapHelper = bitmapHelper;
+        this.tilesetService = tilesetService;
         directory = createIfNotExists(defaultOutPath);
         Model.setDefaultOutPath(defaultOutPath);
 
@@ -97,10 +94,12 @@ public class EntryPoint {
     }
 
     private SimpleTiledModel createSimpleModel(String name, int width, int height, boolean periodic, Heuristic heuristic, BitmapHelper bitmapHelper) throws IOException {
-        ArrayList<Tile> tiles = new ArrayList<>();
+        Tileset tileset = tilesetService.getTileset(name);
+        Set<Tile> tiles = tileset.getTiles().stream().map(Tile::new).collect(Collectors.toSet());
+        Set<NeighbourEntity> neighbours = tileset.getNeighbors();
 
         //TODO: implement generic, not fixed way.
-        Path path = Paths.get("src/main/resources/wfc/tilesets/summer.xml");
+        /*Path path = Paths.get("src/main/resources/wfc/tilesets/summer.xml");
         Map<String, List<String>> neighbours = new HashMap<>();
         Element root;
 
@@ -139,7 +138,7 @@ public class EntryPoint {
                 neighbours.put(l, new ArrayList<>());
             }
             neighbours.get(l).add(neighbour.getAttribute("right"));
-        }
+        }*/
 
         return new SimpleTiledModel(name, width, height, periodic, false, heuristic, tiles, neighbours, bitmapHelper);
     }
@@ -160,3 +159,4 @@ public class EntryPoint {
 }
 
 // TODO: clean up methods and Initializers, fix warnings, implement real Facade, testing, maybe sample-tests for overlapping and simple tiles
+// TODO: TypeConverter nur über Helper aufrufen lassen

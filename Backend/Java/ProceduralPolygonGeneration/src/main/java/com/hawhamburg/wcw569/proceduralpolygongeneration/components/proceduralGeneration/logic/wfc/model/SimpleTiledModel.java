@@ -2,15 +2,13 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Tile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
@@ -21,21 +19,20 @@ import java.util.function.Function;
 @Slf4j
 public class SimpleTiledModel extends Model{
     private final List<int[]> tiles;
-    private final List<String> tileNames;
     private int tileSize;
     private final boolean blackBackground;
 
-    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, List<Tile> tilesParameter, Map<String, List<String>> neighbours, BitmapHelper bitmapHelper) throws IOException {
+    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<Tile> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper) throws IOException {
         this(name, width, height, periodic, blackBackground, heuristic, tilesParameter, neighbours, bitmapHelper, defaultOutPath);
     }
 
-    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, List<Tile> tilesParameter, Map<String, List<String>> neighbours, BitmapHelper bitmapHelper, String outPath) throws IOException {
+    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<Tile> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper, String outPath) throws IOException {
         super(width, height, 1, periodic, heuristic, bitmapHelper, outPath);
 
         this.blackBackground = blackBackground;
 
         tiles = new ArrayList<>();
-        tileNames = new ArrayList<>();
+        List<String> tileNames = new ArrayList<>();
         List<Double> weightList = new ArrayList<>();
 
         List<int[]> action = new ArrayList<>();
@@ -127,10 +124,10 @@ public class SimpleTiledModel extends Model{
             }
         }
 
-        for (String leftNeighbour : neighbours.keySet()) {
-            for(String rightNeighbour : neighbours.get(leftNeighbour)) {
-                String[] left = leftNeighbour.split(" ");
-                String[] right = rightNeighbour.split(" ");
+        for (NeighbourEntity leftNeighbour : neighbours) {
+            for(NeighbourEntity rightNeighbour : leftNeighbour.getNeighbours()) {
+                String[] left = leftNeighbour.getName().split(" ");
+                String[] right = rightNeighbour.getName().split(" ");
 
                 int L = action.get(firstOccurrence.get(left[0]))[left.length == 1 ? 0 : Integer.parseInt(left[1])], D = action.get(L)[1];
                 int R = action.get(firstOccurrence.get(right[0]))[right.length == 1 ? 0 : Integer.parseInt(right[1])], U = action.get(R)[1];

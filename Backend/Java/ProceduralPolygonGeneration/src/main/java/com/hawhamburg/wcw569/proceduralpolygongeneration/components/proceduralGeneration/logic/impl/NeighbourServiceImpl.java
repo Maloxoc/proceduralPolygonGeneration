@@ -1,0 +1,36 @@
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.impl;
+
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.repo.NeighbourRepository;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.NeighbourService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+class NeighbourServiceImpl implements NeighbourService {
+    private final NeighbourRepository neighbourRepository;
+
+    @Autowired
+    public NeighbourServiceImpl(NeighbourRepository neighbourRepository) {
+        this.neighbourRepository = neighbourRepository;
+    }
+
+    @Override
+    public NeighbourEntity getOrCreateNeighbour(String name, String tilesetName) {
+        if (neighbourRepository.existsByNameAndParentName(name, tilesetName)){
+            return neighbourRepository.getNeighbourEntityByNameAndParentName(name, tilesetName);
+        } else{
+            NeighbourEntity neighbourEntity = new NeighbourEntity();
+            neighbourEntity.setName(name);
+            neighbourRepository.save(neighbourEntity);
+            return neighbourEntity;
+        }
+    }
+
+    @Override
+    public void addNeighbourTo(String name, String neighbour, String tilesetName) {
+        NeighbourEntity self = getOrCreateNeighbour(name, tilesetName);
+        NeighbourEntity neighbourEntity = getOrCreateNeighbour(neighbour, tilesetName);
+        self.getNeighbours().add(neighbourEntity);
+    }
+}

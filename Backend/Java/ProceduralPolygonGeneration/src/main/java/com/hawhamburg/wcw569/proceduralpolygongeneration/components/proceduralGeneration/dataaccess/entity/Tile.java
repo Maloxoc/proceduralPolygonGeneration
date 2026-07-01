@@ -9,52 +9,19 @@ import java.util.function.Function;
 @Getter
 public class Tile {
 
-    private final String tileName;
-    private final Symmetry symmetry;
+    private final TileEntity entity;
     private final Function<Integer, Integer> rotationFunction;
     private final Function<Integer, Integer> reflectionFunction;
     private final int cardinality;
-    private final boolean unique;
-    private final double weight;
 
-    public Tile(String tileName) {
-        this(tileName, 1.0, true, Symmetry.NONE);
-    }
+    public Tile(TileEntity entity) {
+        this.entity = entity;
 
-    public Tile(String tileName, boolean unique) {
-        this(tileName, 1.0, unique, Symmetry.NONE);
-    }
-
-    public Tile(String tileName, Symmetry symmetry) {
-        this(tileName, 1.0, true, symmetry);
-    }
-
-    public Tile(String tileName, double weight) {
-        this(tileName, weight, true, Symmetry.NONE);
-    }
-
-    public Tile(String tileName, boolean unique, Symmetry symmetry) {
-        this(tileName, 1.0, unique, symmetry);
-    }
-
-    public Tile(String tileName, double weight, Symmetry symmetry) {
-        this(tileName, weight, true, symmetry);
-    }
-
-    public Tile(String tileName, double weight, boolean unique) {
-        this(tileName, weight, unique, Symmetry.NONE);
-    }
-
-    Tile(String tileName, double weight, boolean unique, Symmetry symmetry) {
-        this.tileName = tileName;
-        this.symmetry = symmetry;
         Triple<Function<Integer, Integer>, Function<Integer, Integer>, Integer> symmetryFunctions = getSymmetryFunctions();
         this.rotationFunction = symmetryFunctions.getFirst();
         this.reflectionFunction = symmetryFunctions.getSecond();
         this.cardinality = symmetryFunctions.getThird();
-        this.unique = unique;
 
-        this.weight = weight;
     }
 
     private Triple<Function<Integer, Integer>, Function<Integer, Integer>, Integer> getSymmetryFunctions(){
@@ -95,6 +62,22 @@ public class Tile {
         }
 
         return Triple.of(a, b, cardinality);
+    }
+
+    public String getTileName(){
+        return getEntity().getTileName();
+    }
+
+    public Symmetry getSymmetry(){
+        return getEntity().getSymmetry();
+    }
+
+    public double getWeight(){
+        return getEntity().getWeight();
+    }
+
+    public boolean isUnique(){
+        return getEntity().isUniqueField();
     }
 
     @Override
