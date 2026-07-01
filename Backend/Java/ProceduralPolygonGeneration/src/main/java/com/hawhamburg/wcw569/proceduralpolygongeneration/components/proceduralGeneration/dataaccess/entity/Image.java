@@ -5,6 +5,8 @@ import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.Objects;
+
 @Entity
 @Getter
 @Setter
@@ -12,4 +14,15 @@ public class Image {
     @Id
     private String name;
     private String imagePath;
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Image image)) return false;
+        return Objects.equals(getName(), image.getName());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(getName());
+    }
 }

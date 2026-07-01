@@ -6,13 +6,15 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.Objects;
+
 @Entity
 @Getter
 @Setter
 public class Sample {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue
     private Long id;
     private String name;
     private String sampleName;
@@ -32,4 +34,44 @@ public class Sample {
 
     private Model.Available modelType;
     private Heuristic heuristic;
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Sample sample)) return false;
+        return getN() == sample.getN() &&
+                getSize() == sample.getSize() &&
+                getWidth() == sample.getWidth() &&
+                getHeight() == sample.getHeight() &&
+                getSymmetry() == sample.getSymmetry() &&
+                getSeed() == sample.getSeed() &&
+                getSampleLimit() == sample.getSampleLimit() &&
+                isPeriodic() == sample.isPeriodic() &&
+                isPeriodicInput() == sample.isPeriodicInput() &&
+                isGround() == sample.isGround() &&
+                isBlackBackground() == sample.isBlackBackground() &&
+                Objects.equals(getName(), sample.getName()) &&
+                Objects.equals(getSampleName(), sample.getSampleName()) &&
+                getModelType() == sample.getModelType() &&
+                getHeuristic() == sample.getHeuristic();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                getName(),
+                getSampleName(),
+                getN(),
+                getSize(),
+                getWidth(),
+                getHeight(),
+                getSymmetry(),
+                getSeed(),
+                getSampleLimit(),
+                isPeriodic(),
+                isPeriodicInput(),
+                isGround(),
+                isBlackBackground(),
+                getModelType(),
+                getHeuristic());
+    }
 }
