@@ -89,7 +89,7 @@ public class SimpleTiledModel extends Model{
                 }
             }
             else {
-                int[][] bitmapData = bitmapHelper.loadBitmap(name);
+                int[][] bitmapData = bitmapHelper.loadBitmap("%s/%s".formatted(name, tileName));
                 this.tileSize = bitmapData.length;
                 int length = tileSize * tileSize;
                 int offset = 0;
