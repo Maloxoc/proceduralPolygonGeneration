@@ -2,9 +2,16 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers;
 
+import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
+import org.xml.sax.SAXException;
 
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -14,7 +21,18 @@ import java.util.List;
  * Utility class providing helper methods for common operations.
  */
 public final class Helper {
-    private Helper() {}     //no instantiation
+    private final static DocumentBuilder builder;
+
+    static {
+        try {
+            builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+        } catch (ParserConfigurationException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private Helper() {     //no instantiation
+    }
 
     /**
      * Selects a random index based on the provided weights and a random value
@@ -86,5 +104,11 @@ public final class Helper {
             }
         }
         return result;
+    }
+
+    public static Element getRoot(File xmlFile) throws IOException, SAXException {
+        Document document = builder.parse(xmlFile);
+        document.getDocumentElement().normalize();
+        return document.getDocumentElement();
     }
 }
