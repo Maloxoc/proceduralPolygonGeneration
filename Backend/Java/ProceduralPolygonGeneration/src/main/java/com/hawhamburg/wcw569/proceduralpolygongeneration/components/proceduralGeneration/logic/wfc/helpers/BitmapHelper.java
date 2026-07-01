@@ -5,6 +5,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.ImageStoreService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.awt.*;
@@ -20,6 +21,12 @@ import java.io.IOException;
 public class BitmapHelper {
     private final ImageStoreService imageStoreService;
 
+    @Value("${verbose.loading.bitmaps}")
+    private boolean verboseLoading;
+
+    @Value("${verbose.storing.bitmaps}")
+    private boolean verboseStoring;
+
     @Autowired
     public BitmapHelper(ImageStoreService imageStoreService) {
         this.imageStoreService = imageStoreService;
@@ -33,7 +40,7 @@ public class BitmapHelper {
      * @throws IOException If the file cannot be read or is not a valid image.
      */
     public int[][] loadBitmap(String filename) throws IOException {
-        log.info("Loading bitmap from file {}", filename);
+        if (verboseLoading) log.info("Loading bitmap from file {}", filename);
         BufferedImage image = imageStoreService.loadImage(filename);
         int width = image.getWidth();
         int height = image.getHeight();
@@ -57,7 +64,7 @@ public class BitmapHelper {
      * @throws IllegalArgumentException If the dimensions do not match the data size.
      */
     public void saveBitmap(int[][] data, int width, int height, String filename, String path) throws IOException {
-        log.info("Saving bitmap to {}", filename);
+        if (verboseStoring) log.info("Saving bitmap to {}", filename);
         if (width <= 0 || height <= 0 || data.length != height || data[0].length != width) {
             log.error("wrong image dimensions {}x{} (WxH) vs. {}x{} (data-dimensions)", width, height,  data.length, data[0].length);
             throw new IllegalArgumentException();

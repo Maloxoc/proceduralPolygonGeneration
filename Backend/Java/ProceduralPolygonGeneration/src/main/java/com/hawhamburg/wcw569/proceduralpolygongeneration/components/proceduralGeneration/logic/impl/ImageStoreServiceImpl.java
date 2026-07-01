@@ -25,6 +25,13 @@ class ImageStoreServiceImpl implements ImageStoreService {
 
     @Value("${image.storage}")
     private Path storageDir;
+
+    @Value("${verbose.storing.images}")
+    private boolean verboseStoringImages;
+
+    @Value("${verbose.loading.images}")
+    private boolean verboseLoadingImages;
+
     private final ResourceLoader resourceLoader;
     private final ImageRepository imageRepository;
 
@@ -36,10 +43,10 @@ class ImageStoreServiceImpl implements ImageStoreService {
 
     @Override
     public BufferedImage loadImage(String imageName) throws IOException {
-        log.info("Loading image from {}", imageName);
+        if (verboseLoadingImages) log.info("Loading image from {}", imageName);
         Image img = imageRepository.findByName(imageName);
         if  (img == null) {
-            log.info("Image {} not found", imageName);
+            log.warn("Image {} not found", imageName);
             throw new IOException("Image not found");
         }
         Resource resource = resourceLoader.getResource("classpath:" + img.getImagePath());
@@ -49,7 +56,7 @@ class ImageStoreServiceImpl implements ImageStoreService {
     @Override
     public void storeImage(BufferedImage image, String imageName, String path) throws IOException {
         Path fullPath = storageDir.resolve(imageName);
-        log.info("Saving image to {}", fullPath);
+        if (verboseStoringImages) log.info("Saving image to {}", fullPath);
 
         Files.createDirectories(fullPath.getParent());
         try (BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(fullPath.toFile()))) {

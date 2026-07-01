@@ -23,13 +23,16 @@ public class SampleLoader extends WFCResourceLoader {
     @Value("${samples.path}")
     private String samplePath;
 
+    @Value("${verbose.loading.samples}")
+    private boolean verboseLoadingSamples;
+
     public SampleLoader(SampleService sampleService) {
         this.sampleService = sampleService;
     }
 
     @Override
     public void run(String @NonNull ... args) throws IOException {
-        log.info("loading samples from: {}", this.basePath);
+        if (verboseLoadingSamples) log.info("loading samples from: {}", this.basePath);
         loadFrom("");
     }
 
@@ -46,7 +49,7 @@ public class SampleLoader extends WFCResourceLoader {
                 sampleDTO.setN(Helper.get(sample, "N", 3));
                 sampleDTO.setLimit(Helper.get(sample, "limit", -1));
                 sampleDTO.setPeriodic(Helper.get(sample, "periodic", false));
-                sampleDTO.setPeriodicInput(Helper.get(sample, "periodicInput", false));
+                sampleDTO.setPeriodicInput(Helper.get(sample, "periodicInput", true));
                 sampleDTO.setGround(Helper.get(sample, "ground", false));
                 sampleDTO.setSize(Helper.get(sample, "size", 48));
                 sampleDTO.setHeight(Helper.get(sample, "height", sampleDTO.getSize()));

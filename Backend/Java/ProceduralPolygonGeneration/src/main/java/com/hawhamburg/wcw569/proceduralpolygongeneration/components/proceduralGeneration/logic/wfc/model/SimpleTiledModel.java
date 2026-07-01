@@ -6,6 +6,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Tile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.io.IOException;
 import java.util.*;
@@ -18,6 +19,9 @@ import java.util.function.Function;
  */
 @Slf4j
 public class SimpleTiledModel extends Model{
+    @Value("${verbose.wfc.neighbours}")
+    private boolean verboseNeighbours;
+
     private final List<int[]> tiles;
     private int tileSize;
     private final boolean blackBackground;
@@ -172,7 +176,7 @@ public class SimpleTiledModel extends Model{
 
                 int ST = sp.size();
                 if (ST == 0){
-                    log.warn("{} has no neighbors in direction {}", tileNames.get(t1), d);
+                    if (verboseNeighbours) log.warn("{} has no neighbors in direction {}", tileNames.get(t1), d);
                 }
                 propagator[d][t1] = new int[ST];
                 for (int st = 0; st < ST; st++){

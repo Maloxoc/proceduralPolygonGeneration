@@ -19,6 +19,9 @@ public class ImageLoader extends WFCResourceLoader {
     @Value("${image.base.load}")
     private String[] loadOnStartup;
 
+    @Value("${verbose.loading.images}")
+    private boolean verboseLoadingImages;
+
     public ImageLoader(ImageRepository imageRepository) {
         this.imageRepository = imageRepository;
     }
@@ -31,7 +34,7 @@ public class ImageLoader extends WFCResourceLoader {
     }
 
     protected void loadFrom(String location) throws IOException {
-        log.info("loading images from: {}", location);
+        if (verboseLoadingImages)log.info("loading images from: {}", location);
         String root = basePath + "/" + location;
         String basePattern = "classpath*:" + root;
 
@@ -49,7 +52,7 @@ public class ImageLoader extends WFCResourceLoader {
             Image image = new Image();
             image.setImagePath(path);
             image.setName(fileName);
-            log.info("loading image: {}", image.getName());
+            if (verboseLoadingImages) log.info("loading image: {}", image.getName());
             imageRepository.save(image);
         }
     }

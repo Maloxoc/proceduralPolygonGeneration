@@ -30,6 +30,9 @@ public class TilesetLoader extends WFCResourceLoader {
     @Value("${tilesets.path}")
     private String tilesetsPath;
 
+    @Value("${verbose.loading.tilesets}")
+    private boolean verboseLoadingTilesets;
+
     public TilesetLoader(TilesetService tilesetService, TileService tileService) {
         this.tilesetService = tilesetService;
         this.tileService = tileService;
@@ -41,14 +44,14 @@ public class TilesetLoader extends WFCResourceLoader {
     }
 
     protected void loadFrom(String location) throws IOException {
-        log.info("loading tilesets from: {}", location);
+        if (verboseLoadingTilesets) log.info("loading tilesets from: {}", location);
 
         String root = basePath + "/" + location;
         String basePattern = "classpath*:" + root;
         Resource[] resources = resolver.getResources(basePattern + "/*.xml");
         for (Resource resource : resources) {
             String fileName = resource.getFilename();
-            log.info("loading tileset: {}", fileName);
+            if (verboseLoadingTilesets) log.info("loading tileset: {}", fileName);
             Map<String, List<String>> neighbours = new HashMap<>();
 
             assert fileName != null;
@@ -61,11 +64,12 @@ public class TilesetLoader extends WFCResourceLoader {
             List<String> tileNames = new ArrayList<>();
             try {
                 Element rootElement = Helper.getRoot(xmlFile);
-                tileset.setUnique(Helper.get(rootElement, "unique", false));
+                boolean isUnique = Helper.get(rootElement, "unique", false);
+                tileset.setUnique(isUnique);
 
                 Element tiles = Helper.elements(rootElement, "tiles").getFirst();
 
-                for (Element tile :  Helper.elements(tiles, "tile")) {
+                for (Element tile : Helper.elements(tiles, "tile")) {
                     TileEntity tileEntity = new TileEntity();
                     tileEntity.setParentName(name);
 
