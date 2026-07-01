@@ -45,7 +45,7 @@ public class SampleLoader extends WFCResourceLoader {
             for (Element sample : Helper.elements(root, "simpletiled", "overlapping")){
                 SampleDTO sampleDTO = new SampleDTO();
                 sampleDTO.setName(sample.getAttribute("name"));
-                sampleDTO.setSampleName(sample.getAttribute("name"));
+                sampleDTO.setSampleName(Helper.get(sample, "sampleName", sampleDTO.getName()));
                 sampleDTO.setN(Helper.get(sample, "N", 3));
                 sampleDTO.setLimit(Helper.get(sample, "limit", -1));
                 sampleDTO.setPeriodic(Helper.get(sample, "periodic", false));
