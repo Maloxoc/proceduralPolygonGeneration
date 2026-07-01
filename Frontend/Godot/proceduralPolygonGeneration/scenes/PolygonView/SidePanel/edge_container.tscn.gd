@@ -43,10 +43,19 @@ func _on_menu_toggle_toggled() -> void:
 func _on_edge_requester_request_completed(_result: int, _response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 	var json = JSON.new()
 	var err := json.parse(body.get_string_from_utf8())
+	
 	if err == OK:
 		for elem in json.data:
+			
+			var edge := DTO.Edge.new().from_json(elem)
+			print(edge.x1)
+			print(edge.y1)
+			print()
+			print(edge.x2)
+			print(edge.y2)
 			var p1 := Vector2(elem["x1"], elem["y1"])
 			var p2 := Vector2(elem["x2"], elem["y2"])
+			print(p1, p2)
 			add_edge(p1, p2)
 
 
