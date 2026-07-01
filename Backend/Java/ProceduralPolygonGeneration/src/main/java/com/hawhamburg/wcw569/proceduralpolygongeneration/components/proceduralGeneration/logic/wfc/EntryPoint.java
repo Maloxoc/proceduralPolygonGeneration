@@ -27,7 +27,6 @@ import java.util.stream.Collectors;
 @Slf4j
 @Component
 public class EntryPoint {
-    private final File directory;
     private static final String defaultOutPath = "wfc/out/";
     private final static Path resourceDir = Paths.get("src/main/resources/");
 
@@ -39,7 +38,7 @@ public class EntryPoint {
     public EntryPoint(BitmapHelper bitmapHelper, TilesetService tilesetService) {
         this.bitmapHelper = bitmapHelper;
         this.tilesetService = tilesetService;
-        directory = createIfNotExists(defaultOutPath);
+        File directory = createIfNotExists();
         Model.setDefaultOutPath(defaultOutPath);
 
 
@@ -112,8 +111,8 @@ public class EntryPoint {
         return new SimpleTiledModel(name, width, height, periodic, false, heuristic, tiles, neighbours, bitmapHelper);
     }
 
-    private  File createIfNotExists(String outPath){
-        Path newDir = resourceDir.resolve(outPath);
+    private  File createIfNotExists(){
+        Path newDir = resourceDir.resolve(EntryPoint.defaultOutPath);
 
         if (!Files.exists(newDir)){
             try {
