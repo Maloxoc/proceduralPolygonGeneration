@@ -10,5 +10,5 @@ public interface ImageStoreService {
     BufferedImage loadImage(String imageName) throws IOException;
     void storeImage(BufferedImage image, String imageName, String path) throws IOException;
     List<Image> getImages();
-    Image getImage(String imageName);
+    List<Image> getStandaloneImages();
 }

@@ -70,7 +70,7 @@ class ImageStoreServiceImpl implements ImageStoreService {
     }
 
     @Override
-    public Image getImage(String imageName) {
-        return imageRepository.findByName(imageName);
+    public List<Image> getStandaloneImages() {
+        return imageRepository.findAllByNameNotContaining("/");
     }
 }

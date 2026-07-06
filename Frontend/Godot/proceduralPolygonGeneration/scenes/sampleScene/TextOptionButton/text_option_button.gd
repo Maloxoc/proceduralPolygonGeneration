@@ -11,6 +11,7 @@ func _ready() -> void:
 	for elem in _fixed_options:
 		insert_item(elem, _min_search)
 		_min_search += 1
+		
 	sort()
 
 ## Returns the index the item WOULD have, if it was in the options list. 
@@ -69,6 +70,9 @@ func insert_item(label: String, index: int = -1):
 		popup.set_item_index(src, index)
 
 func sort() -> void:
+	var current_selected := ""
+	if self.selected >= 0:
+		current_selected = get_item_text(self.selected)
 	var opts := []
 	for item in range(_min_search, self.get_item_count()):
 		opts.append(self.get_item_text(item))
@@ -77,6 +81,8 @@ func sort() -> void:
 	self.clear_options()
 	for elem in opts:
 		self.add_item(elem)
+	
+	select_by_name(current_selected)
 
 func remove_option(n: String) -> void:
 	var idx := get_id_by_name(n)

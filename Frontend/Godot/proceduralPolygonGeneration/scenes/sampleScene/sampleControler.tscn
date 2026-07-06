@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://clghxp3iqgp13" path="res://scenes/sampleScene/load_samples.gd" id="6_o0wj1"]
 [ext_resource type="Script" uid="uid://dio0ijxwy0iif" path="res://scenes/sampleScene/load_samples_button.gd" id="7_7nee5"]
 [ext_resource type="Script" uid="uid://ufrtvcjg53sl" path="res://scenes/sampleScene/delete_sample.gd" id="8_4yytw"]
+[ext_resource type="Script" uid="uid://byop2shs3x4bw" path="res://scenes/sampleScene/get_presets.gd" id="9_xhnpo"]
 
 [node name="SampleControler" type="Control" unique_id=1100163560]
 layout_mode = 3
@@ -256,6 +257,9 @@ script = ExtResource("6_o0wj1")
 [node name="DeleteSample" type="HTTPRequest" parent="." unique_id=1621647738]
 script = ExtResource("8_4yytw")
 
+[node name="GetPresets" type="HTTPRequest" parent="." unique_id=562242620]
+script = ExtResource("9_xhnpo")
+
 [node name="LoadSamplesButton" type="OptionButton" parent="." unique_id=893323484]
 layout_mode = 1
 anchors_preset = 1
@@ -294,5 +298,6 @@ _fixed_options = Array[String](["load samples"])
 [connection signal="request_completed" from="SaveSample" to="." method="_on_save_sample_request_completed"]
 [connection signal="request_completed" from="LoadSamples" to="." method="_on_load_samples_request_completed"]
 [connection signal="request_completed" from="DeleteSample" to="." method="_on_delete_sample_request_completed"]
+[connection signal="request_completed" from="GetPresets" to="." method="_on_get_presets_request_completed"]
 [connection signal="item_selected" from="LoadSamplesButton" to="LoadSamplesButton" method="_on_item_selected"]
 [connection signal="load_signal" from="LoadSamplesButton" to="." method="_on_load_samples_load_signal"]

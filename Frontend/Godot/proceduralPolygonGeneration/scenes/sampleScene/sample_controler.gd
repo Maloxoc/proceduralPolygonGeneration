@@ -2,11 +2,14 @@ extends Control
 
 var current_sample := DTO.Sample.new()
 var known_samples := {}
+var known_standalones := []
+var known_tilesets := []
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	load_samples()
+	$GetPresets.get_presets()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -15,6 +18,17 @@ func _process(_delta: float) -> void:
 	
 func load_samples():
 	$LoadSamples.load_samples()
+
+func select_correct_presets() -> void:
+	$SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.clear_options()
+	var selected_elems: Array
+	print(current_sample.modelType)
+	if current_sample.modelType == "simpletiled" or current_sample.modelType == "graph":
+		selected_elems = known_tilesets
+	else:
+		selected_elems = known_standalones
+	for elem in selected_elems:
+		$SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.add_option(elem)
 
 func load_sample(n: String):
 	var new_sample: DTO.Sample = known_samples[n].copy()
@@ -46,9 +60,12 @@ func load_sample(n: String):
 	
 	$SampleControlPanel/SampleCreationPanel/HeuristicContainer/Heuristic.select_by_name(new_sample.heuristic)
 	$SampleControlPanel/SampleCreationPanel/ModelTypeControler/ModelType.select_by_name(new_sample.modelType)
-	$SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.select_by_name(new_sample.modelType)
-
+	
+	# needs to get correct presets before loading correct preset name
 	current_sample = new_sample
+	select_correct_presets()
+	$SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.select_by_name(new_sample.name)
+
 	check_deletable()
 
 func check_deletable() -> void:
@@ -128,6 +145,7 @@ func _on_heuristic_item_selected(index: int) -> void:
 
 func _on_model_type_item_selected(index: int) -> void:
 	self.current_sample.modelType = $SampleControlPanel/SampleCreationPanel/ModelTypeControler/ModelType.get_item_text(index)
+	select_correct_presets()
 
 
 func _on_sample_name_item_selected(index: int) -> void:
@@ -206,3 +224,19 @@ func _on_delete_sample_request_completed(result: int, response_code: int, _heade
 
 func _on_delete_sample_pressed() -> void:
 	$DeleteSample.delete(current_sample.sampleName)
+
+
+func _on_get_presets_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	if result == OK and response_code == 200:
+		var json := JSON.new()
+		var err := json.parse(body.get_string_from_utf8())
+		if err == OK:
+			for elem in json.data:
+				var preset := DTO.ImagePreset.new()
+				preset = preset.from_json(elem)
+				if preset.standalone:
+					known_standalones.append(preset.presetName)
+				else:
+					known_tilesets.append(preset.presetName)
+		
+		select_correct_presets()

@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.ImagePresetDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
 
 import java.util.List;

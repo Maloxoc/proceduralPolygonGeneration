@@ -65,7 +65,7 @@ public class SampleDTO {
         this.blackBackground = sample.isBlackBackground();
         this.deletable = sample.isDeletable();
 
-        this.modelType = sample.getModelType().name().toLowerCase();
+        this.modelType = sample.getModelType().tagName().toLowerCase();
         this.heuristic = sample.getHeuristic().name().toLowerCase();
     }
 
