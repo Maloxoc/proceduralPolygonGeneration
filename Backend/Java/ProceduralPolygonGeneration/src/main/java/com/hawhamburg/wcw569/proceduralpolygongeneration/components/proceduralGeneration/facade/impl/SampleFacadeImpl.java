@@ -4,11 +4,13 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.facade.api.SampleFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.SampleService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/samples")
 class SampleFacadeImpl implements SampleFacade {
@@ -29,6 +31,7 @@ class SampleFacadeImpl implements SampleFacade {
     @Override
     @PostMapping(path = "/add")
     public boolean storeSample(@RequestBody SampleDTO sample) {
+        log.info("Storing sample {}", sample.getSampleName());
         if (sampleService.existsSample(sample.getSampleName())) return false;
         Sample sampleEntity = sample.toSampleEntity();
         sampleEntity.setDeletable(true);
