@@ -31,6 +31,7 @@ public class Sample {
     private boolean periodicInput;
     private boolean ground;
     private boolean blackBackground;
+    private boolean deletable;
 
     private Model.Available modelType;
     private Heuristic heuristic;

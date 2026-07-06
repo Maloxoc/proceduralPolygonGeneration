@@ -1,12 +1,11 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.facade.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.SampleDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.facade.api.SampleFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.SampleService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -28,10 +27,20 @@ class SampleFacadeImpl implements SampleFacade {
     }
 
     @Override
-    public boolean storeSample(SampleDTO sample) {
+    @PostMapping(path = "/add")
+    public boolean storeSample(@RequestBody SampleDTO sample) {
         if (sampleService.existsSample(sample.getSampleName())) return false;
-        sampleService.storeSample(sample);
+        Sample sampleEntity = sample.toSampleEntity();
+        sampleEntity.setDeletable(true);
+        sampleService.addSample(sampleEntity);
+        sampleService.storeSample(sampleEntity);
         return true;
+    }
+
+    @Override
+    @DeleteMapping(path = "delete/{sampleName}")
+    public boolean deleteSample(@PathVariable String sampleName) {
+        return sampleService.deleteSample(sampleName);
     }
 
 

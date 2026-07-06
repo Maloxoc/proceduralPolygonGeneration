@@ -269,6 +269,14 @@ public abstract class Model {
     public enum Available{
         SIMPLE,
         OVERLAPPING,
-        GRAPH,
+        GRAPH;
+
+        public String tagName(){
+            return switch (this) {
+                case SIMPLE -> "simpletiled";
+                case OVERLAPPING -> "overlapping";
+                case GRAPH -> "graph";
+            };
+        }
     }
 }

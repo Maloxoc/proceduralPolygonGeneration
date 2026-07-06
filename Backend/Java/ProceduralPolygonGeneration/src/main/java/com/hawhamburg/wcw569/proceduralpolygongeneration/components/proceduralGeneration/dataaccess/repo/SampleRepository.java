@@ -6,4 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface SampleRepository extends JpaRepository<Sample, Long> {
     Sample findBySampleName(String name);
     boolean existsSampleBySampleName(String sampleName);
+    boolean findDeletableBySampleName(String sampleName);
 }

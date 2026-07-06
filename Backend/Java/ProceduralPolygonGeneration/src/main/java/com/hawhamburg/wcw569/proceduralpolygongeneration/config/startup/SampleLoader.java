@@ -57,10 +57,11 @@ public class SampleLoader extends WFCResourceLoader {
                 sampleDTO.setSeed(Helper.get(sample, "seed", -1));
                 sampleDTO.setBlackBackground(Helper.get(sample, "blackBackground", false));
                 sampleDTO.setSymmetry(Helper.get(sample, "symmetry", 8));
+                sampleDTO.setDeletable(Helper.get(sample, "deletable", false));
                 sampleDTO.setHeuristic(sample.getAttribute("heuristic"));
                 sampleDTO.setModelType(sample.getTagName());
 
-                sampleService.storeSample(sampleDTO);
+                sampleService.addSample(sampleDTO.toSampleEntity());
             }
 
         } catch (SAXException e) {

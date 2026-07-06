@@ -8,4 +8,5 @@ import java.util.List;
 public interface SampleFacade {
     List<SampleDTO> getSamples();
     boolean storeSample(SampleDTO sample);
+    boolean deleteSample(String sampleName);
 }

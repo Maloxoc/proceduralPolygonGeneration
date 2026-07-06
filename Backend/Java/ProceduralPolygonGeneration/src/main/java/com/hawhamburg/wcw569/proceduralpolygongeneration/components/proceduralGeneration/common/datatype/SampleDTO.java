@@ -1,6 +1,9 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.TypeConverter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Heuristic;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Model;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -22,6 +25,7 @@ public class SampleDTO {
     private boolean periodicInput;
     private boolean ground;
     private boolean blackBackground;
+    private boolean deletable;
 
     private String modelType;
     private String heuristic;
@@ -40,6 +44,7 @@ public class SampleDTO {
         this.periodicInput = false;
         this.ground = false;
         this.blackBackground = false;
+        this.deletable = false;
         this.modelType = "";
         this.heuristic = "";
     }
@@ -58,8 +63,31 @@ public class SampleDTO {
         this.periodicInput = sample.isPeriodicInput();
         this.ground = sample.isGround();
         this.blackBackground = sample.isBlackBackground();
+        this.deletable = sample.isDeletable();
 
         this.modelType = sample.getModelType().name().toLowerCase();
         this.heuristic = sample.getHeuristic().name().toLowerCase();
+    }
+
+    public Sample toSampleEntity() {
+        Sample sampleEntity = new Sample();
+        sampleEntity.setName(this.getName());
+        sampleEntity.setSampleName(this.getSampleName());
+        sampleEntity.setN(this.getN());
+        sampleEntity.setSize(this.getSize());
+        sampleEntity.setHeight(this.getHeight());
+        sampleEntity.setWidth(this.getWidth());
+        sampleEntity.setSymmetry(this.getSymmetry());
+        sampleEntity.setSeed(this.getSeed());
+        sampleEntity.setSampleLimit(this.getLimit());
+        sampleEntity.setPeriodic(this.isPeriodic());
+        sampleEntity.setPeriodicInput(this.isPeriodicInput());
+        sampleEntity.setGround(this.isGround());
+        sampleEntity.setBlackBackground(this.isBlackBackground());
+        sampleEntity.setDeletable(this.isDeletable());
+        sampleEntity.setModelType(TypeConverter.convert(this.getModelType(), Model.Available.OVERLAPPING));
+        sampleEntity.setHeuristic(TypeConverter.convert(this.getHeuristic(), Heuristic.ENTROPY));
+
+        return sampleEntity;
     }
 }

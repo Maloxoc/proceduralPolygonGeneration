@@ -3,5 +3,14 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 public enum Heuristic {
     ENTROPY,
     MRV,
-    SCANLINE
+    SCANLINE;
+
+    @Override
+    public String toString() {
+        return switch (this) {
+            case ENTROPY -> "Entropy";
+            case MRV -> "MRV";
+            case SCANLINE -> "Scanline";
+        };
+    }
 }
