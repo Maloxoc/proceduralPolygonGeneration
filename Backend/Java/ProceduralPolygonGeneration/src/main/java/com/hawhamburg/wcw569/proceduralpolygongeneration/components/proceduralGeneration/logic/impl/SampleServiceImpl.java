@@ -117,7 +117,7 @@ class SampleServiceImpl implements SampleService {
 
     @Override
     public boolean deleteSample(String sampleName) {
-        if (!sampleRepository.findDeletableBySampleName(sampleName)) return false;
+        if (!sampleRepository.isDeletableBySampleName(sampleName)) return false;
 
         try {
             Document doc = builder.parse(customSamplesFile);

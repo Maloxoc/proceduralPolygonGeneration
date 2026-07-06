@@ -41,8 +41,8 @@ class SampleFacadeImpl implements SampleFacade {
     }
 
     @Override
-    @DeleteMapping(path = "delete/{sampleName}")
-    public boolean deleteSample(@PathVariable String sampleName) {
+    @DeleteMapping(path = "delete")
+    public boolean deleteSample(@RequestBody String sampleName) {
         return sampleService.deleteSample(sampleName);
     }
 

@@ -77,3 +77,8 @@ func sort() -> void:
 	self.clear_options()
 	for elem in opts:
 		self.add_item(elem)
+
+func remove_option(n: String) -> void:
+	var idx := get_id_by_name(n)
+	if idx >= 0 and idx < item_count and get_item_text(idx).to_lower() == n.to_lower():
+		remove_item(idx)

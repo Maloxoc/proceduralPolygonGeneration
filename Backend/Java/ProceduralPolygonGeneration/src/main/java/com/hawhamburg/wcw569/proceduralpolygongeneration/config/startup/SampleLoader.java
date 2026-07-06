@@ -36,7 +36,7 @@ public class SampleLoader extends WFCResourceLoader {
     @Override
     public void run(String @NonNull ... args) throws IOException {
         if (verboseLoadingSamples) log.info("loading samples from: {}", this.basePath);
-        //loadFrom(samplePath);
+        loadFrom(samplePath);
         loadFrom(sampleCustom);
     }
 
@@ -46,7 +46,7 @@ public class SampleLoader extends WFCResourceLoader {
         try {
             File xmlFile = resource.getFile();
             Element root = Helper.getRoot(xmlFile);
-            for (Element sample : Helper.elements(root, "simpletiled", "overlapping")){
+            for (Element sample : Helper.elements(root, "simpletiled", "overlapping", "graph")){
                 SampleDTO sampleDTO = new SampleDTO();
                 sampleDTO.setName(sample.getAttribute("name"));
                 sampleDTO.setSampleName(Helper.get(sample, "sampleName", sampleDTO.getName()));

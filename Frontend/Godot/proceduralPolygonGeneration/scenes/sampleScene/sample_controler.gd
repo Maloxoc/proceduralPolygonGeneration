@@ -48,10 +48,20 @@ func load_sample(n: String):
 	$SampleControlPanel/SampleCreationPanel/ModelTypeControler/ModelType.select_by_name(current_sample.modelType)
 	$SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.select_by_name(current_sample.modelType)
 
+	check_deletable()
+
+func check_deletable() -> void:
+	var new_val : bool
+	if self.current_sample.sampleName in known_samples:
+		new_val = not known_samples[current_sample.sampleName].deletable
+	else:
+		new_val = true
+	
+	$SampleControlPanel/SampleCreationPanel/PersistenceContainer/DeleteSample.disabled = new_val
 
 func _on_name_text_changed() -> void:
 	self.current_sample.sampleName = $SampleControlPanel/SampleCreationPanel/Name.text
-
+	check_deletable()
 
 func _on_n_value_changed(value: float) -> void:
 	self.current_sample.n = int(value)
@@ -180,3 +190,18 @@ func _on_load_samples_request_completed(result: int, response_code: int, _header
 			known_samples[sample.sampleName] = sample
 			$LoadSamplesButton.add_option(sample.sampleName)
 		
+
+
+func _on_delete_sample_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	if result == OK and response_code == 200:
+		var answer := body.get_string_from_utf8()
+		if answer == "true":
+			var deleted: String = $DeleteSample.last_deleted
+			$LoadSamplesButton.remove_option(deleted)
+			known_samples.erase(deleted)
+			check_deletable()
+		
+
+
+func _on_delete_sample_pressed() -> void:
+	$DeleteSample.delete(current_sample.sampleName)
