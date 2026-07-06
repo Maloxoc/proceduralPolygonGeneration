@@ -23,6 +23,9 @@ public class SampleLoader extends WFCResourceLoader {
     @Value("${samples.path}")
     private String samplePath;
 
+    @Value("${samples.custom}")
+    private String sampleCustom;
+
     @Value("${verbose.loading.samples}")
     private boolean verboseLoadingSamples;
 
@@ -33,11 +36,12 @@ public class SampleLoader extends WFCResourceLoader {
     @Override
     public void run(String @NonNull ... args) throws IOException {
         if (verboseLoadingSamples) log.info("loading samples from: {}", this.basePath);
-        loadFrom("");
+        //loadFrom(samplePath);
+        loadFrom(sampleCustom);
     }
 
     protected void loadFrom(String location) throws IOException {
-        Resource resource = resolver.getResource("classpath:" + samplePath + ".xml");
+        Resource resource = resolver.getResource("classpath:" + location);
 
         try {
             File xmlFile = resource.getFile();
