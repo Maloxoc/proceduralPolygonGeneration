@@ -82,7 +82,7 @@ public class EntryPoint {
 
         String out = "";
         while(retryCounter-- > 0) {
-            seed = seed < 0 ? random.nextInt(10000) : seed;
+            seed = sample.getSeed() < 0 ? random.nextInt(10000) : seed;
 
             success = model.run(seed, sample.getSampleLimit());
 
@@ -92,7 +92,7 @@ public class EntryPoint {
                 log.info("Procedural generation completed successfully");
                 break;
             } else {
-                log.error("Procedural generation failed due to contradiction");
+                log.error("Procedural generation failed due to contradiction with seed {}", seed);
             }
         }
 
