@@ -6,6 +6,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 
 import java.util.List;
 
+@SuppressWarnings("unused")
 public interface SampleFacade {
     List<SampleDTO> getSamples();
     boolean storeSample(SampleDTO sample);
