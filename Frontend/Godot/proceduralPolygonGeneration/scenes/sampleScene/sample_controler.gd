@@ -1,16 +1,52 @@
 extends Control
 
 var current_sample := DTO.Sample.new()
+var known_samples := {}
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	load_samples()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
+	
+func load_samples():
+	$LoadSamples.load_samples()
+
+func load_sample(n: String):
+	current_sample = known_samples[n].copy()
+	$SampleControlPanel/SampleCreationPanel/Name.text = current_sample.sampleName
+	$SampleControlPanel/SampleCreationPanel/NContainer/N.value = int(current_sample.n)
+	
+	$SampleControlPanel/SampleCreationPanel/SizeContainer/AnchorSize.button_pressed = current_sample.width == current_sample.height and current_sample.height == current_sample.size
+	$SampleControlPanel/SampleCreationPanel/SizeContainer/Controls/WidthContainer/Width.value = int(current_sample.width)
+	$SampleControlPanel/SampleCreationPanel/SizeContainer/Controls/HeightContainer/Height.value = int(current_sample.height)
+	
+	$SampleControlPanel/SampleCreationPanel/SymmetryContainer/Symmetry.value = int(current_sample.symmetry)
+	if current_sample.seed < 0:
+		$SampleControlPanel/SampleCreationPanel/SeedContainer/fixed.button_pressed = true
+	else:
+		
+		$SampleControlPanel/SampleCreationPanel/SeedContainer/seed.value = int(current_sample.seed)
+		$SampleControlPanel/SampleCreationPanel/SeedContainer/fixed.button_pressed = false
+
+	if current_sample.limit < 0:
+		$SampleControlPanel/SampleCreationPanel/LimitContainer/fixed.button_pressed = true
+	else:
+		$SampleControlPanel/SampleCreationPanel/LimitContainer/Limit.value = int(current_sample.limit)
+		$SampleControlPanel/SampleCreationPanel/LimitContainer/fixed.button_pressed = false
+	
+	$SampleControlPanel/SampleCreationPanel/Periodic.button_pressed = bool(current_sample.periodic)
+	$SampleControlPanel/SampleCreationPanel/PeriodicInput.button_pressed = bool(current_sample.periodicInput)
+	$SampleControlPanel/SampleCreationPanel/Ground.button_pressed = bool(current_sample.ground)
+	$SampleControlPanel/SampleCreationPanel/BlackBackground.button_pressed = bool(current_sample.blackBackground)
+	
+	$SampleControlPanel/SampleCreationPanel/HeuristicContainer/Heuristic.select_by_name(current_sample.heuristic)
+	$SampleControlPanel/SampleCreationPanel/ModelTypeControler/ModelType.select_by_name(current_sample.modelType)
+	$SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.select_by_name(current_sample.modelType)
 
 
 func _on_name_text_changed() -> void:
@@ -34,7 +70,7 @@ func _on_symmetry_value_changed(value: float) -> void:
 
 
 func _on_seed_value_changed(value: float) -> void:
-	if $SampleControlPanel/SampleCreationPanel/SeedContainer/fixed.button_pressed:
+	if not $SampleControlPanel/SampleCreationPanel/SeedContainer/fixed.button_pressed:
 		self.current_sample.seed = int(value)
 
 
@@ -46,8 +82,8 @@ func _on_fixed_seed_toggled(toggled_on: bool) -> void:
 
 
 func _on_limit_value_changed(value: float) -> void:
-	if $SampleControlPanel/SampleCreationPanel/LimitContainer/fixed.button_pressed:
-		self.current_sample.seed = int(value)
+	if not $SampleControlPanel/SampleCreationPanel/LimitContainer/fixed.button_pressed:
+		self.current_sample.limit = int(value)
 
 
 func _on_fixed_limit_toggled(toggled_on: bool) -> void:
@@ -108,3 +144,39 @@ func _display_image(img: Image) -> void:
 
 func _on_generate_pressed() -> void:
 	$GenerateFromSample.generate(current_sample)
+
+
+func _on_save_sample_pressed() -> void:
+	$SaveSample.save(current_sample)
+
+
+func _on_save_sample_request_completed(result: int, response_code: int, _headers: PackedStringArray, _body: PackedByteArray) -> void:
+	if result == OK and response_code == 200:
+		var sample : DTO.Sample= $SaveSample.last_saved
+		var sampleName := sample.sampleName
+		$LoadSamplesButton.add_option(sampleName)
+		self.known_samples[sampleName] = sample
+
+
+func _on_load_samples_load_signal(sample_name: String) -> void:
+	load_sample(sample_name)
+
+
+func _on_load_samples_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	if result == OK and response_code == 200:
+		var samples := []
+		
+		var json := JSON.new()
+		var err := json.parse(body.get_string_from_ascii())
+		if err == OK:
+			for elem in json.data:
+				var sample = DTO.Sample.new().from_json(elem)
+				samples.append(sample)
+		
+		$LoadSamplesButton.clear()
+		$LoadSamplesButton.add_item("load samples")
+		known_samples = {}
+		for sample: DTO.Sample in samples:
+			known_samples[sample.sampleName] = sample
+			$LoadSamplesButton.add_option(sample.sampleName)
+		

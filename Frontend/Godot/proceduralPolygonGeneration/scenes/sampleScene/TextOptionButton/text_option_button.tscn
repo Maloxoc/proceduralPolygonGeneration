@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d3eu5ptu30lkf"]
+
+[ext_resource type="Script" uid="uid://dppy3empo50ek" path="res://scenes/sampleScene/TextOptionButton/text_option_button.gd" id="1_obdqh"]
+
+[node name="TextOptionButton" type="OptionButton" unique_id=1208072316]
+offset_right = 32.0
+offset_bottom = 20.0
+script = ExtResource("1_obdqh")

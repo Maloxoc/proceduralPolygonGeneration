@@ -2,8 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bjc7k31xhtu8i" path="res://scenes/sampleScene/sample_controler.gd" id="1_4dq5p"]
 [ext_resource type="Script" uid="uid://dsw28gjots617" path="res://scenes/sampleScene/size_control.gd" id="2_5hh1n"]
+[ext_resource type="Script" uid="uid://dppy3empo50ek" path="res://scenes/sampleScene/TextOptionButton/text_option_button.gd" id="3_4y47a"]
 [ext_resource type="Script" uid="uid://dki8tbeywiev3" path="res://scenes/sampleScene/generated_texture.gd" id="3_8rrtw"]
 [ext_resource type="Script" uid="uid://bhbkuscnnmm6g" path="res://scenes/sampleScene/generate_from_sample.gd" id="3_tpxqk"]
+[ext_resource type="Script" uid="uid://x5i8vrxhfqtp" path="res://scenes/sampleScene/save_sample.gd" id="5_ql6bj"]
+[ext_resource type="Script" uid="uid://clghxp3iqgp13" path="res://scenes/sampleScene/load_samples.gd" id="6_o0wj1"]
+[ext_resource type="Script" uid="uid://dio0ijxwy0iif" path="res://scenes/sampleScene/load_samples_button.gd" id="7_7nee5"]
 
 [node name="SampleControler" type="Control" unique_id=1100163560]
 layout_mode = 3
@@ -21,15 +25,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-split_offsets = PackedInt32Array(134)
-split_offset = 134
+split_offsets = PackedInt32Array(266)
+split_offset = 266
 
 [node name="SampleCreationPanel" type="VBoxContainer" parent="SampleControlPanel" unique_id=205265464]
-custom_minimum_size = Vector2(500, 0)
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 
 [node name="Name" type="TextEdit" parent="SampleControlPanel/SampleCreationPanel" unique_id=572839999]
-custom_minimum_size = Vector2(0, 50)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 placeholder_text = "Name of Sample"
 
@@ -159,11 +163,13 @@ layout_mode = 2
 layout_mode = 2
 text = "Tileset/ Sample to use"
 
-[node name="SampleName" type="OptionButton" parent="SampleControlPanel/SampleCreationPanel/SampleContainer" unique_id=2038631583]
+[node name="SampleName" type="OptionButton" parent="SampleControlPanel/SampleCreationPanel/SampleContainer" unique_id=1868008034]
 layout_mode = 2
 item_count = 1
 popup/item_0/text = "GET SAMPLES FROM SERVER"
 popup/item_0/id = 0
+script = ExtResource("3_4y47a")
+metadata/_custom_type_script = "uid://dppy3empo50ek"
 
 [node name="HeuristicContainer" type="VBoxContainer" parent="SampleControlPanel/SampleCreationPanel" unique_id=1737854157]
 layout_mode = 2
@@ -172,7 +178,7 @@ layout_mode = 2
 layout_mode = 2
 text = "Heuristic"
 
-[node name="Heuristic" type="OptionButton" parent="SampleControlPanel/SampleCreationPanel/HeuristicContainer" unique_id=1013746294]
+[node name="Heuristic" type="OptionButton" parent="SampleControlPanel/SampleCreationPanel/HeuristicContainer" unique_id=1123007114]
 layout_mode = 2
 selected = 0
 item_count = 3
@@ -182,6 +188,8 @@ popup/item_1/text = "Scanline"
 popup/item_1/id = 1
 popup/item_2/text = "MRV"
 popup/item_2/id = 2
+script = ExtResource("3_4y47a")
+metadata/_custom_type_script = "uid://dppy3empo50ek"
 
 [node name="ModelTypeControler" type="VBoxContainer" parent="SampleControlPanel/SampleCreationPanel" unique_id=683896915]
 layout_mode = 2
@@ -190,7 +198,7 @@ layout_mode = 2
 layout_mode = 2
 text = "Model Type"
 
-[node name="ModelType" type="OptionButton" parent="SampleControlPanel/SampleCreationPanel/ModelTypeControler" unique_id=627590804]
+[node name="ModelType" type="OptionButton" parent="SampleControlPanel/SampleCreationPanel/ModelTypeControler" unique_id=951158573]
 layout_mode = 2
 selected = 0
 item_count = 3
@@ -200,10 +208,26 @@ popup/item_1/text = "simpletiled"
 popup/item_1/id = 1
 popup/item_2/text = "graph"
 popup/item_2/id = 2
+script = ExtResource("3_4y47a")
+metadata/_custom_type_script = "uid://dppy3empo50ek"
 
 [node name="Generate" type="Button" parent="SampleControlPanel/SampleCreationPanel" unique_id=652049172]
 layout_mode = 2
 text = "Generate Sample"
+
+[node name="PersistenceContainer" type="HBoxContainer" parent="SampleControlPanel/SampleCreationPanel" unique_id=973498368]
+layout_mode = 2
+
+[node name="SaveSample" type="Button" parent="SampleControlPanel/SampleCreationPanel/PersistenceContainer" unique_id=1761336514]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save Sample"
+
+[node name="DeleteSample" type="Button" parent="SampleControlPanel/SampleCreationPanel/PersistenceContainer" unique_id=472571805]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "Delete Sample"
 
 [node name="SampleViewPanel" type="VBoxContainer" parent="SampleControlPanel" unique_id=1782361600]
 layout_mode = 2
@@ -221,6 +245,23 @@ script = ExtResource("3_8rrtw")
 
 [node name="GenerateFromSample" type="HTTPRequest" parent="." unique_id=526511394]
 script = ExtResource("3_tpxqk")
+
+[node name="SaveSample" type="HTTPRequest" parent="." unique_id=20035087]
+script = ExtResource("5_ql6bj")
+
+[node name="LoadSamples" type="HTTPRequest" parent="." unique_id=955395057]
+script = ExtResource("6_o0wj1")
+
+[node name="LoadSamplesButton" type="OptionButton" parent="." unique_id=893323484]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -32.0
+offset_bottom = 20.0
+grow_horizontal = 0
+script = ExtResource("7_7nee5")
+_fixed_options = Array[String](["load samples"])
 
 [connection signal="text_changed" from="SampleControlPanel/SampleCreationPanel/Name" to="." method="_on_name_text_changed"]
 [connection signal="value_changed" from="SampleControlPanel/SampleCreationPanel/NContainer/N" to="." method="_on_n_value_changed"]
@@ -243,4 +284,9 @@ script = ExtResource("3_tpxqk")
 [connection signal="item_selected" from="SampleControlPanel/SampleCreationPanel/HeuristicContainer/Heuristic" to="." method="_on_heuristic_item_selected"]
 [connection signal="item_selected" from="SampleControlPanel/SampleCreationPanel/ModelTypeControler/ModelType" to="." method="_on_model_type_item_selected"]
 [connection signal="pressed" from="SampleControlPanel/SampleCreationPanel/Generate" to="." method="_on_generate_pressed"]
+[connection signal="pressed" from="SampleControlPanel/SampleCreationPanel/PersistenceContainer/SaveSample" to="." method="_on_save_sample_pressed"]
 [connection signal="request_completed" from="GenerateFromSample" to="." method="_on_generate_from_sample_request_completed"]
+[connection signal="request_completed" from="SaveSample" to="." method="_on_save_sample_request_completed"]
+[connection signal="request_completed" from="LoadSamples" to="." method="_on_load_samples_request_completed"]
+[connection signal="item_selected" from="LoadSamplesButton" to="LoadSamplesButton" method="_on_item_selected"]
+[connection signal="load_signal" from="LoadSamplesButton" to="." method="_on_load_samples_load_signal"]

@@ -54,22 +54,33 @@ func _collect_json(json):
 		var arr := []
 		for elem in json:
 			arr.append(_collect_json(elem))
+		return arr
 	elif json is Dictionary:
 		var dic := {}
 		for elem in json.keys():
 			dic[elem] = _collect_json(json[elem])
+		return dic
 	else:
 		return json
 
+func copy() -> DTO:
+	var instance: DTO = get_script().new()
 
-#class SomeVal extends DTO:
-#	var a := "someString"
-#	var b := 1.2
-#	var c := SomeOtherVal.new()
-#	var d := [SomeOtherVal.new(), {"nested": SomeOtherVal.new()}]
+	for elem in get_property_list():
+		var prop_name: String = elem["name"]
 
-#class SomeOtherVal extends DTO:
-#	var val := [1, 2, ["a", 5, [3]]]
+		if prop_name in excluded_names:
+			continue
+
+		var value = get(prop_name)
+
+		if value is Array or value is Dictionary:
+			instance.set(prop_name, _collect(value))
+		else:
+			instance.set(prop_name, value)
+
+	return instance
+	
 
 class Edge extends DTO:
 	var x1 := 0.0
@@ -93,6 +104,7 @@ class Sample extends DTO:
 	var width := size
 	var height := size
 	var symmetry := 8
+	@warning_ignore("shadowed_global_identifier")
 	var seed := -1
 	var limit := -1
 	
@@ -100,6 +112,7 @@ class Sample extends DTO:
 	var periodicInput := true
 	var ground := false
 	var blackBackground := false
+	var deletable := false
 	
 	var modelType := "overlapping"
 	var heuristic := "entropy"
