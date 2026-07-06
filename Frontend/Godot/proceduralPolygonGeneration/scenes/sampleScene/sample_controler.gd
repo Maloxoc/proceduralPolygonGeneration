@@ -22,7 +22,6 @@ func load_samples():
 func select_correct_presets() -> void:
 	$SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.clear_options()
 	var selected_elems: Array
-	print(current_sample.modelType)
 	if current_sample.modelType == "simpletiled" or current_sample.modelType == "graph":
 		selected_elems = known_tilesets
 	else:
@@ -135,8 +134,6 @@ func _on_ground_toggled(toggled_on: bool) -> void:
 
 func _on_black_background_toggled(toggled_on: bool) -> void:
 	self.current_sample.blackBackground = toggled_on
-	#for elem in current_sample.get_property_list():
-	#	print(elem["name"], ": ", current_sample.get(elem["name"]))
 
 
 func _on_heuristic_item_selected(index: int) -> void:

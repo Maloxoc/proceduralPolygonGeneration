@@ -236,13 +236,13 @@ layout_mode = 2
 
 [node name="Container" type="PanelContainer" parent="SampleControlPanel/SampleViewPanel" unique_id=2143364035]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 3
 
 [node name="GeneratedTexture" type="TextureRect" parent="SampleControlPanel/SampleViewPanel/Container" unique_id=504969214]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
 script = ExtResource("3_8rrtw")
 
 [node name="GenerateFromSample" type="HTTPRequest" parent="." unique_id=526511394]
