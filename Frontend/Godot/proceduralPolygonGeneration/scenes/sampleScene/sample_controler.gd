@@ -17,37 +17,38 @@ func load_samples():
 	$LoadSamples.load_samples()
 
 func load_sample(n: String):
-	current_sample = known_samples[n].copy()
-	$SampleControlPanel/SampleCreationPanel/Name.text = current_sample.sampleName
-	$SampleControlPanel/SampleCreationPanel/NContainer/N.value = int(current_sample.n)
+	var new_sample: DTO.Sample = known_samples[n].copy()
+	$SampleControlPanel/SampleCreationPanel/Name.text = new_sample.sampleName
+	$SampleControlPanel/SampleCreationPanel/NContainer/N.value = int(new_sample.n)
 	
-	$SampleControlPanel/SampleCreationPanel/SizeContainer/AnchorSize.button_pressed = current_sample.width == current_sample.height and current_sample.height == current_sample.size
-	$SampleControlPanel/SampleCreationPanel/SizeContainer/Controls/WidthContainer/Width.value = int(current_sample.width)
-	$SampleControlPanel/SampleCreationPanel/SizeContainer/Controls/HeightContainer/Height.value = int(current_sample.height)
+	$SampleControlPanel/SampleCreationPanel/SizeContainer/AnchorSize.button_pressed = new_sample.width == new_sample.height and new_sample.height == new_sample.size
+	$SampleControlPanel/SampleCreationPanel/SizeContainer/Controls/WidthContainer/Width.value = int(new_sample.width)
+	$SampleControlPanel/SampleCreationPanel/SizeContainer/Controls/HeightContainer/Height.value = int(new_sample.height)
 	
-	$SampleControlPanel/SampleCreationPanel/SymmetryContainer/Symmetry.value = int(current_sample.symmetry)
-	if current_sample.seed < 0:
+	$SampleControlPanel/SampleCreationPanel/SymmetryContainer/Symmetry.value = int(new_sample.symmetry)
+	if new_sample.seed < 0:
 		$SampleControlPanel/SampleCreationPanel/SeedContainer/fixed.button_pressed = true
 	else:
 		
-		$SampleControlPanel/SampleCreationPanel/SeedContainer/seed.value = int(current_sample.seed)
+		$SampleControlPanel/SampleCreationPanel/SeedContainer/seed.value = int(new_sample.seed)
 		$SampleControlPanel/SampleCreationPanel/SeedContainer/fixed.button_pressed = false
 
-	if current_sample.limit < 0:
+	if new_sample.limit < 0:
 		$SampleControlPanel/SampleCreationPanel/LimitContainer/fixed.button_pressed = true
 	else:
-		$SampleControlPanel/SampleCreationPanel/LimitContainer/Limit.value = int(current_sample.limit)
+		$SampleControlPanel/SampleCreationPanel/LimitContainer/Limit.value = int(new_sample.limit)
 		$SampleControlPanel/SampleCreationPanel/LimitContainer/fixed.button_pressed = false
 	
-	$SampleControlPanel/SampleCreationPanel/Periodic.button_pressed = bool(current_sample.periodic)
-	$SampleControlPanel/SampleCreationPanel/PeriodicInput.button_pressed = bool(current_sample.periodicInput)
-	$SampleControlPanel/SampleCreationPanel/Ground.button_pressed = bool(current_sample.ground)
-	$SampleControlPanel/SampleCreationPanel/BlackBackground.button_pressed = bool(current_sample.blackBackground)
+	$SampleControlPanel/SampleCreationPanel/Periodic.button_pressed = bool(new_sample.periodic)
+	$SampleControlPanel/SampleCreationPanel/PeriodicInput.button_pressed = bool(new_sample.periodicInput)
+	$SampleControlPanel/SampleCreationPanel/Ground.button_pressed = bool(new_sample.ground)
+	$SampleControlPanel/SampleCreationPanel/BlackBackground.button_pressed = bool(new_sample.blackBackground)
 	
-	$SampleControlPanel/SampleCreationPanel/HeuristicContainer/Heuristic.select_by_name(current_sample.heuristic)
-	$SampleControlPanel/SampleCreationPanel/ModelTypeControler/ModelType.select_by_name(current_sample.modelType)
-	$SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.select_by_name(current_sample.modelType)
+	$SampleControlPanel/SampleCreationPanel/HeuristicContainer/Heuristic.select_by_name(new_sample.heuristic)
+	$SampleControlPanel/SampleCreationPanel/ModelTypeControler/ModelType.select_by_name(new_sample.modelType)
+	$SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.select_by_name(new_sample.modelType)
 
+	current_sample = new_sample
 	check_deletable()
 
 func check_deletable() -> void:
