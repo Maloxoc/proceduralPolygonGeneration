@@ -152,7 +152,6 @@ class SampleServiceImpl implements SampleService {
     }
 
     private File getOrCreateCustomSamples() throws TransformerException {
-        assert customSamplesPath != null;
         if (Files.notExists(customSamplesPath)){
             Document doc = builder.newDocument();
             Element root = doc.createElement("samples");
