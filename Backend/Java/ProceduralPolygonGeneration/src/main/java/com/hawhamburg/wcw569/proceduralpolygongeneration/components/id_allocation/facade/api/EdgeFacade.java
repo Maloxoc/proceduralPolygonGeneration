@@ -4,7 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocatio
 
 import java.util.List;
 
-public interface IdFacade {
+public interface EdgeFacade {
     @SuppressWarnings("unused")
     List<EdgeDTO> getAllEdges();
 

@@ -2,8 +2,8 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocati
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.entity.Edge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.common.datatype.EdgeDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.facade.api.IdFacade;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.logic.api.IdService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.facade.api.EdgeFacade;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.logic.api.EdgeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,24 +12,24 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/ids/")
-class IdFacadeImpl implements IdFacade {
-    private final IdService idService;
+class EdgeFacadeImpl implements EdgeFacade {
+    private final EdgeService edgeService;
 
     @Autowired
-    public IdFacadeImpl(IdService idService) {
-        this.idService = idService;
+    public EdgeFacadeImpl(EdgeService edgeService) {
+        this.edgeService = edgeService;
     }
 
 
     @Override
     @GetMapping("/edges")
     public List<EdgeDTO> getAllEdges() {
-        List<Edge> edges = idService.getAllEdges();
+        List<Edge> edges = edgeService.getAllEdges();
         List<EdgeDTO> edgeDTOs = new ArrayList<>();
         for (Edge edge : edges) {
             edgeDTOs.add(new EdgeDTO(edge));
         }
-        idService.getAllEdges();
+        edgeService.getAllEdges();
 
         return edgeDTOs;
     }
@@ -38,6 +38,6 @@ class IdFacadeImpl implements IdFacade {
     @PostMapping("/edges")
     public boolean registerEdge(@RequestBody EdgeDTO edgeDTO) {
         Edge edge = new Edge(edgeDTO.getX1(),  edgeDTO.getX2(), edgeDTO.getY1(), edgeDTO.getY2());
-        return idService.registerEdge(edge);
+        return edgeService.registerEdge(edge);
     }
 }

@@ -4,7 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocatio
 
 import java.util.List;
 
-public interface IdService {
+public interface EdgeService {
     List<Edge> getAllEdges();
     boolean registerEdge(Edge edge);
 }

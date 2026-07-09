@@ -2,7 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.idservice.l
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.entity.Edge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.repo.EdgeRepository;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.logic.api.IdService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.logic.api.EdgeService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,13 +13,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 @SpringBootTest
-public class IdServiceImplTests {
-    private final IdService idService;
+public class EdgeServiceImplTests {
+    private final EdgeService edgeService;
     private final EdgeRepository edgeRepository;
 
     @Autowired
-    IdServiceImplTests(IdService idService, EdgeRepository edgeRepository) {
-        this.idService = idService;
+    EdgeServiceImplTests(EdgeService edgeService, EdgeRepository edgeRepository) {
+        this.edgeService = edgeService;
         this.edgeRepository = edgeRepository;
     }
 
@@ -41,14 +41,14 @@ public class IdServiceImplTests {
         for (int i = 0; i <= testsWithEqualEdges; i++) {
             double offset = (testsWithEqualEdges - (testsWithEqualEdges / 2.0)) * threshold / testsWithEqualEdges;
             Edge edge = new Edge(0, 0, dirX + offset, dirY + offset);
-            if (idService.registerEdge(edge)) edgesAdded++;
+            if (edgeService.registerEdge(edge)) edgesAdded++;
         }
 
         assertEquals(1, edgesAdded);
 
         Edge edge = new Edge(0, 0, -dirX, -dirY);
-        assertTrue(idService.registerEdge(edge));
+        assertTrue(edgeService.registerEdge(edge));
 
-        assertEquals(2, idService.getAllEdges().size());
+        assertEquals(2, edgeService.getAllEdges().size());
     }
 }
