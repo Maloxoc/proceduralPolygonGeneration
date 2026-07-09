@@ -7,6 +7,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.yaml.snakeyaml.util.Tuple;
 
 import java.io.IOException;
 import java.util.*;
@@ -73,7 +74,9 @@ public class SimpleTiledModel extends Model{
 
             if (tile.isUnique()){
                 for (int t = 0; t < tile.getCardinality(); t++){
-                    int[][] bitmapData = bitmapHelper.loadBitmap("%s/%s %d".formatted(name, tileName, t));
+                    Tuple<int[][], Long> loaded = bitmapHelper.loadBitmap("%s/%s %d".formatted(name, tileName, t));
+
+                    int[][] bitmapData = loaded._1();
                     this.tileSize = bitmapData.length;
                     int length = tileSize * tileSize;
                     int offset = 0;
@@ -86,10 +89,12 @@ public class SimpleTiledModel extends Model{
 
                     tiles.add(bitmap);
                     tileNames.add(tile.getTileName() + " " + t);
+                    globalIds.put(tiles.size() - 1, loaded._2());
                 }
             }
             else {
-                int[][] bitmapData = bitmapHelper.loadBitmap("%s/%s".formatted(name, tileName));
+                Tuple<int[][], Long> loaded = bitmapHelper.loadBitmap("%s/%s".formatted(name, tileName));
+                int[][] bitmapData = loaded._1();
                 this.tileSize = bitmapData.length;
                 int length = tileSize * tileSize;
                 int offset = 0;
@@ -102,10 +107,17 @@ public class SimpleTiledModel extends Model{
 
                 tiles.add(bitmap);
                 tileNames.add(tile.getTileName() + 0);
+                globalIds.put(tiles.size() - 1, loaded._2());
 
                 for (int t = 1; t < tile.getCardinality(); t++){
-                    if (t <= 3) tiles.add(rotate(tiles.get(T + t - 1), tileSize));
-                    if (t >= 4) tiles.add(reflect(tiles.get(T + t - 4), tileSize));
+                    if (t <= 3) {
+                        tiles.add(rotate(tiles.get(T + t - 1), tileSize));
+                        globalIds.put(tiles.size() - 1, loaded._2());
+                    }
+                    if (t >= 4) {
+                        tiles.add(reflect(tiles.get(T + t - 4), tileSize));
+                        globalIds.put(tiles.size() - 1, loaded._2());
+                    }
                     tileNames.add(tile.getTileName() + " " + t);
                 }
             }

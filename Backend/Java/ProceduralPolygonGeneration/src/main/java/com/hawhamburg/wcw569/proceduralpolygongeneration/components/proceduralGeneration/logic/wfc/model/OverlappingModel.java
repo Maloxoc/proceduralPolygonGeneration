@@ -4,6 +4,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import lombok.extern.slf4j.Slf4j;
+import org.yaml.snakeyaml.util.Tuple;
 
 import java.io.IOException;
 import java.util.*;
@@ -25,7 +26,8 @@ public class OverlappingModel extends Model{
     public OverlappingModel(String name, int N, int width, int height, boolean periodicInput, boolean periodic, int symmetry, boolean ground, Heuristic heuristic, BitmapHelper bitmapHelper, String outPath) throws IOException {
         super(width, height, N, periodic, heuristic, bitmapHelper, outPath);
 
-        int[][] bitmapData = bitmapHelper.loadBitmap(name);
+        Tuple<int[][], Long> loaded = bitmapHelper.loadBitmap(name);
+        int[][] bitmapData = loaded._1();
         int SX = bitmapData[0].length;
         int SY = bitmapData.length;
         int length = SX * SY;
@@ -205,5 +207,9 @@ public class OverlappingModel extends Model{
             }
         }
         return true;
+    }
+
+    @Override
+    public void saveIds(String filename){
     }
 }

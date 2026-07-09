@@ -7,10 +7,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.yaml.snakeyaml.util.Tuple;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 /**
  * BitmapHelper class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Helper.cs">Helper.cs</a>
@@ -27,19 +31,22 @@ public class BitmapHelper {
     @Value("${verbose.storing.bitmaps}")
     private boolean verboseStoring;
 
+    @Value("${text.storage}")
+    private String textStorage;
+
     @Autowired
     public BitmapHelper(ImageStoreService imageStoreService) {
         this.imageStoreService = imageStoreService;
     }
 
     /**
-     * Loads a bitmap image from a file.
+     * Loads a bitmap image from a file. Changed signature
      *
      * @param filename Path to the image file.
-     * @return Array of pixel data.
+     * @return Array of pixel data and the global ID of the loaded image.
      * @throws IOException If the file cannot be read or is not a valid image.
      */
-    public int[][] loadBitmap(String filename) throws IOException {
+    public Tuple<int[][], Long> loadBitmap(String filename) throws IOException {
         if (verboseLoading) log.info("Loading bitmap from file {}", filename);
         BufferedImage image = imageStoreService.loadImage(filename);
         int width = image.getWidth();
@@ -51,7 +58,8 @@ public class BitmapHelper {
                 result[y][x] = image.getRGB(x, y);
             }
         }
-        return result;
+
+        return new Tuple<>(result, imageStoreService.getGlobalId(filename));
     }
 
     /**
@@ -78,5 +86,29 @@ public class BitmapHelper {
         }
 
         imageStoreService.storeImage(image, filename, path);
+    }
+
+    public void saveIdMap(long[][] data, int width, int height, String filename){
+        if (verboseStoring) log.info("Saving id-map to {}", filename);
+        if (width <= 0 || height <= 0 || data.length != height || data[0].length != width) {
+            log.error("wrong dimensions {}x{} (WxH) vs. {}", width, height,  data.length);
+            throw new IllegalArgumentException();
+        }
+        Path textPath = Paths.get(textStorage, filename);
+        try (FileOutputStream out = new FileOutputStream(textPath.toFile())) {
+            StringBuilder sb = new StringBuilder();
+            for (int y = 0; y < height; y++) {
+                for (int x = 0; x < width; x++) {
+                    sb.append(data[y][x]);
+                    sb.append(",");
+                }
+                sb.deleteCharAt(sb.length() - 1);
+                sb.append("\n");
+            }
+            out.write(sb.toString().getBytes());
+        } catch (IOException e) {
+            log.error("Failed to save ID-representations {}. Error: {}", filename, e.getMessage());
+        }
+
     }
 }

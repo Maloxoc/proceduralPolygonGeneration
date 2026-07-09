@@ -65,6 +65,16 @@ class ImageStoreServiceImpl implements ImageStoreService {
     }
 
     @Override
+    public long getGlobalId(String imageName) {
+        Image img = imageRepository.findByName(imageName);
+        if (img == null) {
+            log.warn("Image {} has no global ID", imageName);
+            return -1;
+        }
+        return idRegistryFacade.registerEntry(img.getId(), Datatypes.IMAGE);
+    }
+
+    @Override
     public List<Image> getImages() {
         return imageRepository.findAll();
     }

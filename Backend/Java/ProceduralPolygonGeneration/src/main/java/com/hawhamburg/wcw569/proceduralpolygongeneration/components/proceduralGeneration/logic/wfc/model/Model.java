@@ -4,8 +4,11 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.Helper;
+import lombok.extern.slf4j.Slf4j;
 import org.yaml.snakeyaml.util.Tuple;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 import java.util.Stack;
 
@@ -13,6 +16,7 @@ import java.util.Stack;
  * Model class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Model.cs">Model.cs</a>
  * TODO: Add documentation
  */
+@Slf4j
 public abstract class Model {
     protected boolean[][] wave;
 
@@ -33,12 +37,15 @@ public abstract class Model {
     double sumOfWeights, sumOfWeightLogWeights, startingEntropy;
     protected double[] sumsOfWeights, sumsOfWeightLogWeights, entropies;
 
+    // Custom fields
     Heuristic heuristic;
 
     protected final BitmapHelper bitmapHelper;
     protected final String outPath;
 
     protected static String defaultOutPath = "wfc/out/";
+
+    protected Map<Integer, Long> globalIds = new HashMap<>();
 
     protected Model(int width, int height, int N, boolean periodic, Heuristic heuristic, BitmapHelper bitmapHelper, String outPath) {
         this.MX = width;
@@ -258,6 +265,31 @@ public abstract class Model {
 
     public abstract void save(String filename);
 
+    //Custom Method
+    public void saveIds(String filename) {
+        if (observed[0] >= 0) {
+            int[][] ids = new int[MY][MY];
+            for (int y = 0; y < MY; y++) {
+                System.arraycopy(observed, y * MX, ids[y], 0, MY);
+            }
+            bitmapHelper.saveIdMap(getGlobalIds(ids), MX, MY, filename);
+        }
+        else {
+            bitmapHelper.saveIdMap(new long[][] {{-1}}, 1, 1, filename);
+        }
+    }
+
+    //Custom Method
+    private long[][] getGlobalIds(int[][] ids) {
+        long[][] globalIds = new long[MY][MY];
+        for (int y = 0; y < MY; y++) {
+            for (int x = 0; x < MY; x++) {
+                globalIds[y][x] = this.globalIds.get(ids[y][x]);
+            }
+        }
+        return globalIds;
+    }
+
     public static void setDefaultOutPath(String outPath){
         Model.defaultOutPath = outPath;
     }
@@ -266,6 +298,7 @@ public abstract class Model {
     protected static int[] dy = {0, 1, 0, -1};
     static int[] opposite = {2, 3, 0, 1};
 
+    //added Enum
     public enum Available{
         SIMPLE,
         OVERLAPPING,

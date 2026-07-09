@@ -87,10 +87,9 @@ public class EntryPoint {
             success = model.run(seed, sample.getSampleLimit());
 
             if (success) {
-                out = "%s-%s.png".formatted(sample.getSampleName(), seed);
-                model.save(out);
                 out = "%s-%s".formatted(sample.getSampleName(), seed);
                 model.save(out + ".png");
+                model.saveIds(out + ".txt");
                 log.info("Procedural generation completed successfully");
                 break;
             } else {
