@@ -12,4 +12,6 @@ public interface ImageStoreService {
     long getGlobalId(String imageName);
     List<Image> getImages();
     List<Image> getStandaloneImages();
+    BufferedImage getImageFromIDArray(long[][] ids) throws IOException;
+    long[][] resolveIDs(long[][] ids);
 }
