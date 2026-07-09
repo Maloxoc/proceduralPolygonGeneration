@@ -47,7 +47,7 @@ public class WFCServiceImpl implements WFCService {
     @Override
     public byte[] generationFromSample(Sample sample) {
         try {
-            String storedIn = entryPoint.run(sample);
+            String storedIn = entryPoint.run(sample) + ".png";
 
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
             BufferedImage img = ImageIO.read(new File(imageStorage + "/" + storedIn));

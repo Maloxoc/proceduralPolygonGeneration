@@ -89,6 +89,8 @@ public class EntryPoint {
             if (success) {
                 out = "%s-%s.png".formatted(sample.getSampleName(), seed);
                 model.save(out);
+                out = "%s-%s".formatted(sample.getSampleName(), seed);
+                model.save(out + ".png");
                 log.info("Procedural generation completed successfully");
                 break;
             } else {
