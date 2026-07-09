@@ -4,11 +4,14 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocatio
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.entity.IdRegistryEntry;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.facade.api.IdRegistryFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.logic.api.IdRegistryService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.*;
 import java.util.*;
 
+@Slf4j
 @RestController
 @RequestMapping("/ids")
 class IdRegistryFacadeImpl implements IdRegistryFacade {
@@ -58,7 +61,7 @@ class IdRegistryFacadeImpl implements IdRegistryFacade {
     @GetMapping(path = "/images")
     public Map<Long, Long> getImagePointers(@RequestBody List<Long> ids) {
         Map<Long, Long> idMap = new HashMap<>();
-        ids.parallelStream().forEach(id -> idMap.put(id, getPointer(id, Datatypes.IMAGE)));
+        ids.parallelStream().forEach(id -> idMap.put(id, getImagePointer(id)));
         return idMap;
     }
 
@@ -66,7 +69,7 @@ class IdRegistryFacadeImpl implements IdRegistryFacade {
     @GetMapping(path = "/colors")
     public Map<Long, Long> getColorPointers(List<Long> ids) {
         Map<Long, Long> idMap = new HashMap<>();
-        ids.parallelStream().forEach(id -> idMap.put(id, getPointer(id, Datatypes.COLOR)));
+        ids.parallelStream().forEach(id -> idMap.put(id, getColorPointer(id)));
         return idMap;
     }
 
@@ -74,7 +77,7 @@ class IdRegistryFacadeImpl implements IdRegistryFacade {
     @GetMapping(path = "/edges")
     public Map<Long, Long> getEdgePointers(List<Long> ids) {
         Map<Long, Long> idMap = new HashMap<>();
-        ids.parallelStream().forEach(id -> idMap.put(id, getPointer(id, Datatypes.EDGE)));
+        ids.parallelStream().forEach(id -> idMap.put(id, getEdgePointer(id)));
         return idMap;
     }
 }

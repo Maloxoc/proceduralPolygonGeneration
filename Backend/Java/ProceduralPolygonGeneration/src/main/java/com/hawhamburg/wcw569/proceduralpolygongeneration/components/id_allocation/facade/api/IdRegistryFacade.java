@@ -4,7 +4,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocatio
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 public interface IdRegistryFacade {
     long registerEntry(long pointer, Datatypes datatype);
