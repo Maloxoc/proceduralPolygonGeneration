@@ -5,6 +5,5 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocatio
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface IdRegistryRepository extends JpaRepository<IdRegistryEntry, Long> {
-    long getPointerById(long id);
     IdRegistryEntry getByDatatypeAndPointer(Datatypes datatype, long pointer);
 }
