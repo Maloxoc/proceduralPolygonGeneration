@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.dataaccess.entity;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

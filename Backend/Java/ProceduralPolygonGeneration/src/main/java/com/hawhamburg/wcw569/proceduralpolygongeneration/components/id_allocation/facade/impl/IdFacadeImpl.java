@@ -1,9 +1,9 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.facade.impl;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.facade.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.dataaccess.entity.Edge;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.dataaccess.entity.EdgeDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.facade.api.IdFacade;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.logic.api.IdService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.entity.Edge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.entity.EdgeDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.facade.api.IdFacade;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.logic.api.IdService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

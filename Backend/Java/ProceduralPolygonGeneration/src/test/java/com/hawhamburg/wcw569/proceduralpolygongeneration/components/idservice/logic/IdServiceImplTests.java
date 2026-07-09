@@ -1,8 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.idservice.logic;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.dataaccess.entity.Edge;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.dataaccess.repo.EdgeRepository;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.logic.api.IdService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.entity.Edge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.repo.EdgeRepository;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.logic.api.IdService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,7 +1,7 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.dataaccess.repo;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.repo;
 
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.dataaccess.entity.Edge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.entity.Edge;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

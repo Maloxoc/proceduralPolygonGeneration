@@ -1,8 +1,8 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.logic.impl;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.logic.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.dataaccess.entity.Edge;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.dataaccess.repo.EdgeRepository;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_service_rename.logic.api.IdService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.entity.Edge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.repo.EdgeRepository;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.logic.api.IdService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
