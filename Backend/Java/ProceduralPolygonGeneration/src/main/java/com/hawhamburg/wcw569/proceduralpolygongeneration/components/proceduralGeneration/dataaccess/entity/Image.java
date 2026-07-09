@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,6 +13,9 @@ import java.util.Objects;
 @Setter
 public class Image {
     @Id
+    @GeneratedValue
+    private long id;
+
     private String name;
     private String imagePath;
 
