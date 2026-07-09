@@ -2,7 +2,7 @@ extends HTTPRequest
 
 signal edge_added(body: PackedByteArray, p1: Vector2, p2: Vector2)
 
-var url := "http://localhost:8080/ids/edges"
+var url := "http://localhost:8080/edges"
 var custom_header = ["Content-Type: application/json"]
 var last_p1 := Vector2.ZERO
 var last_p2 := Vector2.ZERO

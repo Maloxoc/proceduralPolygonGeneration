@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RestController
-@RequestMapping("/ids/")
+@RequestMapping("/edges")
 class EdgeFacadeImpl implements EdgeFacade {
     private final EdgeService edgeService;
 
@@ -22,7 +22,7 @@ class EdgeFacadeImpl implements EdgeFacade {
 
 
     @Override
-    @GetMapping("/edges")
+    @GetMapping
     public List<EdgeDTO> getAllEdges() {
         List<Edge> edges = edgeService.getAllEdges();
         List<EdgeDTO> edgeDTOs = new ArrayList<>();
@@ -35,7 +35,7 @@ class EdgeFacadeImpl implements EdgeFacade {
     }
 
     @Override
-    @PostMapping("/edges")
+    @PostMapping
     public boolean registerEdge(@RequestBody EdgeDTO edgeDTO) {
         Edge edge = new Edge(edgeDTO.getX1(),  edgeDTO.getX2(), edgeDTO.getY1(), edgeDTO.getY2());
         return edgeService.registerEdge(edge);
