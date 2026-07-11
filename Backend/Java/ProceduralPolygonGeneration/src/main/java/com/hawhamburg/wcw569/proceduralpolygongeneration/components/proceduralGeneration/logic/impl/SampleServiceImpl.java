@@ -38,6 +38,7 @@ class SampleServiceImpl implements SampleService {
 
     // TODO fix customSamplesName can not be assigned
     @Value("${samples.custom}")
+    @SuppressWarnings("unused")
     private static String customSamplesName;
 
     private static final DocumentBuilder builder;
