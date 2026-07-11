@@ -8,11 +8,11 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/geometry/")
-class GeometryRESTController implements GeometryFacade {
+class GeometryFacadeImpl implements GeometryFacade {
     private final GeometryService geometryService;
 
     @Autowired
-    public GeometryRESTController(GeometryServiceImpl geometryService) {
+    public GeometryFacadeImpl(GeometryServiceImpl geometryService) {
         this.geometryService = geometryService;
     }
 
