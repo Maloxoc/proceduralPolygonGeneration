@@ -2,6 +2,7 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.TypeConverter;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;

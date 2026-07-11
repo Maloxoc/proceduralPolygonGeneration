@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Symmetry;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Heuristic;
@@ -8,7 +8,6 @@ import org.springframework.util.NumberUtils;
 
 /**
  * Utility class providing methods for conversion of XML elements to types.
- * TODO: Move to common
  */
 @Slf4j
 @SuppressWarnings("unchecked")
