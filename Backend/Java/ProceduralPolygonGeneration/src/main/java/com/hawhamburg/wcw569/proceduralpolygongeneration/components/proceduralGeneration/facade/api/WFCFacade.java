@@ -3,8 +3,6 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.SampleDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.exception.ImageNotAvailableException;
 
-import java.util.List;
-
 /**
  * API for exposed WFC-related tasks
  */

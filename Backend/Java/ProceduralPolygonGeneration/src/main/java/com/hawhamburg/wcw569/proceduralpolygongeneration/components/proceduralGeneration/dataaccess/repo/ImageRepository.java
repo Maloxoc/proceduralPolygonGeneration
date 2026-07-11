@@ -10,12 +10,12 @@ import java.util.List;
  */
 public interface ImageRepository extends JpaRepository<Image, Long> {
 
-    /**
+    /*/**
      * finds an image by ID
      * @param id the ID to look for
      * @return the Image if it exists, null otherwise
-     */
-    Image findById(long id);
+     * /
+    Image findById(long id);*/
 
     /**
      * finds an image by its name.

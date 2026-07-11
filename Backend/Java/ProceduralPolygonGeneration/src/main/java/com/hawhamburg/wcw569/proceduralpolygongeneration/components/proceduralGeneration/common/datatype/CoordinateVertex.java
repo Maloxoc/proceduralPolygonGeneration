@@ -10,7 +10,9 @@ import java.util.Objects;
  * Represents a Vertex with value of type V. Only equal, if the coordinate-id is equal
  * @param <V> the value of the Vertex
  */
+//TODO: determine if still useful
 @Getter
+@SuppressWarnings("unused")
 public class CoordinateVertex<V> implements Comparable<CoordinateVertex<V>>{
 
     @Override
