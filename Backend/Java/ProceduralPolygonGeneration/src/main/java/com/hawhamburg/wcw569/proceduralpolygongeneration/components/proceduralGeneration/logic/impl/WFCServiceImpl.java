@@ -1,15 +1,10 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Image;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.exception.ImageNotAvailableException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.WFCService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.EntryPoint;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Heuristic;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Model;
-import org.jgrapht.Graph;
-import org.jgrapht.graph.DefaultEdge;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -20,9 +15,12 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * Implementation of WFCService
+ */
 @Service
+@Slf4j
 public class WFCServiceImpl implements WFCService {
-    private static final Logger log = LoggerFactory.getLogger(WFCServiceImpl.class);
     private final EntryPoint entryPoint;
 
     @Value("${image.storage}")
@@ -34,18 +32,7 @@ public class WFCServiceImpl implements WFCService {
     }
 
     @Override
-    public Graph<Long, DefaultEdge> generateFromExample(Graph<Long, DefaultEdge> inputGraph, Graph<Long, DefaultEdge> outputGraph) {
-        log.error("Method generateFromExample(input, output) not implemented yet");
-        return null;
-    }
-
-    @Override
-    public Graph<Long, DefaultEdge> generateFromExample(Graph<Long, DefaultEdge> inputGraph) {
-        return null;
-    }
-
-    @Override
-    public byte[] generationFromSample(Sample sample) {
+    public byte[] generationFromSample(Sample sample) throws ImageNotAvailableException {
         try {
             String storedIn = entryPoint.run(sample) + ".png";
 
@@ -56,7 +43,7 @@ public class WFCServiceImpl implements WFCService {
             return outputStream.toByteArray();
 
         } catch (IOException e) {
-            return new byte[0];
+            throw new ImageNotAvailableException("<new Image>");
         }
     }
 }

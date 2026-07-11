@@ -9,6 +9,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+/**
+ * Implementation of IdRegistryService
+ */
 @Service
 class IdRegistryServiceImpl implements IdRegistryService {
     private final IdRegistryRepository idRegistryRepository;

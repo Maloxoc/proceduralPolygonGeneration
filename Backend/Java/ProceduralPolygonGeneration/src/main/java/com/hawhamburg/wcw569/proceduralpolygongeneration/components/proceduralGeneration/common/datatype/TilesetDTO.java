@@ -3,6 +3,9 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * DTO for Tilesets
+ */
 @Getter
 @Setter
 public class TilesetDTO {

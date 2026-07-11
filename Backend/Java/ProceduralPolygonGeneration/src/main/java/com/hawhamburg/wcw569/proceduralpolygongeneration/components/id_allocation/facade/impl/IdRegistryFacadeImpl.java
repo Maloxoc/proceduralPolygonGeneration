@@ -11,6 +11,10 @@ import org.springframework.web.bind.annotation.*;
 import java.io.*;
 import java.util.*;
 
+/**
+ * Implementation of IdRegistryFacade. Exposes endpoints for Registry-related tasks.
+ * TODO: getPointer Methoden nicht mehr exposen, dafür den jeweiligen Controllern eine Methode hinzufügen
+ */
 @Slf4j
 @RestController
 @RequestMapping("/ids")

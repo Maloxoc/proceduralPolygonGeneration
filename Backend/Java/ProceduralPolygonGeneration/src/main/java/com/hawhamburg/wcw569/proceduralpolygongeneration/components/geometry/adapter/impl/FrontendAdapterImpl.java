@@ -2,14 +2,17 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.ad
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.api.FrontendAdapter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.api.FrontendCommunication;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+
+/**
+ * Implementation for FrontendAdapter. Handles Backend -> Frontend Communication
+ */
 @Service
+@Slf4j
 public class FrontendAdapterImpl implements FrontendAdapter {
-    private static final Logger log = LogManager.getLogger(FrontendAdapterImpl.class);
     private final FrontendCommunication frontendCommunicator;
 
     @Autowired

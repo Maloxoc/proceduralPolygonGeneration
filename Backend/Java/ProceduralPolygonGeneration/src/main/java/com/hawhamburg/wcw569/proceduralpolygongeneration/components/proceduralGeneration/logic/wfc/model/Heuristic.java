@@ -1,5 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model;
 
+/**
+ * Stores Heuristic Values
+ */
 public enum Heuristic {
     ENTROPY,
     MRV,

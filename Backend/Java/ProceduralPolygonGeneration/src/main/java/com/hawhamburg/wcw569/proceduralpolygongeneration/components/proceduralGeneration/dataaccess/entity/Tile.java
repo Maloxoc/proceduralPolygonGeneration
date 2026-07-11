@@ -6,6 +6,9 @@ import org.jgrapht.alg.util.Triple;
 import java.util.Objects;
 import java.util.function.Function;
 
+/**
+ * Represents a Tile used in the simple-tiled WFC model
+ */
 @Getter
 public class Tile {
 
@@ -17,15 +20,19 @@ public class Tile {
     public Tile(TileEntity entity) {
         this.entity = entity;
 
-        Triple<Function<Integer, Integer>, Function<Integer, Integer>, Integer> symmetryFunctions = getSymmetryFunctions();
+        Triple<Function<Integer, Integer>, Function<Integer, Integer>, Integer> symmetryFunctions = calculateSymmetryFunctions();
         this.rotationFunction = symmetryFunctions.getFirst();
         this.reflectionFunction = symmetryFunctions.getSecond();
         this.cardinality = symmetryFunctions.getThird();
 
     }
 
-    private Triple<Function<Integer, Integer>, Function<Integer, Integer>, Integer> getSymmetryFunctions(){
-        Function<Integer, Integer> a, b; // a is 90 degrees rotation, b is reflection
+    /**
+     * calculates the symmetry functions
+     * @return a rotation and reflection function for the tiles neighbors and the cardinality.
+     */
+    private Triple<Function<Integer, Integer>, Function<Integer, Integer>, Integer> calculateSymmetryFunctions(){
+        Function<Integer, Integer> a, b; // A is 90 degrees rotation, B is reflection
         int cardinality;
 
         switch (getSymmetry()){

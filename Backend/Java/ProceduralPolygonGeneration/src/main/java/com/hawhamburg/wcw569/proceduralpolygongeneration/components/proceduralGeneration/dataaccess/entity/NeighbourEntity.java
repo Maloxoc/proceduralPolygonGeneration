@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -8,11 +9,15 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+/**
+ * Neighbour Entity
+ */
 @Entity
 @Getter
 @Setter
 public class NeighbourEntity {
     @Id
+    @Setter(AccessLevel.NONE)
     @GeneratedValue
     private long id;
 

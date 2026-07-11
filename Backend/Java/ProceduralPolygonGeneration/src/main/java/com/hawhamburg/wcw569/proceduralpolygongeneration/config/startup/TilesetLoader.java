@@ -3,6 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.config.startup;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.TilesetDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Symmetry;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.TileEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Tileset;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.TileService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.TilesetService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.Helper;
@@ -21,6 +22,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Loads Tilesets on startup
+ */
 @Slf4j
 @Component
 public class TilesetLoader extends WFCResourceLoader {
@@ -38,11 +42,21 @@ public class TilesetLoader extends WFCResourceLoader {
         this.tileService = tileService;
     }
 
+    /**
+     * Loads Tilesets from directories specified in application.properties
+     * @param args incoming main method arguments
+     * @throws IOException if an error occurred while loading a Tileset
+     */
     @Override
     public void run(String @NonNull ... args) throws IOException {
         loadFrom(tilesetsPath);
     }
 
+    /**
+     * Loads all Tilesets in the specified location
+     * @param location the location to scan for Tilesets
+     * @throws IOException if an error occurred while loading a Tileset
+     */
     protected void loadFrom(String location) throws IOException {
         if (verboseLoadingTilesets) log.info("loading tilesets from: {}", location);
 
@@ -96,7 +110,10 @@ public class TilesetLoader extends WFCResourceLoader {
                 continue;
             }
 
-            tilesetService.storeTileset(tileset, tileNames, neighbours);
+            Tileset tilesetEntity = new Tileset();
+            tilesetEntity.setName(tileset.getTilesetName());
+            tilesetEntity.setUniqueField(tileset.isUnique());
+            tilesetService.storeTileset(tilesetEntity, tileNames, neighbours);
         }
     }
 }

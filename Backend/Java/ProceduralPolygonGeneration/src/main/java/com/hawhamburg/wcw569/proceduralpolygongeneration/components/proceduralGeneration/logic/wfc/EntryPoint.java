@@ -24,6 +24,9 @@ import java.nio.file.Paths;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * The entry point of an WFC generation. Determines what model to use and handles the outputs of WFC Models
+ */
 @Slf4j
 @Component
 public class EntryPoint {
@@ -50,7 +53,12 @@ public class EntryPoint {
         }
     }
 
-    // TODO: split run function into separate run functions
+    /**
+     * Runs WFC for a specified Sample
+     * @param sample the sample to run
+     * @return the name of the generated image
+     * @throws IOException if an error occured while saving the image
+     */
     public String run(Sample sample) throws IOException {
         generationCounter++;
         log.info("Starting procedural generation with WFC (Task {})",  generationCounter);
@@ -68,7 +76,7 @@ public class EntryPoint {
 
         Model model =
         switch (sample.getModelType()){
-            case SIMPLE -> createSimpleModel(name, width, height, periodic, heuristic, bitmapHelper);
+            case SIMPLE -> createSimpleModel(name, width, height, periodic, heuristic);
             case OVERLAPPING -> new OverlappingModel(name, sample.getN(), width, height, sample.isPeriodicInput(), periodic, sample.getSymmetry(), sample.isGround(), heuristic, bitmapHelper);
             case GRAPH -> {
                 log.warn("GRAPH-Model not implemented yet");
@@ -104,14 +112,28 @@ public class EntryPoint {
         return out;
     }
 
-    private SimpleTiledModel createSimpleModel(String name, int width, int height, boolean periodic, Heuristic heuristic, BitmapHelper bitmapHelper) throws IOException {
+    /**
+     * Creates a simpleTiledModel WFC-Model with specified parameters
+     * @param name the name of the tileset
+     * @param width the width in tiles
+     * @param height the height in tiles
+     * @param periodic is the output periodic?
+     * @param heuristic the Heuristic to use
+     * @return the SimpleTiledModel
+     * @throws IOException if an error occurred while loading the tileset
+     */
+    private SimpleTiledModel createSimpleModel(String name, int width, int height, boolean periodic, Heuristic heuristic) throws IOException {
         Tileset tileset = tilesetService.getTileset(name);
         Set<Tile> tiles = tileset.getTiles().stream().map(Tile::new).collect(Collectors.toSet());
         Set<NeighbourEntity> neighbours = tileset.getNeighbors();
 
-        return new SimpleTiledModel(name, width, height, periodic, false, heuristic, tiles, neighbours, bitmapHelper);
+        return new SimpleTiledModel(name, width, height, periodic, false, heuristic, tiles, neighbours, this.bitmapHelper);
     }
 
+    /**
+     * Creates the output directory if it does not exist and returns it
+     * @return the output directory
+     */
     private  File createIfNotExists(){
         Path newDir = resourceDir.resolve(EntryPoint.defaultOutPath);
 
@@ -126,5 +148,3 @@ public class EntryPoint {
         return newDir.toFile();
     }
 }
-
-// TODO: clean up methods and Initializers, fix warnings, implement real Facade, testing, maybe sample-tests for overlapping and simple tiles

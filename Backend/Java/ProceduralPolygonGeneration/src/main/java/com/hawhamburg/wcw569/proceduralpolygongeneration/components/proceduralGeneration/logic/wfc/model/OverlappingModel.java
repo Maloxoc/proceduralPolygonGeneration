@@ -12,7 +12,7 @@ import java.util.function.BiFunction;
 
 /**
  * OverlappingModel class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/OverlappingModel.cs">OverlappingModel.cs</a>
- * TODO: Add documentation
+ * TODO: Add more documentation, e.g. Algorithm parts and where they can be found
  */
 @Slf4j
 public class OverlappingModel extends Model{
@@ -171,7 +171,13 @@ public class OverlappingModel extends Model{
         }
     }
 
-    static byte[] pattern(BiFunction<Integer, Integer, Byte> function, int N) {
+    /**
+     * generates a new pattern
+     * @param function a function determining a transformation from a 2d input pattern
+     * @param N the size of the new pattern
+     * @return the new pattern as byte array
+     */
+    private static byte[] pattern(BiFunction<Integer, Integer, Byte> function, int N) {
         byte[] result = new byte[N * N];
         for (int y = 0; y < N; y++){
             for (int x = 0; x < N; x++){
@@ -181,14 +187,32 @@ public class OverlappingModel extends Model{
         return result;
     }
 
+    /**
+     * rotates an input pattern 90°
+     * @param p the pattern to rotate
+     * @param N the size of the pattern
+     * @return the rotated pattern
+     */
     static byte[] rotate(byte[] p, int N){
         return pattern((x, y) -> p[N - 1 - y + x * N], N);
     }
 
+    /**
+     * reflects an input pattern on the x-axis
+     * @param p the pattern to reflect
+     * @param N the size of the pattern
+     * @return the reflected pattern
+     */
     static byte[] reflect(byte[] p, int N){
         return pattern((x, y) -> p[N - 1 - x + y * N], N);
     }
 
+    /**
+     * calculates a hash value for a pattern p
+     * @param p the pattern
+     * @param c an integer base
+     * @return the hash
+     */
     static long hash(byte[] p, int c){
         long result = 0, power = 1;
         for (int i = 0; i < p.length; i++){
@@ -199,6 +223,15 @@ public class OverlappingModel extends Model{
         return result;
     }
 
+    /**
+     * checks, if 2 patterns with an offset are compatible with another
+     * @param p1 the first pattern
+     * @param p2 the second pattern
+     * @param dx the offset in x direction
+     * @param dy the offset in y direction
+     * @param N the pattern size
+     * @return true if compatible, false otherwise
+     */
     private static boolean agrees(byte[] p1, byte[] p2, int dx, int dy, int N){
         int xmin = Math.max(dx, 0), xmax = dx < 0 ? dx + N : N, ymin = Math.max(dy, 0), ymax = dy < 0 ? dy + N : N;
         for (int y = ymin; y < ymax; y++) {
@@ -209,6 +242,10 @@ public class OverlappingModel extends Model{
         return true;
     }
 
+    /**
+     * Not implemented and therefore hollowed out
+     * @param filename the name of the file
+     */
     @Override
     public void saveIds(String filename){
     }

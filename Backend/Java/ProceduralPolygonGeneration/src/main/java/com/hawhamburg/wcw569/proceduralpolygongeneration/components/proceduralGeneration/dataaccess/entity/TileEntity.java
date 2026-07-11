@@ -1,16 +1,21 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.util.Objects;
 
+/**
+ * Persisted Tile Entity
+ */
 @Entity
 @Getter
 @Setter
 public class TileEntity {
     @Id
+    @Setter(AccessLevel.NONE)
     @GeneratedValue
     private int id;
 

@@ -10,6 +10,7 @@ import java.util.Objects;
  * Represents a Vertex with value of type V. Only equal, if the coordinate-id is equal
  * @param <V> the value of the Vertex
  */
+@Getter
 public class CoordinateVertex<V> implements Comparable<CoordinateVertex<V>>{
 
     @Override
@@ -21,14 +22,9 @@ public class CoordinateVertex<V> implements Comparable<CoordinateVertex<V>>{
         else return compY;
     }
 
-    @Getter
     @Setter
     private V value;
-
-    @Getter
     private final int x;
-
-    @Getter
     private final int y;
 
     public CoordinateVertex(int x, int y) {

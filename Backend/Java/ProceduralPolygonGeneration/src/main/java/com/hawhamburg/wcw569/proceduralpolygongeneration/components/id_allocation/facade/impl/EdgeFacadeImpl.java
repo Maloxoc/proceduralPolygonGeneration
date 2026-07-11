@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implementation of EdgeFacade. Exposes endpoints for Edge-related tasks
+ */
 @RestController
 @RequestMapping("/edges")
 class EdgeFacadeImpl implements EdgeFacade {

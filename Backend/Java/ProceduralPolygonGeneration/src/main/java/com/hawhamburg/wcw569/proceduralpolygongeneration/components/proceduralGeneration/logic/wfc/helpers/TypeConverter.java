@@ -7,7 +7,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.util.NumberUtils;
 
 /**
- * Utility class providing methods for conversion of XML elements to types
+ * Utility class providing methods for conversion of XML elements to types.
+ * TODO: Move to common
  */
 @Slf4j
 @SuppressWarnings("unchecked")
@@ -65,6 +66,12 @@ public final class TypeConverter{
         }
     }
 
+    /**
+     * tries to convert a String into a Heuristic Type
+     * @param value the value to convert
+     * @param defaultValue the default/ fallback value.
+     * @return The value converted to Heuristic, if value is convertible. defaultValue otherwise
+     */
     private static Heuristic convertHeuristic(String value, Heuristic defaultValue){
         return switch (value.toLowerCase()){
             case "entropy" -> Heuristic.ENTROPY;
@@ -74,6 +81,12 @@ public final class TypeConverter{
         };
     }
 
+    /**
+     * tries to convert a String into a Model.Available Type
+     * @param value the value to convert
+     * @param defaultValue the default/ fallback value.
+     * @return The value converted to Model.Available, if value is convertible. defaultValue otherwise
+     */
     private static Model.Available convertAvailable(String value, Model.Available defaultValue){
         return switch (value.toLowerCase()){
             case "overlapping" -> Model.Available.OVERLAPPING;
@@ -83,6 +96,12 @@ public final class TypeConverter{
         };
     }
 
+    /**
+     * tries to convert a String into a Symmetry Type
+     * @param value the value to convert
+     * @param defaultValue the default/ fallback value.
+     * @return The value converted to Symmetry, if value is convertible. defaultValue otherwise
+     */
     private static Symmetry convertSymmetry(String value, Symmetry defaultValue){
         return switch (value.toLowerCase()){
             case "l" -> Symmetry.L;

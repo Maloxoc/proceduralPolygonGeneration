@@ -7,6 +7,9 @@ import lombok.Setter;
 import java.util.Objects;
 import java.util.Set;
 
+/**
+ * Tileset Entity
+ */
 @Entity
 @Getter
 @Setter

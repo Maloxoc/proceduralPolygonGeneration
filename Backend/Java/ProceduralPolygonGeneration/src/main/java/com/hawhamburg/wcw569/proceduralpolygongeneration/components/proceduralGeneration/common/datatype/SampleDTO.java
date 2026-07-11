@@ -7,6 +7,9 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * DTO for WFC samples
+ */
 @Getter
 @Setter
 public class SampleDTO {

@@ -4,9 +4,8 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.ada
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.common.OutgoingCommand;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.common.OutgoingCommandType;
 import jakarta.annotation.PreDestroy;
+import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.socket.BinaryMessage;
 import org.springframework.web.socket.CloseStatus;
@@ -16,9 +15,12 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 
+/**
+ * Websocket Controller for Backend -> Frontend Communication
+ */
 @Service
+@Slf4j
 public class FrontendCommunicationImpl extends FrontendCommunication {
-    private static final Logger log = LoggerFactory.getLogger(FrontendCommunicationImpl.class);
     private WebSocketSession session;
     private final ObjectMapper serializer = new ObjectMapper();
 

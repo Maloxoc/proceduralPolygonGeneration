@@ -1,18 +1,19 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.api.FrontendAdapter;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.impl.FrontendAdapterImpl;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.api.GeometryService;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+/**
+ * Implementation for GeometryService
+ */
 @Service
+@Slf4j
 public class GeometryServiceImpl implements GeometryService {
-    private static final Logger log = LogManager.getLogger(GeometryServiceImpl.class);
     private final FrontendAdapter frontendAdapter;
 
-    public GeometryServiceImpl(FrontendAdapterImpl frontendAdapter) {
+    public GeometryServiceImpl(FrontendAdapter frontendAdapter) {
         this.frontendAdapter = frontendAdapter;
     }
 

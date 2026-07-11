@@ -88,6 +88,14 @@ public class BitmapHelper {
         imageStoreService.storeImage(image, filename, path);
     }
 
+    /**
+     * Saves ID data as an int-grid to a file
+     * @param data 2D array of ID data.
+     * @param width Width of the image.
+     * @param height height of the image.
+     * @param filename Path to save the file.
+     * @throws IllegalArgumentException If the dimensions do not match the data size.
+     */
     public void saveIdMap(long[][] data, int width, int height, String filename){
         if (verboseStoring) log.info("Saving id-map to {}", filename);
         if (width <= 0 || height <= 0 || data.length != height || data[0].length != width) {

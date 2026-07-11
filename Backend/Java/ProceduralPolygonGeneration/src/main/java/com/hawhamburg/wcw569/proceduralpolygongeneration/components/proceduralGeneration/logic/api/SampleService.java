@@ -4,11 +4,47 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 
 import java.util.List;
 
+/**
+ * API for Sample-related tasks
+ */
 public interface SampleService {
+
+    /**
+     * queries all known samples
+     * @return a list of all samples
+     */
     List<Sample> getSamples();
+
+    /**
+     * queries a sample with a name
+     * @param sampleName the name
+     * @return the sample with name sampleName or null, if it does not exist
+     */
     Sample getSample(String sampleName);
+
+    /**
+     * checks if a sample exists
+     * @param sampleName the name of the sample
+     * @return true if exists, false otherwise
+     */
     boolean existsSample(String sampleName);
+
+    /**
+     * adds a sample to known samples
+     * @param sample the sample to add
+     */
     void addSample(Sample sample);
+
+    /**
+     * stores a sample in the custom sample file
+     * @param sample the sample to store
+     */
     void storeSample(Sample sample);
+
+    /**
+     * deletes a sample from the DB and the storage
+     * @param sampleName the sample to delete
+     * @return true if successful, false otherwise
+     */
     boolean deleteSample(String sampleName);
 }

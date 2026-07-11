@@ -9,6 +9,9 @@ import lombok.Setter;
 
 import java.util.Objects;
 
+/**
+ * Edge Entity
+ */
 @Entity
 @Getter
 @Setter
@@ -23,9 +26,6 @@ public class Edge {
     private double directionX;
     private double directionY;
     private double length;
-
-    //@GeneratedValue
-    //private long representationID;
 
     public Edge(double x1, double y1, double x2, double y2) {
         this.directionX = x2 - x1;

@@ -28,11 +28,15 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 
+/**
+ * Implementation of SampleService
+ */
 @Slf4j
 @Service
 class SampleServiceImpl implements SampleService {
     private final SampleRepository sampleRepository;
 
+    // TODO fix customSamplesName can not be assigned
     @Value("${samples.custom}")
     private static String customSamplesName;
 
@@ -151,6 +155,11 @@ class SampleServiceImpl implements SampleService {
         return true;
     }
 
+    /**
+     * Returns the custom sample file. If it does not exist, it is created
+     * @return the custom sample file
+     * @throws TransformerException if the file is malformed
+     */
     private File getOrCreateCustomSamples() throws TransformerException {
         if (Files.notExists(customSamplesPath)){
             Document doc = builder.newDocument();

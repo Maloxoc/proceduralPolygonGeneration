@@ -14,7 +14,7 @@ import java.util.Stack;
 
 /**
  * Model class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Model.cs">Model.cs</a>
- * TODO: Add documentation
+ * TODO: Add more documentation, e.g. Algorithm parts and where they can be found
  */
 @Slf4j
 public abstract class Model {
@@ -58,7 +58,7 @@ public abstract class Model {
     }
 
     /**
-     * sets the Model up.
+     * initializes the Model.
      */
     private void init(){
         wave = new boolean[MX * MY][];
@@ -129,6 +129,11 @@ public abstract class Model {
         return true;
     }
 
+    /**
+     * searches for the next unobserved node and returns its index
+     * @param random a random generator for when multiple nodes can be chosen
+     * @return the index of the chosen node or -1 if no nodes are unobserved
+     */
     private int nextUnobservedNode(Random random){
         if (heuristic == Heuristic.SCANLINE){
             for (int i = observedSoFar; i < wave.length; i++){
@@ -158,6 +163,11 @@ public abstract class Model {
         return argmin;
     }
 
+    /**
+     * Observes the node on a specified index
+     * @param node the node to observe
+     * @param random a RNG for collapsing the superposition
+     */
     private void observe(int node, Random random){
         boolean[] w = wave[node];
         for (int t = 0; t < T; t++) distribution[t] = w[t] ? weights[t] : 0.0;
@@ -166,6 +176,10 @@ public abstract class Model {
         for (int t = 0; t < T; t++) if (w[t] != (t == r)) ban(node, t);
     }
 
+    /**
+     * propagates information that was put on the stack
+     * @return true if no contradiction was detected, false otherwise
+     */
     boolean propagate(){
         while (stackSize > 0){
             Tuple<Integer, Integer> pair = stack.pop();
@@ -202,6 +216,11 @@ public abstract class Model {
         return sumsOfOnes[0] > 0;
     }
 
+    /**
+     * bans a tile from a specified position
+     * @param i the index of the tile in the wave
+     * @param t the tile to ban
+     */
     private void ban(int i, int t){
         wave[i][t] = false;
 
@@ -218,6 +237,9 @@ public abstract class Model {
         entropies[i] = Math.log(sum) - sumsOfWeightLogWeights[i] / sum;
     }
 
+    /**
+     * cleans the Model and returns to its initial state
+     */
     private void clear(){
         for (int i = 0; i < wave.length; i++){
             for (int t = 0; t < T; t++){
@@ -263,9 +285,18 @@ public abstract class Model {
         if (stackSize > 0) propagate();
     }
 
+    /**
+     * saves the generated image to a file
+     * @param filename the name of the file
+     */
     public abstract void save(String filename);
 
     //Custom Method
+
+    /**
+     * saves the IDs of the tiles to a file
+     * @param filename the name of the file
+     */
     public void saveIds(String filename) {
         if (observed[0] >= 0) {
             int[][] ids = new int[MY][MY];
@@ -280,6 +311,12 @@ public abstract class Model {
     }
 
     //Custom Method
+
+    /**
+     * resolves local IDs (indices) to global IDs (e.g. Image-IDs in the IdEntry Database) in an 2D Grid
+     * @param ids the IDs to resolve
+     * @return the resolved IDs in a 2D Grid
+     */
     private long[][] getGlobalIds(int[][] ids) {
         long[][] globalIds = new long[MY][MY];
         for (int y = 0; y < MY; y++) {
@@ -290,6 +327,10 @@ public abstract class Model {
         return globalIds;
     }
 
+    /**
+     * set the defaultOutPath (location of Images and ID-Maps)
+     * @param outPath the new defaultOutPath
+     */
     public static void setDefaultOutPath(String outPath){
         Model.defaultOutPath = outPath;
     }
@@ -299,6 +340,10 @@ public abstract class Model {
     static int[] opposite = {2, 3, 0, 1};
 
     //added Enum
+
+    /**
+     * Stores Models that are available
+     */
     public enum Available{
         SIMPLE,
         OVERLAPPING,

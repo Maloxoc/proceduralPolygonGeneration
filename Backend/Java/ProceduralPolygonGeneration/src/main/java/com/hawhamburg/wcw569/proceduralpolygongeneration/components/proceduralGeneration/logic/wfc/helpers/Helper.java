@@ -54,20 +54,6 @@ public final class Helper {
     }
 
     /**
-     * Calculates the power of whole numbers.
-     * @param a the base number.
-     * @param n the exponent.
-     * @return The result of a^n.
-     */
-    public static long toPower(int a, int n){
-        long product = 1;
-        for (int i = 0; i < n; i++) {
-            product *= a;
-        }
-        return product;
-    }
-
-    /**
      * Retrieves the value of an attribute from an XML element and converts it to the specified type.
      *
      * @param element XML element to search for the attribute.

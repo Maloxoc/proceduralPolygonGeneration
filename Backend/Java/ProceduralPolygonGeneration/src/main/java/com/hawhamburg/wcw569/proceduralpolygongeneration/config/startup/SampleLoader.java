@@ -14,6 +14,9 @@ import org.xml.sax.SAXException;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * Loads Samples on startup
+ */
 @Slf4j
 @Component
 public class SampleLoader extends WFCResourceLoader {
@@ -33,6 +36,11 @@ public class SampleLoader extends WFCResourceLoader {
         this.sampleService = sampleService;
     }
 
+    /**
+     * Loads Samples from directories specified in application.properties
+     * @param args incoming main method arguments
+     * @throws IOException if an error occurred while loading a resources
+     */
     @Override
     public void run(String @NonNull ... args) throws IOException {
         if (verboseLoadingSamples) log.info("loading samples from: {}", this.basePath);
@@ -40,6 +48,11 @@ public class SampleLoader extends WFCResourceLoader {
         loadFrom(sampleCustom);
     }
 
+    /**
+     * Loads all Samples in the specified location
+     * @param location the location to scan for Samples
+     * @throws IOException if an error occurred while loading a Sample
+     */
     protected void loadFrom(String location) throws IOException {
         Resource resource = resolver.getResource("classpath:" + location);
 

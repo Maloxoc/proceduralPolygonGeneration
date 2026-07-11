@@ -6,6 +6,9 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocatio
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+/**
+ * Implementation of ColorService
+ */
 @Service
 class ColorServiceImpl implements ColorService {
     private final ColorRepository colorRepository;

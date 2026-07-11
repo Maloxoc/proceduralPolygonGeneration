@@ -6,6 +6,9 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+/**
+ * Implementation of TileService
+ */
 @Service
 class TileServiceImpl implements TileService {
     private final TileRepository tileRepository;

@@ -8,6 +8,9 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocatio
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
+/**
+ * Implementation of ColorFacade.
+ */
 @Controller
 class ColorFacadeImpl implements ColorFacade {
     private final ColorService colorService;

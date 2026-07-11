@@ -1,6 +1,5 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.TilesetDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.TileEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Tileset;
@@ -14,6 +13,9 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * Implementation of TilesetService. Orchestrates TileService and NeighbourService
+ */
 @Service
 class TilesetServiceImpl implements TilesetService {
     private final TilesetRepository tilesetRepository;
@@ -38,24 +40,21 @@ class TilesetServiceImpl implements TilesetService {
     }
 
     @Override
-    public void storeTileset(TilesetDTO tileset, List<String> tiles, Map<String, List<String>> neighbours) {
-        Tileset tilesetEntity = new Tileset();
-        tilesetEntity.setName(tileset.getTilesetName());
-        tilesetEntity.setUniqueField(tileset.isUnique());
+    public void storeTileset(Tileset tileset, List<String> tiles, Map<String, List<String>> neighbours) {
 
         Set<NeighbourEntity> neighbourSet = new HashSet<>();
 
         for (String left : neighbours.keySet()) {
             for (String right : neighbours.get(left)) {
-                neighbourService.addNeighbourTo(left, right, tileset.getTilesetName());
+                neighbourService.addNeighbourTo(left, right, tileset.getName());
             }
-            neighbourSet.add(neighbourService.getOrCreateNeighbour(left, tileset.getTilesetName()));
+            neighbourSet.add(neighbourService.getOrCreateNeighbour(left, tileset.getName()));
         }
 
-        Set<TileEntity> tileEntities = tiles.stream().map(t -> tileService.getTileEntity(t, tileset.getTilesetName())).collect(Collectors.toSet());
+        Set<TileEntity> tileEntities = tiles.stream().map(t -> tileService.getTileEntity(t, tileset.getName())).collect(Collectors.toSet());
 
-        tilesetEntity.setTiles(tileEntities);
-        tilesetEntity.setNeighbors(neighbourSet);
-        tilesetRepository.save(tilesetEntity);
+        tileset.setTiles(tileEntities);
+        tileset.setNeighbors(neighbourSet);
+        tilesetRepository.save(tileset);
     }
 }

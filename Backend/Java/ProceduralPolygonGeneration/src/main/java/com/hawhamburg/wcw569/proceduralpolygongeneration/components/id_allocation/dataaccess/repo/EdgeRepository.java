@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 /**
- * Data-access-layer for Warnings. Is a JPA Repository.
+ * Data-access-layer for Edge. Is a JPA Repository.
  */
 public interface EdgeRepository extends JpaRepository<Edge, Long> {
 

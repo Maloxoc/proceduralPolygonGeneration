@@ -4,21 +4,16 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocatio
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * DTO for Edge objects
+ */
+@Getter
+@Setter
 public class EdgeDTO {
-    @Getter
-    @Setter
+
     private double x1;
-
-    @Getter
-    @Setter
     private double y1;
-
-    @Getter
-    @Setter
     private double x2;
-
-    @Getter
-    @Setter
     private double y2;
 
 

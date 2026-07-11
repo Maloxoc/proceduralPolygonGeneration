@@ -3,16 +3,18 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocati
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.entity.Edge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.repo.EdgeRepository;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.logic.api.EdgeService;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * Implementation of EdgeService
+ */
 @Service
+@Slf4j
 public class EdgeServiceImpl implements EdgeService {
-    private static final Logger log = LogManager.getLogger(EdgeServiceImpl.class);
     private EdgeRepository edgeRepository;
 
     @Autowired

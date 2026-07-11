@@ -10,6 +10,9 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
+/**
+ * Loads PNG-images on startup
+ */
 @Slf4j
 @Component
 public class ImageLoader extends WFCResourceLoader {
@@ -26,6 +29,11 @@ public class ImageLoader extends WFCResourceLoader {
         this.imageRepository = imageRepository;
     }
 
+    /**
+     * Loads images from directories specified in application.properties
+     * @param args incoming main method arguments
+     * @throws IOException if an error occurred while loading an image
+     */
     @Override
     public void run(String @NonNull ... args) throws IOException {
         for (String path : loadOnStartup) {
@@ -33,6 +41,11 @@ public class ImageLoader extends WFCResourceLoader {
         }
     }
 
+    /**
+     * Loads all images in the specified location and recursive subdirectories
+     * @param location the location to scan for images
+     * @throws IOException if an error occurred while loading an image
+     */
     protected void loadFrom(String location) throws IOException {
         if (verboseLoadingImages)log.info("loading images from: {}", location);
         String root = basePath + "/" + location;

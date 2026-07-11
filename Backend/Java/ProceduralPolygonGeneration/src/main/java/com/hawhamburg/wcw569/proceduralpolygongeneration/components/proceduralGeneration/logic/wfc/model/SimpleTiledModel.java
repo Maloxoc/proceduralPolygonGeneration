@@ -198,6 +198,12 @@ public class SimpleTiledModel extends Model{
         }
     }
 
+    /**
+     * generates a new bitmap for a tile
+     * @param f a function determining a transformation from a 2d input tile
+     * @param size the size of the new tile
+     * @return the new pattern as int array
+     */
     static int[] tile(BiFunction<Integer, Integer, Integer> f, int size){
         int[] result = new int[size * size];
         for(int y = 0; y < size; y++){
@@ -208,10 +214,22 @@ public class SimpleTiledModel extends Model{
         return result;
     }
 
+    /**
+     * rotates an input bitmap 90°
+     * @param array the bitmap to rotate
+     * @param size the size of the bitmap
+     * @return the rotated bitmap
+     */
     static int[] rotate(int[] array, int size){
         return tile((x, y) -> array[size - 1 - y + x * size], size);
     }
 
+    /**
+     * reflects an input bitmap on the x-axis
+     * @param array the bitmap to reflect
+     * @param size the size of the bitmap
+     * @return the reflected bitmap
+     */
     static int[] reflect(int[] array, int size){
         return tile((x, y) -> array[size - 1 - x + y * size], size);
     }

@@ -2,13 +2,13 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.ImagePresetDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.SampleDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Image;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.datatype.TilesetDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.exception.SampleWithNameAlreadyExistsException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Tileset;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.facade.api.AvailableImageFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.facade.api.SampleFacade;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.ImageStoreService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.SampleService;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.TilesetService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.facade.api.TilesetFacade;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -16,19 +16,22 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implementation of SampleFacade. Exposes Endpoints for Sample-related Tasks
+ */
 @Slf4j
 @RestController
 @RequestMapping("/samples")
 class SampleFacadeImpl implements SampleFacade {
     private final SampleService sampleService;
-    private final ImageStoreService imageStoreService;
-    private final TilesetService tilesetService;
+    private final AvailableImageFacade availableImageFacade;
+    private final TilesetFacade tilesetFacade;
 
     @Autowired
-    public SampleFacadeImpl(SampleService sampleService, ImageStoreService imageStoreService, TilesetService tilesetService) {
+    public SampleFacadeImpl(SampleService sampleService, AvailableImageFacade availableImageFacade, TilesetFacade tilesetFacade) {
         this.sampleService = sampleService;
-        this.imageStoreService = imageStoreService;
-        this.tilesetService = tilesetService;
+        this.availableImageFacade = availableImageFacade;
+        this.tilesetFacade = tilesetFacade;
     }
 
 
@@ -40,9 +43,9 @@ class SampleFacadeImpl implements SampleFacade {
 
     @Override
     @PostMapping(path = "/add")
-    public boolean storeSample(@RequestBody SampleDTO sample) {
+    public boolean storeSample(@RequestBody SampleDTO sample) throws SampleWithNameAlreadyExistsException {
         log.info("Storing sample {}", sample.getSampleName());
-        if (sampleService.existsSample(sample.getSampleName())) return false;
+        if (sampleService.existsSample(sample.getSampleName())) throw new SampleWithNameAlreadyExistsException(sample.getSampleName());
         Sample sampleEntity = sample.toSampleEntity();
         sampleEntity.setDeletable(true);
         sampleService.addSample(sampleEntity);
@@ -59,20 +62,20 @@ class SampleFacadeImpl implements SampleFacade {
     @Override
     @GetMapping(path = "presets")
     public List<ImagePresetDTO> getImagePresets() {
-        List<Image> standalone = imageStoreService.getStandaloneImages();
-        List<Tileset> tilesets = tilesetService.getTilesets();
+        List<String> standalone = availableImageFacade.getStandaloneImageNames();
+        List<TilesetDTO> tilesets = tilesetFacade.getTilesets();
 
         List<ImagePresetDTO> presets = new ArrayList<>();
-        for (Tileset tileset : tilesets) {
+        for (TilesetDTO tileset : tilesets) {
             ImagePresetDTO presetDTO = new ImagePresetDTO();
-            presetDTO.setPresetName(tileset.getName());
+            presetDTO.setPresetName(tileset.getTilesetName());
             presetDTO.setStandalone(false);
             presets.add(presetDTO);
         }
 
-        for (Image image : standalone) {
+        for (String imageName : standalone) {
             ImagePresetDTO presetDTO = new ImagePresetDTO();
-            presetDTO.setPresetName(image.getName());
+            presetDTO.setPresetName(imageName);
             presetDTO.setStandalone(true);
             presets.add(presetDTO);
         }
@@ -80,5 +83,14 @@ class SampleFacadeImpl implements SampleFacade {
         return presets;
     }
 
-
+    /**
+     * Handles SampleWithNameAlreadyExistsExceptions.
+     * @param e the exception
+     * @return false
+     */
+    @ExceptionHandler(SampleWithNameAlreadyExistsException.class)
+    public boolean handleSampleWithNameAlreadyExistsException(SampleWithNameAlreadyExistsException e) {
+        log.error(e.getMessage());
+        return false;
+    }
 }

@@ -3,17 +3,22 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Model;
 import jakarta.persistence.*;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.util.Objects;
 
+/**
+ * Sample Entity
+ */
 @Entity
 @Getter
 @Setter
 public class Sample {
 
     @Id
+    @Setter(AccessLevel.NONE)
     @GeneratedValue
     private Long id;
     private String name;

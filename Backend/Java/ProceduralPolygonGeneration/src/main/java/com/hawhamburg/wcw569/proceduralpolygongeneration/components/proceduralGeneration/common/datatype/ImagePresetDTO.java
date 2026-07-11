@@ -3,6 +3,9 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * DTO for Image Presets
+ */
 @Getter
 @Setter
 public class ImagePresetDTO {
