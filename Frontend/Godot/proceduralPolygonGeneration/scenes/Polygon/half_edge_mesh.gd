@@ -108,6 +108,7 @@ func _add_vertex(v: Vector2) -> int:
 	vertex_count += 1
 	return vertex_count - 1
 
+#TODO: remove pointer, if new edge invalidates polygon
 func _update_next_pointers(edge: HalfEdge, edge_op: HalfEdge) -> void:
 	var start_vertex = vertices[edge.start]
 	var end_vertex = vertices[edge_op.start]
@@ -143,9 +144,10 @@ func _handle_loop_closure(edge: HalfEdge) -> void:
 	var loop_info := _check_loop_closure(edge)
 	
 	if loop_info[0]:
-		if not loop_info[1]:
+		if not loop_info[1] and _is_counter_clockwise(edge):
 			polygon_representations.append(edge)
 			poly_count += 1
+			print("new loop added. Current count: ", poly_count)
 
 func _handle_selection_changed(idx: int, new_val: bool):
 	self.mouse_at_legal_position = new_val
@@ -170,8 +172,8 @@ func _is_counter_clockwise(edge: HalfEdge) -> bool:
 		sum += p1.x * p2.y - p2.x * p1.y
 
 	# usually, if sum > 0, polygon is CCW. 1/2 not needed as only signage is important.
-	# However since y-axis is inverted, condition is converted
-	return sum < 0
+	# However since y-axis is inverted, uses negative y values to mimic correct y behaviour
+	return sum > 0
 
 static func point_in_polygon(polygon: Array[Vector2], point: Vector2) -> bool:
 	var x := point.x
@@ -206,17 +208,13 @@ static func point_in_polygon(polygon: Array[Vector2], point: Vector2) -> bool:
 # You should not expect much when trying to change this code
 func get_best_polygon(v: Vector2) -> Array[Vector2]:
 	
-	# avoid the overlapping polygon if possible
-	var reversed: Array[HalfEdge] = polygon_representations.duplicate()
-	reversed.reverse()
-	
-	for e in reversed:
+	for e in polygon_representations:
 		var polygon_idxs := e.get_polygon()
 		var polygon: Array[Vector2] = []
 		for idx in polygon_idxs:
 			polygon.append(vertices[idx].coordinate)
 		
-		if point_in_polygon(polygon, v) and not _is_counter_clockwise(e):
+		if point_in_polygon(polygon, v) and _is_counter_clockwise(e):
 			return polygon
 	
 	return []

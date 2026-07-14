@@ -50,7 +50,7 @@ func _process(_delta: float) -> void:
 		if mesh.mouse_at_legal_position:
 			drawline.set_point_position(1, get_selected_point())
 	
-	elif drawline.size() == 0:
+	if drawline.size() == 0:
 		var mouse_pos := get_local_mouse_position()
 		$HalfEdgeMesh/Polygon2D.polygon = mesh.get_best_polygon(mouse_pos)
 	
