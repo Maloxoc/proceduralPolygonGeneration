@@ -14,7 +14,8 @@ var carrying_edge := false
 var panning := false
 var last_mouse_pos : Vector2
 
-@onready var current_polygon: Polygon = $PolygonContainer.get_best_polygon(Vector2.ZERO)
+# TODO: Polygon is reduced to a single line. Rename + remove unneccesary code
+@onready var drawline: Polygon = $PolygonContainer.get_drawline()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -27,7 +28,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var current_mouse_pos := get_global_mouse_position()
 	if is_drawing:
-		current_polygon.reposition_last_point()
+		drawline.reposition_last_point()
 	elif panning:
 		$PolygonContainer.move(current_mouse_pos - last_mouse_pos)
 	
@@ -38,16 +39,16 @@ func _on_draw_line_changed():
 	if react and not panning:
 		if carrying_edge:
 			if InputControl.draw_line:
-				$PolygonContainer.place_polygon()
+				$PolygonContainer.place_edge()
 				carrying_edge = false
 			
 			return
 			
 		if starting and InputControl.draw_line:
-			current_polygon.add_point_at_mouse()
-			current_polygon.fixate_last_point()
+			drawline.add_point_at_mouse()
+			drawline.fixate_last_point()
 			
-			current_polygon.add_point_at_mouse()
+			drawline.add_point_at_mouse()
 			$StartInfo.visible = false
 			starting = false
 			is_drawing = true
@@ -55,14 +56,21 @@ func _on_draw_line_changed():
 		
 		# should start drawing
 		if InputControl.draw_line and $PolygonContainer.is_mouse_at_legal_point():
-			current_polygon.add_point_at_mouse()
+			var selected_point: Vector2 = $PolygonContainer.get_selected_point()
+			if selected_point == Vector2.INF:
+				return
+			
+			drawline.add_new_point(selected_point)
+			drawline.fixate_last_point()
+			
+			drawline.add_point_at_mouse()
 			is_drawing = true
 		
 		# should stop drawing
 		elif is_drawing and not InputControl.draw_line:
 			is_drawing = false
-			current_polygon.fixate_last_point()
-			print(current_polygon.get_angle_sum())
+			$PolygonContainer.add_edge()
+			drawline.reset()
 
 func _on_pan_changed() -> void:
 	if not react:
@@ -123,8 +131,9 @@ func _on_mouse_exited() -> void:
 
 
 func _on_finish_polygon_pressed() -> void:
-	current_polygon.finish()
-	print(current_polygon.get_angle_sum())
+	print("This button is currently unused and may be removed in the future")
+	# current_polygon.finish()
+	# print(current_polygon.get_angle_sum())
 
 func _on_new_edge_created(p1: Vector2, p2: Vector2) -> void:
 	$SideControls/knownEdgesControler.create_new_edge(p1, p2)

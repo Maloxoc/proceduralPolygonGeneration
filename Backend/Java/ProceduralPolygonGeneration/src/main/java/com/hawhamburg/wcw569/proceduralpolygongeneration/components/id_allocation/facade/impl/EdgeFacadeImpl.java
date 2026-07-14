@@ -37,6 +37,7 @@ class EdgeFacadeImpl implements EdgeFacade {
         return edgeDTOs;
     }
 
+    // TODO: Fix similarity
     @Override
     @PostMapping
     public boolean registerEdge(@RequestBody EdgeDTO edgeDTO) {

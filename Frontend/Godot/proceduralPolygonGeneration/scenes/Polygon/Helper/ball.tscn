@@ -17,6 +17,7 @@ fill_from = Vector2(0.5, 0.5)
 
 [node name="Ball" type="TextureRect" unique_id=1216414755]
 self_modulate = Color(0.7019608, 0.5568628, 0.5372549, 1)
+z_index = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

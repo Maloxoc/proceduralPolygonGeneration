@@ -1,0 +1,93 @@
+extends Node2D
+
+signal new_edge_created(p1: Vector2, p2: Vector2)
+
+var polygon_scene := preload("res://scenes/Polygon/polygon.tscn")
+var mesh: HalfEdgeMesh
+var drawline: Polygon
+
+var edge : Node = null
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	mesh = $HalfEdgeMesh
+	
+	drawline = polygon_scene.instantiate()
+	add_child(drawline)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	# INFO: Muss überarbeitet werden
+	if edge:
+		edge.move_to_point(get_local_mouse_position())
+		if mesh.vertex_count > 0:
+			var nearest_point := Vector2.INF
+			var snapping_point := Vector2.INF
+			var min_dist := INF
+			
+			var dists1 := mesh.vertex_set.keys()
+			var dists2 := mesh.vertex_set.keys()
+			dists1.sort_custom(func (a, b): return a.distance_to(edge.point1) < b.distance_to(edge.point1))
+			dists2.sort_custom(func (a, b): return a.distance_to(edge.point2) < b.distance_to(edge.point2))
+			
+			if dists1[0].distance_to(edge.point1) > dists2[0].distance_to(edge.point2):
+				nearest_point = dists2[0]
+				snapping_point = edge.point2
+			else:
+				nearest_point = dists1[0]
+				snapping_point = edge.point1
+			
+			min_dist = nearest_point.distance_to(snapping_point)
+		
+			if min_dist < 50:
+				if nearest_point.distance_to(edge.point1) < nearest_point.distance_to(edge.point2):
+					edge.move_to_point(nearest_point + edge.center)
+				else:
+					edge.move_to_point(nearest_point - edge.center)
+	
+	if drawline.size() == 2:
+		if mesh.mouse_at_legal_position:
+			drawline.set_point_position(1, get_selected_point())
+	
+	elif drawline.size() == 0:
+		var mouse_pos := get_local_mouse_position()
+		$HalfEdgeMesh/Polygon2D.polygon = mesh.get_best_polygon(mouse_pos)
+	
+	else:
+		$HalfEdgeMesh/Polygon2D.polygon = []
+
+func _handle_point_selected(val: bool) -> void:
+	self._mouse_at_legal_position = val
+
+func _handle_new_edge_created(p1: Vector2, p2: Vector2) -> void:
+	self.new_edge_created.emit(p1, p2)
+
+func get_drawline() -> Polygon:
+	return drawline
+
+func is_mouse_at_legal_point() -> bool:
+	return mesh.mouse_at_legal_position
+
+func add_edge():
+	mesh.add_edge(drawline.points[0], drawline.points[1])
+
+func set_edge(e: Node) -> void:
+	self.edge = e
+	self.add_child(e)
+
+func place_edge() -> void:
+	if edge:
+		mesh.add_edge(edge.point1, edge.point2)
+		remove_child(edge)
+		edge = null
+
+func move(vec: Vector2) -> void:
+	position += vec
+
+func get_selected_point() -> Vector2:
+	var selected_idx := self.mesh.selected_vertex
+	if selected_idx == -1:
+		return Vector2.INF
+	
+	return self.mesh.vertices[selected_idx].coordinate

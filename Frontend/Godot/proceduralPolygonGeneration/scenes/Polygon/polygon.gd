@@ -134,6 +134,18 @@ func get_nearest_to_point(p: Vector2) -> Vector2:
 	
 	return nearest
 
+func reset() -> void:
+	self.is_finished = false
+	self.edges = []
+	self.selected_points = {}
+	
+	super.clear_points()
+	for point in point_balls:
+		self.remove_child(point)
+	
+	self.point_balls = []
+	
+
 func get_nearest_point_to_edge(p1: Vector2, p2: Vector2) -> Vector2:
 	var nearest_p1 := get_nearest_to_point(p1)
 	var nearest_p2 := get_nearest_to_point(p2)

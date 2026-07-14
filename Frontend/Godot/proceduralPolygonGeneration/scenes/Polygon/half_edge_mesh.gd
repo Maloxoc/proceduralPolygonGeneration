@@ -1,0 +1,310 @@
+## represents a custom Half Edge Mesh Datastructure. 
+## Vertices are indexed because they should only exist 
+## once and Godot does not allow custom Hash-functions 
+## like e.g. Java. Similar reason for storing edges seperately
+extends Node2D
+
+class_name HalfEdgeMesh
+
+signal new_edge_created(p1: Vector2, p2: Vector2)
+
+const point_scene := preload("res://scenes/Polygon/Helper/ball.tscn")
+@export var first_color := Color.AQUA
+@export var second_color := Color.MAGENTA
+
+var polygon_representations: Array[HalfEdge] = []		# Facets
+var vertices: Dictionary[int, HalfEdgeVertex] = {}		# All Vertices
+var edges: Array[HalfEdge] = []							# All Half Edges
+
+var vertex_set: Dictionary[Vector2, int]
+var edge_set: Dictionary[Vector2i, HalfEdge]		# Vector2i stores starting and ending points of edges
+
+var poly_count := 0
+var vertex_count := 0
+var edge_count := 0
+
+var mouse_at_legal_position := false
+var selected_vertex := -1
+
+func add_edge(p1: Vector2, p2: Vector2) -> void:
+	if p1 == p2:
+		return
+		
+	var idx1 := _add_vertex(p1)
+	var idx2 := _add_vertex(p2)
+	var possible_edge := Vector2i(idx1, idx2)
+	var possible_edge_op := Vector2i(idx2, idx1)
+	
+	# Check if the edge or its opposite already exists
+	if possible_edge in edge_set or possible_edge_op in edge_set:
+		return
+	
+	# Create new half-edges
+	var new_edge := HalfEdge.new().with(idx1)
+	var new_edge_op := HalfEdge.new().with(idx2)
+	
+	new_edge.opposite = new_edge_op
+	new_edge_op.opposite = new_edge
+	
+	edges.append(new_edge)
+	edges.append(new_edge_op)
+	
+	vertices[idx1].add_new_edge(new_edge)
+	vertices[idx2].add_new_edge(new_edge_op)
+	
+	edge_set[possible_edge] = new_edge
+	edge_set[possible_edge_op] = new_edge_op
+	
+	_update_next_pointers(new_edge, new_edge_op)
+	edge_count += 2
+	
+	# TODO: make this a goddamn scene, maybe even "polygon". This hurts to look at :(
+	var line1 := Line2D.new()
+	var line2 := Line2D.new()
+	
+	line1.default_color = first_color
+	line2.default_color = second_color
+	
+	var l1 := p2 - p1
+	var perpendicular := Vector2(-l1.x, l1.y)
+	
+	perpendicular /= perpendicular.length()
+	perpendicular *= 4
+	
+	line1.width = 1
+	line2.width = 1
+	
+	line1.add_point(p1 + perpendicular)
+	line1.add_point(p2 + perpendicular)
+	
+	line2.add_point(p2 - perpendicular)
+	line2.add_point(p1 - perpendicular)
+	
+	add_child(line1)
+	add_child(line2)
+	
+	new_edge_created.emit(p1, p2)
+	# new_edge_created.emit(p2, p1)
+
+func _add_vertex(v: Vector2) -> int:
+	var idx: int = vertex_set.get(v, -1)
+	if idx != -1:
+		return idx
+	
+	var new_vertex = HalfEdgeVertex.new().with(self, vertex_count, v)
+	
+	vertex_set[v] = vertex_count
+	vertices[vertex_count] = new_vertex
+	
+	var ball := point_scene.instantiate()
+	ball.position = v - (ball.size / 2) * ball.scale
+	ball.fixed = true
+	ball.index = vertex_count
+	self.add_child(ball)
+	ball.visible = true
+	
+	ball.selection_changed.connect(_handle_selection_changed)
+	
+	vertex_count += 1
+	return vertex_count - 1
+
+func _update_next_pointers(edge: HalfEdge, edge_op: HalfEdge) -> void:
+	var start_vertex = vertices[edge.start]
+	var end_vertex = vertices[edge_op.start]
+	
+	start_vertex.update_pointers()
+	end_vertex.update_pointers()
+	
+	_handle_loop_closure(edge)
+	_handle_loop_closure(edge_op)
+
+## checks if a loop has been closed ([0]) and if it is already marked as a polygon ([1]).
+## outputs:
+## [false, false]	= The Edge does not form a loop and none of the edges is therefore not representing a polygon
+## [false, true]	= Illegal State, can not be reached
+## [true, false]	= A Loop is closed an not representing a polygon
+func _check_loop_closure(edge: HalfEdge) -> Array[bool]:
+	var current_edge := edge.next
+	var visited_edges: Dictionary[HalfEdge, bool]= {}
+	
+	while current_edge != edge:
+		if current_edge == null or current_edge in visited_edges:
+			return [false, false]
+		
+		if current_edge in polygon_representations:
+			return [true, true]
+		
+		visited_edges[current_edge] = true
+		current_edge = current_edge.next
+	
+	return [true, false]
+
+func _handle_loop_closure(edge: HalfEdge) -> void:
+	var loop_info := _check_loop_closure(edge)
+	
+	if loop_info[0]:
+		if not loop_info[1]:
+			polygon_representations.append(edge)
+			poly_count += 1
+
+func _handle_selection_changed(idx: int, new_val: bool):
+	self.mouse_at_legal_position = new_val
+	if new_val:
+		selected_vertex = idx
+	else:
+		selected_vertex = -1
+	
+func _is_counter_clockwise(edge: HalfEdge) -> bool:
+	var face := edge.get_polygon()
+	var n = face.size()
+	if n < 3:
+		return false  # Not a valid polygon
+	
+	# shoelace-formula for signed are (pos = CCW, neg = CW)
+	# A = 1/2 sum_(i=1)^n(x_i * y_(i+1) - x_(i+1) * y_i)
+	
+	var sum := 0.0
+	for i in range(n):
+		var p1 := vertices[face[i]].coordinate
+		var p2 := vertices[face[(i + 1) % n]].coordinate
+		sum += p1.x * p2.y - p2.x * p1.y
+
+	# usually, if sum > 0, polygon is CCW. 1/2 not needed as only signage is important.
+	# However since y-axis is inverted, condition is converted
+	return sum < 0
+
+static func point_in_polygon(polygon: Array[Vector2], point: Vector2) -> bool:
+	var x := point.x
+	var y := point.y
+	
+	var inside := false
+	var n := polygon.size()
+	var j := n - 1
+	
+	for i in range(n):
+		var p_i = polygon[i]
+		var p_j = polygon[j]
+		
+		var x_i = p_i.x
+		var y_i = p_i.y
+		var x_j = p_j.x
+		var y_j = p_j.y
+		# Check if the point's y-coord is between the edge's y-coords
+		# AND if the ray extending to the right intersects the edge
+		if ((y_i > y) != (y_j > y)) and (x < ((x_j - x_i) * (y - y_i) / (y_j - y_i) + x_i)):
+			inside = not inside
+		
+		j = i
+	
+	if inside:
+		pass
+	
+	return inside
+	
+
+# TODO: I currently don't know, why this is working, but apparently it is.
+# You should not expect much when trying to change this code
+func get_best_polygon(v: Vector2) -> Array[Vector2]:
+	
+	# avoid the overlapping polygon if possible
+	var reversed: Array[HalfEdge] = polygon_representations.duplicate()
+	reversed.reverse()
+	
+	for e in reversed:
+		var polygon_idxs := e.get_polygon()
+		var polygon: Array[Vector2] = []
+		for idx in polygon_idxs:
+			polygon.append(vertices[idx].coordinate)
+		
+		if point_in_polygon(polygon, v) and not _is_counter_clockwise(e):
+			return polygon
+	
+	return []
+	
+
+class HalfEdgeVertex:
+	var parent: HalfEdgeMesh = null
+	var index := 0
+	var coordinate := Vector2.ZERO
+	
+	# Mesh is created dynamically and Half Edges need to be updated frequently
+	var outgoing_edges: Array[HalfEdge] = []
+	var angles: Dictionary[float, int] = {}
+	var representational_edge: HalfEdge = null
+	
+	func with(mesh: HalfEdgeMesh, idx: int, pos: Vector2) -> HalfEdgeVertex:
+		self.parent = mesh
+		self.index = idx
+		self.coordinate = pos
+		return self
+	
+	func add_new_edge(e: HalfEdge) -> void:
+		var angle := _calc_abs_angle(e)
+		angles[angle] = outgoing_edges.size()
+		outgoing_edges.append(e)
+		if representational_edge == null:
+			representational_edge = e
+	
+	func update_pointers() -> void:
+		var outgoing_angles: Array[float] = self.angles.keys()
+		outgoing_angles.sort()
+		
+		var last_angle = outgoing_angles[-1]
+		for angle in outgoing_angles:
+			var current_incoming_edge := outgoing_edges[angles[angle]].opposite
+			var last_outgoing_edge := outgoing_edges[angles[last_angle]]
+			if current_incoming_edge.opposite == last_outgoing_edge:
+				continue
+			
+			current_incoming_edge.next = last_outgoing_edge
+			last_angle = angle
+	
+	func _calc_abs_angle(e: HalfEdge) -> float:
+		var s_p := e.get_starting_point()
+		var e_p := e.get_ending_point()
+		var from := parent.vertices[s_p].coordinate
+		var to := parent.vertices[e_p].coordinate
+		
+		return _normalize_angle((to - from).angle())
+	
+	func _normalize_angle(angle: float) -> float:
+		while angle < 0:
+			angle += TAU
+		while angle >= TAU:
+			angle -= TAU
+		return angle
+	
+class HalfEdge:
+	var opposite: HalfEdge = null
+	var next: HalfEdge = null
+	var start: int = 0
+	
+	func with(starting_point: int) -> HalfEdge:
+		self.start = starting_point
+		return self
+	
+	func get_polygon() -> PackedInt32Array:
+		var polygon: PackedInt32Array = []
+		var current_edge := self
+		
+		while true:
+			if current_edge == null:
+				return []
+			polygon.append(current_edge.start)
+			current_edge = current_edge.next
+			if current_edge == self:
+				break
+		
+		return polygon
+	
+	func get_pred() -> HalfEdge:
+		return self.opposite.next.opposite
+	
+	func get_ending_point() -> int:
+		return opposite.start
+	
+	func get_starting_point() -> int:
+		return start
+	
+	func _to_string() -> String:
+		return str(self.get_starting_point()) + "-" + str(self.get_ending_point())
