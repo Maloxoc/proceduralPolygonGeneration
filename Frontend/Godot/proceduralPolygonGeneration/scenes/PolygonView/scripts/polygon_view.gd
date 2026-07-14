@@ -15,7 +15,7 @@ var panning := false
 var last_mouse_pos : Vector2
 
 # TODO: Polygon is reduced to a single line. Rename + remove unneccesary code
-@onready var drawline: Polygon = $PolygonContainer.get_drawline()
+@onready var drawline: Polygon = $HalfEdgeContainer.get_drawline()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -30,7 +30,7 @@ func _process(_delta: float) -> void:
 	if is_drawing:
 		drawline.reposition_last_point()
 	elif panning:
-		$PolygonContainer.move(current_mouse_pos - last_mouse_pos)
+		$HalfEdgeContainer.move(current_mouse_pos - last_mouse_pos)
 	
 	last_mouse_pos = current_mouse_pos
 		
@@ -39,7 +39,7 @@ func _on_draw_line_changed():
 	if react and not panning:
 		if carrying_edge:
 			if InputControl.draw_line:
-				$PolygonContainer.place_edge()
+				$HalfEdgeContainer.place_edge()
 				carrying_edge = false
 			
 			return
@@ -55,8 +55,8 @@ func _on_draw_line_changed():
 			return
 		
 		# should start drawing
-		if InputControl.draw_line and $PolygonContainer.is_mouse_at_legal_point():
-			var selected_point: Vector2 = $PolygonContainer.get_selected_point()
+		if InputControl.draw_line and $HalfEdgeContainer.is_mouse_at_legal_point():
+			var selected_point: Vector2 = $HalfEdgeContainer.get_selected_point()
 			if selected_point == Vector2.INF:
 				return
 			
@@ -69,7 +69,7 @@ func _on_draw_line_changed():
 		# should stop drawing
 		elif is_drawing and not InputControl.draw_line:
 			is_drawing = false
-			$PolygonContainer.add_edge()
+			$HalfEdgeContainer.add_edge()
 			drawline.reset()
 
 func _on_pan_changed() -> void:
@@ -87,10 +87,10 @@ func _on_pan_changed() -> void:
 		panning = false
 
 func _on_zoom_in() -> void:
-	$PolygonContainer.scale /= Vector2(zoom_factor, zoom_factor)
+	$HalfEdgeContainer.scale /= Vector2(zoom_factor, zoom_factor)
 
 func _on_zoom_out() -> void:
-	$PolygonContainer.scale *= Vector2(zoom_factor, zoom_factor)
+	$HalfEdgeContainer.scale *= Vector2(zoom_factor, zoom_factor)
 
 func _on_visibility_changed() -> void:
 	if visible and not connected:
@@ -117,7 +117,7 @@ func _handle_edge_selected(p1: Vector2, p2:Vector2) -> void:
 	$SideControls/knownEdgesControler._on_menu_toggle_toggled()
 	var edge := edge_representation.instantiate()
 	edge.set_points(p1, p2)
-	$PolygonContainer.set_edge(edge)
+	$HalfEdgeContainer.set_edge(edge)
 	carrying_edge = true
 	
 	$StartInfo.visible = false
