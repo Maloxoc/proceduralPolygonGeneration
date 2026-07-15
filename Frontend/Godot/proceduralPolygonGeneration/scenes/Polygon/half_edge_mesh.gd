@@ -116,8 +116,27 @@ func _update_next_pointers(edge: HalfEdge, edge_op: HalfEdge) -> void:
 	start_vertex.update_pointers()
 	end_vertex.update_pointers()
 	
-	_handle_loop_closure(edge)
-	_handle_loop_closure(edge_op)
+	_update_polygonal_status(edge)
+	_update_polygonal_status(edge_op)
+
+func _update_polygonal_status(edge: HalfEdge) -> void:
+	var loop_info := _check_loop_closure(edge)
+	
+	# No loop, no further action required
+	if not loop_info[0]:
+		return
+		
+	if not loop_info[1]:
+		if not (_is_counter_clockwise(edge) and is_correct_polygon(edge)):
+			return
+			
+		edge.represents_polygon = poly_count
+		polygon_representations.append(edge)
+		poly_count += 1
+		print("new loop detected. Current count: ", poly_count)
+	
+	elif not is_correct_polygon(edge):
+		_demote_polygon(edge)
 
 ## checks if a loop has been closed ([0]) and if it is already marked as a polygon ([1]).
 ## outputs:
@@ -132,22 +151,13 @@ func _check_loop_closure(edge: HalfEdge) -> Array[bool]:
 		if current_edge == null or current_edge in visited_edges:
 			return [false, false]
 		
-		if current_edge in polygon_representations:
+		if current_edge.represents_polygon != -1:
 			return [true, true]
 		
 		visited_edges[current_edge] = true
 		current_edge = current_edge.next
 	
 	return [true, false]
-
-func _handle_loop_closure(edge: HalfEdge) -> void:
-	var loop_info := _check_loop_closure(edge)
-	
-	if loop_info[0]:
-		if not loop_info[1] and _is_counter_clockwise(edge):
-			polygon_representations.append(edge)
-			poly_count += 1
-			print("new loop added. Current count: ", poly_count)
 
 func _handle_selection_changed(idx: int, new_val: bool):
 	self.mouse_at_legal_position = new_val
@@ -203,11 +213,9 @@ static func point_in_polygon(polygon: Array[Vector2], point: Vector2) -> bool:
 	
 	return inside
 	
-
 # TODO: I currently don't know, why this is working, but apparently it is.
 # You should not expect much when trying to change this code
 func get_best_polygon(v: Vector2) -> Array[Vector2]:
-	
 	for e in polygon_representations:
 		var polygon_idxs := e.get_polygon()
 		var polygon: Array[Vector2] = []
@@ -218,7 +226,62 @@ func get_best_polygon(v: Vector2) -> Array[Vector2]:
 			return polygon
 	
 	return []
+
+func is_correct_polygon(polygonal_repr: HalfEdge) -> bool:
+	var next := polygonal_repr
 	
+	var angle_sum := 0.0
+	while true:
+		if next == null:
+			return false
+			
+		var current_angle := get_angle_to_next(next)
+		angle_sum += current_angle
+		next = next.next
+		if next == polygonal_repr:
+			break
+	
+	# A Polygon has a sum of exterior angles of 360° (= 2PI = TAU).
+	# Since float, use a threshold
+	return abs(angle_sum - TAU) < 0.001
+
+func get_angle_to_next(edge: HalfEdge) -> float:
+	var next := edge.next
+	
+	if next == null:
+		return INF
+	
+	var p1 := vertices[edge.get_starting_point()].coordinate
+	var p2 := vertices[next.get_starting_point()].coordinate
+	var p3 := vertices[next.get_ending_point()].coordinate
+	
+	var v1 := p2 - p1
+	var v2 := p3 - p2
+	
+	return v1.angle_to(v2)
+
+func _demote_polygon(edge: HalfEdge) -> void:
+	var next := edge.next
+	
+	while next != edge:
+		var poly_index := next.represents_polygon
+		if poly_index != -1:
+			_remove_polygon(poly_index)
+			return
+		
+		next = next.next
+	
+	print("Error occured while trying to demote a polygon")
+
+func _remove_polygon(index: int) -> void:
+	for i in range(poly_count - index):
+		polygon_representations[i + index].represents_polygon -= 1
+	
+	polygon_representations[index].represents_polygon = -1
+	polygon_representations.remove_at(index)
+	poly_count -= 1
+	print("removed polygon at index ", index)
+	print("Current count: ", poly_count)
 
 class HalfEdgeVertex:
 	var parent: HalfEdgeMesh = null
@@ -276,6 +339,9 @@ class HalfEdge:
 	var opposite: HalfEdge = null
 	var next: HalfEdge = null
 	var start: int = 0
+	
+	# the index of the polygon this HalfEdge marks. -1 If no polygon is marked by this edge
+	var represents_polygon := -1
 	
 	func with(starting_point: int) -> HalfEdge:
 		self.start = starting_point
