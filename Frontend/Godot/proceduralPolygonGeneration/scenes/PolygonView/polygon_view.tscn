@@ -50,11 +50,11 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 3
 
-[node name="FinishPolygon" type="Button" parent="SideControls" unique_id=154976837]
+[node name="Reset" type="Button" parent="SideControls" unique_id=154976837]
 layout_mode = 2
 size_flags_vertical = 8
 shortcut = SubResource("Shortcut_tg83r")
-text = "Polygon beenden"
+text = "Zurücksetzen"
 
 [node name="HalfEdgeContainer" parent="." unique_id=814272771 instance=ExtResource("3_tg83r")]
 
@@ -62,5 +62,5 @@ text = "Polygon beenden"
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="edge_selected" from="SideControls/knownEdgesControler" to="." method="_handle_edge_selected"]
-[connection signal="pressed" from="SideControls/FinishPolygon" to="." method="_on_finish_polygon_pressed"]
+[connection signal="pressed" from="SideControls/Reset" to="." method="_on_reset_pressed"]
 [connection signal="new_edge_created" from="HalfEdgeContainer" to="." method="_on_new_edge_created"]

@@ -15,7 +15,7 @@ var panning := false
 var last_mouse_pos : Vector2
 
 # TODO: Polygon is reduced to a single line. Rename + remove unneccesary code
-@onready var drawline: Polygon = $HalfEdgeContainer.get_drawline()
+@onready var drawline: SimpleLine = $HalfEdgeContainer.get_drawline()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -49,6 +49,7 @@ func _on_draw_line_changed():
 			drawline.fixate_last_point()
 			
 			drawline.add_point_at_mouse()
+			
 			$StartInfo.visible = false
 			starting = false
 			is_drawing = true
@@ -61,7 +62,6 @@ func _on_draw_line_changed():
 				return
 			
 			drawline.add_new_point(selected_point)
-			drawline.fixate_last_point()
 			
 			drawline.add_point_at_mouse()
 			is_drawing = true
@@ -130,10 +130,9 @@ func _on_mouse_exited() -> void:
 	react = false
 
 
-func _on_finish_polygon_pressed() -> void:
-	print("This button is currently unused and may be removed in the future")
-	# current_polygon.finish()
-	# print(current_polygon.get_angle_sum())
+func _on_reset_pressed() -> void:
+	$HalfEdgeContainer/HalfEdgeMesh.reset()
+	self.starting = true
 
 func _on_new_edge_created(p1: Vector2, p2: Vector2) -> void:
 	$SideControls/knownEdgesControler.create_new_edge(p1, p2)

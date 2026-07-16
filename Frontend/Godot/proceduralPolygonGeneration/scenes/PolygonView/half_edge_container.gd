@@ -2,18 +2,15 @@ extends Node2D
 
 signal new_edge_created(p1: Vector2, p2: Vector2)
 
-var polygon_scene := preload("res://scenes/Polygon/polygon.tscn")
 var mesh: HalfEdgeMesh
-var drawline: Polygon
+var drawline
 
-var edge : Node = null
+var edge: Node = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	mesh = $HalfEdgeMesh
-	
-	drawline = polygon_scene.instantiate()
-	add_child(drawline)
+	drawline = $DrawLine
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -63,7 +60,7 @@ func _handle_point_selected(val: bool) -> void:
 func _handle_new_edge_created(p1: Vector2, p2: Vector2) -> void:
 	self.new_edge_created.emit(p1, p2)
 
-func get_drawline() -> Polygon:
+func get_drawline() -> SimpleLine:
 	return drawline
 
 func is_mouse_at_legal_point() -> bool:

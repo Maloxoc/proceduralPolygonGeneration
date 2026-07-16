@@ -1,5 +1,7 @@
 extends TextureRect
 
+class_name Ball
+
 signal selection_changed(id: int, selected: bool)
 
 # TODO: remove index

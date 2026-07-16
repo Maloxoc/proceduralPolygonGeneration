@@ -9,8 +9,9 @@ class_name HalfEdgeMesh
 signal new_edge_created(p1: Vector2, p2: Vector2)
 
 const point_scene := preload("res://scenes/Polygon/Helper/ball.tscn")
-@export var first_color := Color.AQUA
-@export var second_color := Color.MAGENTA
+const simple_line_scene := preload("res://scenes/Polygon/Helper/SimpleLine.tscn")
+@export var first_color := Color.WHITE
+@export var second_color := Color.WHITE
 
 var polygon_representations: Array[HalfEdge] = []		# Facets
 var vertices: Dictionary[int, HalfEdgeVertex] = {}		# All Vertices
@@ -25,6 +26,8 @@ var edge_count := 0
 
 var mouse_at_legal_position := false
 var selected_vertex := -1
+
+var children: Array[Node] = []
 
 func add_edge(p1: Vector2, p2: Vector2) -> void:
 	if p1 == p2:
@@ -58,30 +61,8 @@ func add_edge(p1: Vector2, p2: Vector2) -> void:
 	_update_next_pointers(new_edge, new_edge_op)
 	edge_count += 2
 	
-	# TODO: make this a goddamn scene, maybe even "polygon". This hurts to look at :(
-	var line1 := Line2D.new()
-	var line2 := Line2D.new()
+	_add_lines(p1, p2)
 	
-	line1.default_color = first_color
-	line2.default_color = second_color
-	
-	var l1 := p2 - p1
-	var perpendicular := Vector2(-l1.x, l1.y)
-	
-	perpendicular /= perpendicular.length()
-	perpendicular *= 4
-	
-	line1.width = 1
-	line2.width = 1
-	
-	line1.add_point(p1 + perpendicular)
-	line1.add_point(p2 + perpendicular)
-	
-	line2.add_point(p2 - perpendicular)
-	line2.add_point(p1 - perpendicular)
-	
-	add_child(line1)
-	add_child(line2)
 	
 	new_edge_created.emit(p1, p2)
 	# new_edge_created.emit(p2, p1)
@@ -105,8 +86,37 @@ func _add_vertex(v: Vector2) -> int:
 	
 	ball.selection_changed.connect(_handle_selection_changed)
 	
+	children.append(ball)
+	
 	vertex_count += 1
 	return vertex_count - 1
+
+func _add_lines(p1: Vector2, p2: Vector2) -> void:
+	var line1 := simple_line_scene.instantiate()
+	var line2 := simple_line_scene.instantiate()
+	
+	line1.default_color = first_color
+	line2.default_color = second_color
+	
+	var l1 := p2 - p1
+	var perpendicular := Vector2(-l1.y, l1.x)
+	
+	perpendicular /= perpendicular.length()
+	perpendicular *= 2
+	
+	line1.width = 1
+	line2.width = 1
+	
+	line1.add_point(p1 + perpendicular)
+	line1.add_point(p2 + perpendicular)
+	
+	line2.add_point(p2 - perpendicular)
+	line2.add_point(p1 - perpendicular)
+	
+	add_child(line1)
+	add_child(line2)
+	
+	children.append_array([line1, line2])
 
 #TODO: remove pointer, if new edge invalidates polygon
 func _update_next_pointers(edge: HalfEdge, edge_op: HalfEdge) -> void:
@@ -283,6 +293,25 @@ func _remove_polygon(index: int) -> void:
 	print("removed polygon at index ", index)
 	print("Current count: ", poly_count)
 
+func reset() -> void:
+	self.polygon_representations.clear()
+	self.poly_count = 0
+	
+	self.edges.clear()
+	self.edge_count = 0
+	self.edge_set.clear()
+	
+	self.vertices.clear()
+	self.vertex_count = 0
+	self.vertex_set.clear()
+	
+	for child in children:
+		remove_child(child)
+	
+	children.clear()
+
+
+
 class HalfEdgeVertex:
 	var parent: HalfEdgeMesh = null
 	var index := 0
@@ -334,7 +363,9 @@ class HalfEdgeVertex:
 		while angle >= TAU:
 			angle -= TAU
 		return angle
-	
+
+
+
 class HalfEdge:
 	var opposite: HalfEdge = null
 	var next: HalfEdge = null
