@@ -7,8 +7,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.log
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.stream.Collectors;
-
 /**
  * Implementation for GeometryService
  */

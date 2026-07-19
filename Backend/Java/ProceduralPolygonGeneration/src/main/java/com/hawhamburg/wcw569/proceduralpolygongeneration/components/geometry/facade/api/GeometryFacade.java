@@ -19,5 +19,6 @@ public interface GeometryFacade {
      * @param halfEdgeMeshDTO the mesh to transform
      * @return a transformed half edge mesh as DTO
      */
+    @SuppressWarnings("unused")
     HalfEdgeMeshDTO testHalfEdgeMesh(HalfEdgeMeshDTO halfEdgeMeshDTO);
 }
