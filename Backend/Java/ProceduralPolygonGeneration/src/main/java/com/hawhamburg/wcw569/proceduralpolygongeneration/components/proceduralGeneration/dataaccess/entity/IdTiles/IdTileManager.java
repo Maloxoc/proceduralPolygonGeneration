@@ -6,7 +6,7 @@ import java.util.Map;
 /**
  * Factory for generation of {@link IdTile} Entities
  */
-public class IdTileFactory {
+public class IdTileManager {
     private final Map<Long, IdTile> idTiles = new HashMap<>();
 
     /**

@@ -4,7 +4,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.*;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTile;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTileFactory;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTileManager;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.TilesetService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.*;
@@ -150,7 +150,7 @@ public class EntryPoint {
             path += "test2.txt";
         }
 
-        IdTileFactory factory = new IdTileFactory();
+        IdTileManager manager = new IdTileManager();
 
         List<List<Integer>> ids = getIds(path);
         Set<IdTile> tiles = new HashSet<>();
@@ -161,7 +161,7 @@ public class EntryPoint {
         for (int y = 0; y < ySize; y++) {
             for (int x = 0; x < xSize; x++) {
                 long id = ids.get(y).get(x);
-                tiles.add(factory.getOrCreateTile(id));
+                tiles.add(manager.getOrCreateTile(id));
 
 
                 int leftX = x - 1;
@@ -177,14 +177,14 @@ public class EntryPoint {
                     bottomY %= ySize;
                 }
 
-                if (leftX >= 0) factory.addNeighbourTo(id, ids.get(y).get(leftX), 3);
-                if (rightX < xSize) factory.addNeighbourTo(id, ids.get(y).get(rightX), 1);
-                if (topY >= 0) factory.addNeighbourTo(id, ids.get(topY).get(x), 0);
-                if (leftX < ySize) factory.addNeighbourTo(id, ids.get(bottomY).get(x), 2);
+                if (leftX >= 0) manager.addNeighbourTo(id, ids.get(y).get(leftX), 3);
+                if (rightX < xSize) manager.addNeighbourTo(id, ids.get(y).get(rightX), 1);
+                if (topY >= 0) manager.addNeighbourTo(id, ids.get(topY).get(x), 0);
+                if (leftX < ySize) manager.addNeighbourTo(id, ids.get(bottomY).get(x), 2);
             }
         }
         for (IdTile tile : tiles) {
-            factory.setWeight(tile.getId(), tile.getId());
+            manager.setWeight(tile.getId(), tile.getId());
         }
         return new SimpleTiledIdModel(width, height, periodic, heuristic, tiles, this.bitmapHelper);
     }
