@@ -117,6 +117,7 @@ public class OverlappingModel extends Model{
 
     @Override
     public void save(String filename) {
+        filename += ".png";
         int [] bitmap = new int[MX * MY];
         if (observed[0] >= 0){
             for (int y = 0; y < MY; y++){
