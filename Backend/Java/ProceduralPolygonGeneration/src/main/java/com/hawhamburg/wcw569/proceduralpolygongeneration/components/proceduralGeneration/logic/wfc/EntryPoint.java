@@ -183,6 +183,9 @@ public class EntryPoint {
                 if (leftX < ySize) factory.addNeighbourTo(id, ids.get(bottomY).get(x), 2);
             }
         }
+        for (IdTile tile : tiles) {
+            factory.setWeight(tile.getId(), tile.getId());
+        }
         return new SimpleTiledIdModel(width, height, periodic, heuristic, tiles, this.bitmapHelper);
     }
 
