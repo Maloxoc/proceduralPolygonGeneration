@@ -4,17 +4,18 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.ImageStoreService;
 import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.yaml.snakeyaml.util.Tuple;
 
-import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Arrays;
 
 /**
  * BitmapHelper class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Helper.cs">Helper.cs</a>
@@ -90,33 +91,43 @@ public class BitmapHelper {
 
     /**
      * Saves ID data as an int-grid to a file
-     * @param data 2D array of ID data.
+     * @param data 2D array of possibly multiple IDs.
      * @param width Width of the image.
      * @param height height of the image.
      * @param filename Path to save the file.
      * @throws IllegalArgumentException If the dimensions do not match the data size.
      */
-    public void saveIdMap(long[][] data, int width, int height, String filename){
+    public void saveIdMap(long[][][] data, int width, int height, String filename){
         if (verboseStoring) log.info("Saving id-map to {}", filename);
         if (width <= 0 || height <= 0 || data.length != height || data[0].length != width) {
             log.error("wrong dimensions {}x{} (WxH) vs. {}", width, height,  data.length);
             throw new IllegalArgumentException();
         }
         Path textPath = Paths.get(textStorage, filename);
+        String outString = buildOutputString(data, width, height);
         try (FileOutputStream out = new FileOutputStream(textPath.toFile())) {
-            StringBuilder sb = new StringBuilder();
-            for (int y = 0; y < height; y++) {
-                for (int x = 0; x < width; x++) {
-                    sb.append(data[y][x]);
-                    sb.append(",");
-                }
-                sb.deleteCharAt(sb.length() - 1);
-                sb.append("\n");
-            }
-            out.write(sb.toString().getBytes());
+            out.write(outString.getBytes());
         } catch (IOException e) {
             log.error("Failed to save ID-representations {}. Error: {}", filename, e.getMessage());
         }
 
+    }
+
+    private static @NonNull String buildOutputString(long[][][] data, int width, int height) {
+        StringBuilder sb = new StringBuilder();
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                long[] ids = data[y][x];
+                if (ids.length == 1) {
+                    sb.append(data[y][x][0]);
+                } else {
+                    sb.append(Arrays.toString(data[y][x]));
+                }
+                sb.append(",");
+            }
+            sb.deleteCharAt(sb.length() - 1);
+            sb.append("\n");
+        }
+        return sb.toString();
     }
 }

@@ -7,8 +7,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import lombok.extern.slf4j.Slf4j;
 import org.yaml.snakeyaml.util.Tuple;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Random;
 import java.util.Stack;
 
@@ -44,8 +42,6 @@ public abstract class Model {
     protected final String outPath;
 
     protected static String defaultOutPath = "wfc/out/";
-
-    protected Map<Integer, Long> globalIds = new HashMap<>();
 
     protected Model(int width, int height, int N, boolean periodic, Heuristic heuristic, BitmapHelper bitmapHelper, String outPath) {
         this.MX = width;
@@ -292,40 +288,6 @@ public abstract class Model {
     public abstract void save(String filename);
 
     //Custom Method
-
-    /**
-     * saves the IDs of the tiles to a file
-     * @param filename the name of the file
-     */
-    public void saveIds(String filename) {
-        if (observed[0] >= 0) {
-            int[][] ids = new int[MY][MY];
-            for (int y = 0; y < MY; y++) {
-                System.arraycopy(observed, y * MX, ids[y], 0, MY);
-            }
-            bitmapHelper.saveIdMap(getGlobalIds(ids), MX, MY, filename);
-        }
-        else {
-            bitmapHelper.saveIdMap(new long[][] {{-1}}, 1, 1, filename);
-        }
-    }
-
-    //Custom Method
-
-    /**
-     * resolves local IDs (indices) to global IDs (e.g. Image-IDs in the IdEntry Database) in an 2D Grid
-     * @param ids the IDs to resolve
-     * @return the resolved IDs in a 2D Grid
-     */
-    private long[][] getGlobalIds(int[][] ids) {
-        long[][] globalIds = new long[MY][MY];
-        for (int y = 0; y < MY; y++) {
-            for (int x = 0; x < MY; x++) {
-                globalIds[y][x] = this.globalIds.get(ids[y][x]);
-            }
-        }
-        return globalIds;
-    }
 
     /**
      * set the defaultOutPath (location of Images and ID-Maps)

@@ -241,12 +241,4 @@ public class OverlappingModel extends Model{
         }
         return true;
     }
-
-    /**
-     * Not implemented and therefore hollowed out
-     * @param filename the name of the file
-     */
-    @Override
-    public void saveIds(String filename){
-    }
 }

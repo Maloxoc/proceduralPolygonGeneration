@@ -27,6 +27,8 @@ public class SimpleTiledModel extends Model{
     private int tileSize;
     private final boolean blackBackground;
 
+    private final Map<Integer, Long> globalIds = new HashMap<>();
+
     public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper) throws IOException {
         this(name, width, height, periodic, blackBackground, heuristic, tilesParameter, neighbours, bitmapHelper, defaultOutPath);
     }
@@ -294,5 +296,44 @@ public class SimpleTiledModel extends Model{
         } catch (IOException e) {
             log.error("Failed to save bitmap {}. Error: {}", filename, e.getMessage());
         }
+
+        saveIds(filename);
+    }
+
+    //Custom Method
+
+    /**
+     * saves the IDs of the tiles to a file
+     * @param filename the name of the file
+     */
+    private void saveIds(String filename) {
+        filename += ".txt";
+        if (observed[0] >= 0) {
+            int[][] ids = new int[MY][MX];
+            for (int y = 0; y < MY; y++) {
+                System.arraycopy(observed, y * MX, ids[y], 0, MX);
+            }
+            bitmapHelper.saveIdMap(getGlobalIds(ids), MX, MY, filename);
+        }
+        else {
+            bitmapHelper.saveIdMap(new long[][][] {{{-1}}}, 1, 1, filename);
+        }
+    }
+
+    // Custom Method
+
+    /**
+     * resolves local IDs (indices) to global IDs (e.g. Image-IDs in the IdEntry Database) in an 2D Grid
+     * @param ids the IDs to resolve
+     * @return the resolved IDs in a 2D Grid
+     */
+    private long[][][] getGlobalIds(int[][] ids) {
+        long[][][] globalIds = new long[MY][MX][1];
+        for (int y = 0; y < MY; y++) {
+            for (int x = 0; x < MX; x++) {
+                globalIds[y][x] = new long[]{this.globalIds.get(ids[y][x])};
+            }
+        }
+        return globalIds;
     }
 }
