@@ -11,11 +11,13 @@ import org.xml.sax.SAXException;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Helper class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Helper.cs">Helper.cs</a>
@@ -104,5 +106,27 @@ public final class Helper {
         Document document = builder.parse(xmlFile);
         document.getDocumentElement().normalize();
         return document.getDocumentElement();
+    }
+
+
+
+    /**
+     * Fills a Map mapping Longs to RGB-Values
+     * @param colourMap the map to fill
+     */
+    public static void fillColourMap(Map<Long, Integer> colourMap){
+        int n = colourMap.size();
+        Color[] colors = new Color[n];
+
+        float separation = 1.0f / n;
+        for (int i = 0; i < n; i++){
+            float h = separation * i;
+            colors[i] = Color.getHSBColor(h, 1, 1);
+        }
+
+        int counter = 0;
+        for (Long id : colourMap.keySet()){
+            colourMap.put(id, colors[counter++].getRGB());
+        }
     }
 }
