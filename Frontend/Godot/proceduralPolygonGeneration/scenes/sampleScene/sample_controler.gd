@@ -20,50 +20,50 @@ func load_samples():
 	$LoadSamples.load_samples()
 
 func select_correct_presets() -> void:
-	$SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.clear_options()
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/SampleContainer/SampleName.clear_options()
 	var selected_elems: Array
 	if current_sample.modelType == "simpletiled" or current_sample.modelType == "graph":
 		selected_elems = known_tilesets
 	else:
 		selected_elems = known_standalones
 	for elem in selected_elems:
-		$SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.add_option(elem)
+		$SampleControlPanel/ScrollContainer/SampleCreationPanel/SampleContainer/SampleName.add_option(elem)
 
 func load_sample(n: String):
 	var new_sample: DTO.Sample = known_samples[n].copy()
-	$SampleControlPanel/SampleCreationPanel/Name.text = new_sample.sampleName
-	$SampleControlPanel/SampleCreationPanel/NContainer/N.value = int(new_sample.n)
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/Name.text = new_sample.sampleName
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/NContainer/N.value = int(new_sample.n)
 	
-	$SampleControlPanel/SampleCreationPanel/SizeContainer/AnchorSize.button_pressed = new_sample.width == new_sample.height and new_sample.height == new_sample.size
-	$SampleControlPanel/SampleCreationPanel/SizeContainer/Controls/WidthContainer/Width.value = int(new_sample.width)
-	$SampleControlPanel/SampleCreationPanel/SizeContainer/Controls/HeightContainer/Height.value = int(new_sample.height)
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/SizeContainer/AnchorSize.button_pressed = new_sample.width == new_sample.height and new_sample.height == new_sample.size
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/SizeContainer/Controls/WidthContainer/Width.value = int(new_sample.width)
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/SizeContainer/Controls/HeightContainer/Height.value = int(new_sample.height)
 	
-	$SampleControlPanel/SampleCreationPanel/SymmetryContainer/Symmetry.value = int(new_sample.symmetry)
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/SymmetryContainer/Symmetry.value = int(new_sample.symmetry)
 	if new_sample.seed < 0:
-		$SampleControlPanel/SampleCreationPanel/SeedContainer/fixed.button_pressed = true
+		$SampleControlPanel/ScrollContainer/SampleCreationPanel/SeedContainer/fixed.button_pressed = true
 	else:
 		
-		$SampleControlPanel/SampleCreationPanel/SeedContainer/seed.value = int(new_sample.seed)
-		$SampleControlPanel/SampleCreationPanel/SeedContainer/fixed.button_pressed = false
+		$SampleControlPanel/ScrollContainer/SampleCreationPanel/SeedContainer/seed.value = int(new_sample.seed)
+		$SampleControlPanel/ScrollContainer/SampleCreationPanel/SeedContainer/fixed.button_pressed = false
 
 	if new_sample.limit < 0:
-		$SampleControlPanel/SampleCreationPanel/LimitContainer/fixed.button_pressed = true
+		$SampleControlPanel/ScrollContainer/SampleCreationPanel/LimitContainer/fixed.button_pressed = true
 	else:
-		$SampleControlPanel/SampleCreationPanel/LimitContainer/Limit.value = int(new_sample.limit)
-		$SampleControlPanel/SampleCreationPanel/LimitContainer/fixed.button_pressed = false
+		$SampleControlPanel/ScrollContainer/SampleCreationPanel/LimitContainer/Limit.value = int(new_sample.limit)
+		$SampleControlPanel/ScrollContainer/SampleCreationPanel/LimitContainer/fixed.button_pressed = false
 	
-	$SampleControlPanel/SampleCreationPanel/Periodic.button_pressed = bool(new_sample.periodic)
-	$SampleControlPanel/SampleCreationPanel/PeriodicInput.button_pressed = bool(new_sample.periodicInput)
-	$SampleControlPanel/SampleCreationPanel/Ground.button_pressed = bool(new_sample.ground)
-	$SampleControlPanel/SampleCreationPanel/BlackBackground.button_pressed = bool(new_sample.blackBackground)
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/Periodic.button_pressed = bool(new_sample.periodic)
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/PeriodicInput.button_pressed = bool(new_sample.periodicInput)
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/Ground.button_pressed = bool(new_sample.ground)
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/BlackBackground.button_pressed = bool(new_sample.blackBackground)
 	
-	$SampleControlPanel/SampleCreationPanel/HeuristicContainer/Heuristic.select_by_name(new_sample.heuristic)
-	$SampleControlPanel/SampleCreationPanel/ModelTypeControler/ModelType.select_by_name(new_sample.modelType)
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/HeuristicContainer/Heuristic.select_by_name(new_sample.heuristic)
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/ModelTypeControler/ModelType.select_by_name(new_sample.modelType)
 	
 	# needs to get correct presets before loading correct preset name
 	current_sample = new_sample
 	select_correct_presets()
-	$SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.select_by_name(new_sample.name)
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/SampleContainer/SampleName.select_by_name(new_sample.name)
 
 	check_deletable()
 
@@ -74,10 +74,10 @@ func check_deletable() -> void:
 	else:
 		new_val = true
 	
-	$SampleControlPanel/SampleCreationPanel/PersistenceContainer/DeleteSample.disabled = new_val
+	$SampleControlPanel/ScrollContainer/SampleCreationPanel/PersistenceContainer/DeleteSample.disabled = new_val
 
 func _on_name_text_changed() -> void:
-	self.current_sample.sampleName = $SampleControlPanel/SampleCreationPanel/Name.text
+	self.current_sample.sampleName = $SampleControlPanel/ScrollContainer/SampleCreationPanel/Name.text
 	check_deletable()
 
 func _on_n_value_changed(value: float) -> void:
@@ -97,7 +97,7 @@ func _on_symmetry_value_changed(value: float) -> void:
 
 
 func _on_seed_value_changed(value: float) -> void:
-	if not $SampleControlPanel/SampleCreationPanel/SeedContainer/fixed.button_pressed:
+	if not $SampleControlPanel/ScrollContainer/SampleCreationPanel/SeedContainer/fixed.button_pressed:
 		self.current_sample.seed = int(value)
 
 
@@ -105,11 +105,11 @@ func _on_fixed_seed_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		self.current_sample.seed = -1
 	else:
-		self.current_sample.seed = $SampleControlPanel/SampleCreationPanel/SeedContainer/seed.value
+		self.current_sample.seed = $SampleControlPanel/ScrollContainer/SampleCreationPanel/SeedContainer/seed.value
 
 
 func _on_limit_value_changed(value: float) -> void:
-	if not $SampleControlPanel/SampleCreationPanel/LimitContainer/fixed.button_pressed:
+	if not $SampleControlPanel/ScrollContainer/SampleCreationPanel/LimitContainer/fixed.button_pressed:
 		self.current_sample.limit = int(value)
 
 
@@ -117,7 +117,7 @@ func _on_fixed_limit_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		self.current_sample.limit = -1
 	else:
-		self.current_sample.limit = $SampleControlPanel/SampleCreationPanel/LimitContainer/Limit.value
+		self.current_sample.limit = $SampleControlPanel/ScrollContainer/SampleCreationPanel/LimitContainer/Limit.value
 
 
 func _on_periodic_toggled(toggled_on: bool) -> void:
@@ -137,16 +137,16 @@ func _on_black_background_toggled(toggled_on: bool) -> void:
 
 
 func _on_heuristic_item_selected(index: int) -> void:
-	self.current_sample.heuristic = $SampleControlPanel/SampleCreationPanel/HeuristicContainer/Heuristic.get_item_text(index)
+	self.current_sample.heuristic = $SampleControlPanel/ScrollContainer/SampleCreationPanel/HeuristicContainer/Heuristic.get_item_text(index)
 
 
 func _on_model_type_item_selected(index: int) -> void:
-	self.current_sample.modelType = $SampleControlPanel/SampleCreationPanel/ModelTypeControler/ModelType.get_item_text(index)
+	self.current_sample.modelType = $SampleControlPanel/ScrollContainer/SampleCreationPanel/ModelTypeControler/ModelType.get_item_text(index)
 	select_correct_presets()
 
 
 func _on_sample_name_item_selected(index: int) -> void:
-	self.current_sample.name = $SampleControlPanel/SampleCreationPanel/SampleContainer/SampleName.get_item_text(index)
+	self.current_sample.name = $SampleControlPanel/ScrollContainer/SampleCreationPanel/SampleContainer/SampleName.get_item_text(index)
 
 
 func _on_generate_from_sample_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
