@@ -1,8 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.idservice.logic;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.entity.Edge;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.dataaccess.repo.EdgeRepository;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.id_allocation.logic.api.EdgeService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.dataaccess.entity.Edge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.dataaccess.repo.EdgeRepository;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.logic.api.EdgeService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

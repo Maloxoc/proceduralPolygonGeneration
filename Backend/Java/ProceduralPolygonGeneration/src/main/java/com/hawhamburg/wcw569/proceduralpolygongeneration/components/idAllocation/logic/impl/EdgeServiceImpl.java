@@ -1,0 +1,43 @@
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.logic.impl;
+
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.dataaccess.entity.Edge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.dataaccess.repo.EdgeRepository;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.logic.api.EdgeService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/**
+ * Implementation of EdgeService
+ */
+@Service
+@Slf4j
+public class EdgeServiceImpl implements EdgeService {
+    private EdgeRepository edgeRepository;
+
+    @Autowired
+    public void setEdgeRepository(EdgeRepository edgeRepository) {
+        this.edgeRepository = edgeRepository;
+    }
+
+    @Override
+    public List<Edge> getAllEdges() {
+        log.info("Retrieving all edges");
+        return edgeRepository.findAll();
+    }
+
+    @Override
+    public boolean registerEdge(Edge edge) {
+        log.info("Registering edge {}", edge);
+
+        if (edgeRepository.existsSimilarEdge(edge.getDirectionX(), edge.getDirectionY(), edge.getLength(), Edge.equalThreshold)) {
+            log.info("Edge {} already exists", edge);
+            return false;
+        }
+
+        edgeRepository.save(edge);
+        return true;
+    }
+}
