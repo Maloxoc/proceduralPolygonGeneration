@@ -136,3 +136,7 @@ func _on_reset_pressed() -> void:
 
 func _on_new_edge_created(p1: Vector2, p2: Vector2) -> void:
 	$SideControls/knownEdgesControler.create_new_edge(p1, p2)
+
+
+func _on_test_dto_pressed() -> void:
+	$HalfEdgeContainer.test_dto()

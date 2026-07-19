@@ -2,15 +2,29 @@ class_name DTO
 
 const excluded_names = ["RefCounted", "script", "Built-in script", "DTOs.gd"]
 
+#WARNING: very unstable function, may break any minute
 func from_json(json_data) -> DTO:
+	var mould = self.get_script().new()
+	self.empty()
+	
 	for elem in self.get_property_list():
 		var prop_name: String = elem["name"]
 		if not prop_name in excluded_names:
-			var prop = self.get(prop_name)
+			var prop = mould.get(prop_name)
 			if prop is DTO:
 				self.set(prop_name, prop.from_json(json_data[prop_name]))
-			elif prop is Array or prop is Dictionary:
-				self.set(prop_name, _collect_json(json_data[prop_name]))
+			elif prop is Array:
+				var element_type = null
+				if prop.size() > 0:
+					element_type = prop[0]
+				self.get(prop_name).append_array(_collect_json(json_data[prop_name], element_type))
+			elif prop is Dictionary:
+				
+				# type not inferable
+				var collected = _collect_json(json_data[prop_name])
+				var self_prop = self.get(prop_name)
+				for key in collected:
+					self_prop[key] = collected[key]
 			else:
 				self.set(prop_name, json_data[prop_name])
 				
@@ -33,6 +47,19 @@ func to_dict() -> Dictionary:
 				out[prop_name] = self.get(prop_name)
 	return out
 
+func empty() -> DTO:
+	for elem in self.get_property_list():
+		var prop_name: String = elem["name"]
+		if not prop_name in excluded_names:
+			var prop = self.get(prop_name)
+			if prop is Array:
+				prop.clear()
+			elif prop is Dictionary:
+				prop.clear()
+	
+	return self
+
+
 func _collect(prop):
 	if prop is Array:
 		var arr := []
@@ -49,13 +76,19 @@ func _collect(prop):
 	else:
 		return prop
 
-func _collect_json(json):
+func _collect_json(json, p_element_type = null):
 	if json is Array:
 		var arr := []
 		for elem in json:
-			arr.append(_collect_json(elem))
+			arr.append(_collect_json(elem, p_element_type))
 		return arr
+	elif p_element_type != null and p_element_type is DTO:
+		var instance = p_element_type.get_script().new()
+		instance = instance.from_json(json)
+		return instance
+		
 	elif json is Dictionary:
+		print("WARNING: MAY NOT WORK AS EXPECTED")
 		var dic := {}
 		for elem in json.keys():
 			dic[elem] = _collect_json(json[elem])
@@ -120,3 +153,19 @@ class Sample extends DTO:
 class ImagePreset extends DTO:
 	var presetName := ""
 	var standalone := false
+
+class MeshDTO extends DTO:
+	var vertices: Array[VertexDTO] = [VertexDTO.new()]
+	var edges: Array[EdgeDTO] = [EdgeDTO.new()]
+	var polygons: Array[float] = [-1.0]
+
+class VertexDTO extends DTO:
+	var x := 0.0
+	var y := 0.0
+	var representationalEdgeIndex := -1.0
+
+class EdgeDTO extends DTO:
+	var startingVertex := -1.0;
+	var oppositeIndex := -1.0;
+	var nextIndex := -1.0;
+	

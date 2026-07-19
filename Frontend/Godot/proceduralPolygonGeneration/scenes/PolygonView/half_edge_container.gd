@@ -82,9 +82,16 @@ func place_edge() -> void:
 func move(vec: Vector2) -> void:
 	position += vec
 
+func test_dto() -> void:
+	$testDTO_delete_this_node.test_mesh_dto_delete_this_function($HalfEdgeMesh)
+
 func get_selected_point() -> Vector2:
 	var selected_idx := self.mesh.selected_vertex
 	if selected_idx == -1:
 		return Vector2.INF
 	
 	return self.mesh.vertices[selected_idx].coordinate
+
+
+func _on_test_dto_delete_this_node_new_mesh_received(new_mesh: DTO.MeshDTO) -> void:
+	mesh.load_from_dto(new_mesh)

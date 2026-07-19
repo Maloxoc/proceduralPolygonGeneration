@@ -56,6 +56,12 @@ size_flags_vertical = 8
 shortcut = SubResource("Shortcut_tg83r")
 text = "Zurücksetzen"
 
+[node name="TestDTO" type="Button" parent="SideControls" unique_id=1254467783]
+layout_mode = 2
+size_flags_vertical = 8
+shortcut = SubResource("Shortcut_tg83r")
+text = "DTO testen"
+
 [node name="HalfEdgeContainer" parent="." unique_id=814272771 instance=ExtResource("3_tg83r")]
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
@@ -63,4 +69,5 @@ text = "Zurücksetzen"
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="edge_selected" from="SideControls/knownEdgesControler" to="." method="_handle_edge_selected"]
 [connection signal="pressed" from="SideControls/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="SideControls/TestDTO" to="." method="_on_test_dto_pressed"]
 [connection signal="new_edge_created" from="HalfEdgeContainer" to="." method="_on_new_edge_created"]

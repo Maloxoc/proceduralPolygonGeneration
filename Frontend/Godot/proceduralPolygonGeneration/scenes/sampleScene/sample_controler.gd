@@ -193,7 +193,7 @@ func _on_load_samples_request_completed(result: int, response_code: int, _header
 		var samples := []
 		
 		var json := JSON.new()
-		var err := json.parse(body.get_string_from_ascii())
+		var err := json.parse(body.get_string_from_utf8())
 		if err == OK:
 			for elem in json.data:
 				var sample = DTO.Sample.new().from_json(elem)

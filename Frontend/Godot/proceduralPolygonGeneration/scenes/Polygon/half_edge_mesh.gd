@@ -30,8 +30,20 @@ var selected_vertex := -1
 var children: Array[Node] = []
 
 func add_edge(p1: Vector2, p2: Vector2) -> void:
-	if p1 == p2:
+	var new_edges := _insert_edges(p1, p2)
+	if new_edges.size() != 2:
 		return
+	
+	var new_edge = new_edges[0]
+	var new_edge_op = new_edges[1]
+	
+	_update_next_pointers(new_edge, new_edge_op)
+	new_edge_created.emit(p1, p2)
+	# new_edge_created.emit(p2, p1)
+
+func _insert_edges(p1: Vector2, p2: Vector2) -> Array[HalfEdge]:
+	if p1 == p2:
+		return []
 		
 	var idx1 := _add_vertex(p1)
 	var idx2 := _add_vertex(p2)
@@ -40,7 +52,7 @@ func add_edge(p1: Vector2, p2: Vector2) -> void:
 	
 	# Check if the edge or its opposite already exists
 	if possible_edge in edge_set or possible_edge_op in edge_set:
-		return
+		return []
 	
 	# Create new half-edges
 	var new_edge := HalfEdge.new().with(idx1)
@@ -57,22 +69,17 @@ func add_edge(p1: Vector2, p2: Vector2) -> void:
 	
 	edge_set[possible_edge] = new_edge
 	edge_set[possible_edge_op] = new_edge_op
-	
-	_update_next_pointers(new_edge, new_edge_op)
 	edge_count += 2
-	
 	_add_lines(p1, p2)
 	
-	
-	new_edge_created.emit(p1, p2)
-	# new_edge_created.emit(p2, p1)
+	return [new_edge, new_edge_op]
 
 func _add_vertex(v: Vector2) -> int:
 	var idx: int = vertex_set.get(v, -1)
 	if idx != -1:
 		return idx
 	
-	var new_vertex = HalfEdgeVertex.new().with(self, vertex_count, v)
+	var new_vertex = HalfEdgeVertex.new().with(self, v)
 	
 	vertex_set[v] = vertex_count
 	vertices[vertex_count] = new_vertex
@@ -310,11 +317,58 @@ func reset() -> void:
 	
 	children.clear()
 
+func load_from_dto(dto: DTO.MeshDTO) -> void:
+	reset()
+	
+	for vertex: DTO.VertexDTO in dto.vertices:
+		var coord = Vector2(vertex.x, vertex.y)
+		self._add_vertex(coord)
+	
+	var edges_to_entities: Dictionary[int, HalfEdge] = {}
+	var counter := 0
+	for edge: DTO.EdgeDTO in dto.edges:
+		var opposite := dto.edges[edge.oppositeIndex]
+		var v1 := dto.vertices[edge.startingVertex]
+		var v2 := dto.vertices[opposite.startingVertex]
+		
+		var p1 = Vector2(v1.x, v1.y)
+		var p2 = Vector2(v2.x, v2.y)
+		
+		var added_edges := self._insert_edges(p1, p2)
+		if added_edges.size() == 2:
+			edges_to_entities[counter] = added_edges[0]
+			edges_to_entities[counter + 1] = added_edges[1]
+			counter += 2
+	
+	for vertex: DTO.VertexDTO in dto.vertices:
+		var coord = Vector2(vertex.x, vertex.y)
+		self.vertices[self._add_vertex(coord)].representational_edge = edges[vertex.representationalEdgeIndex]
+	
+	counter = 0
+	for edge: DTO.EdgeDTO in dto.edges:
+		edges_to_entities[counter].next = edges_to_entities.get(int(edge.nextIndex))
+		counter += 1
+	
+	for poly: int in dto.polygons:
+		var edge_dto: DTO.EdgeDTO = dto.edges[poly]
+		var opposite := dto.edges[edge_dto.oppositeIndex]
+		
+		var v1 := edge_dto.startingVertex
+		var v2 := opposite.startingVertex
+		
+		@warning_ignore("narrowing_conversion")
+		var edge: HalfEdge = edge_set[Vector2i(v1, v2)]
+		
+		edge.represents_polygon = poly_count
+		self.polygon_representations.append(edge)
+		self.poly_count += 1
+		
+		
+
 
 
 class HalfEdgeVertex:
 	var parent: HalfEdgeMesh = null
-	var index := 0
 	var coordinate := Vector2.ZERO
 	
 	# Mesh is created dynamically and Half Edges need to be updated frequently
@@ -322,9 +376,8 @@ class HalfEdgeVertex:
 	var angles: Dictionary[float, int] = {}
 	var representational_edge: HalfEdge = null
 	
-	func with(mesh: HalfEdgeMesh, idx: int, pos: Vector2) -> HalfEdgeVertex:
+	func with(mesh: HalfEdgeMesh, pos: Vector2) -> HalfEdgeVertex:
 		self.parent = mesh
-		self.index = idx
 		self.coordinate = pos
 		return self
 	

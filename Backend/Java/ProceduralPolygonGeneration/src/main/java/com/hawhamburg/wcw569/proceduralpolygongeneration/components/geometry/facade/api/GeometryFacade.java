@@ -1,5 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.facade.api;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMeshDTO;
+
 /**
  * API for exposed Geometry Tasks
  */
@@ -11,4 +13,11 @@ public interface GeometryFacade {
      */
     @SuppressWarnings("unused")
     void testConnection(int responseID);
+
+    /**
+     * transforms a half edge mesh by switching the x and y coordinates
+     * @param halfEdgeMeshDTO the mesh to transform
+     * @return a transformed half edge mesh as DTO
+     */
+    HalfEdgeMeshDTO testHalfEdgeMesh(HalfEdgeMeshDTO halfEdgeMeshDTO);
 }
