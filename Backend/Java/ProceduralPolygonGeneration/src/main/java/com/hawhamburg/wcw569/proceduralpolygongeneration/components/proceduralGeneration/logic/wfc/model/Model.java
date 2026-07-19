@@ -162,7 +162,7 @@ public abstract class Model {
     /**
      * Observes the node on a specified index
      * @param node the node to observe
-     * @param random a RNG for collapsing the superposition
+     * @param random an RNG for collapsing the superposition
      */
     private void observe(int node, Random random){
         boolean[] w = wave[node];
