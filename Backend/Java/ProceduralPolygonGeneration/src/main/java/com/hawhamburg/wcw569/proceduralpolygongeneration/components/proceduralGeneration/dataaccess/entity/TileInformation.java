@@ -10,14 +10,14 @@ import java.util.function.Function;
  * Represents a Tile used in the simple-tiled WFC model
  */
 @Getter
-public class Tile {
+public class TileInformation {
 
     private final TileEntity entity;
     private final Function<Integer, Integer> rotationFunction;
     private final Function<Integer, Integer> reflectionFunction;
     private final int cardinality;
 
-    public Tile(TileEntity entity) {
+    public TileInformation(TileEntity entity) {
         this.entity = entity;
 
         Triple<Function<Integer, Integer>, Function<Integer, Integer>, Integer> symmetryFunctions = calculateSymmetryFunctions();
@@ -89,8 +89,8 @@ public class Tile {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Tile tile)) return false;
-        return getCardinality() == tile.getCardinality() && Objects.equals(getTileName(), tile.getTileName()) && getSymmetry() == tile.getSymmetry();
+        if (!(o instanceof TileInformation tileInformation)) return false;
+        return getCardinality() == tileInformation.getCardinality() && Objects.equals(getTileName(), tileInformation.getTileName()) && getSymmetry() == tileInformation.getSymmetry();
     }
 
     @Override

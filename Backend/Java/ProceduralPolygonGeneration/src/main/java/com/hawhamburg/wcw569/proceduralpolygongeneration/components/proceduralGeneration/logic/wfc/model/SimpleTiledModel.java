@@ -3,7 +3,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Tile;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.TileInformation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,11 +27,11 @@ public class SimpleTiledModel extends Model{
     private int tileSize;
     private final boolean blackBackground;
 
-    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<Tile> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper) throws IOException {
+    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper) throws IOException {
         this(name, width, height, periodic, blackBackground, heuristic, tilesParameter, neighbours, bitmapHelper, defaultOutPath);
     }
 
-    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<Tile> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper, String outPath) throws IOException {
+    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper, String outPath) throws IOException {
         super(width, height, 1, periodic, heuristic, bitmapHelper, outPath);
 
         this.blackBackground = blackBackground;
@@ -43,7 +43,7 @@ public class SimpleTiledModel extends Model{
         List<int[]> action = new ArrayList<>();
         Map<String, Integer> firstOccurrence = new HashMap<>();
 
-        for (Tile tile : tilesParameter) {
+        for (TileInformation tile : tilesParameter) {
             String tileName = tile.getTileName();
 
             T = action.size();

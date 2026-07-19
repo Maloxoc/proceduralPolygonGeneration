@@ -2,10 +2,7 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Tile;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Tileset;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.*;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.TilesetService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Heuristic;
@@ -124,7 +121,7 @@ public class EntryPoint {
      */
     private SimpleTiledModel createSimpleModel(String name, int width, int height, boolean periodic, Heuristic heuristic) throws IOException {
         Tileset tileset = tilesetService.getTileset(name);
-        Set<Tile> tiles = tileset.getTiles().stream().map(Tile::new).collect(Collectors.toSet());
+        Set<TileInformation> tiles = tileset.getTiles().stream().map(TileInformation::new).collect(Collectors.toSet());
         Set<NeighbourEntity> neighbours = tileset.getNeighbors();
 
         return new SimpleTiledModel(name, width, height, periodic, false, heuristic, tiles, neighbours, this.bitmapHelper);
