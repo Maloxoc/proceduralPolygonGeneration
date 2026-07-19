@@ -28,8 +28,9 @@ public class Edge {
     private double length;
 
     public Edge(double x1, double y1, double x2, double y2) {
-        this.directionX = x2 - x1;
-        this.directionY = y2 - y1;
+        // Edges and their opposites should be the same edge entity
+        this.directionX = Math.abs(x2 - x1);
+        this.directionY = Math.abs(y2 - y1);
 
         this.length = Math.sqrt(Math.pow(this.directionX, 2) + Math.pow(this.directionY, 2));
         this.directionX /= this.length;
