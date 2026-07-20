@@ -1,0 +1,163 @@
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.PolygonRepresentations;
+
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMeshDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeVertexDTO;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Defines functions for easier access of HalfEdgeMeshes.
+ */
+public class HalfEdgeMeshDTOHelper {
+    private final HalfEdgeMeshDTO halfEdgeMeshDTO;
+    public HalfEdgeMeshDTOHelper(HalfEdgeMeshDTO halfEdgeMeshDTO) {
+        this.halfEdgeMeshDTO = halfEdgeMeshDTO;
+    }
+
+    /**
+     * Retrieves the HalfEdge marked as next for a given HalfEdge
+     * @param halfEdgeDTO the edge to consider
+     * @return the edges next edge or null, if none are present
+     */
+    public HalfEdgeDTO getNext(HalfEdgeDTO halfEdgeDTO) {
+        int nextIndex = halfEdgeDTO.getNextIndex();
+        if (nextIndex == -1) {
+            return null;
+        }
+
+        return this.halfEdgeMeshDTO.getEdges().get(nextIndex);
+    }
+
+    /**
+     * Retrieves the HalfEdge marked as opposite for a given HalfEdge
+     * @param halfEdgeDTO the edge to consider
+     * @return the edges opposite edge or null, if none are present
+     */
+    public HalfEdgeDTO getOpposite(HalfEdgeDTO halfEdgeDTO) {
+        if (halfEdgeDTO == null) return null;
+
+        int oppositeIndex = halfEdgeDTO.getOppositeIndex();
+        if (oppositeIndex == -1) {
+            return null;
+        }
+        return this.halfEdgeMeshDTO.getEdges().get(oppositeIndex);
+    }
+
+    /**
+     * Retrieves the HalfEdge before a given HalfEdge
+     * @param halfEdgeDTO the edge to consider
+     * @return the edge before the edge or null, if none are present
+     */
+    public HalfEdgeDTO getPred(HalfEdgeDTO halfEdgeDTO) {
+        HalfEdgeDTO pred = getOpposite(getNext(getOpposite(halfEdgeDTO)));
+        if (pred == null) return null;
+
+        int idx = getOpposite(getNext(getOpposite(halfEdgeDTO))).getNextIndex();
+        if (idx == -1) {
+            return null;
+        }
+        return this.halfEdgeMeshDTO.getEdges().get(idx);
+    }
+
+    /**
+     * Retrieves the Starting Vertex of a given edge
+     * @param halfEdgeDTO the edge to consider
+     * @return the starting vertex or null, if not found
+     */
+    public HalfEdgeVertexDTO getStart(HalfEdgeDTO halfEdgeDTO) {
+        int startingVertex = halfEdgeDTO.getStartingVertex();
+        if (startingVertex == -1) {
+            return null;
+        }
+        return this.halfEdgeMeshDTO.getVertices().get(startingVertex);
+    }
+
+    /**
+     * Retrieves the Vertex a given edge ends in
+     * @param halfEdgeDTO the edge to consider
+     * @return the ending vertex or null, if not found
+     */
+    public HalfEdgeVertexDTO getEnd(HalfEdgeDTO halfEdgeDTO) {
+        HalfEdgeDTO oppositeHalfEdgeDTO = getOpposite(halfEdgeDTO);
+        return getStart(oppositeHalfEdgeDTO);
+    }
+
+    /**
+     * Gets all edges that are forming the polygon represented by a given edge
+     * @param halfEdgeDTO the representing Edge
+     * @return A list of edges if the polygon is closed or an empty list otherwise
+     */
+    public List<HalfEdgeDTO> getPolygon(HalfEdgeDTO halfEdgeDTO) {
+        Set<HalfEdgeDTO> edgeSet = new HashSet<>();
+        List<HalfEdgeDTO> polygon = new ArrayList<>();
+
+        HalfEdgeDTO next = halfEdgeDTO;
+        while (next != null && edgeSet.add(next)){
+            polygon.add(next);
+            next = getNext(next);
+        }
+
+        if (next == null) {
+            polygon.clear();
+        }
+
+        return polygon;
+    }
+
+    /**
+     * Searches for the earliest Edge of a dangling edge-chain
+     * @param halfEdgeDTO an edge in the chain
+     * @return the edge itself if it has no predecessors, otherwise its earliest predecessor (in a loop its successor)
+     */
+    public HalfEdgeDTO getEarliest(HalfEdgeDTO halfEdgeDTO) {
+        HalfEdgeDTO last = halfEdgeDTO;
+        HalfEdgeDTO current = getPred(halfEdgeDTO);
+        while (current != null && current != halfEdgeDTO) {
+            last = current;
+            current = getPred(current);
+        }
+
+        return last;
+    }
+
+    /**
+     * Collects all Edges, that are starting at a given vertex
+     * @param halfEdgeVertexDTO the Vertex to consider
+     * @return a list of all edges starting in the given vertex
+     */
+    public List<HalfEdgeDTO> getOutgoingEdges(HalfEdgeVertexDTO halfEdgeVertexDTO) {
+        List<HalfEdgeDTO> outgoingEdges = new ArrayList<>();
+
+        HalfEdgeDTO first = this.halfEdgeMeshDTO.getEdges().get(halfEdgeVertexDTO.getRepresentationalEdgeIndex());
+        HalfEdgeDTO current = first;
+        do {
+            outgoingEdges.add(current);
+            current = getNext(getOpposite(current));
+        } while (current != null && current != first);
+
+        return outgoingEdges;
+    }
+
+    /**
+     * Collects all Edges, that are ending at a given vertex
+     * @param halfEdgeVertexDTO the Vertex to consider
+     * @return a list of all edges ending in the given vertex
+     */
+    public List<HalfEdgeDTO> getIncomingEdges(HalfEdgeVertexDTO halfEdgeVertexDTO) {
+        List<HalfEdgeDTO> incomingEdges = new ArrayList<>();
+
+        HalfEdgeDTO first = this.halfEdgeMeshDTO.getEdges().get(halfEdgeVertexDTO.getRepresentationalEdgeIndex());
+        first = getOpposite(first);
+        HalfEdgeDTO current = first;
+        do {
+            incomingEdges.add(current);
+            current = getNext(getOpposite(current));
+        } while (current != null && current != first);
+
+        return incomingEdges;
+    }
+}
