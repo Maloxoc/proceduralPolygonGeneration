@@ -359,11 +359,12 @@ func load_from_dto(dto: DTO.MeshDTO) -> void:
 		@warning_ignore("narrowing_conversion")
 		var edge: HalfEdge = edge_set[Vector2i(v1, v2)]
 		
+		if not self.is_correct_polygon(edge):
+			edge = edge.opposite
+		
 		edge.represents_polygon = poly_count
 		self.polygon_representations.append(edge)
 		self.poly_count += 1
-		
-		
 
 
 
