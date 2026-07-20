@@ -2,10 +2,13 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.lo
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.api.FrontendAdapter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMeshDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeVertexDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.PolygonRepresentations.PolygonRepresentation;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.PolygonRepresentations.TestRepresentation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.api.GeometryService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
 
 /**
  * Implementation for GeometryService
@@ -28,21 +31,8 @@ public class GeometryServiceImpl implements GeometryService {
     @Override
     public HalfEdgeMeshDTO transformHalfEdgeMesh(HalfEdgeMeshDTO halfEdgeMeshDTO) {
         log.info("Transforming Half Edge Mesh");
-        HalfEdgeMeshDTO out = new HalfEdgeMeshDTO();
-        out.getEdges().addAll(halfEdgeMeshDTO.getEdges());
-        out.getPolygons().addAll(halfEdgeMeshDTO.getPolygons());
 
-        out.getVertices().addAll(
-                halfEdgeMeshDTO.getVertices().stream().
-                        map((vertex) -> {
-                            HalfEdgeVertexDTO v = new HalfEdgeVertexDTO();
-                            v.setX(vertex.getY());
-                            v.setY(vertex.getX());
-                            v.setRepresentationalEdgeIndex(vertex.getRepresentationalEdgeIndex());
-                            return v;
-                        }
-                        ).toList());
-
-        return out;
+        PolygonRepresentation representation = new TestRepresentation(halfEdgeMeshDTO);
+        return representation.transformToMesh(new ArrayList<>());
     }
 }
