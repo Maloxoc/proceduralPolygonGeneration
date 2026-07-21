@@ -70,6 +70,8 @@ func add_edge():
 	mesh.add_edge(drawline.points[0], drawline.points[1])
 
 func set_edge(e: Node) -> void:
+	if edge:
+		remove_child(edge)
 	self.edge = e
 	self.add_child(e)
 
