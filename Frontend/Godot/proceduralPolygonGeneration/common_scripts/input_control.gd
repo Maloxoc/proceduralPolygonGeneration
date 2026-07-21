@@ -27,6 +27,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_released("pan"):
 		pan = false
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	
+	elif event.is_action_pressed("mirror_x"):
+		emit_available_signal(_available_signals.MIRROR_X)
+	
+	elif event.is_action_pressed("mirror_y"):
+		emit_available_signal(_available_signals.MIRROR_Y)
+	
+	elif event.is_action_pressed("rotate"):
+		emit_available_signal(_available_signals.ROTATE)
+	
 	elif event.is_action_pressed("zoom_in"):
 		emit_available_signal(_available_signals.ZOOM_IN)
 	

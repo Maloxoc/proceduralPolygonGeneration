@@ -76,6 +76,7 @@ func set_edge(e: Node) -> void:
 func place_edge() -> void:
 	if edge:
 		mesh.add_edge(edge.point1, edge.point2)
+		edge.disconnect_from_events()
 		remove_child(edge)
 		edge = null
 

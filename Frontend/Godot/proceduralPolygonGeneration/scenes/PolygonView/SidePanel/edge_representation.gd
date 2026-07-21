@@ -32,3 +32,31 @@ func set_points(p1: Vector2, p2: Vector2) -> Vector2:
 	ring2.position = p2 - (ring2.size / 2) * ring2.scale
 	
 	return (p2 - p1).abs() + ring1.size * ring1.scale
+
+func connect_to_events() -> void:
+	InputControl.rotate.connect(_rotate_45_deg)
+	InputControl.mirror_x.connect(mirror_x)
+	InputControl.mirror_y.connect(mirror_y)
+
+func disconnect_from_events() -> void:
+	InputControl.rotate.disconnect(_rotate_45_deg)
+	InputControl.mirror_x.disconnect(mirror_x)
+	InputControl.mirror_y.disconnect(mirror_y)
+
+func _rotate_45_deg() -> void:
+	rotate(deg_to_rad(45))
+
+func rotate(rad: float) -> void:
+	var new_p1 := (v1 - center).rotated(rad)
+	var new_p2 := (v2 - center).rotated(rad)
+	set_points(new_p1, new_p2)
+	
+func mirror_x() -> void:
+	var new_p1 := Vector2(2 * center.x - v1.x, v1.y)
+	var new_p2 := Vector2(2 * center.x - v2.x, v2.y)
+	set_points(new_p1, new_p2)
+
+func mirror_y() -> void:
+	var new_p1 := Vector2(v1.x, 2 * center.y - v1.y)
+	var new_p2 := Vector2(v2.x, 2 * center.y - v2.y)
+	set_points(new_p1, new_p2)
