@@ -41,6 +41,9 @@ func _on_draw_line_changed():
 			if InputControl.draw_line:
 				$HalfEdgeContainer.place_edge()
 				carrying_edge = false
+				
+				starting = false
+				$StartInfo.visible = false
 			
 			return
 			
@@ -135,6 +138,7 @@ func _on_mouse_exited() -> void:
 func _on_reset_pressed() -> void:
 	$HalfEdgeContainer/HalfEdgeMesh.reset()
 	self.starting = true
+	$StartInfo.visible = true
 
 func _on_new_edge_created(p1: Vector2, p2: Vector2) -> void:
 	$SideControls/knownEdgesControler.create_new_edge(p1, p2)
