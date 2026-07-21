@@ -1,7 +1,7 @@
 extends  Node
 
 static var _first := true
-enum _available_signals {DRAW_LINE, ZOOM_IN, ZOOM_OUT, PAN}
+enum _available_signals {DRAW_LINE, ZOOM_IN, ZOOM_OUT, PAN, ROTATE, MIRROR_X, MIRROR_Y}
 
 
 
@@ -9,11 +9,13 @@ signal draw_line_changed
 signal zoom_in
 signal zoom_out
 signal pan_changed
+signal rotate
+signal mirror_x
+signal mirror_y
 
 
-var draw_line: set = set_draw_line
-var pan: set = set_pan
-
+var draw_line: set = _set_draw_line
+var pan: set = _set_pan
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("DrawLine"):
@@ -42,11 +44,11 @@ func _init() -> void:
 	else:
 		_first = false
 
-func set_draw_line(new_val: bool):
+func _set_draw_line(new_val: bool):
 	draw_line = new_val
 	emit_available_signal(_available_signals.DRAW_LINE)
 
-func set_pan(new_val: bool):
+func _set_pan(new_val: bool):
 	pan = new_val
 	emit_available_signal(_available_signals.PAN)
 
@@ -60,3 +62,9 @@ func emit_available_signal(signal_enum: int):
 			zoom_out.emit()
 		_available_signals.PAN:
 			pan_changed.emit()
+		_available_signals.ROTATE:
+			rotate.emit()
+		_available_signals.MIRROR_X:
+			mirror_x.emit()
+		_available_signals.MIRROR_Y:
+			mirror_y.emit()
