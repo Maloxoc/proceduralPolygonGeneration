@@ -87,10 +87,11 @@ func _on_pan_changed() -> void:
 		panning = false
 
 func _on_zoom_in() -> void:
-	$HalfEdgeContainer.scale /= Vector2(zoom_factor, zoom_factor)
+	$HalfEdgeContainer.zoom(1.0 / zoom_factor)
+	
 
 func _on_zoom_out() -> void:
-	$HalfEdgeContainer.scale *= Vector2(zoom_factor, zoom_factor)
+	$HalfEdgeContainer.zoom(zoom_factor)
 
 func _on_visibility_changed() -> void:
 	if visible and not connected:

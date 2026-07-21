@@ -82,6 +82,16 @@ func place_edge() -> void:
 func move(vec: Vector2) -> void:
 	position += vec
 
+func zoom(scale_ratio: float) -> void:
+	var c = get_viewport_rect().size * 0.5
+
+	var old_scale = self.scale
+	var new_scale = old_scale * scale_ratio
+
+	self.position = c + (self.position - c) * scale_ratio
+
+	self.scale = new_scale
+
 func test_dto() -> void:
 	$testDTO_delete_this_node.test_mesh_dto_delete_this_function($HalfEdgeMesh)
 
