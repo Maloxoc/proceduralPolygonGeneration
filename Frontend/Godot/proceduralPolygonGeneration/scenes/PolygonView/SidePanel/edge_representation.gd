@@ -19,7 +19,7 @@ func set_points(p1: Vector2, p2: Vector2) -> Vector2:
 	$Line2D.set_point_position(0, p1)
 	$Line2D.set_point_position(1, p2)
 	
-	center = (p2 - p1) / 2
+	center = p1 + (p2 - p1) / 2
 	point1 = p1
 	point2 = p2
 	v1 = p1
