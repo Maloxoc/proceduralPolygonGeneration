@@ -32,7 +32,7 @@ public class EdgeServiceImpl implements EdgeService {
     public boolean registerEdge(Edge edge) {
         log.info("Registering edge {}", edge);
 
-        if (edgeRepository.existsSimilarEdge(edge.getDirectionX(), edge.getDirectionY(), edge.getLength(), Edge.equalThreshold)) {
+        if (edgeRepository.existsByDirectionXAndDirectionYAndLength(edge.getDirectionX(), edge.getDirectionY(), edge.getLength())) {
             log.info("Edge {} already exists", edge);
             return false;
         }

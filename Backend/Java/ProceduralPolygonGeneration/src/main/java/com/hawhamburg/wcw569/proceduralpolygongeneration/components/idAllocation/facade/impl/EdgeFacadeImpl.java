@@ -37,11 +37,10 @@ class EdgeFacadeImpl implements EdgeFacade {
         return edgeDTOs;
     }
 
-    // TODO: Fix similarity
     @Override
     @PostMapping
     public boolean registerEdge(@RequestBody EdgeDTO edgeDTO) {
-        Edge edge = new Edge(edgeDTO.getX1(),  edgeDTO.getX2(), edgeDTO.getY1(), edgeDTO.getY2());
+        Edge edge = new Edge(edgeDTO.getX1(),  edgeDTO.getY1(), edgeDTO.getX2(), edgeDTO.getY2());
         return edgeService.registerEdge(edge);
     }
 }

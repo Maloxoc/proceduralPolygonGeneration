@@ -1,8 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.dataaccess.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,37 +14,59 @@ import java.util.Objects;
 @Getter
 @Setter
 public class Edge {
-    static public double equalThreshold = 0.001;
+    public static final double equalThreshold = 0.001;
 
 
     @Id
     @Setter(AccessLevel.NONE)
     @GeneratedValue
     private Long id;
+
     private double directionX;
     private double directionY;
     private double length;
 
     public Edge(double x1, double y1, double x2, double y2) {
         // Edges and their opposites should be the same edge entity
-        this.directionX = Math.abs(x2 - x1);
-        this.directionY = Math.abs(y2 - y1);
+        double dx = x2 - x1;
+        double dy = y2 - y1;
 
-        this.length = Math.sqrt(Math.pow(this.directionX, 2) + Math.pow(this.directionY, 2));
-        this.directionX /= this.length;
-        this.directionY /= this.length;
+        if (dx < 0 || (dx == 0 && dy < 0)) {
+            dx = -dx;
+            dy = -dy;
+        }
+
+        length = Math.hypot(dx, dy);
+
+        if (length == 0) {
+            throw new IllegalArgumentException("Zero-length edge");
+        }
+
+        directionX = round(dx / length, equalThreshold);
+        directionY = round(dy / length, equalThreshold);
+        length = round(length, 1);
     }
 
     public Edge(){
-        this(0, 0, 0, 0);
+    }
+
+    /**
+     * Rounds a value towards a threshold
+     * @param x the value to round
+     * @param threshold the threshold to round towards
+     * @return a rounded value with the precision of equalThreshold
+     */
+    private static double round(double x, double threshold) {
+        return Math.round(x / threshold) * threshold;
     }
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (!(o instanceof Edge edge)) return false;
-        return Math.abs(this.directionX - edge.getDirectionX()) < equalThreshold &&
-                Math.abs(this.directionY - edge.getDirectionY()) < equalThreshold &&
-                Math.abs(this.length - edge.getLength()) < equalThreshold;
+        return Double.compare(getDirectionX(), edge.getDirectionX()) == 0
+                && Double.compare(getDirectionY(), edge.getDirectionY()) == 0
+                && Double.compare(getLength(), edge.getLength()) == 0;
     }
 
     @Override
