@@ -17,24 +17,31 @@ signal mirror_y
 var draw_line: set = _set_draw_line
 var pan: set = _set_pan
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("DrawLine"):
-		draw_line = true
-	elif Input.is_action_just_released("DrawLine"):
-		draw_line = false
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action("DrawLine"):
+		draw_line = not draw_line
 	
-	if Input.is_action_just_pressed("zoom_in"):
-		emit_available_signal(_available_signals.ZOOM_IN)
-	
-	if Input.is_action_just_pressed("zoom_out"):
-		emit_available_signal(_available_signals.ZOOM_OUT)
-	
-	if Input.is_action_just_pressed("pan"):
+	elif event.is_action_pressed("pan"):
 		pan = true
 		Input.set_default_cursor_shape(Input.CURSOR_MOVE)
-	elif Input.is_action_just_released("pan"):
+	elif event.is_action_released("pan"):
 		pan = false
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	elif event.is_action_pressed("zoom_in"):
+		emit_available_signal(_available_signals.ZOOM_IN)
+	
+	elif event.is_action_pressed("zoom_out"):
+		emit_available_signal(_available_signals.ZOOM_OUT)
+	
+
+## Checks for events that should be handled continously.
+func _process(_delta: float) -> void:
+	pass
+	
+	#if Input.is_action_pressed("DrawLine"):
+	#	draw_line = true
+	#elif Input.is_action_just_released("DrawLine"):
+	#	draw_line = false
 		
 
 func _init() -> void:
