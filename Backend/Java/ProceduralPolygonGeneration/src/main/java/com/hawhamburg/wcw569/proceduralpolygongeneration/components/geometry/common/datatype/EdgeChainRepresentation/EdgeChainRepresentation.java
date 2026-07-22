@@ -12,7 +12,6 @@ import java.util.*;
 /**
  * Base class used to represent Edge chains for use in the simpletiled WFC Model. Transforms a {@link HalfEdgeMeshDTO} into a
  * representation the simpletiled Model can work with.
- * TODO: Kante über Länge definieren und Winkel sind Nachbarn?
  */
 @Getter
 public abstract class EdgeChainRepresentation extends HalfEdgeMeshTransformer<Long> {

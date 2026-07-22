@@ -10,7 +10,6 @@ import java.util.List;
  * representation the simpletiled Model can work with.
  * <p>
  * Single Polygons can be considered a row in a 2D Array
- * TODO: Kante über Länge definieren und Winkel sind Nachbarn?
  */
 public abstract class PolygonRepresentation extends HalfEdgeMeshTransformer<List<Long>> {
     protected PolygonRepresentation(HalfEdgeMeshDTO mesh) {
