@@ -61,5 +61,5 @@ public abstract class EdgeChainRepresentation extends HalfEdgeMeshTransformer<Lo
         }
 
         return builder.finish();
-    };
+    }
 }
