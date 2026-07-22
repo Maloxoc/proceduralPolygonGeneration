@@ -17,7 +17,7 @@ public record Vector2D(double x, double y) {
         x = vector.x();
         y = vector.y();
 
-        return new Vector2D(x + x, y + y);
+        return new Vector2D(this.x + x, this.y + y);
     }
 
     /**
@@ -29,7 +29,7 @@ public record Vector2D(double x, double y) {
         double x, y;
         x = vector.x();
         y = vector.y();
-        return new Vector2D(x - this.x, y - this.y);
+        return new Vector2D(this.x - x, this.y - y);
     }
 
     /**
@@ -56,7 +56,7 @@ public record Vector2D(double x, double y) {
      */
     public Vector2D rotate(double radians) {
         double x, y;
-        x = Math.cos(radians) * x() - Math.sin(radians) * x();
+        x = Math.cos(radians) * x() - Math.sin(radians) * y();
         y = Math.sin(radians) * x() + Math.cos(radians) * y();
         return new Vector2D(x, y);
     }

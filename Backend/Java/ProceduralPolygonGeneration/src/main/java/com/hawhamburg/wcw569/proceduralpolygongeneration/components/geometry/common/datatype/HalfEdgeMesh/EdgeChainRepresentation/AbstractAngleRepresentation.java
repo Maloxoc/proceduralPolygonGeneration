@@ -36,7 +36,9 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
         double currentAngle = angleDictionary.getValue(angleId);
         double currentLength = lengthDictionary.getValue(lengthId);
 
-        Vector2D direction = lastVector.mul(currentLength).rotate(currentAngle);
+        // The angle from edge to lastVector is stored, but rotation from lastVector to edge is needed
+        // angle from lastVector to edge = 360° - angle from edge to lastVector
+        Vector2D direction = lastVector.mul(currentLength).rotate(2 * Math.PI - currentAngle);
         updateReferenceVector(direction);
         return direction;
     }

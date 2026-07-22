@@ -55,7 +55,7 @@ public class HalfEdgeChainBuilder {
 
         // set their next indices
         edge.setNextIndex(edges.size() + 2);
-        opposite.setNextIndex(edges.size() - 2);
+        opposite.setNextIndex(edges.size() - 1);
 
         // create the next vertex
         HalfEdgeVertexDTO end = new HalfEdgeVertexDTO();
@@ -74,7 +74,7 @@ public class HalfEdgeChainBuilder {
      */
     public HalfEdgeMeshDTO finish(){
         edges.get(1).setNextIndex(-1);
-        edges.get(edges.size() - 2).setOppositeIndex(-1);
+        edges.get(edges.size() - 2).setNextIndex(-1);
         HalfEdgeMeshDTO out = this.mesh;
         reset();
 

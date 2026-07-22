@@ -16,6 +16,7 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     public DirectEdgeRepresentation(HalfEdgeMeshDTO mesh) {
         super(mesh);
         this.vectorDictionary = new IdDictionary<>(this.getGenerator());
+        encode(mesh);
     }
 
     @Override
@@ -28,7 +29,7 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
 
     @Override
     protected boolean preBuildCheckup(List<Long> representation) {
-        return true;
+        return false;
     }
 
     @Override

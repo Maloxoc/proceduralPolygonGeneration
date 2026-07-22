@@ -240,7 +240,7 @@ public class NavigationHelper {
 
         HalfEdgeDTO current = startingEdge;
 
-        while (!visited.contains(current)){
+        while (!visited.contains(current) && current != null){
             visited.add(current);
             chain.add(current);
             current = this.getNext(current);
