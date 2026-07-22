@@ -1,10 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.PolygonRepresentations;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshDTOHelper;
-import lombok.Getter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshTransformer;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -14,31 +12,14 @@ import java.util.List;
  * Single Polygons can be considered a row in a 2D Array
  * TODO: Kante über Länge definieren und Winkel sind Nachbarn?
  */
-@Getter
-public abstract class PolygonRepresentation {
-    protected final List<List<Long>> representation;
-    protected HalfEdgeMeshDTOHelper helper;
-    protected final HalfEdgeMeshDTO halfEdgeMeshDTO;
-    protected long nextId;
-
+public abstract class PolygonRepresentation extends HalfEdgeMeshTransformer<List<Long>> {
     protected PolygonRepresentation(HalfEdgeMeshDTO mesh) {
-        this.representation = new ArrayList<>();
-
-        this.helper = new HalfEdgeMeshDTOHelper(mesh);
-        this.halfEdgeMeshDTO = mesh;
-        this.nextId = 0;
+        super(mesh);
     }
 
-    /**
-     * Initializes the representation
-     * @param mesh the Mesh to initialize a representation for
-     */
+    @Override
     protected abstract void init(HalfEdgeMeshDTO mesh);
 
-    /**
-     * Transforms a representation into a usable MeshDTO
-     * @param representation the representation to turn into a mesh
-     * @return the MeshDTO represented by representation
-     */
+    @Override
     public abstract HalfEdgeMeshDTO transformToMesh(List<List<Long>> representation);
 }
