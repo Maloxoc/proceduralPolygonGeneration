@@ -17,8 +17,8 @@ public abstract class PolygonRepresentation extends HalfEdgeMeshTransformer<List
     }
 
     @Override
-    protected abstract void init(HalfEdgeMeshDTO mesh);
+    protected abstract void encode(HalfEdgeMeshDTO mesh);
 
     @Override
-    public abstract HalfEdgeMeshDTO transformToMesh(List<List<Long>> representation);
+    public abstract HalfEdgeMeshDTO decode(List<List<Long>> representation);
 }

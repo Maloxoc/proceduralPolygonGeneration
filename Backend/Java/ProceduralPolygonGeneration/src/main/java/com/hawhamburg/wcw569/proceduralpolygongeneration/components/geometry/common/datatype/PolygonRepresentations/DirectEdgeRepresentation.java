@@ -16,6 +16,7 @@ import java.util.*;
 public class DirectEdgeRepresentation extends PolygonRepresentation{
     private final Map<Vector2D, Long> directionToId = new HashMap<>();
     private final Map<Long, Vector2D> idToDirection = new HashMap<>();
+    private long nextId = 0;
 
     private final Vector2D startingPos;
 
@@ -23,11 +24,11 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
         super(halfEdgeMeshDTO);
         HalfEdgeVertexDTO first = halfEdgeMeshDTO.getVertices().getFirst();
         startingPos = new Vector2D(first.getX(), first.getY());
-        init(halfEdgeMeshDTO);
+        encode(halfEdgeMeshDTO);
     }
 
     @Override
-    protected void init(HalfEdgeMeshDTO mesh) {
+    protected void encode(HalfEdgeMeshDTO mesh) {
         Set<HalfEdgeDTO> visited = new HashSet<>();
 
         for (HalfEdgeDTO edge : mesh.getEdges()){
@@ -35,7 +36,7 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
                 continue;
             }
 
-            List<HalfEdgeDTO> polygon = this.helper.getPolygon(edge);
+            List<HalfEdgeDTO> polygon = this.meshHelper.getPolygon(edge);
             if (!polygon.isEmpty()){
                 List<Long> row = new ArrayList<>();
                 List<Long> opRow = new ArrayList<>();
@@ -54,7 +55,7 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
                 continue;
             }
 
-            HalfEdgeDTO next = this.helper.getEarliest(edge);
+            HalfEdgeDTO next = this.meshHelper.getEarliest(edge);
 
             List<Long> row = new ArrayList<>();
             List<Long> opRow = new ArrayList<>();
@@ -62,7 +63,7 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
             while (!(next == null)){
                 addIdToRows(visited, row, opRow, next);
 
-                next = this.helper.getNext(next);
+                next = this.meshHelper.getNext(next);
             }
 
             row.add(-1L);
@@ -75,10 +76,10 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
 
     private void addIdToRows(Set<HalfEdgeDTO> visited, List<Long> row, List<Long> opRow, HalfEdgeDTO e) {
         visited.add(e);
-        visited.add(this.helper.getOpposite(e));
+        visited.add(this.meshHelper.getOpposite(e));
 
-        HalfEdgeVertexDTO s = this.helper.getStart(e);
-        HalfEdgeVertexDTO t = this.helper.getEnd(e);
+        HalfEdgeVertexDTO s = this.meshHelper.getStart(e);
+        HalfEdgeVertexDTO t = this.meshHelper.getEnd(e);
 
         Vector2D v = new Vector2D(
                 t.getX() - s.getX(),
@@ -106,7 +107,7 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
 
     //Only works with single polygons
     @Override
-    public HalfEdgeMeshDTO transformToMesh(List<List<Long>> representation) {
+    public HalfEdgeMeshDTO decode(List<List<Long>> representation) {
         HalfEdgeMeshDTO mesh = new HalfEdgeMeshDTO();
 
         List<HalfEdgeVertexDTO> vertices = mesh.getVertices();

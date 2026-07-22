@@ -1,14 +1,12 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.api.FrontendAdapter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.EdgeChainRepresentation.DirectEdgeRepresentation;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.EdgeChainRepresentation.EdgeChainRepresentation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.PolygonRepresentations.PolygonRepresentation;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.PolygonRepresentations.TestRepresentation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.api.GeometryService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
 
 /**
  * Implementation for GeometryService
@@ -32,7 +30,8 @@ public class GeometryServiceImpl implements GeometryService {
     public HalfEdgeMeshDTO transformHalfEdgeMesh(HalfEdgeMeshDTO halfEdgeMeshDTO) {
         log.info("Transforming Half Edge Mesh");
 
-        PolygonRepresentation representation = new TestRepresentation(halfEdgeMeshDTO);
-        return representation.transformToMesh(new ArrayList<>());
+        //PolygonRepresentation representation = new TestRepresentation(halfEdgeMeshDTO);
+        EdgeChainRepresentation representation = new DirectEdgeRepresentation(halfEdgeMeshDTO);
+        return representation.decode(representation.getRepresentation());
     }
 }

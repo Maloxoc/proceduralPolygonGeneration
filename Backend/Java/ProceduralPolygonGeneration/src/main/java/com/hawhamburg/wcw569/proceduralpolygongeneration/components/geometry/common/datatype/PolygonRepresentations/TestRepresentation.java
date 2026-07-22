@@ -13,11 +13,11 @@ public class TestRepresentation extends PolygonRepresentation{
 
     public TestRepresentation(HalfEdgeMeshDTO mesh) {
         super(mesh);
-        init(mesh);
+        encode(mesh);
     }
 
     @Override
-    protected void init(HalfEdgeMeshDTO mesh) {
+    protected void encode(HalfEdgeMeshDTO mesh) {
         otherMesh.getEdges().addAll(mesh.getEdges());
         otherMesh.getPolygons().addAll(mesh.getPolygons());
 
@@ -34,7 +34,7 @@ public class TestRepresentation extends PolygonRepresentation{
     }
 
     @Override
-    public HalfEdgeMeshDTO transformToMesh(List<List<Long>> representation) {
+    public HalfEdgeMeshDTO decode(List<List<Long>> representation) {
         return otherMesh;
     }
 }

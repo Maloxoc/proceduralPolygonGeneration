@@ -1,11 +1,13 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.EdgeChainRepresentation;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.EdgeChainRepresentation.helper.HalfEdgeChainBuilder;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshTransformer;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeVertexDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.*;
 
@@ -13,89 +15,51 @@ import java.util.*;
  * Base class used to represent Edge chains for use in the simpletiled WFC Model. Transforms a {@link HalfEdgeMeshDTO} into a
  * representation the simpletiled Model can work with.
  */
+@Slf4j
 @Getter
 public abstract class EdgeChainRepresentation extends HalfEdgeMeshTransformer<Long> {
     private final List<HalfEdgeDTO> longestChain;
 
     protected EdgeChainRepresentation(HalfEdgeMeshDTO mesh) {
         super(mesh);
-        this.longestChain = getChain(getStartOfLongestChain());
+        this.longestChain = getMeshHelper().collectChain(getMeshHelper().getStartOfLongestChain());
 
         List<HalfEdgeDTO> longestChain = this.getLongestChain();
-        HalfEdgeVertexDTO first = this.helper.getStart(longestChain.getFirst());
+        HalfEdgeVertexDTO first = this.meshHelper.getStart(longestChain.getFirst());
         this.startingPoint = new Vector2D(first.getX(), first.getY());
     }
 
+    /**
+     * Calculates the next direction to take. Has to destructively remove entries from the input
+     * @param representation the representation to extract the next direction from
+     * @return the next direction
+     */
+    protected abstract Vector2D nextDirection(List<Long> representation);
+
+    /**
+     * Checks and if necessary alters the given input-list
+     * @param representation the representation to check
+     * @return false, if no alteration, true otherwise
+     */
+    protected abstract boolean preBuildCheckup(List<Long> representation);
+
     @Override
-    protected abstract void init(HalfEdgeMeshDTO mesh);
+    protected abstract void encode(HalfEdgeMeshDTO mesh);
 
     @Override
-    public abstract HalfEdgeMeshDTO transformToMesh(List<Long> representation);
+    public HalfEdgeMeshDTO decode(List<Long> representation){
+        representation = new ArrayList<>(representation);
 
-    /**
-     * Searches for the edge with the longest chain in the mesh
-     * @return the start of the longest edge-chain
-     */
-    private HalfEdgeDTO getStartOfLongestChain(){
-        Map<HalfEdgeDTO, Integer> chainLengths = new HashMap<>();
-
-        HalfEdgeDTO longestEdge = null;
-        int longestChainLength = 0;
-
-        for (HalfEdgeDTO edge : this.mesh.getEdges()){
-            int currentLength = getChainLength(edge, chainLengths, new HashSet<>());
-            if (currentLength > longestChainLength){
-                longestEdge = edge;
-                longestChainLength = currentLength;
-            }
+        HalfEdgeChainBuilder builder = new HalfEdgeChainBuilder(this.startingPoint);
+        if (this.preBuildCheckup(representation)){
+            log.info("Pre build checkup failed, trying to adjust input");
         }
 
-        return longestEdge;
-    }
-
-    /**
-     * Calculates the Length of an Edge chain starting with a given edge
-     * @param startingEdge the Edge to consider
-     * @param chainLengths a map of already known chain lengths
-     * @param visited a Set of all visited edges during a run
-     * @return the chain length of an edge. A single Edge has a length of 1
-     */
-    private int getChainLength(HalfEdgeDTO startingEdge, Map<HalfEdgeDTO, Integer> chainLengths, Set<HalfEdgeDTO> visited){
-        if (startingEdge == null){
-            return 0;
+        while (!representation.isEmpty()){
+            Vector2D nextDirection = nextDirection(representation);
+            builder.addEdge(nextDirection);
         }
 
-        if (visited.contains(startingEdge)){
-            return 0;
-        }
-
-        if (chainLengths.containsKey(startingEdge)){
-            return chainLengths.get(startingEdge);
-        }
-
-        visited.add(startingEdge);
-        int chainLength = getChainLength(this.helper.getNext(startingEdge), chainLengths, visited) + 1;
-        chainLengths.put(startingEdge, chainLength);
-        return chainLength;
-    }
-
-    /**
-     * Collects the chain of Edges after a starting edge
-     * @param startingEdge the edge to start at
-     * @return a list of edges following the starting edge
-     */
-    private List<HalfEdgeDTO> getChain(HalfEdgeDTO startingEdge){
-        List<HalfEdgeDTO> chain = new ArrayList<>();
-        Set<HalfEdgeDTO> visited = new HashSet<>();
-
-        HalfEdgeDTO current = startingEdge;
-
-        while (!visited.contains(current)){
-            visited.add(current);
-            chain.add(current);
-            current = helper.getNext(current);
-        }
-
-        return chain;
-    }
+        return builder.finish();
+    };
 }

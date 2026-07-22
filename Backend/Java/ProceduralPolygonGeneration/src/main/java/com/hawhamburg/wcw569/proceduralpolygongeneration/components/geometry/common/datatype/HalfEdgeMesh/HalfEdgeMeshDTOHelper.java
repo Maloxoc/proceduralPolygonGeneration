@@ -2,10 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.co
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 /**
  * Defines functions for easier access of HalfEdgeMeshes.
@@ -180,5 +177,72 @@ public class HalfEdgeMeshDTOHelper {
         end = this.getVector(this.getEnd(edge));
 
         return end.sub(start);
+    }
+
+    /**
+     * Searches for the edge with the longest chain in the mesh
+     * @return the start of the longest edge-chain
+     */
+    public HalfEdgeDTO getStartOfLongestChain(){
+        Map<HalfEdgeDTO, Integer> chainLengths = new HashMap<>();
+
+        HalfEdgeDTO longestEdge = null;
+        int longestChainLength = 0;
+
+        for (HalfEdgeDTO edge : this.halfEdgeMeshDTO.getEdges()){
+            int currentLength = computeChainLength(edge, chainLengths, new HashSet<>());
+            if (currentLength > longestChainLength){
+                longestEdge = edge;
+                longestChainLength = currentLength;
+            }
+        }
+
+        return longestEdge;
+    }
+
+    /**
+     * Calculates the Length of an Edge chain starting with a given edge
+     * @param startingEdge the Edge to consider
+     * @param chainLengths a map of already known chain lengths
+     * @param visited a Set of all visited edges during a run
+     * @return the chain length of an edge. A single Edge has a length of 1
+     */
+    private int computeChainLength(HalfEdgeDTO startingEdge, Map<HalfEdgeDTO, Integer> chainLengths, Set<HalfEdgeDTO> visited){
+        if (startingEdge == null){
+            return 0;
+        }
+
+        if (visited.contains(startingEdge)){
+            return 0;
+        }
+
+        if (chainLengths.containsKey(startingEdge)){
+            return chainLengths.get(startingEdge);
+        }
+
+        visited.add(startingEdge);
+        int chainLength = computeChainLength(this.getNext(startingEdge), chainLengths, visited) + 1;
+        chainLengths.put(startingEdge, chainLength);
+        return chainLength;
+    }
+
+    /**
+     * Collects the chain of Edges after a starting edge
+     * @param startingEdge the edge to start at
+     * @return a list of edges following the starting edge
+     */
+    public List<HalfEdgeDTO> collectChain(HalfEdgeDTO startingEdge){
+        List<HalfEdgeDTO> chain = new ArrayList<>();
+        Set<HalfEdgeDTO> visited = new HashSet<>();
+
+        HalfEdgeDTO current = startingEdge;
+
+        while (!visited.contains(current)){
+            visited.add(current);
+            chain.add(current);
+            current = this.getNext(current);
+        }
+
+        return chain;
     }
 }
