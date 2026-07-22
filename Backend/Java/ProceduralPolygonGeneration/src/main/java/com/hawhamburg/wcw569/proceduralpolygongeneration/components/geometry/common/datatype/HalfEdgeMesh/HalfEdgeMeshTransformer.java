@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.HalfEdgeMeshDTOHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.NavigationHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.IdGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
 import lombok.Getter;
@@ -17,7 +17,7 @@ import java.util.List;
 @Getter
 public abstract class HalfEdgeMeshTransformer <T> {
     protected final List<T> representation;
-    protected final HalfEdgeMeshDTOHelper meshHelper;
+    protected final NavigationHelper meshHelper;
     protected final HalfEdgeMeshDTO mesh;
     protected final IdGenerator generator;
 
@@ -26,7 +26,7 @@ public abstract class HalfEdgeMeshTransformer <T> {
     protected HalfEdgeMeshTransformer(HalfEdgeMeshDTO mesh) {
         this.representation = new ArrayList<>();
 
-        this.meshHelper = new HalfEdgeMeshDTOHelper(mesh);
+        this.meshHelper = new NavigationHelper(mesh);
         this.mesh = mesh;
         this.generator = new IdGenerator();
 

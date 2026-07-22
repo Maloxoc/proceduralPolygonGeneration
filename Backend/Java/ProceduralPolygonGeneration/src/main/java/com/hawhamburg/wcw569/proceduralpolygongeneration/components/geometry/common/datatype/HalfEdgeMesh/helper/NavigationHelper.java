@@ -10,9 +10,9 @@ import java.util.*;
 /**
  * Defines functions for easier access of HalfEdgeMeshes.
  */
-public class HalfEdgeMeshDTOHelper {
+public class NavigationHelper {
     private final HalfEdgeMeshDTO halfEdgeMeshDTO;
-    public HalfEdgeMeshDTOHelper(HalfEdgeMeshDTO halfEdgeMeshDTO) {
+    public NavigationHelper(HalfEdgeMeshDTO halfEdgeMeshDTO) {
         this.halfEdgeMeshDTO = halfEdgeMeshDTO;
     }
 
