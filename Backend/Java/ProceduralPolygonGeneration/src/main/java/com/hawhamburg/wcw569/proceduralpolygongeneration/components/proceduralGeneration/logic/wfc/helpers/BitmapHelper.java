@@ -11,11 +11,12 @@ import org.springframework.stereotype.Component;
 import org.yaml.snakeyaml.util.Tuple;
 
 import java.awt.image.BufferedImage;
-import java.io.FileOutputStream;
-import java.io.IOException;
+import java.io.*;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * BitmapHelper class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Helper.cs">Helper.cs</a>
@@ -110,9 +111,38 @@ public class BitmapHelper {
         } catch (IOException e) {
             log.error("Failed to save ID-representations {}. Error: {}", filename, e.getMessage());
         }
-
     }
 
+    /**
+     * loads an strict (all values are known) ID Map
+     * @param path the location of the map
+     * @return an ID-Map
+     */
+    public List<List<Integer>> loadIdMap(String path){
+        File file = new File(path);
+        List<List<Integer>> ids = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                List<Integer> y = new ArrayList<>();
+                ids.add(y);
+                for (String nr : line.split(",")) {
+                    y.add(Integer.parseInt(nr));
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return ids;
+    }
+
+    /**
+     * Builds a String containing a 2D Array of ints. Coordinates may have multiple values (use Array)
+     * @param data the 2D data with Arrays of ints as Values.
+     * @param width the width of the Array
+     * @param height the height of the Array
+     * @return the built String
+     */
     private static @NonNull String buildOutputString(long[][][] data, int width, int height) {
         StringBuilder sb = new StringBuilder();
         for (int y = 0; y < height; y++) {

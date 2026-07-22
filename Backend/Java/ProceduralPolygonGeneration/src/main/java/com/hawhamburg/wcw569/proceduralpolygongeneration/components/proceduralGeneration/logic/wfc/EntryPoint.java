@@ -189,24 +189,6 @@ public class EntryPoint {
         return new SimpleTiledIdModel(width, height, periodic, heuristic, tiles, this.bitmapHelper);
     }
 
-    private static @NonNull List<List<Integer>> getIds(String path) {
-        File file = new File(resourceDir.resolve(path).toFile().toURI());
-        List<List<Integer>> ids = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                List<Integer> y = new ArrayList<>();
-                ids.add(y);
-                for (String nr : line.split(",")) {
-                    y.add(Integer.parseInt(nr));
-                }
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return ids;
-    }
-
     /**
      * Creates the output directory if it does not exist and returns it
      * @return the output directory
