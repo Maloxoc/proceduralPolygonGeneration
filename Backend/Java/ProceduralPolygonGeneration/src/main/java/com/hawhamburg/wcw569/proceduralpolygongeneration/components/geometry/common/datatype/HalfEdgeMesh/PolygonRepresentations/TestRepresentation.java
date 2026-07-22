@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.PolygonRepresentations;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.PolygonRepresentations;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeVertexDTO;

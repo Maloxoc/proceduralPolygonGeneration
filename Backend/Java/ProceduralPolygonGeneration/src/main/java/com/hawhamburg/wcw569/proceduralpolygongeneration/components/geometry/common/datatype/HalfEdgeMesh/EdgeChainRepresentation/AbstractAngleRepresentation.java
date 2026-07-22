@@ -1,6 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.EdgeChainRepresentation;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.EdgeChainRepresentation;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.EdgeChainRepresentation.helper.IdDictionary;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.IdDictionary;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
