@@ -1,5 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -155,5 +157,28 @@ public class HalfEdgeMeshDTOHelper {
         } while (current != null && current != first);
 
         return incomingEdges;
+    }
+
+    /**
+     * Returns the positional Vector of a Vertex
+     * @param vertex the Vertex to consider
+     * @return the Vector from (0, 0) to the Vertex
+     */
+    public Vector2D getVector(HalfEdgeVertexDTO vertex) {
+        return new Vector2D(vertex.getX(), vertex.getY());
+    }
+
+    /**
+     * Calculates the Vector from the starting point of an edge to its ending point
+     * @param edge the edge to consider
+     * @return the Vector from edge start to end
+     */
+    public Vector2D getVector(HalfEdgeDTO edge) {
+        Vector2D start, end;
+
+        start = this.getVector(this.getStart(edge));
+        end = this.getVector(this.getEnd(edge));
+
+        return end.sub(start);
     }
 }
