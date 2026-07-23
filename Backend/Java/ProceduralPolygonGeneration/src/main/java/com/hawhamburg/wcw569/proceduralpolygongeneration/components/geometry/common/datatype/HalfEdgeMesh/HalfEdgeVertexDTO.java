@@ -26,4 +26,9 @@ public class HalfEdgeVertexDTO {
         hashCode = 31 * hashCode + Double.hashCode(y);
         return hashCode;
     }
+
+    @Override
+    public String toString() {
+        return "Half Edge Vertex at (%f, %f) represented by %d".formatted(x, y, representationalEdgeIndex);
+    }
 }

@@ -27,4 +27,9 @@ public class HalfEdgeDTO {
         hash = 41 * hash + nextIndex;
         return hash;
     }
+
+    @Override
+    public String toString() {
+        return "Half Edge starting at %d. Next pointer: %d. Opposite: %d".formatted(startingVertex, nextIndex, oppositeIndex);
+    }
 }
