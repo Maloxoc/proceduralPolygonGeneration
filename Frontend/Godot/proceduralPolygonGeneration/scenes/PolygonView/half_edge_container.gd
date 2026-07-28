@@ -7,6 +7,10 @@ var drawline: SimpleLine
 var local_position: Node2D
 var test_dto_delete: HTTPRequest
 
+var local_mouse_pos: Label
+var global_mouse_pos: Label
+var selected_node_pos: Label
+
 var edge: Node = null
 
 # Called when the node enters the scene tree for the first time.
@@ -15,6 +19,16 @@ func _ready() -> void:
 	drawline = $PositionAbstraction/DrawLine
 	local_position = $PositionAbstraction
 	test_dto_delete = $testDTO_delete_this_node
+	
+	if GlobalConsts.DEBUG:
+		local_mouse_pos = $VBoxContainer/LocalMousePosition
+		global_mouse_pos = $VBoxContainer/GlobalMousePosition
+		selected_node_pos = $VBoxContainer/SelectedNodePosition
+	
+	else:
+		remove_child($LocalMousePosition)
+		remove_child($GlobalMousePosition)
+		remove_child($SelectedNodePosition)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -57,6 +71,10 @@ func _process(_delta: float) -> void:
 	else:
 		mesh.clear_visible_polygon()
 	
+	if GlobalConsts.DEBUG:
+		set_local_mouse_pos()
+		set_global_mouse_pos()
+		set_selected_node_pos()
 
 func _handle_new_edge_created(p1: Vector2, p2: Vector2) -> void:
 	self.new_edge_created.emit(p1, p2)
@@ -105,6 +123,32 @@ func get_selected_point() -> Vector2:
 		return Vector2.INF
 	
 	return self.mesh.vertices[selected_idx].coordinate
+
+func set_local_mouse_pos() -> void:
+	var mouse_pos := local_position.get_local_mouse_position()
+	var text := _to_coordinate_string(mouse_pos)
+	local_mouse_pos.text = text
+	
+func set_global_mouse_pos() -> void:
+	var mouse_pos := get_local_mouse_position()
+	var text := _to_coordinate_string(mouse_pos)
+	global_mouse_pos.text = text
+
+func set_selected_node_pos() -> void:
+	var selected_pos := self.get_selected_point()
+	if selected_pos == Vector2.INF:
+		selected_node_pos.visible = false
+		return
+	
+	selected_node_pos.visible = true
+		
+	var text := _to_coordinate_string(selected_pos)
+	selected_node_pos.text = text
+
+func _to_coordinate_string(p: Vector2) -> String:
+	var out := "x: {0}\ny: {1}".format([p.x, p.y])
+	return out
+	
 
 
 func _on_test_dto_delete_this_node_new_mesh_received(new_mesh: DTO.MeshDTO) -> void:
