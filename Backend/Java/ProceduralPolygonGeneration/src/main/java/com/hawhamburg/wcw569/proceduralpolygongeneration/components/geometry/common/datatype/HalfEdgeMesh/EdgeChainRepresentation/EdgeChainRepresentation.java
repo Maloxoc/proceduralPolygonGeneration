@@ -62,4 +62,12 @@ public abstract class EdgeChainRepresentation extends HalfEdgeMeshTransformer<Lo
 
         return builder.finish();
     }
+
+    /**
+     * Checks, whether the representation represents a loop
+     * @return true, if a loop is represented, false otherwise
+     */
+    public boolean representsLoop(){
+        return this.getMeshHelper().isLoop(this.longestChain.getFirst());
+    }
 }

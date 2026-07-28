@@ -248,4 +248,18 @@ public class NavigationHelper {
 
         return chain;
     }
+
+    /**
+     * Checks, if a given Edge is part of a loop
+     * @param halfEdgeDTO the edge to check
+     * @return true, if the edge is part of a loop, false otherwise
+     */
+    public boolean isLoop(HalfEdgeDTO halfEdgeDTO){
+        HalfEdgeDTO current = halfEdgeDTO;
+        do {
+            current = getNext(current);
+        } while (current != null && current != halfEdgeDTO);
+
+        return current == halfEdgeDTO;
+    }
 }
