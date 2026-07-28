@@ -4,6 +4,8 @@ signal new_edge_created(p1: Vector2, p2: Vector2)
 
 var mesh: HalfEdgeMesh
 var drawline
+var drawline: SimpleLine
+var test_dto_delete: HTTPRequest
 
 var edge: Node = null
 
@@ -11,6 +13,8 @@ var edge: Node = null
 func _ready() -> void:
 	mesh = $HalfEdgeMesh
 	drawline = $DrawLine
+	drawline = $PositionAbstraction/DrawLine
+	test_dto_delete = $testDTO_delete_this_node
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -93,7 +97,7 @@ func zoom(scale_ratio: float) -> void:
 	self.scale = new_scale
 
 func test_dto() -> void:
-	$testDTO_delete_this_node.test_mesh_dto_delete_this_function($HalfEdgeMesh)
+	test_dto_delete.test_mesh_dto_delete_this_function(mesh)
 
 func get_selected_point() -> Vector2:
 	var selected_idx := self.mesh.selected_vertex
