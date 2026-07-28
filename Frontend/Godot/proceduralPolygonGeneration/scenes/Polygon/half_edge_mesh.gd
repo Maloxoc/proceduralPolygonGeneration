@@ -29,6 +29,7 @@ var selected_vertex := -1
 
 var children: Array[Node] = []
 
+# BUG: when using edges, a polygon is sometimes not recognized correctly. Maybe temporarily recalculate every single point if an edge is added?
 func add_edge(p1: Vector2, p2: Vector2) -> void:
 	var new_edges := _insert_edges(p1, p2)
 	if new_edges.size() != 2:
@@ -351,6 +352,7 @@ func load_from_dto(dto: DTO.MeshDTO) -> void:
 		counter += 2
 			
 	
+	#BUG: When generating a new chain, edges can directly go backward, effectively creating dangling edges. This is probably wanted, should be analysed though.
 	counter = 0
 	for vertex: DTO.VertexDTO in dto.vertices:
 		var coord = Vector2(vertex.x, vertex.y)
