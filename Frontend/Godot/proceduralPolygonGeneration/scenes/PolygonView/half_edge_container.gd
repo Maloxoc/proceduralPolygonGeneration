@@ -3,17 +3,17 @@ extends Node2D
 signal new_edge_created(p1: Vector2, p2: Vector2)
 
 var mesh: HalfEdgeMesh
-var drawline
 var drawline: SimpleLine
+var local_position: Node2D
 var test_dto_delete: HTTPRequest
 
 var edge: Node = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	mesh = $HalfEdgeMesh
-	drawline = $DrawLine
+	mesh = $PositionAbstraction/HalfEdgeMesh
 	drawline = $PositionAbstraction/DrawLine
+	local_position = $PositionAbstraction
 	test_dto_delete = $testDTO_delete_this_node
 
 
@@ -21,7 +21,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	# INFO: Muss überarbeitet werden
 	if edge:
-		edge.move_to_point(get_local_mouse_position())
+		edge.move_to_point(local_position.get_local_mouse_position())
 		if mesh.vertex_count > 0:
 			var nearest_point := Vector2.INF
 			var snapping_point := Vector2.INF
@@ -55,7 +55,6 @@ func _process(_delta: float) -> void:
 		mesh.fill_visible_polygon()
 	
 	else:
-		$HalfEdgeMesh/Polygon2D.polygon = []
 		mesh.clear_visible_polygon()
 	
 
@@ -73,29 +72,29 @@ func add_edge():
 
 func set_edge(e: Node) -> void:
 	if edge:
-		remove_child(edge)
+		local_position.remove_child(edge)
 	self.edge = e
-	self.add_child(e)
+	local_position.add_child(e)
 
 func place_edge() -> void:
 	if edge:
 		mesh.add_edge(edge.point1, edge.point2)
 		edge.disconnect_from_events()
-		remove_child(edge)
+		local_position.remove_child(edge)
 		edge = null
 
 func move(vec: Vector2) -> void:
-	position += vec
+	local_position.position += vec
 
 func zoom(scale_ratio: float) -> void:
-	var c = get_viewport_rect().size * 0.5
+	var c = local_position.get_viewport_rect().size * 0.5
 
-	var old_scale = self.scale
+	var old_scale = local_position.scale
 	var new_scale = old_scale * scale_ratio
 
-	self.position = c + (self.position - c) * scale_ratio
+	local_position.position = c + (local_position.position - c) * scale_ratio
 
-	self.scale = new_scale
+	local_position.scale = new_scale
 
 func test_dto() -> void:
 	test_dto_delete.test_mesh_dto_delete_this_function(mesh)
