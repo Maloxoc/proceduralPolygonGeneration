@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 InputControl="*uid://blmm1epeg0i2v"
+GlobalConsts="*uid://df2sa8wj71j23"
 
 [editor]
 
