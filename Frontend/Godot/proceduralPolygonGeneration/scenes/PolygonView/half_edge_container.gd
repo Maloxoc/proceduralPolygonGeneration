@@ -52,11 +52,12 @@ func _process(_delta: float) -> void:
 			drawline.set_point_position(1, get_selected_point())
 	
 	if drawline.size() == 0:
-		var mouse_pos := get_local_mouse_position()
-		$HalfEdgeMesh/Polygon2D.polygon = mesh.get_best_polygon(mouse_pos)
+		mesh.fill_visible_polygon()
 	
 	else:
 		$HalfEdgeMesh/Polygon2D.polygon = []
+		mesh.clear_visible_polygon()
+	
 
 func _handle_new_edge_created(p1: Vector2, p2: Vector2) -> void:
 	self.new_edge_created.emit(p1, p2)

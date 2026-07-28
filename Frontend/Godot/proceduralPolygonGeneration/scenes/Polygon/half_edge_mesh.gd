@@ -366,6 +366,13 @@ func load_from_dto(dto: DTO.MeshDTO) -> void:
 		self.polygon_representations.append(edge)
 		self.poly_count += 1
 
+func fill_visible_polygon() -> void:
+	var mouse_pos := get_local_mouse_position()
+	$Polygon2D.polygon = get_best_polygon(mouse_pos)
+
+func clear_visible_polygon() -> void:
+	$Polygon2D.polygon = []
+
 
 
 class HalfEdgeVertex:
