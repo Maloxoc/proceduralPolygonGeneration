@@ -54,9 +54,6 @@ func _process(_delta: float) -> void:
 	else:
 		$HalfEdgeMesh/Polygon2D.polygon = []
 
-func _handle_point_selected(val: bool) -> void:
-	self._mouse_at_legal_position = val
-
 func _handle_new_edge_created(p1: Vector2, p2: Vector2) -> void:
 	self.new_edge_created.emit(p1, p2)
 
