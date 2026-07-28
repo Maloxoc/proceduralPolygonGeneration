@@ -17,9 +17,11 @@ public class HalfEdgeChainBuilder {
 
     private Vector2D currentPosition;
     private final Vector2D startPosition;
+    private final Rounder rounder;
 
     public HalfEdgeChainBuilder(Vector2D start) {
-        this.startPosition = start;
+        this.rounder = Rounder.get(2);
+        this.startPosition = rounder.round(start);
         reset();
     }
 
@@ -39,7 +41,7 @@ public class HalfEdgeChainBuilder {
      * @param direction the direction (and length) to go
      */
     public void addEdge(Vector2D direction){
-        this.currentPosition = this.currentPosition.add(direction);
+        this.currentPosition = rounder.round(this.currentPosition.add(direction));
 
         // create Edges
         HalfEdgeDTO edge = new HalfEdgeDTO();

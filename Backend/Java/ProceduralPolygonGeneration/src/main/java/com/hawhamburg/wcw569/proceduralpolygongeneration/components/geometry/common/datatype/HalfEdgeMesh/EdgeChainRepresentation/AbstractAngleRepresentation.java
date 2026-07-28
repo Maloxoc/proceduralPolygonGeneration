@@ -3,6 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.co
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.IdDictionary;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.NumberIdDictionary;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
 
 import java.util.List;
@@ -18,8 +19,8 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
     public AbstractAngleRepresentation(HalfEdgeMeshDTO mesh) {
         super(mesh);
 
-        this.angleDictionary = new IdDictionary<>(this.getGenerator());
-        this.lengthDictionary = new IdDictionary<>(this.getGenerator());
+        this.angleDictionary = new NumberIdDictionary(this.getGenerator());
+        this.lengthDictionary = new NumberIdDictionary(this.getGenerator());
         this.lastVector = new Vector2D(1, 0);
 
         encode(mesh);
