@@ -338,11 +338,27 @@ func load_from_dto(dto: DTO.MeshDTO) -> void:
 		if added_edges.size() == 2:
 			edges_to_entities[counter] = added_edges[0]
 			edges_to_entities[counter + 1] = added_edges[1]
-			counter += 2
+		elif added_edges.size() == 1:
+			printerr("An unexpected state was reached during unpacking of MeshDTO")
+		else:
+			var idx0 := self.vertex_set[p1]
+			var idx1 := self.vertex_set[p2]
+			var v := Vector2i(idx0, idx1)
+			var v_op := Vector2i(idx1, idx0)
+			edges_to_entities[counter] = self.edge_set[v]
+			edges_to_entities[counter + 1] = self.edge_set[v_op]
+			
+		counter += 2
+			
 	
+	counter = 0
 	for vertex: DTO.VertexDTO in dto.vertices:
 		var coord = Vector2(vertex.x, vertex.y)
-		self.vertices[self._add_vertex(coord)].representational_edge = edges[vertex.representationalEdgeIndex]
+		var idx := self._add_vertex(coord)
+		var rep_edge_idx := int(vertex.representationalEdgeIndex)
+		var v := self.vertices[idx]
+		if v.representational_edge == null:
+			v.representational_edge = self.edges[rep_edge_idx]
 	
 	counter = 0
 	for edge: DTO.EdgeDTO in dto.edges:
