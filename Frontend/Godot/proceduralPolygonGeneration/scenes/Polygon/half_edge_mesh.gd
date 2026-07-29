@@ -79,6 +79,7 @@ func _insert_edges(p1: Vector2, p2: Vector2) -> Array[HalfEdge]:
 	return [new_edge, new_edge_op]
 
 func _add_vertex(v: Vector2) -> int:
+	v = v.round()
 	var idx: int = vertex_set.get(v, -1)
 	if idx != -1:
 		return idx
