@@ -27,12 +27,15 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="LocalMousePosition" type="Label" parent="VBoxContainer" unique_id=816199494]
+z_index = 4096
 layout_mode = 2
 
 [node name="GlobalMousePosition" type="Label" parent="VBoxContainer" unique_id=204857076]
+z_index = 4096
 layout_mode = 2
 
 [node name="SelectedNodePosition" type="Label" parent="VBoxContainer" unique_id=730810769]
+z_index = 4096
 layout_mode = 2
 
 [connection signal="new_edge_created" from="PositionAbstraction/HalfEdgeMesh" to="." method="_handle_new_edge_created"]
