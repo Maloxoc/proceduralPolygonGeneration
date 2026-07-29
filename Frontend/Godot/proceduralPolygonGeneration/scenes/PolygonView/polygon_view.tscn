@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://qyr12l6sjkf6" path="res://scenes/PolygonView/scripts/polygon_view.gd" id="1_fcli0"]
 [ext_resource type="PackedScene" uid="uid://tqwfhs3p0k" path="res://scenes/PolygonView/SidePanel/known_edges.tscn" id="3_js48s"]
 [ext_resource type="PackedScene" uid="uid://8dqw8ww6si5p" path="res://scenes/PolygonView/half_edge_container.tscn" id="3_tg83r"]
+[ext_resource type="PackedScene" uid="uid://dbjmaxtuv4ll1" path="res://scenes/PolygonView/PolygonGeneration/polygon_generation_menu.tscn" id="4_tg83r"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_dc4qj"]
 action = &"accept_polygon"
@@ -52,23 +53,20 @@ size_flags_horizontal = 8
 size_flags_vertical = 3
 mouse_force_pass_scroll_events = false
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SideControls" unique_id=422685668]
-layout_mode = 2
-
-[node name="ResetLocal" type="Button" parent="SideControls/HBoxContainer" unique_id=154976837]
+[node name="ResetLocal" type="Button" parent="SideControls" unique_id=154976837]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
 shortcut = SubResource("Shortcut_tg83r")
-text = "Res. loc
+text = "Reset (local)
 "
 
-[node name="ResetGlobal" type="Button" parent="SideControls/HBoxContainer" unique_id=273872571]
+[node name="ResetGlobal" type="Button" parent="SideControls" unique_id=273872571]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
 shortcut = SubResource("Shortcut_tg83r")
-text = "Res. glob
+text = "Reset (global)
 "
 
 [node name="TestDTO" type="Button" parent="SideControls" unique_id=1254467783]
@@ -79,11 +77,22 @@ text = "DTO testen"
 
 [node name="HalfEdgeContainer" parent="." unique_id=814272771 instance=ExtResource("3_tg83r")]
 
+[node name="PolygonGenerationMenu" parent="." unique_id=1201390685 instance=ExtResource("4_tg83r")]
+z_index = 4096
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+offset_top = -31.0
+offset_right = 18.0
+grow_horizontal = 1
+grow_vertical = 0
+
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="edge_selected" from="SideControls/knownEdgesControler" to="." method="_handle_edge_selected"]
-[connection signal="pressed" from="SideControls/HBoxContainer/ResetLocal" to="." method="_on_reset_pressed"]
-[connection signal="pressed" from="SideControls/HBoxContainer/ResetGlobal" to="." method="_on_reset_backend_pressed"]
+[connection signal="pressed" from="SideControls/ResetLocal" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="SideControls/ResetGlobal" to="." method="_on_reset_backend_pressed"]
 [connection signal="pressed" from="SideControls/TestDTO" to="." method="_on_test_dto_pressed"]
 [connection signal="new_edge_created" from="HalfEdgeContainer" to="." method="_on_new_edge_created"]

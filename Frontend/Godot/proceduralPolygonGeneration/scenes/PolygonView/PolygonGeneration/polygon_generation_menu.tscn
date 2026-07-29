@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dbjmaxtuv4ll1"]
+
+[ext_resource type="Script" uid="uid://cbuxq1p0a7pwm" path="res://scenes/PolygonView/PolygonGeneration/polygon_generation_menu.gd" id="1_wdr25"]
+
+[node name="PolygonGenerationMenu" type="PanelContainer" unique_id=1201390685]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+script = ExtResource("1_wdr25")
+
+[node name="Seperator" type="VBoxContainer" parent="." unique_id=1935965384]
+layout_mode = 2
+
+[node name="Extend" type="Button" parent="Seperator" unique_id=430416200]
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 10
+text = "^"
+
+[node name="Options" type="PanelContainer" parent="Seperator" unique_id=683685786]
+visible = false
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="Seperator/Options" unique_id=143380992]
+layout_mode = 2
+color = Color(0.39215687, 0.57254905, 0.28235295, 0.6784314)
+
+[node name="Test" type="Label" parent="Seperator/Options" unique_id=2013877094]
+layout_mode = 2
+text = "Test
+This is a test"
+
+[connection signal="pressed" from="Seperator/Extend" to="." method="_on_extend_pressed"]
