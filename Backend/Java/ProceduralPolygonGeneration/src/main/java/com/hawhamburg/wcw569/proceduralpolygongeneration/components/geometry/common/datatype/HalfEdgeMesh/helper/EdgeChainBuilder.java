@@ -20,7 +20,7 @@ public class EdgeChainBuilder {
     private final Rounder rounder;
 
     public EdgeChainBuilder(Vector2D start) {
-        this.rounder = Rounder.get(2);
+        this.rounder = Rounder.get(0);
         this.startPosition = rounder.round(start);
         reset();
     }
