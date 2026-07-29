@@ -70,4 +70,9 @@ public interface IdRegistryFacade {
      */
     @SuppressWarnings("unused")
     Map<Long, Long> getEdgePointers(List<Long> ids);
+
+    /**
+     * deletes all entries marked as Edges
+     */
+    void deleteEdges();
 }

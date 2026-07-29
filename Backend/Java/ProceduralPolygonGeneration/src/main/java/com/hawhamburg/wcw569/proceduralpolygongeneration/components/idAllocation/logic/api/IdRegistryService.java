@@ -43,4 +43,10 @@ public interface IdRegistryService {
      * @return the Entry, if it exists and has the correct datatype, null otherwise
      */
     IdRegistryEntry getEntry(long id, Datatypes datatype);
+
+    /**
+     * deletes all entries with a given datatype
+     * @param datatype the datatype entries to delete
+     */
+    void deleteOfDatatype(Datatypes datatype);
 }

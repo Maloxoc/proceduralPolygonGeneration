@@ -14,4 +14,10 @@ public interface IdRegistryRepository extends JpaRepository<IdRegistryEntry, Lon
      * @return the RegistryEntry, if it exists, null otherwise
      */
     IdRegistryEntry getByDatatypeAndPointer(Datatypes datatype, long pointer);
+
+    /**
+     * deletes all Entries of a given datatype
+     * @param datatype the datatype to delete
+     */
+    void deleteAllByDatatype(Datatypes datatype);
 }

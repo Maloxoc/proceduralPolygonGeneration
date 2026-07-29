@@ -40,4 +40,9 @@ public class EdgeServiceImpl implements EdgeService {
         edgeRepository.save(edge);
         return true;
     }
+
+    @Override
+    public void deleteAllEdges() {
+        edgeRepository.deleteAll();
+    }
 }

@@ -83,4 +83,9 @@ class IdRegistryFacadeImpl implements IdRegistryFacade {
         ids.parallelStream().forEach(id -> idMap.put(id, getEdgePointer(id)));
         return idMap;
     }
+
+    @Override
+    public void deleteEdges() {
+        idRegistryService.deleteOfDatatype(Datatypes.EDGE);
+    }
 }

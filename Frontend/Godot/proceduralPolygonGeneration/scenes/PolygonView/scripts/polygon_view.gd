@@ -140,6 +140,10 @@ func _on_reset_pressed() -> void:
 	self.starting = true
 	$StartInfo.visible = true
 
+func _on_reset_backend_pressed() -> void:
+	_on_reset_pressed()
+	$SideControls/knownEdgesControler.reset()
+
 func _on_new_edge_created(p1: Vector2, p2: Vector2) -> void:
 	$SideControls/knownEdgesControler.create_new_edge(p1, p2)
 

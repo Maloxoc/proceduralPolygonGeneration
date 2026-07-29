@@ -45,7 +45,6 @@ anchor_bottom = 1.0
 offset_left = -142.0
 grow_horizontal = 0
 grow_vertical = 2
-mouse_filter = 0
 
 [node name="knownEdgesControler" parent="SideControls" unique_id=238016980 instance=ExtResource("3_js48s")]
 layout_mode = 2
@@ -53,11 +52,24 @@ size_flags_horizontal = 8
 size_flags_vertical = 3
 mouse_force_pass_scroll_events = false
 
-[node name="Reset" type="Button" parent="SideControls" unique_id=154976837]
+[node name="HBoxContainer" type="HBoxContainer" parent="SideControls" unique_id=422685668]
 layout_mode = 2
+
+[node name="ResetLocal" type="Button" parent="SideControls/HBoxContainer" unique_id=154976837]
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 8
 shortcut = SubResource("Shortcut_tg83r")
-text = "Zurücksetzen"
+text = "Res. loc
+"
+
+[node name="ResetGlobal" type="Button" parent="SideControls/HBoxContainer" unique_id=273872571]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+shortcut = SubResource("Shortcut_tg83r")
+text = "Res. glob
+"
 
 [node name="TestDTO" type="Button" parent="SideControls" unique_id=1254467783]
 layout_mode = 2
@@ -71,6 +83,7 @@ text = "DTO testen"
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="edge_selected" from="SideControls/knownEdgesControler" to="." method="_handle_edge_selected"]
-[connection signal="pressed" from="SideControls/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="SideControls/HBoxContainer/ResetLocal" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="SideControls/HBoxContainer/ResetGlobal" to="." method="_on_reset_backend_pressed"]
 [connection signal="pressed" from="SideControls/TestDTO" to="." method="_on_test_dto_pressed"]
 [connection signal="new_edge_created" from="HalfEdgeContainer" to="." method="_on_new_edge_created"]

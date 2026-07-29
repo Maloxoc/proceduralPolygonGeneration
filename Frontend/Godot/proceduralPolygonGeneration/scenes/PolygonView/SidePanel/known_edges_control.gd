@@ -24,6 +24,9 @@ func add_edge(p1: Vector2, p2: Vector2) -> void:
 	
 	$Seperator/AvailableEdges/EdgeList.add_child(edge)
 
+func reset() -> void:
+	$EdgeDeleter.delete_edges()
+
 
 func _handle_selection(p1: Vector2, p2: Vector2):
 	edge_selected.emit(p1, p2)
@@ -59,3 +62,7 @@ func _on_edge_registerer_edge_added(body: PackedByteArray, p1: Vector2, p2: Vect
 	if err == OK:
 		if json.data:
 			add_edge(p1, p2)
+
+func _on_edge_deleter_request_completed(result: int, response_code: int, _headers: PackedStringArray, _body: PackedByteArray) -> void:
+	for c: Node in $Seperator/AvailableEdges/EdgeList.get_children():
+		$Seperator/AvailableEdges/EdgeList.remove_child(c)

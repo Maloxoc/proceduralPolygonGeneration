@@ -55,4 +55,9 @@ class IdRegistryServiceImpl implements IdRegistryService {
         }
         return entry;
     }
+
+    @Override
+    public void deleteOfDatatype(Datatypes datatype) {
+        idRegistryRepository.deleteAllByDatatype(datatype);
+    }
 }

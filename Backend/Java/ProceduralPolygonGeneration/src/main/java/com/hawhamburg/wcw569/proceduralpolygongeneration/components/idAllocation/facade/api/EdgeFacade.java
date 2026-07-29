@@ -23,4 +23,11 @@ public interface EdgeFacade {
      */
     @SuppressWarnings("unused")     //Is being used despite Suppression
     boolean registerEdge(EdgeDTO edgeDTO);
+
+    /**
+     * Deletes all Edge entries.
+     */
+
+    @SuppressWarnings("unused")     //Is being used despite Suppression
+    void reset();
 }

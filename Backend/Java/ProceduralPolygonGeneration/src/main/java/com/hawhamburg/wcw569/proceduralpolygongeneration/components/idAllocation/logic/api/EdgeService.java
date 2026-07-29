@@ -20,4 +20,9 @@ public interface EdgeService {
      * @return true, if it was successful, false otherwise
      */
     boolean registerEdge(Edge edge);
+
+    /**
+     * deletes all Edges
+     */
+    void deleteAllEdges();
 }
