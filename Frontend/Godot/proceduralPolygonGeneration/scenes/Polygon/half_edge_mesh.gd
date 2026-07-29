@@ -411,6 +411,27 @@ func fill_visible_polygon() -> void:
 func clear_visible_polygon() -> void:
 	$Polygon2D.polygon = []
 
+func _to_string() -> String:
+	var out := ""
+	
+	out += "Half Edge Mesh:\n"
+	out += "\tVertices:\n"
+	for i: int in range(self.vertex_count):
+		var vertex := self.vertices[i]
+		out += "\t\t{0}: {1}\n".format([i, vertex])
+	
+	out += "\tEdges: \n"
+	for i: int in range(self.edge_count):
+		var edge := self.edges[i]
+		out += "\t\t{0}: {1}\n".format([i, edge])
+	
+	out += "\tPolygons: \n"
+	for i: int in range(self.poly_count):
+		var repr := self.polygon_representations[i]
+		out += "\t\t{0}: {1}\n".format([i, repr])
+	
+	return out
+
 
 
 class HalfEdgeVertex:
@@ -462,6 +483,9 @@ class HalfEdgeVertex:
 		while angle >= TAU:
 			angle -= TAU
 		return angle
+	
+	func _to_string() -> String:
+		return "Position: {0}; represented by {1}".format([self.coordinate, self.representational_edge])
 
 
 
@@ -501,4 +525,10 @@ class HalfEdge:
 		return start
 	
 	func _to_string() -> String:
-		return str(self.get_starting_point()) + "-" + str(self.get_ending_point())
+		var next_string: String
+		if self.next == null:
+			next_string = "N/A"
+		else:
+			next_string = "{0}-{1}".format([next.get_starting_point(), next.get_ending_point()])
+		# Usually, {0}-{1}; op: {1}-{0} should suffice, for debug reasons, it is explicitly retrieved though
+		return "From/to: {0}-{1}; op: {2}-{3}; next: {4}".format([self.get_starting_point(), self.get_ending_point(), opposite.get_starting_point(), opposite.get_ending_point(), next_string])

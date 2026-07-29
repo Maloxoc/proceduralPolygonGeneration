@@ -22,22 +22,41 @@ metadata/_custom_type_script = "uid://c8ujeykdtv4vj"
 [node name="testDTO_delete_this_node" type="HTTPRequest" parent="." unique_id=886318081]
 script = ExtResource("4_ysnsv")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1842001479]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1790242395]
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 81.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="LocalMousePosition" type="Label" parent="VBoxContainer" unique_id=816199494]
+[node name="ColorRect" type="ColorRect" parent="PanelContainer" unique_id=159201462]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.76862746, 0.5686275, 0.40784314, 0.69411767)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1842001479]
 z_index = 4096
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
-[node name="GlobalMousePosition" type="Label" parent="VBoxContainer" unique_id=204857076]
-z_index = 4096
+[node name="LocalMousePosition" type="Label" parent="PanelContainer/VBoxContainer" unique_id=816199494]
 layout_mode = 2
+size_flags_vertical = 3
 
-[node name="SelectedNodePosition" type="Label" parent="VBoxContainer" unique_id=730810769]
-z_index = 4096
+[node name="GlobalMousePosition" type="Label" parent="PanelContainer/VBoxContainer" unique_id=204857076]
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SelectedNodePosition" type="Label" parent="PanelContainer/VBoxContainer" unique_id=730810769]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="debug_print" type="Button" parent="PanelContainer/VBoxContainer" unique_id=29949467]
+layout_mode = 2
+text = "print mesh"
 
 [connection signal="new_edge_created" from="PositionAbstraction/HalfEdgeMesh" to="." method="_handle_new_edge_created"]
 [connection signal="new_mesh_received" from="testDTO_delete_this_node" to="." method="_on_test_dto_delete_this_node_new_mesh_received"]
 [connection signal="request_completed" from="testDTO_delete_this_node" to="testDTO_delete_this_node" method="_on_request_completed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/debug_print" to="." method="_on_debug_print_pressed"]

@@ -21,14 +21,14 @@ func _ready() -> void:
 	test_dto_delete = $testDTO_delete_this_node
 	
 	if GlobalConsts.DEBUG:
-		local_mouse_pos = $VBoxContainer/LocalMousePosition
-		global_mouse_pos = $VBoxContainer/GlobalMousePosition
-		selected_node_pos = $VBoxContainer/SelectedNodePosition
+		local_mouse_pos = $PanelContainer/VBoxContainer/LocalMousePosition
+		global_mouse_pos = $PanelContainer/VBoxContainer/GlobalMousePosition
+		selected_node_pos = $PanelContainer/VBoxContainer/SelectedNodePosition
 	
 	else:
-		remove_child($LocalMousePosition)
-		remove_child($GlobalMousePosition)
-		remove_child($SelectedNodePosition)
+		remove_child($PanelContainer/VBoxContainer/LocalMousePosition)
+		remove_child($PanelContainer/VBoxContainer/GlobalMousePosition)
+		remove_child($PanelContainer/VBoxContainer/SelectedNodePosition)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -153,3 +153,7 @@ func _to_coordinate_string(p: Vector2) -> String:
 
 func _on_test_dto_delete_this_node_new_mesh_received(new_mesh: DTO.MeshDTO) -> void:
 	mesh.load_from_dto(new_mesh)
+
+
+func _on_debug_print_pressed() -> void:
+	print(mesh.to_string())
