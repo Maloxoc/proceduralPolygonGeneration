@@ -31,6 +31,8 @@ var children: Array[Node] = []
 
 # BUG: when using edges, a polygon is sometimes not recognized correctly. Maybe temporarily recalculate every single point if an edge is added?
 func add_edge(p1: Vector2, p2: Vector2) -> void:
+	p1 = p1.round()
+	p2 = p2.round()
 	if _update_edges(p1, p2):
 		new_edge_created.emit(p1, p2)
 
