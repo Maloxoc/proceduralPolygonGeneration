@@ -31,16 +31,19 @@ var children: Array[Node] = []
 
 # BUG: when using edges, a polygon is sometimes not recognized correctly. Maybe temporarily recalculate every single point if an edge is added?
 func add_edge(p1: Vector2, p2: Vector2) -> void:
+	if _update_edges(p1, p2):
+		new_edge_created.emit(p1, p2)
+
+func _update_edges(p1: Vector2, p2: Vector2) -> bool:
 	var new_edges := _insert_edges(p1, p2)
 	if new_edges.size() != 2:
-		return
+		return false
 	
 	var new_edge = new_edges[0]
 	var new_edge_op = new_edges[1]
 	
 	_update_next_pointers(new_edge, new_edge_op)
-	new_edge_created.emit(p1, p2)
-	# new_edge_created.emit(p2, p1)
+	return true
 
 func _insert_edges(p1: Vector2, p2: Vector2) -> Array[HalfEdge]:
 	if p1 == p2:
@@ -320,6 +323,23 @@ func reset() -> void:
 
 func load_from_dto(dto: DTO.MeshDTO) -> void:
 	reset()
+	for edge: DTO.EdgeDTO in dto.edges:
+		var idx := edge.startingVertex
+		var idx_op := dto.edges[edge.oppositeIndex].startingVertex
+		
+		var start := dto.vertices[idx]
+		var end := dto.vertices[idx_op]
+		
+		var v := Vector2(start.x, start.y)
+		var v_op := Vector2(end.x, end.y)
+		
+		self._update_edges(v, v_op)
+
+## Deprecated Version of load from DTO. Loads a half edge mesh from an DTO.
+## is more efficient but can sometimes lead to incorrect states
+func load_from_dto_deprecated(dto: DTO.MeshDTO) -> void:
+	reset()
+	
 	
 	for vertex: DTO.VertexDTO in dto.vertices:
 		var coord = Vector2(vertex.x, vertex.y)
