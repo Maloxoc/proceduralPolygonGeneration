@@ -7,6 +7,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import lombok.extern.slf4j.Slf4j;
 import org.yaml.snakeyaml.util.Tuple;
 
+import java.util.Arrays;
 import java.util.Random;
 import java.util.Stack;
 
@@ -118,7 +119,8 @@ public abstract class Model {
 
                     }
                 }
-                return true;
+                // Check, if anything has been observed. If no, the Model has failed/ no possible solution can be found
+                return Arrays.stream(observed).anyMatch(x -> x >= 0);
             }
         }
 
