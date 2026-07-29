@@ -9,14 +9,11 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.*;
 import lombok.extern.slf4j.Slf4j;
-import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StopWatch;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -54,12 +51,33 @@ public class EntryPoint {
     }
 
     /**
-     * Runs WFC for a specified Sample
-     * @param sample the sample to run
-     * @return the name of the generated image
+     * Runs WFC for a specified Sample. Emphasizes Image generation
+     * @param sample the sample to process
+     * @return the name of the generated files
      * @throws IOException if an error occurred while saving the image
      */
     public String run(Sample sample) throws IOException {
+        return runModel(getModel(sample), sample);
+    }
+
+    /**
+     * Runs WFC for a specified Sample. Emphasizes custom datastructures
+     * @param sample the sample to process
+     * @param ids the ID-Map to generate for
+     * @return the name of the generated files
+     * @throws IOException if an error occurred while saving the image
+     */
+    public String runIdModel(Sample sample, List<List<Integer>> ids) throws IOException {
+        return runModel(createSimpleIdModel(sample, ids, false), sample);
+    }
+
+    /**
+     * Runs WFC for a specified Sample
+     * @param model the model to run
+     * @param sample the sample to run
+     * @return the name of the generated files
+     */
+    private String runModel(Model model, Sample sample) {
         generationCounter++;
         log.info("Starting procedural generation with WFC (Task {})",  generationCounter);
 
@@ -68,23 +86,7 @@ public class EntryPoint {
 
         Random random = new Random();
 
-        String name = sample.getName();
-        int width = sample.getWidth();
-        int height = sample.getHeight();
-        boolean periodic = sample.isPeriodic();
-        boolean periodicInput = sample.isPeriodicInput();
-        Heuristic heuristic = sample.getHeuristic();
-
-        Model model =
-        switch (sample.getModelType()){
-            case SIMPLE -> createSimpleModel(name, width, height, periodic, heuristic);
-            case SIMPLEID -> createSimpleIdModel(sample.getSampleName(), width, height, periodic, periodicInput, heuristic);
-            case OVERLAPPING -> new OverlappingModel(name, sample.getN(), width, height, periodicInput, periodic, sample.getSymmetry(), sample.isGround(), heuristic, bitmapHelper);
-            case GRAPH -> {
-                log.warn("GRAPH-Model not implemented yet");
-                throw new RuntimeException("GRAPH-Model not implemented yet");
-            }
-        };
+        Set<Integer> seedSet = new HashSet<>();
 
         int retryCounter = sample.getSeed() < 0 ? 100 : 1;
         int seed = sample.getSeed();
@@ -92,7 +94,9 @@ public class EntryPoint {
 
         String out = "";
         while(retryCounter-- > 0) {
-            seed = sample.getSeed() < 0 ? random.nextInt(10000) : seed;
+            do {
+                seed = sample.getSeed() < 0 ? random.nextInt(10000) : seed;
+            } while (!seedSet.add(seed));
 
             success = model.run(seed, sample.getSampleLimit());
 
@@ -114,16 +118,35 @@ public class EntryPoint {
     }
 
     /**
+     * Creates an appropriate Model from defined in a sample
+     * @param sample the sample to consider
+     * @return a Model
+     * @throws IOException if something went wrong while loading bitmaps
+     */
+    private Model getModel(Sample sample) throws IOException {
+        return switch (sample.getModelType()) {
+            case SIMPLE -> createSimpleModel(sample);
+            case SIMPLEID -> createSimpleIdModel(sample, loadExampleInput(sample.getSampleName().length() % 2), true);
+            case OVERLAPPING -> createOverlappingModel(sample);
+            case GRAPH -> {
+                log.warn("GRAPH-Model not implemented yet");
+                throw new RuntimeException("GRAPH-Model not implemented yet");
+            }
+        };
+    }
+
+    /**
      * Creates a simpleTiledModel WFC-Model with specified parameters
-     * @param name the name of the tileset
-     * @param width the width in tiles
-     * @param height the height in tiles
-     * @param periodic is the output periodic?
-     * @param heuristic the Heuristic to use
+     * @param sample the specified parameters
      * @return the SimpleTiledModel
      * @throws IOException if an error occurred while loading the tileset
      */
-    private SimpleTiledModel createSimpleModel(String name, int width, int height, boolean periodic, Heuristic heuristic) throws IOException {
+    private SimpleTiledModel createSimpleModel(Sample sample) throws IOException {
+        String name = sample.getName();
+        int width = sample.getWidth();
+        int height = sample.getHeight();
+        boolean periodic = sample.isPeriodic();
+        Heuristic heuristic = sample.getHeuristic();
         Tileset tileset = tilesetService.getTileset(name);
         Set<TileInformation> tiles = tileset.getTiles().stream().map(TileInformation::new).collect(Collectors.toSet());
         Set<NeighbourEntity> neighbours = tileset.getNeighbors();
@@ -132,27 +155,43 @@ public class EntryPoint {
     }
 
     /**
-     * Mocks the creation of a simpleTiledIdModel WFC-Model with specified parameters.
-     * @param name currently: if contains multiple words, use the second example input. If not, use the first
-     * @param width the width in tiles
-     * @param height the height in tiles
-     * @param periodic is the output periodic?
-     * @param periodicInput is the input periodic?
-     * @param heuristic the Heuristic to use
+     * Creates a simpleTiledModel WFC-Model with specified parameters
+     * @param sample the specified parameters
+     * @return the SimpleTiledModel
+     * @throws IOException if an error occurred while loading the tileset
+     */
+    private OverlappingModel createOverlappingModel(Sample sample) throws IOException {
+        String name = sample.getName();
+        int width = sample.getWidth();
+        int height = sample.getHeight();
+        boolean periodic = sample.isPeriodic();
+        Heuristic heuristic = sample.getHeuristic();
+        boolean periodicInput = sample.isPeriodicInput();
+
+        return new OverlappingModel(name, sample.getN(), width, height, periodicInput, periodic, sample.getSymmetry(), sample.isGround(), heuristic, this.bitmapHelper);
+    }
+
+    /**
+     * creates a simpleTiledIdModel WFC-Model with specified parameters.
+     * @param sample the specified parameters
+     * @param ids a 2D map of ids defining neighborhoods.
+     * @param setWeights should the weights be set to their IDs?
      * @return the SimpleTiledModel
      */
-    private SimpleTiledIdModel createSimpleIdModel(String name, int width, int height, boolean periodic, boolean periodicInput, Heuristic heuristic) {
-        String path = "wfc/idsets/";
-        if (name.split("\\W").length == 1) {
-            path += "test.txt";
-        }
-        else {
-            path += "test2.txt";
-        }
+    private SimpleTiledIdModel createSimpleIdModel(Sample sample, List<List<Integer>> ids, boolean setWeights) {
+        Set<IdTile> tiles = extractTileInformation(ids, sample.isPeriodicInput(), setWeights);
+        return new SimpleTiledIdModel(sample.getWidth(), sample.getHeight(), sample.isPeriodic(), sample.getHeuristic(), tiles, this.bitmapHelper);
+    }
 
+    /**
+     * Extracts the neighborhood information from an 2D Map of IDs
+     * @param ids a 2D map of ids defining neighborhoods.
+     * @param periodicInput is the input periodic?
+     * @param setWeights should the weights be set to their IDs?
+     * @return a set of IdTiles, defining the neighborhoods
+     */
+    private Set<IdTile> extractTileInformation(List<List<Integer>> ids, boolean periodicInput, boolean setWeights) {
         IdTileManager manager = new IdTileManager();
-
-        List<List<Integer>> ids = getIds(path);
         Set<IdTile> tiles = new HashSet<>();
 
         int xSize = ids.getFirst().size();
@@ -180,13 +219,28 @@ public class EntryPoint {
                 if (leftX >= 0) manager.addNeighbourTo(id, ids.get(y).get(leftX), 3);
                 if (rightX < xSize) manager.addNeighbourTo(id, ids.get(y).get(rightX), 1);
                 if (topY >= 0) manager.addNeighbourTo(id, ids.get(topY).get(x), 0);
-                if (leftX < ySize) manager.addNeighbourTo(id, ids.get(bottomY).get(x), 2);
+                if (bottomY < ySize) manager.addNeighbourTo(id, ids.get(bottomY).get(x), 2);
             }
         }
-        for (IdTile tile : tiles) {
-            manager.setWeight(tile.getId(), tile.getId());
+        if (setWeights) {
+            for (IdTile tile : tiles) {
+                manager.setWeight(tile.getId(), tile.getId());
+            }
         }
-        return new SimpleTiledIdModel(width, height, periodic, heuristic, tiles, this.bitmapHelper);
+
+        return tiles;
+    }
+
+    /**
+     * loads an idSet from idsets
+     * @param nr the idSet to use
+     * @return the 2D Map stored in the set
+     */
+    private List<List<Integer>> loadExampleInput(int nr){
+        String path = "wfc/idsets/test%d.txt".formatted(nr);
+
+        path = resourceDir.resolve(path).toUri().toString();
+        return bitmapHelper.loadIdMap(path);
     }
 
     /**
