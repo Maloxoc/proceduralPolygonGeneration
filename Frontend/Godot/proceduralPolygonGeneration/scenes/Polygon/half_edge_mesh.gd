@@ -40,6 +40,10 @@ func _update_edges(p1: Vector2, p2: Vector2) -> bool:
 	var new_edges := _insert_edges(p1, p2)
 	if new_edges.size() != 2:
 		return false
+	print("==================")
+	print(p2-p1)
+	print((p2-p1).normalized())
+	print("==================")
 	
 	var new_edge = new_edges[0]
 	var new_edge_op = new_edges[1]
