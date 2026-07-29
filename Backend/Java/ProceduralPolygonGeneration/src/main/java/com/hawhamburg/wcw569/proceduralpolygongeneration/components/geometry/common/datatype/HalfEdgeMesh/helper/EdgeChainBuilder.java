@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Builds HalfEdge Chains by putting together edge-Vectors
  */
-public class HalfEdgeChainBuilder {
+public class EdgeChainBuilder {
     private HalfEdgeMeshDTO mesh;
     private List<HalfEdgeVertexDTO> vertices;
     private List<HalfEdgeDTO> edges;
@@ -19,7 +19,7 @@ public class HalfEdgeChainBuilder {
     private final Vector2D startPosition;
     private final Rounder rounder;
 
-    public HalfEdgeChainBuilder(Vector2D start) {
+    public EdgeChainBuilder(Vector2D start) {
         this.rounder = Rounder.get(2);
         this.startPosition = rounder.round(start);
         reset();

@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.EdgeChainRepresentation;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.HalfEdgeChainBuilder;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.EdgeChainBuilder;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshTransformer;
@@ -50,7 +50,7 @@ public abstract class EdgeChainRepresentation extends HalfEdgeMeshTransformer<Lo
     public HalfEdgeMeshDTO decode(List<Long> representation){
         representation = new ArrayList<>(representation);
 
-        HalfEdgeChainBuilder builder = new HalfEdgeChainBuilder(this.startingPoint);
+        EdgeChainBuilder builder = new EdgeChainBuilder(this.startingPoint);
         if (this.preBuildCheckup(representation)){
             log.info("Pre build checkup failed, trying to adjust input");
         }
