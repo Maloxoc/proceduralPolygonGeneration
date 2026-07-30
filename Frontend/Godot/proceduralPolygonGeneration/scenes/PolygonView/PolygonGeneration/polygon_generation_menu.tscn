@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dbjmaxtuv4ll1"]
 
 [ext_resource type="Script" uid="uid://cbuxq1p0a7pwm" path="res://scenes/PolygonView/PolygonGeneration/polygon_generation_menu.gd" id="1_wdr25"]
+[ext_resource type="Script" uid="uid://dppy3empo50ek" path="res://scenes/sampleScene/TextOptionButton/text_option_button.gd" id="2_dex75"]
 
 [node name="PolygonGenerationMenu" type="PanelContainer" unique_id=1201390685]
 self_modulate = Color(1, 1, 1, 0)
@@ -14,8 +15,10 @@ size_flags_vertical = 3
 mouse_filter = 1
 script = ExtResource("1_wdr25")
 
-[node name="Seperator" type="VBoxContainer" parent="." unique_id=1935965384]
+[node name="Seperator" type="VSplitContainer" parent="." unique_id=707775193]
 layout_mode = 2
+dragger_visibility = 2
+drag_area_highlight_in_editor = true
 
 [node name="Extend" type="Button" parent="Seperator" unique_id=430416200]
 propagate_maximum_size = true
@@ -32,9 +35,102 @@ layout_mode = 2
 layout_mode = 2
 color = Color(0.39215687, 0.57254905, 0.28235295, 0.6784314)
 
-[node name="Test" type="Label" parent="Seperator/Options" unique_id=2013877094]
+[node name="GridContainer" type="GridContainer" parent="Seperator/Options" unique_id=1788905263]
 layout_mode = 2
-text = "Test
-This is a test"
+
+[node name="VBoxContainer" type="HBoxContainer" parent="Seperator/Options/GridContainer" unique_id=1744581883]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/VBoxContainer" unique_id=1671055501]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Seperator/Options/GridContainer/VBoxContainer/NameContainer" unique_id=1933608560]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "File-name:"
+
+[node name="Name" type="TextEdit" parent="Seperator/Options/GridContainer/VBoxContainer/NameContainer" unique_id=316103326]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+placeholder_text = "Name"
+
+[node name="WidthContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/VBoxContainer" unique_id=1588034275]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Seperator/Options/GridContainer/VBoxContainer/WidthContainer" unique_id=837362030]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Seperator/Options/GridContainer/VBoxContainer/WidthContainer/HBoxContainer" unique_id=534022478]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "Size change:"
+
+[node name="Multiplier" type="Label" parent="Seperator/Options/GridContainer/VBoxContainer/WidthContainer/HBoxContainer" unique_id=1838479726]
+layout_mode = 2
+
+[node name="Size" type="HSlider" parent="Seperator/Options/GridContainer/VBoxContainer/WidthContainer" unique_id=48585958]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+min_value = 0.5
+max_value = 2.0
+step = 0.1
+value = 1.0
+allow_greater = true
+
+[node name="SeedContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/VBoxContainer" unique_id=1633712791]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Seperator/Options/GridContainer/VBoxContainer/SeedContainer" unique_id=1305639194]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "Seed:"
+
+[node name="Seed" type="SpinBox" parent="Seperator/Options/GridContainer/VBoxContainer/SeedContainer" unique_id=991147071]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+min_value = -1.0
+max_value = 10000.0
+rounded = true
+
+[node name="HeuristicContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/VBoxContainer" unique_id=1494512239]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Seperator/Options/GridContainer/VBoxContainer/HeuristicContainer" unique_id=719524425]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "Heuristic"
+
+[node name="Heuristic" type="OptionButton" parent="Seperator/Options/GridContainer/VBoxContainer/HeuristicContainer" unique_id=485874442]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+selected = 0
+item_count = 3
+popup/item_0/text = "Entropy"
+popup/item_0/id = 0
+popup/item_1/text = "Scanline"
+popup/item_1/id = 1
+popup/item_2/text = "MRV"
+popup/item_2/id = 2
+script = ExtResource("2_dex75")
+metadata/_custom_type_script = "uid://dppy3empo50ek"
 
 [connection signal="pressed" from="Seperator/Extend" to="." method="_on_extend_pressed"]
+[connection signal="text_changed" from="Seperator/Options/GridContainer/VBoxContainer/NameContainer/Name" to="." method="_on_name_text_changed"]
+[connection signal="value_changed" from="Seperator/Options/GridContainer/VBoxContainer/WidthContainer/Size" to="." method="_on_size_value_changed"]
+[connection signal="value_changed" from="Seperator/Options/GridContainer/VBoxContainer/SeedContainer/Seed" to="." method="_on_seed_value_changed"]
+[connection signal="item_selected" from="Seperator/Options/GridContainer/VBoxContainer/HeuristicContainer/Heuristic" to="." method="_on_heuristic_item_selected"]

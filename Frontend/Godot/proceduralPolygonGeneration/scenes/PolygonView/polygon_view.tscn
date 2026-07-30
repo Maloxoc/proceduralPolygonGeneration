@@ -80,13 +80,6 @@ text = "DTO testen"
 [node name="PolygonGenerationMenu" parent="." unique_id=1201390685 instance=ExtResource("4_tg83r")]
 z_index = 4096
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_right = 0.0
-offset_top = -31.0
-offset_right = 18.0
-grow_horizontal = 1
-grow_vertical = 0
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
