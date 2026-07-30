@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-interface MeshCacheRepository extends JpaRepository<MeshCache, Long> {
+public interface MeshCacheRepository extends JpaRepository<MeshCache, Long> {
 
     /**
      * Finds all Cached entries of a given descriptor type.
