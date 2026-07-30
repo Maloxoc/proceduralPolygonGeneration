@@ -26,9 +26,7 @@ func _ready() -> void:
 		selected_node_pos = $PanelContainer/VBoxContainer/SelectedNodePosition
 	
 	else:
-		remove_child($PanelContainer/VBoxContainer/LocalMousePosition)
-		remove_child($PanelContainer/VBoxContainer/GlobalMousePosition)
-		remove_child($PanelContainer/VBoxContainer/SelectedNodePosition)
+		remove_child($PanelContainer)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
