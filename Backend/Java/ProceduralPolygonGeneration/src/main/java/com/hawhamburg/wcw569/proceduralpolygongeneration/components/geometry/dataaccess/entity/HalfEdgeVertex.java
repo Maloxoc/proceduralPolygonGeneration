@@ -78,7 +78,13 @@ public class HalfEdgeVertex {
 
     @Override
     public String toString() {
-        return "NOT IMPLEMENTED";
-        //return "Half Edge Vertex at (%f, %f) represented by %d".formatted(x, y, representationalEdgeIndex);
+        double x, y, l_x, l_y;
+        x = getPosition().x();
+        y = getPosition().y();
+        Vector2D vector = getRepresentative().getVector();
+
+        l_x = vector.x();
+        l_y = vector.y();
+        return "Half Edge Vertex at (%f, %f) represented by Edge to (%f, %f)".formatted(x, y, l_x, l_y);
     }
 }
