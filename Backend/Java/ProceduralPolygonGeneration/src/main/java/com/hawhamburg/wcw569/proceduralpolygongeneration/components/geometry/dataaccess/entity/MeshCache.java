@@ -6,9 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.ObjectOutputStream;
+import java.io.*;
 
 /**
  * Entity for caching a single {@link HalfEdgeMesh}
@@ -43,6 +41,9 @@ public class MeshCache {
             oos.writeObject(mesh);
             oos.flush();
             this.serializedMesh = bos.toByteArray();
+
+            oos.close();
+
         } catch (IOException e) {
             log.error("Could not serialize mesh: {}", e.getMessage());
             throw new RuntimeException(e);
@@ -52,5 +53,24 @@ public class MeshCache {
     public MeshCache() {
         this.typeDescriptor = "not.specified";
         this.serializedMesh = new byte[0];
+    }
+
+    /**
+     * Deserializes the serialized mesh
+     * @return the deserialized mesh
+     */
+    public HalfEdgeMesh getMesh(){
+        HalfEdgeMesh mesh;
+        ByteArrayInputStream bis = new ByteArrayInputStream(this.serializedMesh);
+        try {
+            ObjectInputStream ois = new ObjectInputStream(bis);
+            mesh = (HalfEdgeMesh) ois.readObject();
+
+        } catch (IOException | ClassNotFoundException e){
+            log.error("Could not deserialize mesh: {}", e.getMessage());
+            throw new RuntimeException(e);
+        }
+
+        return mesh;
     }
 }
