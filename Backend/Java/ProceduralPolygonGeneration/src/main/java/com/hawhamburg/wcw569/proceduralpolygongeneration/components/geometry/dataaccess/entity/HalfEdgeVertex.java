@@ -4,6 +4,9 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.com
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Represents a persistent Half Edge Vertex
  */
@@ -11,9 +14,52 @@ import lombok.Setter;
 @Setter
 public class HalfEdgeVertex {
     private final Vector2D position;
-    private HalfEdgeVertex representative;
+    private HalfEdge representative;
 
     public HalfEdgeVertex(Vector2D position) {
         this.position = position;
+    }
+
+    /**
+     * Collects all Edges, that are starting from this vertex
+     * @return a list of all edges starting in the given vertex
+     */
+    public List<HalfEdge> getOutgoingEdges() {
+        List<HalfEdge> outgoingEdges = new ArrayList<>();
+
+        HalfEdge first = this.getRepresentative();
+        HalfEdge current = first;
+        do {
+            outgoingEdges.add(current);
+            current = current.getOppositeEdge().getNext();
+        } while (current != null && current != first);
+
+        return outgoingEdges;
+    }
+
+    /**
+     * Collects all Edges, that are ending at a given vertex
+     * @return a list of all edges ending in the given vertex
+     */
+    public List<HalfEdge> getIncomingEdges() {
+        List<HalfEdge> incomingEdges = new ArrayList<>();
+
+        HalfEdge first = this.getRepresentative();
+        first = first.getOppositeEdge();
+        HalfEdge current = first;
+        do {
+            incomingEdges.add(current);
+            current = current.getOppositeEdge().getNext();
+        } while (current != null && current != first);
+
+        return incomingEdges;
+    }
+
+    /**
+     * Returns the positional Vector of this Vertex
+     * @return the Vector from (0, 0) to the Vertex
+     */
+    public Vector2D getVector() {
+        return getPosition();
     }
 }
