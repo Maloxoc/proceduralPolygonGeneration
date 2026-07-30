@@ -62,4 +62,23 @@ public class HalfEdgeVertex {
     public Vector2D getVector() {
         return getPosition();
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof HalfEdgeVertex that)) return false;
+        return this.getPosition().equals(that.getPosition());
+    }
+
+    @Override
+    public int hashCode() {
+        int hashCode = 17;
+        hashCode = 31 * hashCode + getPosition().hashCode();
+        return hashCode;
+    }
+
+    @Override
+    public String toString() {
+        return "NOT IMPLEMENTED";
+        //return "Half Edge Vertex at (%f, %f) represented by %d".formatted(x, y, representationalEdgeIndex);
+    }
 }

@@ -135,4 +135,24 @@ public class HalfEdge {
 
         return chain;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof HalfEdge that)) return false;
+        return getStartVertex() == that.getStartVertex() && getOppositeEdge() == that.getOppositeEdge() && getNext() == that.getNext();
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 17;
+        hash = 23 * hash + getStartVertex().hashCode();
+        hash = 31 * hash + getEndVertex().hashCode();
+        return hash;
+    }
+
+    @Override
+    public String toString() {
+        return "NOT IMPLEMENTED";
+        //return "Half Edge starting at %s. Next pointer: %s. Opposite: %s".formatted(getStartVertex().getVector(), nextIndex, oppositeIndex);
+    }
 }
