@@ -55,6 +55,12 @@ public class HalfEdgeVertex {
         return incomingEdges;
     }
 
+    public void setRepresentative(HalfEdge representative) {
+        if (this.representative != null) {
+            this.representative = representative;
+        }
+    }
+
     /**
      * Returns the positional Vector of this Vertex
      * @return the Vector from (0, 0) to the Vertex

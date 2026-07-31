@@ -1,27 +1,68 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.dataaccess.entity;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeVertexDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.NavigationHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.QSet;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.Rounder;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.*;
 
 /**
  * Represents Half Edge Mesh. TODO: Move to com/hawhamburg/wcw569/proceduralpolygongeneration/components/geometry/common/datatype/HalfEdgeMesh and use in Representations and stuff.
  */
+@Slf4j
 @Getter
 @Setter
 public class HalfEdgeMesh {
 
-    private final List<HalfEdge> edges;
-    private final Set<HalfEdgeVertex> vertices;
-    private final Set<HalfEdge> polygons;
+    // Maps are supposed to be Sets too, but sets are missing "get(Object o)" methods.
+    private final QSet<HalfEdge> edges;
+    private final QSet<HalfEdgeVertex> vertices;
+    private final QSet<HalfEdge> polygons;
+    private final Rounder rounder;
 
     public HalfEdgeMesh() {
-        this.edges = new ArrayList<>();
-        this.vertices = new HashSet<>();
-        this.polygons = new HashSet<>();
+        this.edges = new QSet<>();
+        this.vertices = new QSet<>();
+        this.polygons = new QSet<>();
+        this.rounder = Rounder.get(0);
+    }
+
+    /**
+     * Adds an Edge and its opposite to the mesh
+     * @param start the vertex the edge starts in
+     * @param end the vertex the opposite edge starts in
+     * @return the Edge between start and end
+     */
+    public HalfEdge addEdge(HalfEdgeVertex start, HalfEdgeVertex end) {
+        HalfEdge edge = HalfEdge.createEdge(start, end);
+        if (this.edges.add(edge)) {
+            this.edges.add(edge.getOppositeEdge());
+            return edge;
+        }
+
+        edge = this.edges.get(edge);
+        start.setRepresentative(edge);
+        end.setRepresentative(edge.getOppositeEdge());
+        return edge;
+    }
+
+    /**
+     * Adds a Vertex at a given position to the mesh.
+     * If the Vertex at the position already exists, returns the already existing instance instead
+     * @param position the position the Vertex should receive
+     * @return the Vertex at the given position
+     */
+    public HalfEdgeVertex addVertex(Vector2D position) {
+        position = rounder.round(position);
+        HalfEdgeVertex vertex = new HalfEdgeVertex(position);
+        return vertices.addOrGet(vertex);
     }
 
     /**
@@ -77,10 +118,78 @@ public class HalfEdgeMesh {
      * @return a HalfEdgeMesh
      */
     public static HalfEdgeMesh fromDTO(HalfEdgeMeshDTO dto) {
+        log.info("Loading mesh from DTO");
         NavigationHelper helper = new NavigationHelper(dto);
         HalfEdgeMesh mesh = new HalfEdgeMesh();
+        Map<HalfEdgeDTO, HalfEdge> edgeDtoToInstance = new HashMap<>();
 
+        // Initialize all Edges. Also Adds Vertices required for
+        for (HalfEdgeDTO edgeDTO : dto.getEdges()){
+            HalfEdgeDTO opposite = helper.getOpposite(edgeDTO);
+            HalfEdgeVertexDTO start = helper.getStart(edgeDTO);
+            HalfEdgeVertexDTO end = helper.getEnd(edgeDTO);
+            HalfEdgeVertexDTO start_op = helper.getStart(opposite);
+            HalfEdgeVertexDTO end_op = helper.getEnd(opposite);
 
+            if (opposite == null || !start.equals(end_op) || !end.equals(start_op)){
+                log.warn("Invalid mesh configuration, skipping edges: {}, {}", edgeDTO, opposite);
+                continue;
+            }
+
+            Vector2D v_start, v_end;
+            v_start = helper.getVector(start);
+            v_end = helper.getVector(end);
+            edgeDtoToInstance.put(edgeDTO, mesh.addEdge(mesh.addVertex(v_start), mesh.addVertex(v_end)));
+        }
+
+        for (HalfEdgeDTO edgeDTO : dto.getEdges()){
+            HalfEdgeDTO next = helper.getNext(edgeDTO);
+            if (next == null){
+                continue;
+            }
+
+            HalfEdge self = edgeDtoToInstance.get(edgeDTO);
+            HalfEdge nxt = edgeDtoToInstance.get(next);
+
+            if (self == null || nxt == null){
+                log.warn("Can not find correct edges, skipping next-pointer for {}", edgeDTO);
+                continue;
+            }
+            self.setNext(nxt);
+        }
+
+        if (dto.getEdges().size() != mesh.getEdges().size()){
+            log.warn("Not all edges were added. Unexpected behaviour is to be expected.");
+        }
+
+        if (dto.getVertices().size() != dto.getEdges().size()){
+            log.warn("Not all Vertices were added to the mesh. Trying to compensate");
+            for (HalfEdgeVertexDTO vertexDTO : dto.getVertices()){
+                mesh.addVertex(helper.getVector(vertexDTO));
+            }
+        }
+
+        boolean compensate = false;
+        for (Integer i : dto.getPolygons()){
+            HalfEdgeDTO polygonDTO = dto.getEdges().get(i);
+            HalfEdge polygon = edgeDtoToInstance.get(polygonDTO);
+
+            if (polygonDTO == null || polygon == null){
+                log.warn("Could not read polygon, trying to compensate");
+                compensate = true;
+                continue;
+            }
+
+            if (!polygon.isLoop()){
+                log.warn("Polygon is not loop, skipping edge {}", polygon);
+                continue;
+            }
+            mesh.getPolygons().add(polygon);
+        }
+
+        if (compensate){
+            mesh.explicitPolygonSearch();
+        }
 
         return mesh;
     }
@@ -90,7 +199,76 @@ public class HalfEdgeMesh {
      * @return the serialized Mesh as a DTO
      */
     public HalfEdgeMeshDTO toDTO() {
-        return null;
+        Map<HalfEdge, Integer> edgeToIndex = new HashMap<>();
+        Map<HalfEdgeVertex, Integer> vertexToIndex = new HashMap<>();
+
+        HalfEdgeMeshDTO dto = new HalfEdgeMeshDTO();
+        List<HalfEdgeDTO> edges = dto.getEdges();
+        List<HalfEdgeVertexDTO> vertices = dto.getVertices();
+        List<Integer> polygons = dto.getPolygons();
+
+        // Add all Vertices first so the edges can set their start indices
+        for (HalfEdgeVertex vertex : this.vertices){
+            vertexToIndex.put(vertex, vertices.size());
+            HalfEdgeVertexDTO vertexDTO = new HalfEdgeVertexDTO();
+
+            Vector2D pos = vertex.getPosition();
+            vertexDTO.setX(pos.x());
+            vertexDTO.setY(pos.y());
+
+            vertices.add(vertexDTO);
+        }
+
+        // Add all Edges before setting their opposite and next pointes (so the index is known)
+        for (HalfEdge edge : this.edges){
+            edgeToIndex.put(edge, edges.size());
+            HalfEdgeDTO edgeDTO = new HalfEdgeDTO();
+            edgeDTO.setStartingVertex(vertexToIndex.get(edge.getStartVertex()));
+            edges.add(edgeDTO);
+        }
+
+        // Set the edge pointers
+        for (HalfEdge edge : this.edges){
+            HalfEdge opposite = edge.getOppositeEdge();
+            HalfEdge next = edge.getNext();
+
+            HalfEdgeDTO selfDTO = edges.get(edgeToIndex.get(edge));
+            selfDTO.setOppositeIndex(edgeToIndex.get(opposite));
+            if (next == null){
+                continue;
+            }
+
+            selfDTO.setNextIndex(edgeToIndex.get(next));
+        }
+
+        //set the representatives
+        for (HalfEdgeVertex vertex : this.vertices){
+            HalfEdgeVertexDTO vertexDTO = vertices.get(vertexToIndex.get(vertex));
+            vertexDTO.setRepresentationalEdgeIndex(edgeToIndex.get(vertex.getRepresentative()));
+        }
+
+        //set the polygons
+        for (HalfEdge polygon : this.polygons){
+            polygons.add(edgeToIndex.get(polygon));
+        }
+
+        return dto;
+    }
+
+    /**
+     * Explicitly searches all Edges for polygons. Current polygons are cleared
+     */
+    private void explicitPolygonSearch(){
+        log.info("explicitly searching for polygons");
+        this.polygons.clear();
+        Set<HalfEdge> visited = new HashSet<>();
+
+        for (HalfEdge edge : this.getEdges() ){
+            if (visited.add(edge) && edge.isLoop()){
+                this.polygons.add(edge);
+                visited.addAll(edge.getPolygon());
+            }
+        }
     }
 
     @Override
