@@ -67,6 +67,7 @@ public class NavigationHelper {
      * @return the starting vertex or null, if not found
      */
     public HalfEdgeVertexDTO getStart(HalfEdgeDTO halfEdgeDTO) {
+        if (halfEdgeDTO == null) return null;
         int startingVertex = halfEdgeDTO.getStartingVertex();
         if (startingVertex == -1) {
             return null;
