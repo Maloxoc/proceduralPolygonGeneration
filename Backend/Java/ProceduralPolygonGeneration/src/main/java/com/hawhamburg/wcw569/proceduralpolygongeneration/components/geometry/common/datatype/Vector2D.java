@@ -1,7 +1,5 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype;
 
-import org.antlr.v4.runtime.misc.NotNull;
-import org.hibernate.annotations.NotFound;
 import org.jspecify.annotations.NonNull;
 
 /**
