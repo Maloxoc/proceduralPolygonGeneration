@@ -1,5 +1,9 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype;
 
+import org.antlr.v4.runtime.misc.NotNull;
+import org.hibernate.annotations.NotFound;
+import org.jspecify.annotations.NonNull;
+
 /**
  * Class representing a simple Vector2D of doubles
  * @param x the x component
@@ -96,5 +100,10 @@ public record Vector2D(double x, double y) {
      */
     public double length() {
         return Math.hypot(this.x(), this.y());
+    }
+
+    @Override
+    public @NonNull String toString() {
+        return "(%f, %f)".formatted(this.x(), this.y());
     }
 }

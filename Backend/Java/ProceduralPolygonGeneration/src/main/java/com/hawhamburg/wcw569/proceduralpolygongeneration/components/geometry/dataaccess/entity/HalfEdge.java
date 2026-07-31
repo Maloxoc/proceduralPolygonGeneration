@@ -152,7 +152,18 @@ public class HalfEdge {
 
     @Override
     public String toString() {
-        return "NOT IMPLEMENTED";
-        //return "Half Edge starting at %s. Next pointer: %s. Opposite: %s".formatted(getStartVertex().getVector(), nextIndex, oppositeIndex);
+        Vector2D start = getStartVertex().getVector();
+        Vector2D end = getEndVertex().getVector();
+        Vector2D start_op = getOppositeEdge().getStartVertex().getVector();
+        Vector2D end_op = getOppositeEdge().getEndVertex().getVector();
+
+        String nextString;
+        if (next == null) {
+            nextString = "N/A";
+        }
+        else {
+            nextString = "%s-%s".formatted(next.getStartVertex().getVector(), next.getEndVertex().getVector());
+        }
+        return "From/to: %s-%s; op: %s-%s; next: %s".formatted(start, end, start_op, end_op, nextString);
     }
 }

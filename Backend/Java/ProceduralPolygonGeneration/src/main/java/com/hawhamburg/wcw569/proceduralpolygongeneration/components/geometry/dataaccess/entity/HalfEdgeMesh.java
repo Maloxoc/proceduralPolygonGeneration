@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.dataaccess.entity;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMeshDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.NavigationHelper;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -76,7 +77,12 @@ public class HalfEdgeMesh {
      * @return a HalfEdgeMesh
      */
     public static HalfEdgeMesh fromDTO(HalfEdgeMeshDTO dto) {
-        return null;
+        NavigationHelper helper = new NavigationHelper(dto);
+        HalfEdgeMesh mesh = new HalfEdgeMesh();
+
+
+
+        return mesh;
     }
 
     /**
@@ -89,27 +95,23 @@ public class HalfEdgeMesh {
 
     @Override
     public String toString() {
-        return "NOT IMPLEMENTED";
-        /*StringBuilder sb = new StringBuilder("HalfEdgeMeshDTO:\n");
+        StringBuilder sb = new StringBuilder("HalfEdgeMesh:\n");
         sb.append("\tvertices:\n");
-        for (int i = 0; i < vertices.size(); i++) {
-            HalfEdgeVertexDTO vertex = vertices.get(i);
-            sb.append("\t\t").append(i).append(": ").append(vertex.toString()).append("\n");
+        for (HalfEdgeVertex vertex : this.vertices) {
+            sb.append("\t\t").append(vertex.toString()).append("\n");
         }
         sb.append("\n");
 
         sb.append("\tEdges:\n");
-        for (int i = 0; i < edges.size(); i++) {
-            HalfEdgeDTO edge = edges.get(i);
-            sb.append("\t\t").append(i).append(": ").append(edge.toString()).append("\n");
+        for (HalfEdge edge : this.edges) {
+            sb.append("\t\t").append(edge.toString()).append("\n");
         }
 
         sb.append("\tPolygons:\n");
-        for (int i = 0; i < polygons.size(); i++) {
-            Integer polygon = polygons.get(i);
-            sb.append("\t\t").append(i).append(": ").append(polygon).append("\n");
+        for (HalfEdge polygon : this.polygons) {
+            sb.append("\t\t").append("Represented by: ").append(polygon).append("\n");
         }
 
-        return sb.toString();*/
+        return sb.toString();
     }
 }
