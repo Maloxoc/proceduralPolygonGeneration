@@ -14,6 +14,7 @@ public interface GeometryService {
 
     /**
      * transforms a half edge mesh by switching the x and y coordinates
+     * TODO: HalfEdgeMeshDTO -> HalfEdgeMesh oder irgendwas anderes
      * @param halfEdgeMeshDTO the mesh to transform
      * @return a transformed half edge mesh as DTO
      */
