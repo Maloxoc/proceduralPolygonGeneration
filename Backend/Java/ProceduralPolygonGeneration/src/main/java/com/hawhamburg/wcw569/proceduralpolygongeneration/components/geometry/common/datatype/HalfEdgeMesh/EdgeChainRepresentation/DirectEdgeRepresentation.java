@@ -2,7 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.co
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.IdDictionary;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.IdDictionary;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
 
 import java.util.List;

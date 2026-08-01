@@ -4,6 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.com
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.Rounder;
 
 
 /**
