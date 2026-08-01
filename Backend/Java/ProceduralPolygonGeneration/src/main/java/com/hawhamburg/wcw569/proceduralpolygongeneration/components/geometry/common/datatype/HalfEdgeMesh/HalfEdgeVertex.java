@@ -20,6 +20,10 @@ public class HalfEdgeVertex {
         this.position = position;
     }
 
+    public HalfEdgeVertex(double x, double y) {
+        this.position = new Vector2D(x, y);
+    }
+
     /**
      * Collects all Edges, that are starting from this vertex
      * @return a list of all edges starting in the given vertex

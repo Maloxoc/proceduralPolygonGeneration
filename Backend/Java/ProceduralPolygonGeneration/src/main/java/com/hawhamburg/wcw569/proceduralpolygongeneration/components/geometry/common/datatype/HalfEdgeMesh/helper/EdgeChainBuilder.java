@@ -1,19 +1,19 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.dto.HalfEdgeDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.dto.HalfEdgeMeshDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.dto.HalfEdgeVertexDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
 
-import java.util.List;
 
 /**
  * Builds HalfEdge Chains by putting together edge-Vectors
  */
 public class EdgeChainBuilder {
-    private HalfEdgeMeshDTO mesh;
-    private List<HalfEdgeVertexDTO> vertices;
-    private List<HalfEdgeDTO> edges;
+    private HalfEdgeMesh mesh;
+    private HalfEdgeVertex lastVertex;
+    private HalfEdge lastAdded = null;
+    private HalfEdge lastAddedOpposite = null;
 
     private Vector2D currentPosition;
     private final Vector2D startPosition;
@@ -26,14 +26,12 @@ public class EdgeChainBuilder {
     }
 
     /**
-     * Adds the first Vertex to the mesh
+     * Adds a vertex to the mesh at the current position
+     * @return the added Vertex
      */
-    private void addFirstVertex() {
-        HalfEdgeVertexDTO first = new HalfEdgeVertexDTO();
-        first.setX(this.currentPosition.x());
-        first.setY(this.currentPosition.y());
-        first.setRepresentationalEdgeIndex(edges.size());
-        vertices.add(first);
+    private HalfEdgeVertex addVertex() {
+        this.lastVertex = this.mesh.addVertex(startPosition);
+        return this.lastVertex;
     }
 
     /**
@@ -42,42 +40,29 @@ public class EdgeChainBuilder {
      */
     public void addEdge(Vector2D direction){
         this.currentPosition = rounder.round(this.currentPosition.add(direction));
+        HalfEdgeVertex start = this.lastVertex;
+        HalfEdgeVertex end = addVertex();
+        HalfEdge added = this.mesh.addEdge(start, end);
+        HalfEdge opposite = added.getOppositeEdge();
 
-        // create Edges
-        HalfEdgeDTO edge = new HalfEdgeDTO();
-        HalfEdgeDTO opposite = new HalfEdgeDTO();
+        start.setRepresentative(added);
 
-        // set their starting vertices
-        edge.setStartingVertex(vertices.size() - 1);
-        opposite.setStartingVertex(vertices.size());
+        if (this.lastAdded != null) {
+            this.lastAdded.setNext(added);
+            opposite.setNext(this.lastAddedOpposite);
+        }
 
-        // set their opposite indices
-        edge.setOppositeIndex(edges.size() + 1);
-        opposite.setOppositeIndex(edges.size());
-
-        // set their next indices
-        edge.setNextIndex(edges.size() + 2);
-        opposite.setNextIndex(edges.size() - 1);
-
-        // create the next vertex
-        HalfEdgeVertexDTO end = new HalfEdgeVertexDTO();
-        end.setX(this.currentPosition.x());
-        end.setY(this.currentPosition.y());
-        end.setRepresentationalEdgeIndex(edges.size());
-        vertices.add(end);
-
-        edges.add(edge);
-        edges.add(opposite);
+        this.lastAdded = added;
+        this.lastAddedOpposite = opposite;
     }
 
     /**
      * Finishes the construction of the mesh and resets the builder
      * @return the finished mesh
      */
-    public HalfEdgeMeshDTO finish(){
-        edges.get(1).setNextIndex(-1);
-        edges.get(edges.size() - 2).setNextIndex(-1);
-        HalfEdgeMeshDTO out = this.mesh;
+    public HalfEdgeMesh finish(){
+        this.lastVertex.setRepresentative(this.lastAddedOpposite);
+        HalfEdgeMesh out = this.mesh;
         reset();
 
         return out;
@@ -87,10 +72,8 @@ public class EdgeChainBuilder {
      * resets/ initializes the builder
      */
     private void reset(){
-        this.mesh = new HalfEdgeMeshDTO();
-        this.vertices = this.mesh.getVertices();
-        this.edges = this.mesh.getEdges();
+        this.mesh = new HalfEdgeMesh();
         this.currentPosition = this.startPosition;
-        this.addFirstVertex();
+        this.addVertex();
     }
 }

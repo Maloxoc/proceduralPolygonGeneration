@@ -1,47 +1,50 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.PolygonRepresentations;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.dto.HalfEdgeDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.dto.HalfEdgeMeshDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.dto.HalfEdgeVertexDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.*;
 
 /**
  * Represents a polygonal Mesh directly by Edges. Does not work properly
  */
-
-@SuppressWarnings("CommentedOutCode")
+// IS DEPRECATED. NOT DELETED FOR POSSIBLE CODE REFERENCES
+@SuppressWarnings("ALL")
 @Deprecated
 public class DirectEdgeRepresentation extends PolygonRepresentation{
+    private static final Logger log = LoggerFactory.getLogger(DirectEdgeRepresentation.class);
     private final Map<Vector2D, Long> directionToId = new HashMap<>();
     private final Map<Long, Vector2D> idToDirection = new HashMap<>();
     private long nextId = 0;
 
     private final Vector2D startingPos;
 
-    public DirectEdgeRepresentation(HalfEdgeMeshDTO halfEdgeMeshDTO) {
-        super(halfEdgeMeshDTO);
-        HalfEdgeVertexDTO first = halfEdgeMeshDTO.getVertices().getFirst();
-        startingPos = new Vector2D(first.getX(), first.getY());
-        encode(halfEdgeMeshDTO);
+    public DirectEdgeRepresentation(HalfEdgeMesh halfEdgeMesh) {
+        super(halfEdgeMesh);
+        HalfEdgeVertex first = halfEdgeMesh.getVertices().iterator().next();
+        startingPos = first.getPosition();
+        encode(halfEdgeMesh);
     }
 
     @Override
-    protected void encode(HalfEdgeMeshDTO mesh) {
-        Set<HalfEdgeDTO> visited = new HashSet<>();
+    protected void encode(HalfEdgeMesh mesh) {
+        Set<HalfEdge> visited = new HashSet<>();
 
-        for (HalfEdgeDTO edge : mesh.getEdges()){
+        for (HalfEdge edge : mesh.getEdges()){
             if (visited.contains(edge)){
                 continue;
             }
 
-            List<HalfEdgeDTO> polygon = this.meshHelper.getPolygon(edge);
+            List<HalfEdge> polygon = edge.getPolygon();
             if (!polygon.isEmpty()){
                 List<Long> row = new ArrayList<>();
                 List<Long> opRow = new ArrayList<>();
 
-                for (HalfEdgeDTO e : polygon){
+                for (HalfEdge e : polygon){
                     addIdToRows(visited, row, opRow, e);
                 }
 
@@ -50,12 +53,12 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
             }
         }
 
-        for (HalfEdgeDTO edge : mesh.getEdges()){
+        for (HalfEdge edge : mesh.getEdges()){
             if (visited.contains(edge)){
                 continue;
             }
 
-            HalfEdgeDTO next = this.meshHelper.getEarliest(edge);
+            HalfEdge next = edge.getEarliest();
 
             List<Long> row = new ArrayList<>();
             List<Long> opRow = new ArrayList<>();
@@ -63,7 +66,7 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
             while (!(next == null)){
                 addIdToRows(visited, row, opRow, next);
 
-                next = this.meshHelper.getNext(next);
+                next = next.getNext();
             }
 
             row.add(-1L);
@@ -74,22 +77,16 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
         }
     }
 
-    private void addIdToRows(Set<HalfEdgeDTO> visited, List<Long> row, List<Long> opRow, HalfEdgeDTO e) {
+    private void addIdToRows(Set<HalfEdge> visited, List<Long> row, List<Long> opRow, HalfEdge e) {
         visited.add(e);
-        visited.add(this.meshHelper.getOpposite(e));
+        visited.add(e.getOppositeEdge());
 
-        HalfEdgeVertexDTO s = this.meshHelper.getStart(e);
-        HalfEdgeVertexDTO t = this.meshHelper.getEnd(e);
+        HalfEdgeVertex s = e.getStartVertex();
+        HalfEdgeVertex t = e.getEndVertex();
 
-        Vector2D v = new Vector2D(
-                t.getX() - s.getX(),
-                t.getY() - s.getY()
-        );
+        Vector2D v = t.getPosition().sub(s.getPosition());
 
-        Vector2D v2 = new Vector2D(
-                s.getX() - t.getX(),
-                s.getY() - t.getY()
-        );
+        Vector2D v2 = s.getPosition().sub(t.getPosition());
 
         long id = directionToId.computeIfAbsent(v, k -> {
             idToDirection.put(nextId, k);
@@ -107,11 +104,14 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
 
     //Only works with single polygons
     @Override
-    public HalfEdgeMeshDTO decode(List<List<Long>> representation) {
-        HalfEdgeMeshDTO mesh = new HalfEdgeMeshDTO();
+    public HalfEdgeMesh decode(List<List<Long>> representation) {
+        log.error("Class is deprecated. Please use another implementation instead. Returning empty Mesh instead.");
+        return new HalfEdgeMesh();
+    }
+        /*HalfEdgeMesh mesh = new HalfEdgeMesh();
 
-        List<HalfEdgeVertexDTO> vertices = mesh.getVertices();
-        List<HalfEdgeDTO> edges = mesh.getEdges();
+        List<HalfEdgeVertex> vertices = mesh.getVertices();
+        List<HalfEdge> edges = mesh.getEdges();
         List<Integer> polygons = mesh.getPolygons();
 
         Set<Vector2D> vertexSet = new HashSet<>();
@@ -131,10 +131,11 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
              * Build the forward geometry.
              */
 
+        /*
             double x = startingPos.x();
             double y = startingPos.y();
 
-            HalfEdgeVertexDTO first = new HalfEdgeVertexDTO();
+            HalfEdgeVertex first = new HalfEdgeVertex();
             first.setX(x);
             first.setY(y);
 
@@ -149,7 +150,7 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
                 x += dir.x();
                 y += dir.y();
 
-                HalfEdgeVertexDTO v = new HalfEdgeVertexDTO();
+                HalfEdgeVertex v = new HalfEdgeVertex();
                 v.setX(x);
                 v.setY(y);
 
@@ -168,6 +169,7 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
              * Build opposite vertices.
              */
 
+        /*
             for (int i = 0; i <= edgeCount; i++) {
                 //HalfEdgeVertexDTO src = vertices.get(forwardVertices[edgeCount - i]);
                 //backwardVertices[i] = vertices.indexOf(src);
@@ -180,9 +182,10 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
              * Forward half edges
              */
 
+        /*
             for (int i = 0; i < edgeCount; i++) {
 
-                HalfEdgeDTO e = new HalfEdgeDTO();
+                HalfEdge e = new HalfEdge();
 
                 e.setStartingVertex(forwardVertices[i]);
 
@@ -203,6 +206,7 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
              * Backward half edges
              */
 
+        /*
             for (int i = 0; i < edgeCount; i++) {
 
                 HalfEdgeDTO e = new HalfEdgeDTO();
@@ -225,6 +229,7 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
              * Pair opposites.
              */
 
+        /*
             for (int i = 0; i < edgeCount; i++) {
 
                 edges.get(forwardOffset + i)
@@ -238,6 +243,7 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
              * Representative edges.
              */
 
+        /*
             for (int i = 0; i < edgeCount; i++) {
 
                 vertices.get(forwardVertices[i])
@@ -252,85 +258,5 @@ public class DirectEdgeRepresentation extends PolygonRepresentation{
         return mesh;
     }
 
-    /*
-    @Override
-    public HalfEdgeMeshDTO transformToMesh(List<List<Long>> representation) {
-        Vector2D currentPos = startingPos;
-        HalfEdgeMeshDTO mesh = new HalfEdgeMeshDTO();
-        Map<Vector2D, HalfEdgeVertexDTO> vertices = new HashMap<>();
-        Map<Vector2D, Long> vertexToId = new HashMap<>();
-        AtomicLong vertexId = new AtomicLong(0);
-//
-//        HalfEdgeVertexDTO currentVertex = new HalfEdgeVertexDTO();
-//        currentVertex.setX(currentPos.x());
-//        currentVertex.setY(currentPos.y());
-//        currentVertex.setRepresentationalEdgeIndex(0);
-//        vertices.put(currentPos, currentVertex);
-//        vertexToId.put(currentPos, vertexId.getAndIncrement());
-//
-//        mesh.getVertices().add(currentVertex);
-
-
-        for (int y = 0; y < representation.size(); y += 2){
-            List<Long> row1 = representation.get(y);
-            List<Long> row2 = representation.get(y + 1).reversed();
-
-            for (int x = 0; x <= row1.size(); x++){
-                long id = row1.get(x % row1.size());
-                if (id == -1) break;
-
-                Vector2D v = this.idToDirection.get(id);
-                Vector2D finalCurrentPos = currentPos;
-
-                vertices.computeIfAbsent(currentPos, k -> {
-                    HalfEdgeVertexDTO vertex = new HalfEdgeVertexDTO();
-                    vertex.setX(finalCurrentPos.x());
-                    vertex.setY(finalCurrentPos.y());
-
-                    vertexToId.put(k, vertexId.getAndIncrement());
-
-                    mesh.getVertices().add(vertex);
-
-                    return vertex;
-                });
-
-                Vector2D finalCurrentPos2 = currentPos.add(v);
-                vertices.computeIfAbsent(currentPos.add(v), k -> {
-                    HalfEdgeVertexDTO vertex = new HalfEdgeVertexDTO();
-                    vertex.setX(finalCurrentPos2.x());
-                    vertex.setY(finalCurrentPos2.y());
-
-                    vertexToId.put(k, vertexId.getAndIncrement());
-
-                    mesh.getVertices().add(vertex);
-
-                    return vertex;
-                });
-
-                HalfEdgeDTO halfEdge = new HalfEdgeDTO();
-                HalfEdgeDTO op = new HalfEdgeDTO();
-                halfEdge.setStartingVertex(Math.toIntExact(vertexToId.get(currentPos)));
-
-                halfEdge.setOppositeIndex(mesh.getEdges().size() + 1);
-                op.setOppositeIndex(mesh.getEdges().size());
-
-                currentPos = currentPos.add(v);
-                op.setStartingVertex(Math.toIntExact(vertexToId.get(currentPos)));
-
-                long nextId = row1.get(x % (row1.size() + 1));
-                if (nextId != -1) {
-                    halfEdge.setNextIndex(halfEdge.getOppositeIndex() + 1);
-                }
-
-                long nextOpId = row2.get(row1.size() - x);
-                if (nextOpId != -1) {
-                    op.setNextIndex();
-                }
-
-                mesh.getEdges().add(halfEdge);
-                mesh.getEdges().add(op);
-            }
-        }
-        return mesh;
-    }*/
+         */
 }

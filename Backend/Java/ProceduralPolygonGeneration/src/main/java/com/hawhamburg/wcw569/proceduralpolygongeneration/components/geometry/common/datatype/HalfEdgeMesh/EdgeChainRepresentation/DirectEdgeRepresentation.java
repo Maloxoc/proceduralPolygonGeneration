@@ -1,8 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.EdgeChainRepresentation;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.IdDictionary;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.dto.HalfEdgeDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.dto.HalfEdgeMeshDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
 
 import java.util.List;
@@ -13,7 +13,7 @@ import java.util.List;
 public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     private final IdDictionary<Vector2D> vectorDictionary;
 
-    public DirectEdgeRepresentation(HalfEdgeMeshDTO mesh) {
+    public DirectEdgeRepresentation(HalfEdgeMesh mesh) {
         super(mesh);
         this.vectorDictionary = new IdDictionary<>(this.getGenerator());
         encode(mesh);
@@ -33,11 +33,11 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     }
 
     @Override
-    protected void encode(HalfEdgeMeshDTO mesh) {
-        List<HalfEdgeDTO> longestChain = this.getLongestChain();
+    protected void encode(HalfEdgeMesh mesh) {
+        List<HalfEdge> longestChain = this.getLongestChain();
 
-        for (HalfEdgeDTO edge : longestChain){
-            Vector2D vector = this.meshHelper.getVector(edge);
+        for (HalfEdge edge : longestChain){
+            Vector2D vector = edge.getVector();
             this.representation.add(this.vectorDictionary.getId(vector));
         }
     }

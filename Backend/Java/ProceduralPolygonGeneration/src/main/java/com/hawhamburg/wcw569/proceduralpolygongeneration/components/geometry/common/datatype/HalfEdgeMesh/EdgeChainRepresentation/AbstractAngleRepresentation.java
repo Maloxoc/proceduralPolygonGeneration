@@ -1,8 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.EdgeChainRepresentation;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.IdDictionary;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.dto.HalfEdgeDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.dto.HalfEdgeMeshDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.NumberIdDictionary;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
 
@@ -16,7 +16,7 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
     private final IdDictionary<Double> lengthDictionary;
     protected Vector2D lastVector;
 
-    public AbstractAngleRepresentation(HalfEdgeMeshDTO mesh) {
+    public AbstractAngleRepresentation(HalfEdgeMesh mesh) {
         super(mesh);
 
         this.angleDictionary = new NumberIdDictionary(this.getGenerator());
@@ -70,11 +70,11 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
     }
 
     @Override
-    protected void encode(HalfEdgeMeshDTO mesh) {
-        List<HalfEdgeDTO> longestChain = this.getLongestChain();
+    protected void encode(HalfEdgeMesh mesh) {
+        List<HalfEdge> longestChain = this.getLongestChain();
         for (int i = 0; i <= longestChain.size() - 1; i++) {
-            HalfEdgeDTO edge = longestChain.get(i);
-            Vector2D vector = this.meshHelper.getVector(edge);
+            HalfEdge edge = longestChain.get(i);
+            Vector2D vector = edge.getVector();
 
             double angle = vector.angleTo(this.lastVector);
             double length = vector.length();
