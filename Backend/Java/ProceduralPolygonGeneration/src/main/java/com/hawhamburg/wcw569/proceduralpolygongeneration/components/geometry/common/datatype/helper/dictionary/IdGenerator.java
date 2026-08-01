@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.dictionary;
 
 /**
  * Generates unique long numbers

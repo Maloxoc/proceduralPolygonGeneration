@@ -1,4 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.dictionary;
+
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.Rounder;
 
 /**
  * Maintains a Bijective relationship between a Number-Value and an ID
