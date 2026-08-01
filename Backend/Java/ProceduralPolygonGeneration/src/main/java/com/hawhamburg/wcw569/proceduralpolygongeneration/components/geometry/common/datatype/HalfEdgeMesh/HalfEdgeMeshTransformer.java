@@ -1,6 +1,5 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.dto.HalfEdgeMeshDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.helper.IdGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
 import lombok.Getter;
@@ -8,7 +7,7 @@ import lombok.Getter;
 import java.util.ArrayList;
 import java.util.List;
 /**
- * Base class used to transform meshes for use in the simpletiled WFC Model. Transforms a {@link HalfEdgeMeshDTO} into a
+ * Base class used to transform meshes for use in the simpletiled WFC Model. Transforms a {@link HalfEdgeMesh} into a
  * representation the simpletiled Model can work with.
  * @param <T> How the Mesh will be represented in a List
  */
