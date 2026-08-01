@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.HalfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.dataaccess.entity.MeshCache;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.dataaccess.repo.MeshCacheRepository;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.api.MeshCacheService;
