@@ -11,7 +11,7 @@
   <component name="NullableNotNullManager">
     <option name="myDefaultNullable" value="org.jspecify.annotations.Nullable" />
     <option name="myDefaultNotNull" value="org.jspecify.annotations.NonNull" />
-    <option name="myOrdered" value="false" />
+    <option name="myOrdered" value="true" />
     <option name="myNullables">
       <value>
         <list size="13">
@@ -49,6 +49,13 @@
           <item index="12" class="java.lang.String" itemvalue="lombok.NonNull" />
         </list>
       </value>
+    </option>
+  </component>
+  <component name="PrintToLogpointModuleInspectionState">
+    <option name="disabledModuleNames">
+      <set>
+        <option value="ProceduralPolygonGeneration" />
+      </set>
     </option>
   </component>
   <component name="ProjectRootManager" version="2" project-jdk-name="26" project-jdk-type="JavaSDK">
