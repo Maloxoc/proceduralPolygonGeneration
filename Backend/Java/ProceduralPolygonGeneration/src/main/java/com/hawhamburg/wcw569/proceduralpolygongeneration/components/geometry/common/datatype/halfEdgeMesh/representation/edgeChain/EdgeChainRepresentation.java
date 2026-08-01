@@ -6,6 +6,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.com
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.helper.EdgeChainBuilder;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMeshTransformer;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.hierarchicalNaming.TypeHierarchy;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
@@ -17,6 +18,7 @@ import java.util.*;
  */
 @Slf4j
 @Getter
+@TypeHierarchy("edgeChain")
 public abstract class EdgeChainRepresentation extends HalfEdgeMeshTransformer<Long> {
     private final List<HalfEdge> longestChain;
 

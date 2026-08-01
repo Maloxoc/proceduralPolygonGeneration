@@ -11,7 +11,7 @@ public interface MeshCacheService {
     /**
      * Stores a given mesh into the cache
      * @param mesh the mesh to store
-     * @param typeDescriptors a list of hierarchical descriptors. TODO: find a solution on how to to enforce substring patterns
+     * @param typeDescriptors a list of hierarchical descriptors.
      */
     void saveMesh(HalfEdgeMesh mesh, String... typeDescriptors);
 

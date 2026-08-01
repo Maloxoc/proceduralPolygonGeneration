@@ -5,12 +5,14 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.com
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.dictionary.IdDictionary;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.dictionary.NumberIdDictionary;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.hierarchicalNaming.TypeHierarchy;
 
 import java.util.List;
 
 /**
  * Transforms the longest consecutive line in a HalfEdgeMesh into a chain of angles and their lengths and transforms it into an ID List.
  */
+@TypeHierarchy("angle")
 public abstract class AbstractAngleRepresentation extends EdgeChainRepresentation{
     private final IdDictionary<Double> angleDictionary;
     private final IdDictionary<Double> lengthDictionary;

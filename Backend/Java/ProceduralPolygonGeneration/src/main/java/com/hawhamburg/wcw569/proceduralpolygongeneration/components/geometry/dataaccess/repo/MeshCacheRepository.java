@@ -11,7 +11,6 @@ public interface MeshCacheRepository extends JpaRepository<MeshCache, Long> {
      * Finds all Cached entries of a given descriptor type.
      * A descriptor type is a String and should consist of predefined substrings.
      * E.g.: "EdgeChain.Angle.Absolute"; "EdgeChain.Edge"
-     * TODO: find out how to enforce substring patterns
      * @param type the typeString
      * @return a list of all Entries matching the type string.
      */

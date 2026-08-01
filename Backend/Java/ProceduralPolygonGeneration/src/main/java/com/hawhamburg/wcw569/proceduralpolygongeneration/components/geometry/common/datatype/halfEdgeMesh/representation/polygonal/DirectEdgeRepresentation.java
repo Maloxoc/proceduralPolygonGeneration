@@ -4,6 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.com
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.hierarchicalNaming.TypeHierarchy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -15,6 +16,7 @@ import java.util.*;
 // IS DEPRECATED. NOT DELETED FOR POSSIBLE CODE REFERENCES
 @SuppressWarnings("ALL")
 @Deprecated
+@TypeHierarchy("deprecated_directEdge")
 public class DirectEdgeRepresentation extends PolygonRepresentation{
     private static final Logger log = LoggerFactory.getLogger(DirectEdgeRepresentation.class);
     private final Map<Vector2D, Long> directionToId = new HashMap<>();

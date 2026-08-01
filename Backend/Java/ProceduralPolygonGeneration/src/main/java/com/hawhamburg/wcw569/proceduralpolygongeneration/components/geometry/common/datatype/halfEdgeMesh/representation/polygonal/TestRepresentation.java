@@ -3,12 +3,14 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.co
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.hierarchicalNaming.TypeHierarchy;
 
 import java.util.List;
 
 /**
  * Implementation of PolygonRepresentation for testing.
  */
+@TypeHierarchy("test")
 public class TestRepresentation extends PolygonRepresentation{
     private final HalfEdgeMesh otherMesh = new HalfEdgeMesh();
 

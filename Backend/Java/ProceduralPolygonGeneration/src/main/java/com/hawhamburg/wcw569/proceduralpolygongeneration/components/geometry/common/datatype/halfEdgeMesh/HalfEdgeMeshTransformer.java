@@ -2,6 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.co
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.dictionary.IdGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.hierarchicalNaming.TypeHierarchy;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -12,6 +13,7 @@ import java.util.List;
  * @param <T> How the Mesh will be represented in a List
  */
 @Getter
+@TypeHierarchy("transformer")
 public abstract class HalfEdgeMeshTransformer <T> {
     protected final List<T> representation;
     protected final HalfEdgeMesh mesh;
