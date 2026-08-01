@@ -11,8 +11,6 @@ import java.util.List;
  * Base class used to transform meshes for use in the simpletiled WFC Model. Transforms a {@link HalfEdgeMeshDTO} into a
  * representation the simpletiled Model can work with.
  * @param <T> How the Mesh will be represented in a List
- * TODO: Kante über Länge definieren und Winkel sind Nachbarn?
- * TODO: Helper in Navigator umbenennen und in helper package packen, genau wie IdGenerator und IdDictionary
  */
 @Getter
 public abstract class HalfEdgeMeshTransformer <T> {
