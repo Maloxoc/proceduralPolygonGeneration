@@ -16,6 +16,7 @@ public interface GeometryFacade {
 
     /**
      * transforms a half edge mesh by switching the x and y coordinates
+     * TODO: rename
      * @param halfEdgeMeshDTO the mesh to transform
      * @return a transformed half edge mesh as DTO
      */

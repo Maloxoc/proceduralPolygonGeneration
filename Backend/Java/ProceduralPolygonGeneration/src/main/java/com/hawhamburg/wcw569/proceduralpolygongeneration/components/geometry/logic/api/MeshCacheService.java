@@ -11,9 +11,9 @@ public interface MeshCacheService {
     /**
      * Stores a given mesh into the cache
      * @param mesh the mesh to store
-     * @param typeDescriptors a list of hierarchical descriptors.
+     * @param typeDescriptor a hierarchical descriptor.
      */
-    void saveMesh(HalfEdgeMesh mesh, String... typeDescriptors);
+    void saveMesh(HalfEdgeMesh mesh, String typeDescriptor);
 
     /**
      * Clears the cache completely
@@ -22,8 +22,22 @@ public interface MeshCacheService {
 
     /**
      * Collects all Meshes of a specific descriptor
-     * @param typeDescriptors the descriptors to collect
+     * @param typeDescriptor the descriptors to collect
      * @return a list of all stored meshes matching the descriptor
      */
-    List<HalfEdgeMesh> getMeshesOfType(String... typeDescriptors);
+    List<HalfEdgeMesh> getMeshesOfType(String typeDescriptor);
+
+    /**
+     * Searches for type descriptors compatible with a given sub-descriptor
+     * @param typeDescriptor the sub-descriptor
+     * @return a list of all compatible type-descriptors
+     */
+    List<String> getCompatibleDescriptors(String typeDescriptor);
+
+    /**
+     * Searches for the next possible sub-descriptors
+     * @param typeDescriptor the sub-descriptor to search the next descriptors for
+     * @return a list of all possible following descriptors
+     */
+    List<String> getNextDescriptors(String typeDescriptor);
 }

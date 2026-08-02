@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Implementation of {@link MeshCacheService}
@@ -22,8 +23,8 @@ class MeshCacheServiceImpl implements MeshCacheService {
     }
 
     @Override
-    public void saveMesh(HalfEdgeMesh mesh, String... typeDescriptors) {
-        MeshCache entry = new MeshCache(mesh, collectDescriptors(typeDescriptors));
+    public void saveMesh(HalfEdgeMesh mesh, String typeDescriptor) {
+        MeshCache entry = new MeshCache(mesh, typeDescriptor);
         meshCacheRepository.save(entry);
     }
 
@@ -33,27 +34,34 @@ class MeshCacheServiceImpl implements MeshCacheService {
     }
 
     @Override
-    public List<HalfEdgeMesh> getMeshesOfType(String... typeDescriptors) {
+    public List<HalfEdgeMesh> getMeshesOfType(String typeDescriptor) {
         List<MeshCache> entries = meshCacheRepository.
                 findAllByTypeDescriptorStartingWithIgnoreCase(
-                        collectDescriptors(typeDescriptors)
+                        typeDescriptor
                 );
 
         return entries.stream().map(MeshCache::getMesh).toList();
     }
 
-    /**
-     * Combines a list of hierarchical descriptors using a '.'
-     * @param typeDescriptors the descriptors
-     * @return the combined descriptor
-     */
-    private static String collectDescriptors(String... typeDescriptors) {
-        StringBuilder desc = new StringBuilder();
-        for (String typeDescriptor : typeDescriptors) {
-            desc.append(typeDescriptor);
-            desc.append(".");
+    @Override
+    public List<String> getCompatibleDescriptors(String typeDescriptors) {
+        if (typeDescriptors == null || typeDescriptors.isEmpty()) {
+            return meshCacheRepository.findDistinctTypeDescriptors();
         }
-        desc.deleteCharAt(desc.length() - 1);
-        return desc.toString();
+
+        return meshCacheRepository.findDistinctTypeDescriptors(typeDescriptors);
+    }
+
+    @Override
+    public List<String> getNextDescriptors(String typeDescriptors) {
+        List<String> possibleDescriptors = this.getCompatibleDescriptors(typeDescriptors);
+
+        return possibleDescriptors.stream()
+                .map(
+                        s -> s.toLowerCase()
+                                .replaceFirst(typeDescriptors, "")
+                                .split("\\.")[1])
+                .distinct()
+                .collect(Collectors.toList());
     }
 }

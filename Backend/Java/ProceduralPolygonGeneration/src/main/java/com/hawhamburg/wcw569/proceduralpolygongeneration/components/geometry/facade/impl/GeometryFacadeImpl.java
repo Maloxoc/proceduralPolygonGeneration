@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.facade.impl;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.dto.HalfEdgeMeshDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.facade.api.GeometryFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.api.GeometryService;
@@ -31,7 +32,7 @@ class GeometryFacadeImpl implements GeometryFacade {
     @PostMapping("mesh")
     public HalfEdgeMeshDTO testHalfEdgeMesh(@RequestBody HalfEdgeMeshDTO halfEdgeMeshDTO) {
         log.info("testHalfEdgeMesh");
-        return geometryService.transformHalfEdgeMesh(halfEdgeMeshDTO);
+        return geometryService.transformHalfEdgeMesh(HalfEdgeMesh.fromDTO(halfEdgeMeshDTO)).toDTO();
         //return halfEdgeMeshDTO;
     }
 }
