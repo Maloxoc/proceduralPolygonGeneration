@@ -4,6 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.com
 import lombok.Getter;
 import lombok.Setter;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +13,7 @@ import java.util.List;
  */
 @Getter
 @Setter
-public class HalfEdgeVertex {
+public class HalfEdgeVertex implements Serializable {
     private final Vector2D position;
     private HalfEdge representative;
 

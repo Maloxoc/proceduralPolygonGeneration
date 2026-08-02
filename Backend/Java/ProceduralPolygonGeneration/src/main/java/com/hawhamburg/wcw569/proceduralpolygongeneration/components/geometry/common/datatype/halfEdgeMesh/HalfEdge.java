@@ -4,6 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.com
 import lombok.Getter;
 import lombok.Setter;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -14,7 +15,7 @@ import java.util.Set;
  */
 @Getter
 @Setter
-public class HalfEdge {
+public class HalfEdge implements Serializable {
     private final HalfEdgeVertex startVertex;
     private final HalfEdge oppositeEdge;
     private HalfEdge next = null;

@@ -2,12 +2,14 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.co
 
 import org.jspecify.annotations.NonNull;
 
+import java.io.Serializable;
+
 /**
  * Class representing a simple Vector2D of doubles
  * @param x the x component
  * @param y the y component
  */
-public record Vector2D(double x, double y) {
+public record Vector2D(double x, double y) implements Serializable {
 
     /**
      * adds another vector to this vector

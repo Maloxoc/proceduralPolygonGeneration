@@ -11,6 +11,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 
+import java.io.Serializable;
 import java.util.*;
 
 /**
@@ -19,7 +20,7 @@ import java.util.*;
 @Slf4j
 @Getter
 @Setter
-public class HalfEdgeMesh {
+public class HalfEdgeMesh implements Serializable {
 
     // Maps are supposed to be Sets too, but sets are missing "get(Object o)" methods.
     private final QSet<HalfEdge> edges;

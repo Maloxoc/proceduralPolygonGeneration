@@ -2,6 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.co
 
 import org.jspecify.annotations.NonNull;
 
+import java.io.Serializable;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.IntFunction;
@@ -10,7 +11,7 @@ import java.util.function.IntFunction;
  * Queryable Hashset, can retrieve Instances.
  * @param <T> the Type of the Elements in the Set
  */
-public class QSet <T> implements Set<T> {
+public class QSet <T> implements Set<T>, Serializable {
     private final Map<T, T> queryableMap;
 
     public QSet() {
