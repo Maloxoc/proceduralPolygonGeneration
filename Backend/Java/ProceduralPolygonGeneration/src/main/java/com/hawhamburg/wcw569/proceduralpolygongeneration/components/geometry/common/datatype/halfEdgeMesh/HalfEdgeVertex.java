@@ -89,7 +89,13 @@ public class HalfEdgeVertex implements Serializable {
 
     @Override
     public String toString() {
-        Vector2D vectorTo = getRepresentative().getEndVertex().getVector();
-        return "Half Edge Vertex at %s represented by Edge to %s".formatted(getPosition(), vectorTo);
+        StringBuilder sb = new StringBuilder("Half Edge Vertex at %s represented by ".formatted(getPosition()));
+        HalfEdge representative = this.getRepresentative();
+        if (representative == null)  sb.append("null");
+        else {
+            Vector2D vectorTo = getRepresentative().getEndVertex().getVector();
+            sb.append("Edge to %s".formatted(vectorTo));
+        }
+        return sb.toString();
     }
 }
