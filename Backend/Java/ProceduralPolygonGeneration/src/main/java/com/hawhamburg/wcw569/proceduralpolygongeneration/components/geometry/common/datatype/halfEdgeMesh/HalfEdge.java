@@ -139,8 +139,13 @@ public class HalfEdge implements Serializable {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (!(o instanceof HalfEdge that)) return false;
-        return getStartVertex() == that.getStartVertex() && getOppositeEdge() == that.getOppositeEdge() && getNext() == that.getNext();
+
+        boolean sameStart = getStartVertex() == that.getStartVertex();      //Equals?
+        boolean sameEnd = getEndVertex() == that.getEndVertex();            //Equals?
+        boolean sameNext = getNext() == that.getNext();                     //Equals?
+        return sameStart && sameEnd && sameNext;
     }
 
     @Override
