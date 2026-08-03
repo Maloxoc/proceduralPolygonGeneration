@@ -163,7 +163,7 @@ public class HalfEdgeMesh implements Serializable {
             log.warn("Not all edges were added. Unexpected behaviour is to be expected.");
         }
 
-        if (dto.getVertices().size() != dto.getEdges().size()){
+        if (dto.getVertices().size() != mesh.getVertices().size()){
             log.warn("Not all Vertices were added to the mesh. Trying to compensate");
             for (HalfEdgeVertexDTO vertexDTO : dto.getVertices()){
                 mesh.addVertex(helper.getVector(vertexDTO));
