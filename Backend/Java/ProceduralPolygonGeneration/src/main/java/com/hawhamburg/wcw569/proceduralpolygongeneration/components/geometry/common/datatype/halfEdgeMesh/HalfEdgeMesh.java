@@ -245,7 +245,14 @@ public class HalfEdgeMesh implements Serializable {
         //set the representatives
         for (HalfEdgeVertex vertex : this.vertices){
             HalfEdgeVertexDTO vertexDTO = vertices.get(vertexToIndex.get(vertex));
-            vertexDTO.setRepresentationalEdgeIndex(edgeToIndex.get(vertex.getRepresentative()));
+
+            Integer index = edgeToIndex.get(vertex.getRepresentative());
+            if (index == null){
+                log.warn("No representative index found for vertex {}", vertex);
+                vertexDTO.setRepresentationalEdgeIndex(-1);
+                continue;
+            }
+            vertexDTO.setRepresentationalEdgeIndex(index);
         }
 
         //set the polygons
