@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 /**
  * Implementation of GeometryFacade. Exposes endpoints for Geometry-related tasks
@@ -82,5 +83,10 @@ class MeshCacheFacadeImpl implements MeshCacheFacade {
         }
         desc.deleteCharAt(desc.length() - 1);
         return desc.toString();
+    }
+
+    @ExceptionHandler(NoSuchElementException.class)
+    private HalfEdgeMeshDTO handleNoSuchElementException(){
+        return new HalfEdgeMeshDTO();
     }
 }
