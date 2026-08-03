@@ -150,3 +150,7 @@ func _on_new_edge_created(p1: Vector2, p2: Vector2) -> void:
 
 func _on_test_dto_pressed() -> void:
 	$HalfEdgeContainer.test_dto()
+
+
+func _on_polygon_generation_menu_load_generated_pressed(n: String, index: int) -> void:
+	$HalfEdgeContainer.load_mesh(n, index)

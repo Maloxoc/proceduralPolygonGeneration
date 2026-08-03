@@ -2,13 +2,17 @@ extends PanelContainer
 
 class_name PolygonGenerationMenu
 
+signal load_generated_pressed(n: String, index: int)
+
 @onready var options := $Seperator/Options
 @onready var extend_button := $Seperator/Extend
-@onready var name_edit := $Seperator/Options/GridContainer/VBoxContainer/NameContainer/Name
-@onready var size_edit := $Seperator/Options/GridContainer/VBoxContainer/WidthContainer/Size
-@onready var size_edit_label := $Seperator/Options/GridContainer/VBoxContainer/WidthContainer/HBoxContainer/Multiplier
-@onready var seed_edit := $Seperator/Options/GridContainer/VBoxContainer/SeedContainer/Seed
-@onready var heur_edit := $Seperator/Options/GridContainer/VBoxContainer/HeuristicContainer/Heuristic
+@onready var name_edit := $Seperator/Options/GridContainer/HBoxContainer/NameContainer/Name
+@onready var size_edit := $Seperator/Options/GridContainer/HBoxContainer/WidthContainer/Size
+@onready var size_edit_label := $Seperator/Options/GridContainer/HBoxContainer/WidthContainer/HBoxContainer/Multiplier
+@onready var seed_edit := $Seperator/Options/GridContainer/HBoxContainer/SeedContainer/Seed
+@onready var heur_edit := $Seperator/Options/GridContainer/HBoxContainer/HeuristicContainer/Heuristic
+@onready var type_desc_edit := $Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEdit
+@onready var index_box := $Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/IndexBox
 
 var current_sample := DTO.Sample.new()
 
@@ -62,3 +66,7 @@ func _on_seed_value_changed(value: float) -> void:
 
 func _on_heuristic_item_selected(index: int) -> void:
 	self.current_sample.heuristic = self.heur_edit.get_item_text(index)
+
+
+func _on_load_generated_pressed() -> void:
+	load_generated_pressed.emit(type_desc_edit.text, int(index_box.value))

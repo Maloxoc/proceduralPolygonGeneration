@@ -89,3 +89,4 @@ layout_mode = 1
 [connection signal="pressed" from="SideControls/ResetGlobal" to="." method="_on_reset_backend_pressed"]
 [connection signal="pressed" from="SideControls/TestDTO" to="." method="_on_test_dto_pressed"]
 [connection signal="new_edge_created" from="HalfEdgeContainer" to="." method="_on_new_edge_created"]
+[connection signal="load_generated_pressed" from="PolygonGenerationMenu" to="." method="_on_polygon_generation_menu_load_generated_pressed"]

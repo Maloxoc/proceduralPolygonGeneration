@@ -146,10 +146,12 @@ func set_selected_node_pos() -> void:
 func _to_coordinate_string(p: Vector2) -> String:
 	var out := "x: {0}\ny: {1}".format([p.x, p.y])
 	return out
+
+func load_mesh(n: String, i: int) -> void:
+	$loadMesh.load_mesh(n, i)
 	
 
-
-func _on_test_dto_delete_this_node_new_mesh_received(new_mesh: DTO.MeshDTO) -> void:
+func _on_new_mesh_received(new_mesh: DTO.MeshDTO) -> void:
 	mesh.load_from_dto(new_mesh)
 
 
