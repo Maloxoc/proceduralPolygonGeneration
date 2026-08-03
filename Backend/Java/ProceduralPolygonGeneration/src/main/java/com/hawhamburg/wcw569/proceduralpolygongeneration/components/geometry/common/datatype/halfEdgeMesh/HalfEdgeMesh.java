@@ -45,12 +45,12 @@ public class HalfEdgeMesh implements Serializable {
         HalfEdge edge = HalfEdge.createEdge(start, end);
         if (this.edges.add(edge)) {
             this.edges.add(edge.getOppositeEdge());
+            start.setRepresentative(edge);
+            end.setRepresentative(edge.getOppositeEdge());
             return edge;
         }
 
         edge = this.edges.get(edge);
-        start.setRepresentative(edge);
-        end.setRepresentative(edge.getOppositeEdge());
         return edge;
     }
 
