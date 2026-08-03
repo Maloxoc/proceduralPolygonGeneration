@@ -58,9 +58,16 @@ class MeshCacheServiceImpl implements MeshCacheService {
 
         return possibleDescriptors.stream()
                 .map(
-                        s -> s.toLowerCase()
-                                .replaceFirst(typeDescriptors, "")
-                                .split("\\.")[1])
+                        s -> {
+                            s = s.toLowerCase();
+
+                            int length = typeDescriptors.length();
+                            s = s.substring(length);
+
+                            while (s.startsWith(".")) s = s.substring(1);
+                            return s.substring(0, s.indexOf('.'));
+                        }
+                )
                 .distinct()
                 .collect(Collectors.toList());
     }
