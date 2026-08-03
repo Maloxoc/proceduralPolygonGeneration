@@ -31,12 +31,15 @@ public class HalfEdgeMeshDTO {
             HalfEdgeDTO edge = edges.get(i);
             sb.append("\t\t").append(i).append(": ").append(edge.toString()).append("\n");
         }
+        sb.append("\n");
 
         sb.append("\tPolygons:\n");
         for (int i = 0; i < polygons.size(); i++) {
             Integer polygon = polygons.get(i);
             sb.append("\t\t").append(i).append(": ").append(polygon).append("\n");
         }
+
+        sb.append("\n");
 
         return sb.toString();
     }
