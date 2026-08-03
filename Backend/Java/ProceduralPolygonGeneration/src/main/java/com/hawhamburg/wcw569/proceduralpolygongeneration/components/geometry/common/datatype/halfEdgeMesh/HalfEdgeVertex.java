@@ -61,7 +61,7 @@ public class HalfEdgeVertex implements Serializable {
     }
 
     public void setRepresentative(HalfEdge representative) {
-        if (this.representative != null) {
+        if (this.representative == null) {
             this.representative = representative;
         }
     }
