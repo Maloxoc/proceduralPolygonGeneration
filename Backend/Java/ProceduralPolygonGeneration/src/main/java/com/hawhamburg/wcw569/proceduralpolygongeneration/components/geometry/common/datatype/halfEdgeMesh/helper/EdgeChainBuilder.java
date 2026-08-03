@@ -31,7 +31,7 @@ public class EdgeChainBuilder {
      * @return the added Vertex
      */
     private HalfEdgeVertex addVertex() {
-        this.lastVertex = this.mesh.addVertex(startPosition);
+        this.lastVertex = this.mesh.addVertex(this.currentPosition);
         return this.lastVertex;
     }
 
