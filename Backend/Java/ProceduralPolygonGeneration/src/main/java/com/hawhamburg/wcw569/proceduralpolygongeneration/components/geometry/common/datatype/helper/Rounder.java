@@ -3,14 +3,14 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.co
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.Vector2D;
 
 import java.io.Serializable;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Helper-Class that rounds float and double values toward a given amount of decimals. Keeps track of its own instances
  */
 public class Rounder implements Serializable {
-    private static final Map<Integer, Rounder> instances = new HashMap<>();
+    private static final Map<Integer, Rounder> instances = new ConcurrentHashMap<>();
 
     private final double decimalPrecisionMultiplier;
     private Rounder(int decimalPrecision) {
