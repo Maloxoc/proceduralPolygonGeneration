@@ -65,7 +65,10 @@ class MeshCacheServiceImpl implements MeshCacheService {
                             s = s.substring(length);
 
                             while (s.startsWith(".")) s = s.substring(1);
-                            return s.substring(0, s.indexOf('.'));
+
+                            int end = s.indexOf('.');
+                            if (end == -1) end = s.length();
+                            return s.substring(0, end);
                         }
                 )
                 .distinct()
