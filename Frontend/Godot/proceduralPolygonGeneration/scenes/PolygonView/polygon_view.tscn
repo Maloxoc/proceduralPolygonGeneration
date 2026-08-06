@@ -36,6 +36,10 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Klicken, ziehen und Loslassen, um eine Kante zu erstellen"
 
+[node name="PolygonGenerationMenu" parent="." unique_id=1201390685 instance=ExtResource("4_tg83r")]
+z_index = 4096
+layout_mode = 1
+
 [node name="SideControls" type="VBoxContainer" parent="." unique_id=40185231]
 z_index = 10
 layout_mode = 1
@@ -43,7 +47,7 @@ anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -142.0
+offset_left = -112.0
 grow_horizontal = 0
 grow_vertical = 2
 
@@ -77,16 +81,12 @@ text = "DTO testen"
 
 [node name="HalfEdgeContainer" parent="." unique_id=814272771 instance=ExtResource("3_tg83r")]
 
-[node name="PolygonGenerationMenu" parent="." unique_id=1201390685 instance=ExtResource("4_tg83r")]
-z_index = 4096
-layout_mode = 1
-
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="load_generated_pressed" from="PolygonGenerationMenu" to="." method="_on_polygon_generation_menu_load_generated_pressed"]
 [connection signal="edge_selected" from="SideControls/knownEdgesControler" to="." method="_handle_edge_selected"]
 [connection signal="pressed" from="SideControls/ResetLocal" to="." method="_on_reset_pressed"]
 [connection signal="pressed" from="SideControls/ResetGlobal" to="." method="_on_reset_backend_pressed"]
 [connection signal="pressed" from="SideControls/TestDTO" to="." method="_on_test_dto_pressed"]
 [connection signal="new_edge_created" from="HalfEdgeContainer" to="." method="_on_new_edge_created"]
-[connection signal="load_generated_pressed" from="PolygonGenerationMenu" to="." method="_on_polygon_generation_menu_load_generated_pressed"]

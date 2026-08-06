@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cbuxq1p0a7pwm" path="res://scenes/PolygonView/PolygonGeneration/polygon_generation_menu.gd" id="1_wdr25"]
 [ext_resource type="Script" uid="uid://dppy3empo50ek" path="res://scenes/sampleScene/TextOptionButton/text_option_button.gd" id="2_dex75"]
+[ext_resource type="Script" uid="uid://c8qunb7w7ms7s" path="res://scenes/PolygonView/PolygonGeneration/request_next_descriptors.gd" id="3_cdl5b"]
+[ext_resource type="Script" uid="uid://c23v3efckelmc" path="res://scenes/PolygonView/PolygonGeneration/type_desc_edit_container.gd" id="3_rf0n6"]
 
 [node name="PolygonGenerationMenu" type="PanelContainer" unique_id=1201390685]
 self_modulate = Color(1, 1, 1, 0)
@@ -136,11 +138,28 @@ layout_mode = 2
 size_flags_horizontal = 2
 min_value = -1.0
 
-[node name="TypeDescEdit" type="TextEdit" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer" unique_id=1851960655]
+[node name="TypeDescEditContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer" unique_id=1507521944]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_rf0n6")
+
+[node name="ItemSelection" type="ItemList" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" unique_id=70669513]
+layout_mode = 2
+auto_width = true
+auto_height = true
+
+[node name="TypeDescEdit" type="LineEdit" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" unique_id=448298490]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 placeholder_text = "Name"
+
+[node name="RequestNextDescriptors" type="HTTPRequest" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" unique_id=1499975145]
+script = ExtResource("3_cdl5b")
+
+[node name="TextChangeTimer" type="Timer" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" unique_id=1620963116]
+wait_time = 0.5
+one_shot = true
 
 [node name="LoadGenerated" type="Button" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer" unique_id=1271500265]
 layout_mode = 2
@@ -152,4 +171,9 @@ text = "Load stored mesh"
 [connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/WidthContainer/Size" to="." method="_on_size_value_changed"]
 [connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/SeedContainer/Seed" to="." method="_on_seed_value_changed"]
 [connection signal="item_selected" from="Seperator/Options/GridContainer/HBoxContainer/HeuristicContainer/Heuristic" to="." method="_on_heuristic_item_selected"]
+[connection signal="item_selected" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/ItemSelection" to="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" method="_on_item_selection_item_selected"]
+[connection signal="text_changed" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/TypeDescEdit" to="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" method="_on_type_desc_edit_text_changed"]
+[connection signal="next_descriptors_available" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/RequestNextDescriptors" to="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" method="_on_request_next_descriptors_next_descriptors_available"]
+[connection signal="request_completed" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/RequestNextDescriptors" to="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/RequestNextDescriptors" method="_on_request_completed"]
+[connection signal="timeout" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/TextChangeTimer" to="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" method="_on_text_change_timer_timeout"]
 [connection signal="pressed" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/LoadGenerated" to="." method="_on_load_generated_pressed"]

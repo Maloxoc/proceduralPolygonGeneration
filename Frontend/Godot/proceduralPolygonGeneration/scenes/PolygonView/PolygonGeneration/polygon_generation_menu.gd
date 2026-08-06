@@ -11,7 +11,7 @@ signal load_generated_pressed(n: String, index: int)
 @onready var size_edit_label := $Seperator/Options/GridContainer/HBoxContainer/WidthContainer/HBoxContainer/Multiplier
 @onready var seed_edit := $Seperator/Options/GridContainer/HBoxContainer/SeedContainer/Seed
 @onready var heur_edit := $Seperator/Options/GridContainer/HBoxContainer/HeuristicContainer/Heuristic
-@onready var type_desc_edit := $Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEdit
+@onready var type_desc_edit := $Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer
 @onready var index_box := $Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/IndexBox
 
 var current_sample := DTO.Sample.new()
@@ -35,6 +35,7 @@ func _ready() -> void:
 	current_sample.heuristic = heur_edit.get_item_text(heur_edit.get_selected_id())
 	
 	size_edit_label.text = str(current_sample.width)
+	options.visible = false
 
 var extended := false: set = _set_extended
 
