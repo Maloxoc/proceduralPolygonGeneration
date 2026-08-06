@@ -38,5 +38,5 @@ func _on_request_next_descriptors_next_descriptors_available(descriptors: Array[
 
 func _on_item_selection_item_selected(index: int) -> void:
 	var txt: String = _item_selection.get_item_text(index)
-	_type_desc_edit.text += txt + "."
+	_type_desc_edit.text += txt
 	_on_type_desc_edit_text_changed(_type_desc_edit.text)
