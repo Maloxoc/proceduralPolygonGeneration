@@ -1,7 +1,8 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMeshTransformer;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.hierarchicalNaming.TypeHierarchy;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.api.MeshTransformerScanner;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.config.BeanDefinition;
@@ -22,18 +23,15 @@ import java.util.stream.Collectors;
  */
 @Slf4j
 @Component
-public class MeshTransformerScanner {
+public class MeshTransformerScannerImpl implements MeshTransformerScanner {
     private final Map<Class<?>, Set<Class<? extends HalfEdgeMeshTransformer<?>>>> concreteMeshTransformers = new HashMap<>();
 
-    /**
-     * Returns a set of all concrete subclasses of the HalfEdgeMeshTransformer class with a given representation
-     * @param representationType how the Mesh is represented in the transformer
-     * @return a set of all known concrete subclasses of HalfEdgeMeshTransformer with a certain representation. If the representation is unknown, an empty set is returned
-     */
+    @Override
     public Set<Class<? extends HalfEdgeMeshTransformer<?>>> getConcreteMeshTransformersForClass(Class<?> representationType) {
         return Collections.unmodifiableSet(this.concreteMeshTransformers.get(representationType));
     }
 
+    @Override
     public <T extends HalfEdgeMeshTransformer<R>, R> Set<Class<T>> getConcreteMeshTransformersForClassAs(Class<R> representationType, Class<T> targetType){
         // No unchecked cast here because filter(isAssignable...) already removes uncastable elements
         //noinspection unchecked
