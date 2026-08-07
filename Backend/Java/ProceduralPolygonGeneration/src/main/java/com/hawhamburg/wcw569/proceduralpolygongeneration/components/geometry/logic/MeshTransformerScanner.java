@@ -14,6 +14,7 @@ import java.lang.reflect.Modifier;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Scans for concrete instances of {@link com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMeshTransformer}
@@ -26,11 +27,21 @@ public class MeshTransformerScanner {
 
     /**
      * Returns a set of all concrete subclasses of the HalfEdgeMeshTransformer class with a given representation
-     * @param clazz how the Mesh is represented in the transformer
+     * @param representationType how the Mesh is represented in the transformer
      * @return a set of all known concrete subclasses of HalfEdgeMeshTransformer with a certain representation. If the representation is unknown, an empty set is returned
      */
-    public Set<Class<? extends HalfEdgeMeshTransformer<?>>> getConcreteMeshTransformersForClass(Class<?> clazz) {
-        return Collections.unmodifiableSet(this.concreteMeshTransformers.get(clazz));
+    public Set<Class<? extends HalfEdgeMeshTransformer<?>>> getConcreteMeshTransformersForClass(Class<?> representationType) {
+        return Collections.unmodifiableSet(this.concreteMeshTransformers.get(representationType));
+    }
+
+    public <T extends HalfEdgeMeshTransformer<R>, R> Set<Class<T>> getConcreteMeshTransformersForClassAs(Class<R> representationType, Class<T> targetType){
+        // No unchecked cast here because filter(isAssignable...) already removes uncastable elements
+        //noinspection unchecked
+        return this.getConcreteMeshTransformersForClass(representationType)
+                .stream()
+                .filter(targetType::isAssignableFrom)
+                .map(c -> (Class<T>) c)
+                .collect(Collectors.toSet());
     }
 
     /**

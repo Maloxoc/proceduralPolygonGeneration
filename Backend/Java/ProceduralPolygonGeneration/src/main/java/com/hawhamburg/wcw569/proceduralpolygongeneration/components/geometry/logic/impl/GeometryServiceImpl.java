@@ -19,10 +19,9 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.*;
-import java.util.stream.Collectors;
 
 /**
  * Implementation for GeometryService
@@ -38,7 +37,7 @@ public class GeometryServiceImpl implements GeometryService {
     //TODO: remove BitMapHelper from here
     private final BitmapHelper helper;
 
-    private final Collection<Class<? extends EdgeChainRepresentation>> transformers;
+    private final Set<Class<EdgeChainRepresentation>> transformers;
 
     @Autowired
     public GeometryServiceImpl(FrontendAdapter frontendAdapter, MeshCacheFacade meshCacheFacade, MeshTransformerScanner meshTransformerScanner, EntryPoint entryPoint, BitmapHelper helper) {
@@ -47,14 +46,7 @@ public class GeometryServiceImpl implements GeometryService {
         this.entryPoint = entryPoint;
         this.helper = helper;
 
-        // No unchecked cast here because filter(isAssignable...) already removes uncastable elements
-        //noinspection unchecked
-        this.transformers = meshTransformerScanner
-                .getConcreteMeshTransformersForClass(Long.class)
-                .stream()
-                .filter(EdgeChainRepresentation.class::isAssignableFrom)
-                .map(c -> (Class<? extends EdgeChainRepresentation>) c)
-                .collect(Collectors.toSet());
+        this.transformers = meshTransformerScanner.getConcreteMeshTransformersForClassAs(Long.class, EdgeChainRepresentation.class);
     }
 
     @Override
