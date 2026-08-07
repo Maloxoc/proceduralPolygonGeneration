@@ -1,13 +1,11 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.api.FrontendAdapter;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.representation.edgeChain.AbsoluteAngleRepresentation;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.representation.edgeChain.DirectEdgeRepresentation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.representation.edgeChain.EdgeChainRepresentation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.representation.edgeChain.RelativeAngleRepresentation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.hierarchicalNaming.TypePath;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.facade.api.MeshCacheFacade;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.MeshTransformerScanner;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.api.GeometryService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.EntryPoint;
@@ -21,8 +19,10 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.*;
+import java.util.stream.Collectors;
 
 /**
  * Implementation for GeometryService
@@ -38,18 +38,23 @@ public class GeometryServiceImpl implements GeometryService {
     //TODO: remove BitMapHelper from here
     private final BitmapHelper helper;
 
-    private final static List<Class<? extends EdgeChainRepresentation>> transformers = List.of(
-            DirectEdgeRepresentation.class,
-            AbsoluteAngleRepresentation.class,
-            RelativeAngleRepresentation.class
-    );
+    private final Collection<Class<? extends EdgeChainRepresentation>> transformers;
 
     @Autowired
-    public GeometryServiceImpl(FrontendAdapter frontendAdapter, MeshCacheFacade meshCacheFacade, EntryPoint entryPoint, BitmapHelper helper) {
+    public GeometryServiceImpl(FrontendAdapter frontendAdapter, MeshCacheFacade meshCacheFacade, MeshTransformerScanner meshTransformerScanner, EntryPoint entryPoint, BitmapHelper helper) {
         this.frontendAdapter = frontendAdapter;
         this.meshCacheFacade = meshCacheFacade;
         this.entryPoint = entryPoint;
         this.helper = helper;
+
+        // No unchecked cast here because filter(isAssignable...) already removes uncastable elements
+        //noinspection unchecked
+        this.transformers = meshTransformerScanner
+                .getConcreteMeshTransformersForClass(Long.class)
+                .stream()
+                .filter(EdgeChainRepresentation.class::isAssignableFrom)
+                .map(c -> (Class<? extends EdgeChainRepresentation>) c)
+                .collect(Collectors.toSet());
     }
 
     @Override
@@ -68,10 +73,10 @@ public class GeometryServiceImpl implements GeometryService {
 
     private List<HalfEdgeMesh> runTransformers(HalfEdgeMesh mesh) {
         List<HalfEdgeMesh> results = new ArrayList<>();
-        try (ExecutorService executor = Executors.newFixedThreadPool(GeometryServiceImpl.transformers.size())) {
+        try (ExecutorService executor = Executors.newFixedThreadPool(this.transformers.size())) {
             List<Future<HalfEdgeMesh>> futures = new ArrayList<>();
 
-            for (Class<? extends EdgeChainRepresentation> edgeChainRepresentationClass : GeometryServiceImpl.transformers) {
+            for (Class<? extends EdgeChainRepresentation> edgeChainRepresentationClass : this.transformers) {
                 Callable<HalfEdgeMesh> task = () -> runEdgeChainTransformation(edgeChainRepresentationClass, mesh);
                 futures.add(executor.submit(task));
             }
