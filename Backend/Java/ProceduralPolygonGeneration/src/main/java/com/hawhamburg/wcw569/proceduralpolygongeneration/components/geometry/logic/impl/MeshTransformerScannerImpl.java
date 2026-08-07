@@ -24,18 +24,18 @@ import java.util.stream.Collectors;
 @Slf4j
 @Component
 public class MeshTransformerScannerImpl implements MeshTransformerScanner {
-    private final Map<Class<?>, Set<Class<? extends HalfEdgeMeshTransformer<?>>>> concreteMeshTransformers = new HashMap<>();
+    private final Map<Type, Set<Class<? extends HalfEdgeMeshTransformer<?>>>> concreteMeshTransformers = new HashMap<>();
 
     @Override
-    public Set<Class<? extends HalfEdgeMeshTransformer<?>>> getConcreteMeshTransformersForClass(Class<?> representationType) {
+    public Set<Class<? extends HalfEdgeMeshTransformer<?>>> getConcreteMeshTransformersForType(Type representationType) {
         return Collections.unmodifiableSet(this.concreteMeshTransformers.get(representationType));
     }
 
     @Override
-    public <T extends HalfEdgeMeshTransformer<R>, R> Set<Class<T>> getConcreteMeshTransformersForClassAs(Class<R> representationType, Class<T> targetType){
+    public <T extends HalfEdgeMeshTransformer<R>, R> Set<Class<T>> getConcreteMeshTransformersForTypeAs(Type representationType, Class<T> targetType){
         // No unchecked cast here because filter(isAssignable...) already removes uncastable elements
         //noinspection unchecked
-        return this.getConcreteMeshTransformersForClass(representationType)
+        return this.getConcreteMeshTransformersForType(representationType)
                 .stream()
                 .filter(targetType::isAssignableFrom)
                 .map(c -> (Class<T>) c)
@@ -69,7 +69,7 @@ public class MeshTransformerScannerImpl implements MeshTransformerScanner {
                     log.debug("Found concrete HalfEdgeMeshTransformer extension: {}", candidateClass.getSimpleName());
 
                     try {
-                        Class<?> representationType = this.getRepresentationClass(clazz);
+                        Type representationType = this.getRepresentationType(clazz);
                         this.concreteMeshTransformers.putIfAbsent(representationType, new HashSet<>());
                         this.concreteMeshTransformers.get(representationType).add(clazz);
                     } catch (IllegalArgumentException e) {
@@ -92,7 +92,7 @@ public class MeshTransformerScannerImpl implements MeshTransformerScanner {
      * @param scanClass the class to retrieve the representation type for
      * @return the representation class or null, if an error occurred
      */
-    private Class<?> getRepresentationClass(Class<?> scanClass) {
+    private Type getRepresentationType(Class<? extends HalfEdgeMeshTransformer<?>> scanClass) {
         Class<?> clazz = scanClass;
         log.debug("Retrieving representation for {}", clazz.getSimpleName());
 
@@ -125,10 +125,9 @@ public class MeshTransformerScannerImpl implements MeshTransformerScanner {
 
         Type typeArgument = actualTypeArguments[0];
         if (!(typeArgument instanceof Class)){
-            log.error("{} is not a Class", typeArgument);
-            throw new IllegalArgumentException("%s is not a Class".formatted(typeArgument));
+            log.warn("{} is not a Class", typeArgument);
         }
 
-        return (Class<?>) typeArgument;
+        return typeArgument;
     }
 }

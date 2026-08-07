@@ -46,7 +46,7 @@ public class GeometryServiceImpl implements GeometryService {
         this.entryPoint = entryPoint;
         this.helper = helper;
 
-        this.transformers = meshTransformerScanner.getConcreteMeshTransformersForClassAs(Long.class, EdgeChainRepresentation.class);
+        this.transformers = meshTransformerScanner.getConcreteMeshTransformersForTypeAs(Long.class, EdgeChainRepresentation.class);
     }
 
     @Override

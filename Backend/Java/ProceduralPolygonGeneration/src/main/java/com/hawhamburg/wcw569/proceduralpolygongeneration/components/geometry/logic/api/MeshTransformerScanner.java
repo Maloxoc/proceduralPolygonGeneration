@@ -2,6 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.lo
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMeshTransformer;
 
+import java.lang.reflect.Type;
 import java.util.Set;
 
 /**
@@ -14,7 +15,7 @@ public interface MeshTransformerScanner {
      * @param representationType how the Mesh is represented in the transformer
      * @return a set of all known concrete subclasses of HalfEdgeMeshTransformer with a certain representation. If the representation is unknown, an empty set is returned
      */
-    Set<Class<? extends HalfEdgeMeshTransformer<?>>> getConcreteMeshTransformersForClass(Class<?> representationType);
+    Set<Class<? extends HalfEdgeMeshTransformer<?>>> getConcreteMeshTransformersForType(Type representationType);
 
     /**
      * Returns a set of all concrete subclasses of the HalfEdgeMeshTransformer class with a given representation that can be cast to a target Type
@@ -24,5 +25,5 @@ public interface MeshTransformerScanner {
      * @param <T> the type of the expected output.
      * @return a set of all known concrete subclasses of HalfEdgeMeshTransformer with a certain representation that can be cast to the target type. If the representation is unknown or no Entries can be cast to the target type, an empty set is returned
      */
-    <T extends HalfEdgeMeshTransformer<R>, R> Set<Class<T>> getConcreteMeshTransformersForClassAs(Class<R> representationType, Class<T> targetType);
+    <T extends HalfEdgeMeshTransformer<R>, R> Set<Class<T>> getConcreteMeshTransformersForTypeAs(Type representationType, Class<T> targetType);
 }
