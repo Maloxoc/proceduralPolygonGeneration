@@ -142,10 +142,11 @@ public class HalfEdge implements Serializable {
         if (this == o) return true;
         if (!(o instanceof HalfEdge that)) return false;
 
-        boolean sameStart = getStartVertex() == that.getStartVertex();      //Equals?
-        boolean sameEnd = getEndVertex() == that.getEndVertex();            //Equals?
-        boolean sameNext = getNext() == that.getNext();                     //Equals?
-        return sameStart && sameEnd && sameNext;
+        boolean sameStart = getStartVertex() == that.getStartVertex();                  //Equals?
+        boolean sameEnd = getEndVertex() == that.getEndVertex();                        //Equals?
+        boolean sameNext = getNext() == that.getNext();                                 //Equals?
+        boolean mayBecomeSameNext = this.getNext() == null || that.getNext() == null;   //Is this line and sameNext really necessary?
+        return sameStart && sameEnd && (sameNext || mayBecomeSameNext);
     }
 
     @Override
