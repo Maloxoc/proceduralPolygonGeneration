@@ -3,7 +3,7 @@ extends VBoxContainer
 
 var text := ""
 
-@onready var _item_selection = $ItemSelection
+@onready var _item_selection = $Overlay/ItemSelection
 @onready var _type_desc_edit = $TypeDescEdit
 @onready var _requester = $RequestNextDescriptors
 @onready var _timer = $TextChangeTimer
