@@ -1,5 +1,5 @@
 extends VBoxContainer
-# TODO: instead of ItemSelection: TreeSelection
+# BUG: When Overlay reaches Seperator, Seperator can be moved through Overlay
 
 var text := ""
 
