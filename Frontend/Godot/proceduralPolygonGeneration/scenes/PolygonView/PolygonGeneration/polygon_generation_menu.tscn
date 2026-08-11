@@ -103,6 +103,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 6
 min_value = -1.0
 max_value = 10000.0
+value = -1.0
 rounded = true
 
 [node name="HeuristicContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/HBoxContainer" unique_id=1494512239]
