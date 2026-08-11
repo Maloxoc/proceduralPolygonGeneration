@@ -4,16 +4,12 @@ signal new_mesh_received(mesh: DTO.MeshDTO)
 
 var url := "http://localhost:8080/cache/mesh"
 
-#TODO: auf SON und mit Punkten
 var custom_header = ["Content-Type: text/plain"]
-# var custom_header = ["Content-Type: application/json"]
 
 func load_mesh(n: String, i: int):
 	var out = url
 	if i >= 0:
 		out += "/{0}".format([i])
-	
-	# var body := JSON.stringify(n.split("."))
 	
 	request(out, custom_header, HTTPClient.Method.METHOD_GET, n)
 	
