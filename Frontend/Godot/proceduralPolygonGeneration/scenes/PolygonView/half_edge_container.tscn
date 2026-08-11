@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ug2fslqdq7mv" path="res://scenes/Polygon/half_edge_mesh.tscn" id="1_40dty"]
 [ext_resource type="Script" uid="uid://c6wmeraulfdfd" path="res://scenes/PolygonView/half_edge_container.gd" id="1_ovapt"]
 [ext_resource type="Script" uid="uid://c8ujeykdtv4vj" path="res://scenes/Polygon/Helper/line.gd" id="3_wa6ft"]
-[ext_resource type="Script" uid="uid://dyhrrni1gljha" path="res://scenes/PolygonView/test_dto_delete_this_file.gd" id="4_ysnsv"]
+[ext_resource type="Script" uid="uid://dyhrrni1gljha" path="res://scenes/PolygonView/generate_new_polygon.gd" id="4_ct04e"]
 [ext_resource type="Script" uid="uid://dfir7edhibkdw" path="res://scenes/PolygonView/load_mesh.gd" id="5_ct04e"]
 
 [node name="HalfEdgeContainer" type="Node2D" unique_id=2084968908]
@@ -20,8 +20,8 @@ width = 2.0
 script = ExtResource("3_wa6ft")
 metadata/_custom_type_script = "uid://c8ujeykdtv4vj"
 
-[node name="testDTO_delete_this_node" type="HTTPRequest" parent="." unique_id=886318081]
-script = ExtResource("4_ysnsv")
+[node name="generateNewPolygon" type="HTTPRequest" parent="." unique_id=886318081]
+script = ExtResource("4_ct04e")
 
 [node name="loadMesh" type="HTTPRequest" parent="." unique_id=997856180]
 script = ExtResource("5_ct04e")
@@ -61,8 +61,8 @@ layout_mode = 2
 text = "print mesh"
 
 [connection signal="new_edge_created" from="PositionAbstraction/HalfEdgeMesh" to="." method="_handle_new_edge_created"]
-[connection signal="new_mesh_received" from="testDTO_delete_this_node" to="." method="_on_new_mesh_received"]
-[connection signal="request_completed" from="testDTO_delete_this_node" to="testDTO_delete_this_node" method="_on_request_completed"]
+[connection signal="new_mesh_received" from="generateNewPolygon" to="." method="_on_new_mesh_received"]
+[connection signal="request_completed" from="generateNewPolygon" to="generateNewPolygon" method="_on_request_completed"]
 [connection signal="new_mesh_received" from="loadMesh" to="." method="_on_new_mesh_received"]
 [connection signal="request_completed" from="loadMesh" to="loadMesh" method="_on_request_completed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/debug_print" to="." method="_on_debug_print_pressed"]

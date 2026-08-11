@@ -41,6 +41,35 @@ public class Sample {
     private Model.Available modelType;
     private Heuristic heuristic;
 
+    /**
+     * Creates a copy of the instance
+     * @return a copy
+     */
+    public Sample copy(){
+        Sample sample = new Sample();
+        sample.setName(this.name);
+        sample.setSampleName(this.sampleName);
+
+        sample.setN(this.n);
+        sample.setSize(this.size);
+        sample.setWidth(this.width);
+        sample.setHeight(this.height);
+        sample.setSymmetry(this.symmetry);
+        sample.setSeed(this.seed);
+        sample.setSampleLimit(this.sampleLimit);
+
+        sample.setPeriodic(this.periodic);
+        sample.setPeriodicInput(this.periodicInput);
+        sample.setGround(this.ground);
+        sample.setBlackBackground(this.blackBackground);
+        sample.setDeletable(this.deletable);
+
+        sample.setModelType(this.modelType);
+        sample.setHeuristic(this.heuristic);
+
+        return sample;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Sample sample)) return false;

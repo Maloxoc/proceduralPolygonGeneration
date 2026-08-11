@@ -10,14 +10,13 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.log
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.EntryPoint;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Heuristic;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.Model;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -32,9 +31,7 @@ public class GeometryServiceImpl implements GeometryService {
     private final FrontendAdapter frontendAdapter;
     private final MeshCacheFacade meshCacheFacade;
 
-    //TODO: remove EntryPoint from here
     private final EntryPoint entryPoint;
-    //TODO: remove BitMapHelper from here
     private final BitmapHelper helper;
 
     private final Set<Class<EdgeChainRepresentation>> transformers;
@@ -56,20 +53,32 @@ public class GeometryServiceImpl implements GeometryService {
     }
 
     @Override
-    public HalfEdgeMesh transformHalfEdgeMesh(HalfEdgeMesh mesh) {
+    public HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, Sample sample) {
         log.info("Transforming Half Edge Mesh");
         this.meshCacheFacade.saveMesh(mesh, "input");
 
-        return runTransformers(mesh).getLast();
+        List<HalfEdgeMesh> generatedMeshes = runGenerationForTransformers(mesh, sample);
+
+        if (generatedMeshes.isEmpty()) {
+            return mesh;
+        }
+
+        return generatedMeshes.getLast();
     }
 
-    private List<HalfEdgeMesh> runTransformers(HalfEdgeMesh mesh) {
+    /**
+     * Runs a generation for all specified transformer-classes in {@link this.transformers}
+     * @param mesh the input mesh
+     * @param sample the sample to adhere to
+     * @return the last mesh that has finished generation
+     */
+    private List<HalfEdgeMesh> runGenerationForTransformers(HalfEdgeMesh mesh, Sample sample) {
         List<HalfEdgeMesh> results = new ArrayList<>();
         try (ExecutorService executor = Executors.newFixedThreadPool(this.transformers.size())) {
             List<Future<HalfEdgeMesh>> futures = new ArrayList<>();
 
             for (Class<? extends EdgeChainRepresentation> edgeChainRepresentationClass : this.transformers) {
-                Callable<HalfEdgeMesh> task = () -> runEdgeChainTransformation(edgeChainRepresentationClass, mesh);
+                Callable<HalfEdgeMesh> task = () -> this.generateNewMesh(edgeChainRepresentationClass, mesh, sample);
                 futures.add(executor.submit(task));
             }
 
@@ -89,45 +98,32 @@ public class GeometryServiceImpl implements GeometryService {
     }
 
     /**
-     * transforms a mesh into a representation and back.
+     * generates a new mesh for a given sample and an input mesh.
      * @param representationClass the representation to use
      * @param mesh the mesh to transform
-     * @return the encoded and decoded mesh
+     * @param sample the sample to use
+     * @return the newly generated mesh
      */
-    private HalfEdgeMesh runEdgeChainTransformation(Class<? extends EdgeChainRepresentation> representationClass, HalfEdgeMesh mesh) {
+    private HalfEdgeMesh generateNewMesh(Class<? extends EdgeChainRepresentation> representationClass, HalfEdgeMesh mesh, Sample sample) {
         try {
             EdgeChainRepresentation representation = representationClass.getConstructor(HalfEdgeMesh.class).newInstance(mesh);
 
-            //TODO: REMOVE SAMPLE CREATION, UNTIL
-            Sample sample = new Sample();
-            sample.setSampleName(representationClass.getSimpleName());
-            sample.setName("test");
-            sample.setHeight(1);
-            sample.setWidth(representation.getRepresentation().size() * 2);
-            sample.setN(1);
-            sample.setModelType(Model.Available.SIMPLEID);
+            sample = sample.copy();
+            sample.setSampleName(sample.getSampleName() + representationClass.getSimpleName());
             sample.setPeriodicInput(representation.representsLoop());
-            sample.setPeriodic(false);
-            sample.setBlackBackground(false);
-            sample.setDeletable(true);
-            sample.setGround(false);
-            sample.setSampleLimit(-1);
-            sample.setSeed(-1);
-            sample.setSize(-1);
-            sample.setSymmetry(0);
-            sample.setHeuristic(Heuristic.ENTROPY);
 
             List<Integer> ids = representation.getRepresentation().stream()
                     .mapToInt(Long::intValue)
                     .boxed()
                     .toList();
 
-            String generatedOutput = "src/main/resources/wfc/out/" + entryPoint.runIdModel(sample, List.of(ids)) + ".txt";
+            Path generatedOutput = entryPoint.getOutPath().resolve(entryPoint.runIdModel(sample, List.of(ids)) + ".txt");
 
-            List<List<Integer>> generatedInt = helper.loadIdMap(generatedOutput);
+            List<List<Integer>> generatedInt = helper.loadIdMap(generatedOutput.toString());
+            if (generatedInt == null || generatedInt.isEmpty()) {
+                return null;
+            }
             List<Long> generated = generatedInt.getFirst().stream().map(Integer::longValue).toList();
-
-            //TODO: HERE
 
             HalfEdgeMesh decoded = representation.decode(generated);
             this.meshCacheFacade.saveMesh(decoded, TypePath.of(representationClass));

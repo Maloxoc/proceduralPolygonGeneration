@@ -232,6 +232,14 @@ public class EntryPoint {
     }
 
     /**
+     * Returns the used output path
+     * @return the output path as String
+     */
+    public Path getOutPath(){
+        return resourceDir.resolve(defaultOutPath);
+    }
+
+    /**
      * loads an idSet from idsets
      * @param nr the idSet to use
      * @return the 2D Map stored in the set

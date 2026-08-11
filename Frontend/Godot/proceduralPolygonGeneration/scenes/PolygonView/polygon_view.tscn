@@ -73,11 +73,11 @@ shortcut = SubResource("Shortcut_tg83r")
 text = "Reset (global)
 "
 
-[node name="TestDTO" type="Button" parent="SideControls" unique_id=1254467783]
+[node name="Generate" type="Button" parent="SideControls" unique_id=1254467783]
 layout_mode = 2
 size_flags_vertical = 8
 shortcut = SubResource("Shortcut_tg83r")
-text = "DTO testen"
+text = "Generieren"
 
 [node name="HalfEdgeContainer" parent="." unique_id=814272771 instance=ExtResource("3_tg83r")]
 
@@ -88,5 +88,5 @@ text = "DTO testen"
 [connection signal="edge_selected" from="SideControls/knownEdgesControler" to="." method="_handle_edge_selected"]
 [connection signal="pressed" from="SideControls/ResetLocal" to="." method="_on_reset_pressed"]
 [connection signal="pressed" from="SideControls/ResetGlobal" to="." method="_on_reset_backend_pressed"]
-[connection signal="pressed" from="SideControls/TestDTO" to="." method="_on_test_dto_pressed"]
+[connection signal="pressed" from="SideControls/Generate" to="." method="_on_generate_pressed"]
 [connection signal="new_edge_created" from="HalfEdgeContainer" to="." method="_on_new_edge_created"]

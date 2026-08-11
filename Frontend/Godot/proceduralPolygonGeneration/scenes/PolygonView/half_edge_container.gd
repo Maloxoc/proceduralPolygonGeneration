@@ -5,7 +5,7 @@ signal new_edge_created(p1: Vector2, p2: Vector2)
 var mesh: HalfEdgeMesh
 var drawline: SimpleLine
 var local_position: Node2D
-var test_dto_delete: HTTPRequest
+var generate_new_polygon: HTTPRequest
 
 var local_mouse_pos: Label
 var global_mouse_pos: Label
@@ -18,7 +18,7 @@ func _ready() -> void:
 	mesh = $PositionAbstraction/HalfEdgeMesh
 	drawline = $PositionAbstraction/DrawLine
 	local_position = $PositionAbstraction
-	test_dto_delete = $testDTO_delete_this_node
+	generate_new_polygon = $generateNewPolygon
 	
 	if GlobalConsts.DEBUG:
 		local_mouse_pos = $PanelContainer/VBoxContainer/LocalMousePosition
@@ -112,8 +112,8 @@ func zoom(scale_ratio: float) -> void:
 
 	local_position.scale = new_scale
 
-func test_dto() -> void:
-	test_dto_delete.test_mesh_dto_delete_this_function(mesh)
+func generate_new(sample: DTO.PolygonSample) -> void:
+	generate_new_polygon.generate_new_polygon(self.mesh, sample)
 
 func get_selected_point() -> Vector2:
 	var selected_idx := self.mesh.selected_vertex

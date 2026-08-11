@@ -114,7 +114,7 @@ public class BitmapHelper {
     }
 
     /**
-     * loads an strict (all values are known) ID Map
+     * loads a strict (all values are known) ID Map
      * @param path the location of the map
      * @return an ID-Map
      */
@@ -131,7 +131,8 @@ public class BitmapHelper {
                 }
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            log.error("Failed to load ID-representations {}. Error: {}", path, e.getMessage());
+            return null;
         }
         return ids;
     }

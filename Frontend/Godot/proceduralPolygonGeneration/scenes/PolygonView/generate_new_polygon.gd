@@ -5,16 +5,7 @@ signal new_mesh_received(mesh: DTO.MeshDTO)
 var url := "http://localhost:8080/geometry/mesh"
 var custom_header = ["Content-Type: application/json"]
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
-
-func test_mesh_dto_delete_this_function(mesh: HalfEdgeMesh):
+func generate_new_polygon(mesh: HalfEdgeMesh, sample: DTO.PolygonSample):
 	var mesh_dto = DTO.MeshDTO.new().empty()
 	
 	var conversion_table: Dictionary[int, int] = {}
@@ -47,8 +38,10 @@ func test_mesh_dto_delete_this_function(mesh: HalfEdgeMesh):
 	for polygon: HalfEdgeMesh.HalfEdge in mesh.polygon_representations:
 		mesh_dto.polygons.append(mesh.edges.find(polygon))
 	
-	var json_mesh := mesh_dto.to_json()
-	request(url, custom_header, HTTPClient.Method.METHOD_POST, json_mesh)
+	sample.mesh = mesh_dto
+	
+	var json := sample.to_json()
+	request(url, custom_header, HTTPClient.Method.METHOD_POST, json)
 	
 
 

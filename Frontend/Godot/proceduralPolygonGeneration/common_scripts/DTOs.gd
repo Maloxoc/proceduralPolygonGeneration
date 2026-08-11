@@ -150,6 +150,17 @@ class Sample extends DTO:
 	var modelType := "overlapping"
 	var heuristic := "entropy"
 
+class PolygonSample extends DTO:
+	var sampleName := "Polygon"
+	
+	@warning_ignore("shadowed_global_identifier")
+	var seed := -1
+	var sizeChange := 1.0
+	var heuristic := "entropy"
+	
+	var mesh := MeshDTO.new().empty()
+	
+
 class ImagePreset extends DTO:
 	var presetName := ""
 	var standalone := false

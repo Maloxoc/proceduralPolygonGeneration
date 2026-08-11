@@ -49,8 +49,6 @@ func _on_edge_requester_request_completed(_result: int, _response_code: int, _he
 	
 	if err == OK:
 		for elem in json.data:
-			
-			var edge := DTO.Edge.new().from_json(elem)
 			var p1 := Vector2(elem["x1"], elem["y1"])
 			var p2 := Vector2(elem["x2"], elem["y2"])
 			add_edge(p1, p2)

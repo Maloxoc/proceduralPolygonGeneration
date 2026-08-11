@@ -148,8 +148,8 @@ func _on_new_edge_created(p1: Vector2, p2: Vector2) -> void:
 	$SideControls/knownEdgesControler.create_new_edge(p1, p2)
 
 
-func _on_test_dto_pressed() -> void:
-	$HalfEdgeContainer.test_dto()
+func _on_generate_pressed() -> void:
+	$HalfEdgeContainer.generate_new($PolygonGenerationMenu.get_sample())
 
 
 func _on_polygon_generation_menu_load_generated_pressed(n: String, index: int) -> void:

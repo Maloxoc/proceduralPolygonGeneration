@@ -14,32 +14,20 @@ signal load_generated_pressed(n: String, index: int)
 @onready var type_desc_edit := $Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer
 @onready var index_box := $Seperator/Options/GridContainer/LoadContainer/IndexBox
 
-var current_sample := DTO.Sample.new()
+var current_sample := DTO.PolygonSample.new()
 
 func _ready() -> void:
-	current_sample.name = "Polygon"
-	current_sample.ground = false
-	current_sample.deletable = true
-	current_sample.blackBackground = false
-	current_sample.height = 1
-	current_sample.limit = -1
-	current_sample.modelType = "simpleid"
-	current_sample.n = 1
-	current_sample.periodic = false
-	current_sample.size = -1
-	current_sample.symmetry = 0
-	
 	current_sample.sampleName = name_edit.text
 	current_sample.seed = seed_edit.value
-	current_sample.width = size_edit.value
+	current_sample.sizeChange = size_edit.value
 	current_sample.heuristic = heur_edit.get_item_text(heur_edit.get_selected_id())
 	
-	size_edit_label.text = str(current_sample.width)
+	size_edit_label.text = str(current_sample.sizeChange)
 	options.visible = false
 
 var extended := false: set = _set_extended
 
-func get_sample() -> DTO.Sample:
+func get_sample() -> DTO.PolygonSample:
 	return self.current_sample
 
 func _on_extend_pressed() -> void:
@@ -59,7 +47,7 @@ func _on_name_text_changed() -> void:
 	self.current_sample.sampleName = name_edit.text
 
 func _on_size_value_changed(value: float) -> void:
-	self.current_sample.width = value
+	self.current_sample.sizeChange = value
 	size_edit_label.text = str(value)
 
 func _on_seed_value_changed(value: float) -> void:

@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.api;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
 
 /**
  * API for Geometry related tasks
@@ -13,10 +14,10 @@ public interface GeometryService {
     void testConnection(int responseID);
 
     /**
-     * transforms a half edge mesh by switching the x and y coordinates
-     * TODO: HalfEdgeMeshDTO -> HalfEdgeMesh oder irgendwas anderes
+     * generates a new Mesh
      * @param mesh the mesh to transform
-     * @return a transformed half edge mesh
+     * @param sample the sample to use
+     * @return a newly generated half edge mesh
      */
-    HalfEdgeMesh transformHalfEdgeMesh(HalfEdgeMesh mesh);
+    HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, Sample sample);
 }
