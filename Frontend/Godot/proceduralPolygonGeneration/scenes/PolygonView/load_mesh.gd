@@ -10,7 +10,7 @@ var custom_header = ["Content-Type: text/plain"]
 
 func load_mesh(n: String, i: int):
 	var out = url
-	if i > 0:
+	if i >= 0:
 		out += "/{0}".format([i])
 	
 	# var body := JSON.stringify(n.split("."))
