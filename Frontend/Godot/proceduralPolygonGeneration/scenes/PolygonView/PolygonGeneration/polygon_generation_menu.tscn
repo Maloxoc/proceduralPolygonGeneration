@@ -14,11 +14,12 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-mouse_filter = 1
+mouse_filter = 2
 script = ExtResource("1_wdr25")
 
 [node name="Seperator" type="VSplitContainer" parent="." unique_id=707775193]
 layout_mode = 2
+mouse_filter = 2
 dragger_visibility = 2
 drag_area_highlight_in_editor = true
 
