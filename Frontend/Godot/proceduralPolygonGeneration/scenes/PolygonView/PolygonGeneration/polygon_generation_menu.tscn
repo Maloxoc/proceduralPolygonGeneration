@@ -84,7 +84,7 @@ size_flags_vertical = 6
 min_value = 0.5
 max_value = 2.0
 step = 0.1
-value = 1.0
+value = 2.0
 allow_greater = true
 
 [node name="SeedContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/HBoxContainer" unique_id=1633712791]
