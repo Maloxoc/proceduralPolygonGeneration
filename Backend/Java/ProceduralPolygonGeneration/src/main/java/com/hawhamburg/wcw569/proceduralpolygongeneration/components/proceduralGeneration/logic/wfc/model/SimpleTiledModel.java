@@ -16,7 +16,6 @@ import java.util.function.Function;
 
 /**
  * SimpleTiledModel class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/SimpleTiledModel.cs">SimpleTiledModel.cs</a>
- * TODO: Add documentation
  */
 @Slf4j
 public class SimpleTiledModel extends Model{

@@ -15,7 +15,7 @@ import java.io.Serializable;
 import java.util.*;
 
 /**
- * Represents Half Edge Mesh. TODO: Move to com/hawhamburg/wcw569/proceduralpolygongeneration/components/geometry/common/datatype/HalfEdgeMesh and use in Representations and stuff.
+ * Represents Half Edge Mesh.
  */
 @Slf4j
 @Getter

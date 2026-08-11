@@ -13,7 +13,6 @@ import java.util.Stack;
 
 /**
  * Model class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Model.cs">Model.cs</a>
- * TODO: Add more documentation, e.g. Algorithm parts and where they can be found
  */
 @Slf4j
 public abstract class Model {
@@ -93,7 +92,7 @@ public abstract class Model {
     /**
      * runs the algorithm. If not initialized, runs init()
      * @param seed the seed for the random generator
-     * @param limit TODO: determine, what limit is used for
+     * @param limit how many iterations are allowed before returning the state of the wave/ returning a success
      * @return true, if the algorithm succeeds, false otherwise
      */
     public boolean run(int seed, int limit){

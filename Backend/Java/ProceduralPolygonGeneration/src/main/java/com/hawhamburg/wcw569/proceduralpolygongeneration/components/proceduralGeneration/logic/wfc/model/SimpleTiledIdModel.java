@@ -16,7 +16,6 @@ import java.util.List;
 /**
  * SimpleTiledIdModel class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/SimpleTiledModel.cs">SimpleTiledModel.cs</a>
  * Implements the simple tiled WFC Model but only for ID maps, not Bitmaps
- * TODO: Add documentation
  */
 @Slf4j
 public class SimpleTiledIdModel extends Model{
@@ -184,7 +183,6 @@ public class SimpleTiledIdModel extends Model{
                 for (long id : idData[y][x]) {
                     int argb = colourMap.get(id);
 
-                    //TODO add weight to color-merge
                     r += ((argb & 0xff0000) >> 16) * normalization;
                     g += ((argb & 0xff00) >> 8) * normalization;
                     b += ((argb & 0xff)) * normalization;

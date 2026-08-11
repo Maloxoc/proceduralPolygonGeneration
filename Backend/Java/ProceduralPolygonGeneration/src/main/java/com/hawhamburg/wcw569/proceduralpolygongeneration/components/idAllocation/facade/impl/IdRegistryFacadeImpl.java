@@ -12,7 +12,7 @@ import java.util.*;
 
 /**
  * Implementation of IdRegistryFacade. Exposes endpoints for Registry-related tasks.
- * TODO: getPointer Methoden nicht mehr exposen, dafür den jeweiligen Controllern eine Methode hinzufügen
+ * TODO: ID-registry entfernen
  */
 @Slf4j
 @RestController

@@ -12,7 +12,6 @@ import java.util.function.BiFunction;
 
 /**
  * OverlappingModel class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/OverlappingModel.cs">OverlappingModel.cs</a>
- * TODO: Add more documentation, e.g. Algorithm parts and where they can be found
  */
 @Slf4j
 public class OverlappingModel extends Model{
