@@ -3,7 +3,8 @@ extends VBoxContainer
 
 var text := ""
 
-@onready var _item_selection = $Overlay/ItemSelection
+@onready var _item_selection = $TypeDescEdit/Overlay/ItemSelection
+@onready var _overlay = $TypeDescEdit/Overlay
 @onready var _type_desc_edit = $TypeDescEdit
 @onready var _requester = $RequestNextDescriptors
 @onready var _timer = $TextChangeTimer
@@ -28,8 +29,22 @@ func _add_decriptors(descriptors: Array[String]) -> void:
 		_item_selection.add_item(s)
 	
 	_item_selection.add_item("..")
+	self.call_deferred("_check_item_selection_position")
 
-func _on_type_desc_edit_text_changed(new_text: String, time_sec: float = -1) -> void:
+func _check_item_selection_position():
+	var global_rect: Rect2 = _item_selection.get_global_rect()
+	if global_rect.position.y <= 0:
+		_overlay.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE, PRESET_MODE_MINSIZE)
+		_item_selection.set_anchors_and_offsets_preset(PRESET_TOP_WIDE, PRESET_MODE_MINSIZE)
+	else:
+		_item_selection.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE, PRESET_MODE_MINSIZE)
+		_overlay.set_anchors_and_offsets_preset(PRESET_TOP_WIDE, PRESET_MODE_MINSIZE)
+	
+	_overlay.force_update_transform()
+	_item_selection.force_update_transform()
+	
+
+func _on_type_desc_edit_text_changed(new_text: String, time_sec: float = 0.5) -> void:
 	self.text = new_text
 	_timer.start(time_sec)
 
@@ -51,10 +66,24 @@ func _on_item_selection_item_selected(index: int) -> void:
 		_type_desc_edit.text = self.text.substr(0, latest_dot_index + 1)
 	else:
 		_type_desc_edit.text += txt
+		
+	self.text = _type_desc_edit.text
 	
-	_on_type_desc_edit_text_changed(_type_desc_edit.text, 0.001)
+	_type_desc_edit.grab_focus()
+	_type_desc_edit.caret_column = self.text.length()
 
 
 func _on_type_desc_edit_editing_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		_on_text_change_timer_timeout()
+	
+	# prevents the overlay from being hidden before a button can be selected in _item_selection
+	_overlay.set_deferred("visible", toggled_on)
+
+
+func _on_seperator_drag_ended() -> void:
+	_check_item_selection_position()
+
+func _on_item_selection_resized() -> void:
+	if _item_selection != null:
+		_check_item_selection_position()

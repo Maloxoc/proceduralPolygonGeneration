@@ -11,8 +11,8 @@ signal load_generated_pressed(n: String, index: int)
 @onready var size_edit_label := $Seperator/Options/GridContainer/HBoxContainer/WidthContainer/HBoxContainer/Multiplier
 @onready var seed_edit := $Seperator/Options/GridContainer/HBoxContainer/SeedContainer/Seed
 @onready var heur_edit := $Seperator/Options/GridContainer/HBoxContainer/HeuristicContainer/Heuristic
-@onready var type_desc_edit := $Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer
-@onready var index_box := $Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/IndexBox
+@onready var type_desc_edit := $Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer
+@onready var index_box := $Seperator/Options/GridContainer/LoadContainer/IndexBox
 
 var current_sample := DTO.Sample.new()
 

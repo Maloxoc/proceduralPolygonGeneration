@@ -130,24 +130,33 @@ popup/item_2/id = 2
 script = ExtResource("2_dex75")
 metadata/_custom_type_script = "uid://dppy3empo50ek"
 
-[node name="PlaceholderDeleteLoadPreviousContainer" type="HBoxContainer" parent="Seperator/Options/GridContainer" unique_id=210412347]
+[node name="LoadContainer" type="HBoxContainer" parent="Seperator/Options/GridContainer" unique_id=210412347]
 layout_mode = 2
 
-[node name="IndexBox" type="SpinBox" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer" unique_id=119415550]
+[node name="IndexBox" type="SpinBox" parent="Seperator/Options/GridContainer/LoadContainer" unique_id=119415550]
 layout_mode = 2
 size_flags_horizontal = 2
 min_value = -1.0
 
-[node name="TypeDescEditContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer" unique_id=1507521944]
+[node name="TypeDescEditContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/LoadContainer" unique_id=1507521944]
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("3_rf0n6")
 
-[node name="Overlay" type="Control" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" unique_id=396824832]
+[node name="TypeDescEdit" type="LineEdit" parent="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" unique_id=448298490]
 layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Name"
+
+[node name="Overlay" type="Control" parent="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit" unique_id=396824832]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
 size_flags_vertical = 3
 
-[node name="ItemSelection" type="ItemList" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/Overlay" unique_id=70669513]
+[node name="ItemSelection" type="ItemList" parent="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit/Overlay" unique_id=70669513]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -159,42 +168,29 @@ grow_vertical = 0
 auto_width = true
 auto_height = true
 
-[node name="BackgroundColour" type="ColorRect" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/Overlay" unique_id=1087207122]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.43137255, 0.43137255, 0.43137255, 0.8156863)
-
-[node name="TypeDescEdit" type="LineEdit" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" unique_id=448298490]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-placeholder_text = "Name"
-
-[node name="RequestNextDescriptors" type="HTTPRequest" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" unique_id=1499975145]
+[node name="RequestNextDescriptors" type="HTTPRequest" parent="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" unique_id=1499975145]
 script = ExtResource("3_cdl5b")
 
-[node name="TextChangeTimer" type="Timer" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" unique_id=1620963116]
+[node name="TextChangeTimer" type="Timer" parent="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" unique_id=1620963116]
 wait_time = 0.5
 one_shot = true
 
-[node name="LoadGenerated" type="Button" parent="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer" unique_id=1271500265]
+[node name="LoadGenerated" type="Button" parent="Seperator/Options/GridContainer/LoadContainer" unique_id=1271500265]
 layout_mode = 2
 size_flags_horizontal = 10
 text = "Load stored mesh"
 
+[connection signal="drag_ended" from="Seperator" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_seperator_drag_ended"]
 [connection signal="pressed" from="Seperator/Extend" to="." method="_on_extend_pressed"]
 [connection signal="text_changed" from="Seperator/Options/GridContainer/HBoxContainer/NameContainer/Name" to="." method="_on_name_text_changed"]
 [connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/WidthContainer/Size" to="." method="_on_size_value_changed"]
 [connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/SeedContainer/Seed" to="." method="_on_seed_value_changed"]
 [connection signal="item_selected" from="Seperator/Options/GridContainer/HBoxContainer/HeuristicContainer/Heuristic" to="." method="_on_heuristic_item_selected"]
-[connection signal="item_selected" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/Overlay/ItemSelection" to="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" method="_on_item_selection_item_selected"]
-[connection signal="editing_toggled" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/TypeDescEdit" to="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" method="_on_type_desc_edit_editing_toggled"]
-[connection signal="text_changed" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/TypeDescEdit" to="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" method="_on_type_desc_edit_text_changed"]
-[connection signal="next_descriptors_available" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/RequestNextDescriptors" to="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" method="_on_request_next_descriptors_next_descriptors_available"]
-[connection signal="request_completed" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/RequestNextDescriptors" to="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/RequestNextDescriptors" method="_on_request_completed"]
-[connection signal="timeout" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer/TextChangeTimer" to="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/TypeDescEditContainer" method="_on_text_change_timer_timeout"]
-[connection signal="pressed" from="Seperator/Options/GridContainer/PlaceholderDeleteLoadPreviousContainer/LoadGenerated" to="." method="_on_load_generated_pressed"]
+[connection signal="editing_toggled" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_type_desc_edit_editing_toggled"]
+[connection signal="text_changed" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_type_desc_edit_text_changed"]
+[connection signal="item_selected" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit/Overlay/ItemSelection" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_item_selection_item_selected"]
+[connection signal="resized" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit/Overlay/ItemSelection" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_item_selection_resized"]
+[connection signal="next_descriptors_available" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/RequestNextDescriptors" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_request_next_descriptors_next_descriptors_available"]
+[connection signal="request_completed" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/RequestNextDescriptors" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/RequestNextDescriptors" method="_on_request_completed"]
+[connection signal="timeout" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TextChangeTimer" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_text_change_timer_timeout"]
+[connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/LoadGenerated" to="." method="_on_load_generated_pressed"]
