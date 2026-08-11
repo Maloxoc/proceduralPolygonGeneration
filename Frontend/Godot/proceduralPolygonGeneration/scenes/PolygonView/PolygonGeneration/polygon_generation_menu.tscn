@@ -38,19 +38,23 @@ color = Color(0.39215687, 0.57254905, 0.28235295, 0.6784314)
 
 [node name="GridContainer" type="GridContainer" parent="Seperator/Options" unique_id=1788905263]
 layout_mode = 2
+mouse_filter = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Seperator/Options/GridContainer" unique_id=1744581883]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 0
 
 [node name="NameContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/HBoxContainer" unique_id=1671055501]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 0
 
 [node name="Label" type="Label" parent="Seperator/Options/GridContainer/HBoxContainer/NameContainer" unique_id=1933608560]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
+mouse_filter = 0
 text = "File-name:"
 
 [node name="Name" type="TextEdit" parent="Seperator/Options/GridContainer/HBoxContainer/NameContainer" unique_id=316103326]
@@ -63,18 +67,22 @@ placeholder_text = "Name"
 [node name="WidthContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/HBoxContainer" unique_id=1588034275]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Seperator/Options/GridContainer/HBoxContainer/WidthContainer" unique_id=837362030]
 layout_mode = 2
+mouse_filter = 0
 
 [node name="Label" type="Label" parent="Seperator/Options/GridContainer/HBoxContainer/WidthContainer/HBoxContainer" unique_id=534022478]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
+mouse_filter = 0
 text = "Size change:"
 
 [node name="Multiplier" type="Label" parent="Seperator/Options/GridContainer/HBoxContainer/WidthContainer/HBoxContainer" unique_id=1838479726]
 layout_mode = 2
+mouse_filter = 0
 
 [node name="Size" type="HSlider" parent="Seperator/Options/GridContainer/HBoxContainer/WidthContainer" unique_id=48585958]
 custom_minimum_size = Vector2(200, 0)
@@ -90,11 +98,13 @@ allow_greater = true
 [node name="SeedContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/HBoxContainer" unique_id=1633712791]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 0
 
 [node name="Label" type="Label" parent="Seperator/Options/GridContainer/HBoxContainer/SeedContainer" unique_id=1305639194]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
+mouse_filter = 0
 text = "Seed:"
 
 [node name="Seed" type="SpinBox" parent="Seperator/Options/GridContainer/HBoxContainer/SeedContainer" unique_id=991147071]
@@ -109,11 +119,13 @@ rounded = true
 [node name="HeuristicContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/HBoxContainer" unique_id=1494512239]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 0
 
 [node name="Label" type="Label" parent="Seperator/Options/GridContainer/HBoxContainer/HeuristicContainer" unique_id=719524425]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
+mouse_filter = 0
 text = "Heuristic"
 
 [node name="Heuristic" type="OptionButton" parent="Seperator/Options/GridContainer/HBoxContainer/HeuristicContainer" unique_id=485874442]
@@ -133,6 +145,7 @@ metadata/_custom_type_script = "uid://dppy3empo50ek"
 
 [node name="LoadContainer" type="HBoxContainer" parent="Seperator/Options/GridContainer" unique_id=210412347]
 layout_mode = 2
+mouse_filter = 0
 
 [node name="IndexBox" type="SpinBox" parent="Seperator/Options/GridContainer/LoadContainer" unique_id=119415550]
 layout_mode = 2
@@ -142,6 +155,7 @@ min_value = -1.0
 [node name="TypeDescEditContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/LoadContainer" unique_id=1507521944]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 0
 script = ExtResource("3_rf0n6")
 
 [node name="TypeDescEdit" type="LineEdit" parent="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" unique_id=448298490]
