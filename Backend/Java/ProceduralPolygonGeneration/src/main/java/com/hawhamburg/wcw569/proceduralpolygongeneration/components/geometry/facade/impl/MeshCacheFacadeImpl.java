@@ -49,6 +49,8 @@ class MeshCacheFacadeImpl implements MeshCacheFacade {
         List<HalfEdgeMesh> meshes = this.meshCacheService.getMeshesOfType(descriptor);
         if (meshes.size() < index) return null;
 
+        if (meshes.size() <= index) return meshes.getLast().toDTO();
+
         return meshes.get(index).toDTO();
     }
 
