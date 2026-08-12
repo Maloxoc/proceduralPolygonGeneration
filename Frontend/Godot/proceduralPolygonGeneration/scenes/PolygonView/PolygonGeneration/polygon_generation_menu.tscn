@@ -152,6 +152,7 @@ mouse_filter = 0
 layout_mode = 2
 size_flags_horizontal = 2
 min_value = -1.0
+value = -1.0
 
 [node name="TypeDescEditContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/LoadContainer" unique_id=1507521944]
 layout_mode = 2
