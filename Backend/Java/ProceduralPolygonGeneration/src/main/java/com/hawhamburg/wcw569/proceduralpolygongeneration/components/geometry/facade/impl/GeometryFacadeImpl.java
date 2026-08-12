@@ -63,3 +63,5 @@ class GeometryFacadeImpl implements GeometryFacade {
         return outMesh.toDTO();
     }
 }
+
+//TODO: [GLOBAL] Direkte Pfadangaben durch Konfiguration oder so etwas ersetzen. Auch Magic Numbers und so ein Zeugs
