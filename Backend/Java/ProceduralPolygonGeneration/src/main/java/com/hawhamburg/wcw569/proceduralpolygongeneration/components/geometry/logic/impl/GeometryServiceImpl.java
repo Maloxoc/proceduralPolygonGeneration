@@ -8,7 +8,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.log
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.api.MeshTransformerScanner;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.EntryPoint;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -37,12 +37,12 @@ public class GeometryServiceImpl implements GeometryService {
     private final MeshCacheFacade meshCacheFacade;
 
     private final EntryPoint entryPoint;
-    private final BitmapHelper helper;
+    private final IdMapHelper helper;
 
     private final Set<Class<EdgeChainRepresentation>> transformers;
 
     @Autowired
-    public GeometryServiceImpl(MeshCacheFacade meshCacheFacade, MeshTransformerScanner meshTransformerScanner, EntryPoint entryPoint, BitmapHelper helper) {
+    public GeometryServiceImpl(MeshCacheFacade meshCacheFacade, MeshTransformerScanner meshTransformerScanner, EntryPoint entryPoint, IdMapHelper helper) {
         this.meshCacheFacade = meshCacheFacade;
         this.entryPoint = entryPoint;
         this.helper = helper;

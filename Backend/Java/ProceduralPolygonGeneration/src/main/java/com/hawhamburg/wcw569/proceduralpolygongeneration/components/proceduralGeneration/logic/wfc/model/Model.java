@@ -4,6 +4,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.Helper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.yaml.snakeyaml.util.Tuple;
 
@@ -39,17 +40,19 @@ public abstract class Model {
     Heuristic heuristic;
 
     protected final BitmapHelper bitmapHelper;
+    protected final IdMapHelper idMapHelper;
     protected final String outPath;
 
     protected static String defaultOutPath = "wfc/out/";
 
-    protected Model(int width, int height, int N, boolean periodic, Heuristic heuristic, BitmapHelper bitmapHelper, String outPath) {
+    protected Model(int width, int height, int N, boolean periodic, Heuristic heuristic, BitmapHelper bitmapHelper, IdMapHelper idMapHelper, String outPath) {
         this.MX = width;
         this.MY = height;
         this.N = N;
         this.periodic = periodic;
         this.heuristic = heuristic;
         this.bitmapHelper = bitmapHelper;   // needed for correct image interaction
+        this.idMapHelper = idMapHelper;
         this.outPath = outPath;
     }
 
@@ -287,16 +290,6 @@ public abstract class Model {
      * @param filename the name of the file
      */
     public abstract void save(String filename);
-
-    //Custom Method
-
-    /**
-     * set the defaultOutPath (location of Images and ID-Maps)
-     * @param outPath the new defaultOutPath
-     */
-    public static void setDefaultOutPath(String outPath){
-        Model.defaultOutPath = outPath;
-    }
 
     protected static int[] dx = {-1, 0, 1, 0};
     protected static int[] dy = {0, 1, 0, -1};

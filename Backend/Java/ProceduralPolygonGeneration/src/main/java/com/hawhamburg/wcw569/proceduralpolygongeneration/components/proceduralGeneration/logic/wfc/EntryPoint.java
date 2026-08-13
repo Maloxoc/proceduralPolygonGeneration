@@ -7,6 +7,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTileManager;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.TilesetService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,15 +32,16 @@ public class EntryPoint {
     private final static Path resourceDir = Paths.get("src/main/resources/");
 
     private int generationCounter = 0;
-    private final BitmapHelper bitmapHelper;    // needed for correct image interaction
+    private final BitmapHelper bitmapHelper;
+    private final IdMapHelper idMapHelper;
     private final TilesetService tilesetService;
 
     @Autowired
-    public EntryPoint(BitmapHelper bitmapHelper, TilesetService tilesetService) {
+    public EntryPoint(BitmapHelper bitmapHelper, IdMapHelper idMapHelper, TilesetService tilesetService) {
         this.bitmapHelper = bitmapHelper;
+        this.idMapHelper = idMapHelper;
         this.tilesetService = tilesetService;
         File directory = createIfNotExists();
-        Model.setDefaultOutPath(EntryPoint.defaultOutPath);
 
 
         log.info("Deleting previous outputs");
@@ -147,7 +149,7 @@ public class EntryPoint {
         Set<TileInformation> tiles = tileset.getTiles().stream().map(TileInformation::new).collect(Collectors.toSet());
         Set<NeighbourEntity> neighbours = tileset.getNeighbors();
 
-        return new SimpleTiledModel(name, width, height, periodic, false, heuristic, tiles, neighbours, this.bitmapHelper);
+        return new SimpleTiledModel(name, width, height, periodic, false, heuristic, tiles, neighbours, this.bitmapHelper, this.idMapHelper);
     }
 
     /**
@@ -164,7 +166,7 @@ public class EntryPoint {
         Heuristic heuristic = sample.getHeuristic();
         boolean periodicInput = sample.isPeriodicInput();
 
-        return new OverlappingModel(name, sample.getN(), width, height, periodicInput, periodic, sample.getSymmetry(), sample.isGround(), heuristic, this.bitmapHelper);
+        return new OverlappingModel(name, sample.getN(), width, height, periodicInput, periodic, sample.getSymmetry(), sample.isGround(), heuristic, this.bitmapHelper, this.idMapHelper);
     }
 
     /**
@@ -176,7 +178,7 @@ public class EntryPoint {
      */
     private SimpleTiledIdModel createSimpleIdModel(Sample sample, List<List<Integer>> ids, boolean setWeights) {
         Set<IdTile> tiles = extractTileInformation(ids, sample.isPeriodicInput(), setWeights);
-        return new SimpleTiledIdModel(sample.getWidth(), sample.getHeight(), sample.isPeriodic(), sample.getHeuristic(), tiles, this.bitmapHelper);
+        return new SimpleTiledIdModel(sample.getWidth(), sample.getHeight(), sample.isPeriodic(), sample.getHeuristic(), tiles, this.bitmapHelper, this.idMapHelper);
     }
 
     /**
@@ -244,7 +246,7 @@ public class EntryPoint {
         String path = "wfc/idsets/test%d.txt".formatted(nr);
 
         path = EntryPoint.resourceDir.resolve(path).toUri().toString();
-        return this.bitmapHelper.loadIdMap(path);
+        return this.idMapHelper.loadIdMap(path);
     }
 
     /**

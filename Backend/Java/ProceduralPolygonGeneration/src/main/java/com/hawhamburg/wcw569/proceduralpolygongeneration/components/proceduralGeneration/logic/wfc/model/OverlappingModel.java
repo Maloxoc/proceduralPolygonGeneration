@@ -3,6 +3,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
@@ -17,12 +18,12 @@ public class OverlappingModel extends Model{
     private final List<byte[]> patterns;
     private final List<Integer> colors;
 
-    public OverlappingModel(String name, int N, int width, int height, boolean periodicInput, boolean periodic, int symmetry, boolean ground, Heuristic heuristic, BitmapHelper bitmapHelper) throws IOException {
-        this(name, N, width, height, periodicInput, periodic, symmetry, ground, heuristic, bitmapHelper, "wfc/out/");
+    public OverlappingModel(String name, int N, int width, int height, boolean periodicInput, boolean periodic, int symmetry, boolean ground, Heuristic heuristic, BitmapHelper bitmapHelper, IdMapHelper idMapHelper) throws IOException {
+        this(name, N, width, height, periodicInput, periodic, symmetry, ground, heuristic, bitmapHelper, idMapHelper, Model.defaultOutPath);
     }
 
-    public OverlappingModel(String name, int N, int width, int height, boolean periodicInput, boolean periodic, int symmetry, boolean ground, Heuristic heuristic, BitmapHelper bitmapHelper, String outPath) throws IOException {
-        super(width, height, N, periodic, heuristic, bitmapHelper, outPath);
+    public OverlappingModel(String name, int N, int width, int height, boolean periodicInput, boolean periodic, int symmetry, boolean ground, Heuristic heuristic, BitmapHelper bitmapHelper, IdMapHelper idMapHelper, String outPath) throws IOException {
+        super(width, height, N, periodic, heuristic, bitmapHelper, idMapHelper, outPath);
 
         int[][] bitmapData = bitmapHelper.loadBitmap(name);
         int SX = bitmapData[0].length;

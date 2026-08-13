@@ -5,6 +5,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.Helper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 
@@ -22,12 +23,12 @@ public class SimpleTiledIdModel extends Model{
     @Value("${verbose.wfc.neighbours}")
     private boolean verboseNeighbours;
 
-    public SimpleTiledIdModel(int width, int height, boolean periodic, Heuristic heuristic, Set<IdTile> tilesParameter, BitmapHelper bitmapHelper) {
-        this(width, height, periodic, heuristic, tilesParameter, bitmapHelper, defaultOutPath);
+    public SimpleTiledIdModel(int width, int height, boolean periodic, Heuristic heuristic, Set<IdTile> tilesParameter, BitmapHelper bitmapHelper, IdMapHelper idMapHelper) {
+        this(width, height, periodic, heuristic, tilesParameter, bitmapHelper, idMapHelper, Model.defaultOutPath);
     }
 
-    public SimpleTiledIdModel(int width, int height, boolean periodic, Heuristic heuristic, Set<IdTile> tilesParameter, BitmapHelper bitmapHelper, String outPath){
-        super(width, height, 1, periodic, heuristic, bitmapHelper, outPath);
+    public SimpleTiledIdModel(int width, int height, boolean periodic, Heuristic heuristic, Set<IdTile> tilesParameter, BitmapHelper bitmapHelper, IdMapHelper idMapHelper, String outPath){
+        super(width, height, 1, periodic, heuristic, bitmapHelper, idMapHelper, outPath);
 
         List<Long> tileIds = new ArrayList<>();
         List<Double> weightList = new ArrayList<>();
@@ -149,7 +150,7 @@ public class SimpleTiledIdModel extends Model{
         }
 
         int[][] bitmap = generateBitmapFromIds(idData);
-        bitmapHelper.saveIdMap(idData, MX, MY, filename + ".txt");
+        this.idMapHelper.saveIdMap(idData, MX, MY, filename + ".txt");
         try{
             bitmapHelper.saveBitmap(bitmap, MX, MY, filename + ".png", outPath);
         } catch (IOException ioe){

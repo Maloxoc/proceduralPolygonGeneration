@@ -5,6 +5,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralG
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.TileInformation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 
@@ -25,12 +26,12 @@ public class SimpleTiledModel extends Model{
     private int tileSize;
     private final boolean blackBackground;
 
-    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper) throws IOException {
-        this(name, width, height, periodic, blackBackground, heuristic, tilesParameter, neighbours, bitmapHelper, defaultOutPath);
+    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper, IdMapHelper idMapHelper) throws IOException {
+        this(name, width, height, periodic, blackBackground, heuristic, tilesParameter, neighbours, bitmapHelper, idMapHelper, defaultOutPath);
     }
 
-    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper, String outPath) throws IOException {
-        super(width, height, 1, periodic, heuristic, bitmapHelper, outPath);
+    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper, IdMapHelper idMapHelper, String outPath) throws IOException {
+        super(width, height, 1, periodic, heuristic, bitmapHelper, idMapHelper, outPath);
 
         this.blackBackground = blackBackground;
 
