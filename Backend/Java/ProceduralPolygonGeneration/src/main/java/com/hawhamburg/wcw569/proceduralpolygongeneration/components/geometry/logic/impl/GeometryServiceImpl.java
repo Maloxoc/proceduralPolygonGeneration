@@ -31,9 +31,6 @@ public class GeometryServiceImpl implements GeometryService {
     @Value("${typedescription.default}")
     private String defaultTypeDescriptor;
 
-    @Value("${text.format.filetype}")
-    private String filetype;
-
     private final MeshCacheFacade meshCacheFacade;
 
     private final EntryPoint entryPoint;
