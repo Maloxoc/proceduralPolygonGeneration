@@ -31,8 +31,8 @@ public class GeometryServiceImpl implements GeometryService {
     @Value("${typedescription.default}")
     private String defaultTypeDescriptor;
 
-    @Value("${text.format.ending}")
-    private String textEnding;
+    @Value("${text.format.filetype}")
+    private String filetype;
 
     private final MeshCacheFacade meshCacheFacade;
 
@@ -115,7 +115,7 @@ public class GeometryServiceImpl implements GeometryService {
                     .boxed()
                     .toList();
 
-            Path generatedOutput = this.entryPoint.getOutPath().resolve(this.entryPoint.runIdModel(sample, List.of(ids)) + this.textEnding);
+            Path generatedOutput = this.entryPoint.getOutPath().resolve(this.entryPoint.runIdModel(sample, List.of(ids)));
 
             List<List<Integer>> generatedInt = helper.loadIdMap(generatedOutput.toString());
             if (generatedInt == null || generatedInt.isEmpty()) {

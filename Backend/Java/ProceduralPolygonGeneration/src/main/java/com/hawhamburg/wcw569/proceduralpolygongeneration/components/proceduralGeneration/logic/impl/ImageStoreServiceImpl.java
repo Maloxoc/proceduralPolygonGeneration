@@ -35,6 +35,9 @@ class ImageStoreServiceImpl implements ImageStoreService {
     @Value("${verbose.loading.images}")
     private boolean verboseLoadingImages;
 
+    @Value("${image.format.filetype}")
+    private String format;
+
     private final ResourceLoader resourceLoader;
     private final ImageRepository imageRepository;
 
@@ -63,7 +66,7 @@ class ImageStoreServiceImpl implements ImageStoreService {
 
         Files.createDirectories(fullPath.getParent());
         try (BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(fullPath.toFile()))) {
-            ImageIO.write(image, "png", out);
+            ImageIO.write(image, this.format, out);
         }
     }
 

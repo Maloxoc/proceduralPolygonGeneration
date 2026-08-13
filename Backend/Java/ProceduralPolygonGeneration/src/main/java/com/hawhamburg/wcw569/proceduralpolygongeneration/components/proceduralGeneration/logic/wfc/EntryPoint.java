@@ -9,8 +9,10 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.model.*;
+import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StopWatch;
 
@@ -28,7 +30,10 @@ import java.util.stream.Collectors;
 @Slf4j
 @Component
 public class EntryPoint {
-    private static final String defaultOutPath = "wfc/out/";
+
+    @Value("${default.out.path}")
+    private String defaultOutPath;
+
     private final static Path resourceDir = Paths.get("src/main/resources/");
 
     private int generationCounter = 0;
@@ -41,6 +46,10 @@ public class EntryPoint {
         this.bitmapHelper = bitmapHelper;
         this.idMapHelper = idMapHelper;
         this.tilesetService = tilesetService;
+    }
+
+    @PostConstruct
+    private void setUpDirectories(){
         File directory = createIfNotExists();
 
 
@@ -50,6 +59,8 @@ public class EntryPoint {
             //noinspection ResultOfMethodCallIgnored
             file.delete();
         }
+
+        Model.setDefaultOutPath(this.defaultOutPath);
     }
 
     /**
@@ -234,16 +245,16 @@ public class EntryPoint {
      * @return the output path as String
      */
     public Path getOutPath(){
-        return EntryPoint.resourceDir.resolve(EntryPoint.defaultOutPath);
+        return EntryPoint.resourceDir.resolve(this.defaultOutPath);
     }
 
     /**
-     * loads an idSet from idsets
+     * loads an idSet from idsets. Should not be used, is hardcoded to load from a custom directory.
      * @param nr the idSet to use
      * @return the 2D Map stored in the set
      */
     private List<List<Integer>> loadExampleInput(int nr){
-        String path = "wfc/idsets/test%d.txt".formatted(nr);
+        String path = "wfc/idsets/test%d".formatted(nr);
 
         path = EntryPoint.resourceDir.resolve(path).toUri().toString();
         return this.idMapHelper.loadIdMap(path);
@@ -254,7 +265,7 @@ public class EntryPoint {
      * @return the output directory
      */
     private  File createIfNotExists(){
-        Path newDir = EntryPoint.resourceDir.resolve(EntryPoint.defaultOutPath);
+        Path newDir = EntryPoint.resourceDir.resolve(this.defaultOutPath);
 
         if (!Files.exists(newDir)){
             try {

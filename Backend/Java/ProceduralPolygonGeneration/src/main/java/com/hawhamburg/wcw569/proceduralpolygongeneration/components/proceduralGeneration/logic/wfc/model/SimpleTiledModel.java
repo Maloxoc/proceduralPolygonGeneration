@@ -230,7 +230,6 @@ public class SimpleTiledModel extends Model{
 
     @Override
     public void save(String filename) {
-        filename += ".png";
         int[] bitmapData = new int[MX * MY * tileSize * tileSize];
         if (observed[0] >= 0){
             for (int x = 0; x < MX; x++){

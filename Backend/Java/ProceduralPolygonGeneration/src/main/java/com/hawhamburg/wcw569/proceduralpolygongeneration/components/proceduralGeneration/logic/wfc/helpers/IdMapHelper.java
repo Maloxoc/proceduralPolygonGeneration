@@ -26,6 +26,9 @@ public class IdMapHelper {
     @Value("${text.storage}")
     private String textStorage;
 
+    @Value("${text.format.filetype}")
+    private String filetype;
+
     /**
      * Saves ID data as an int-grid to a file
      * @param data 2D array of possibly multiple IDs.
@@ -35,6 +38,7 @@ public class IdMapHelper {
      * @throws IllegalArgumentException If the dimensions do not match the data size.
      */
     public void saveIdMap(long[][][] data, int width, int height, String filename){
+        filename += "." + this.filetype;
         if (this.verboseStoring) log.info("Saving id-map to {}", filename);
         if (width <= 0 || height <= 0 || data.length != height || data[0].length != width) {
             log.error("wrong dimensions {}x{} (WxH) vs. {}", width, height,  data.length);
@@ -55,6 +59,7 @@ public class IdMapHelper {
      * @return an ID-Map
      */
     public List<List<Integer>> loadIdMap(String path){
+        path += "." + this.filetype;
         File file = new File(path);
         List<List<Integer>> ids = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {

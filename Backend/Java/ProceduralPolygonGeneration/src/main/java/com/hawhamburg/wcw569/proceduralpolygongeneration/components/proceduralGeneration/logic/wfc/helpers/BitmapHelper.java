@@ -26,6 +26,9 @@ public class BitmapHelper {
     @Value("${verbose.storing.bitmaps}")
     private boolean verboseStoring;
 
+    @Value("${image.format.filetype}")
+    private String filetype;
+
     @Autowired
     public BitmapHelper(ImageStoreService imageStoreService) {
         this.imageStoreService = imageStoreService;
@@ -64,6 +67,7 @@ public class BitmapHelper {
      * @throws IllegalArgumentException If the dimensions do not match the data size.
      */
     public void saveBitmap(int[][] data, int width, int height, String filename, String path) throws IOException {
+        filename += "." + this.filetype;
         if (this.verboseStoring) log.info("Saving bitmap to {}", filename);
         if (width <= 0 || height <= 0 || data.length != height || data[0].length != width) {
             log.error("wrong image dimensions {}x{} (WxH) vs. {}x{} (data-dimensions)", width, height,  data.length, data[0].length);

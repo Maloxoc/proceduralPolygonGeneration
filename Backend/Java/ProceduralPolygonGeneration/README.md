@@ -6,6 +6,9 @@
 - test (runs the tests)
 - clean (removes artifacts from previous builds)
 
+## IMPORTANT NOTE:
+- *Do NOT change the property value of image.format.filetype*
+
 ## Notes:
 - Uses a port of the WaveFunctionCollapse Algorithm (https://github.com/mxgmn/WaveFunctionCollapse). See com/hawhamburg/wcw569/proceduralpolygongeneration/components/proceduralGeneration/logic/wfc/LICENSE for the license
 - Uses the JGraphT Library due to the findings in this paper:

@@ -43,7 +43,7 @@ public abstract class Model {
     protected final IdMapHelper idMapHelper;
     protected final String outPath;
 
-    protected static String defaultOutPath = "wfc/out/";
+    protected static String defaultOutPath = "";
 
     protected Model(int width, int height, int N, boolean periodic, Heuristic heuristic, BitmapHelper bitmapHelper, IdMapHelper idMapHelper, String outPath) {
         this.MX = width;
@@ -294,6 +294,13 @@ public abstract class Model {
     protected static int[] dx = {-1, 0, 1, 0};
     protected static int[] dy = {0, 1, 0, -1};
     static int[] opposite = {2, 3, 0, 1};
+
+    /**
+     * Sets the default-out-path
+     */
+    public static void setDefaultOutPath(String newOutPath){
+        Model.defaultOutPath = newOutPath;
+    }
 
     //added Enum
 

@@ -150,9 +150,9 @@ public class SimpleTiledIdModel extends Model{
         }
 
         int[][] bitmap = generateBitmapFromIds(idData);
-        this.idMapHelper.saveIdMap(idData, MX, MY, filename + ".txt");
+        this.idMapHelper.saveIdMap(idData, MX, MY, filename);
         try{
-            bitmapHelper.saveBitmap(bitmap, MX, MY, filename + ".png", outPath);
+            bitmapHelper.saveBitmap(bitmap, MX, MY, filename, outPath);
         } catch (IOException ioe){
             log.error("Error saving bitmap", ioe);
         }
