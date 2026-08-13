@@ -24,7 +24,7 @@ public class QSet <T> implements Set<T>, Serializable {
      * @return the instance that was inserted into the set or null, if no are available
      */
     public T get(T query){
-        return queryableMap.get(query);
+        return this.queryableMap.get(query);
     }
 
     /**
@@ -39,60 +39,60 @@ public class QSet <T> implements Set<T>, Serializable {
 
     @Override
     public int size() {
-        return queryableMap.size();
+        return this.queryableMap.size();
     }
 
     @Override
     public boolean isEmpty() {
-        return queryableMap.isEmpty();
+        return this.queryableMap.isEmpty();
     }
 
     @Override
     public boolean contains(Object o) {
         // Method is handled by the Map itself, no suspicious calling here
         //noinspection SuspiciousMethodCalls
-        return queryableMap.containsKey(o);
+        return this.queryableMap.containsKey(o);
     }
 
     @Override
     @NonNull
     public Iterator<T> iterator() {
-        return queryableMap.keySet().iterator();
+        return this.queryableMap.keySet().iterator();
     }
 
     @Override
     public Object @NonNull [] toArray() {
-        return queryableMap.keySet().toArray();
+        return this.queryableMap.keySet().toArray();
     }
 
     @Override
     public <T1> T1 @NonNull [] toArray(T1 @NonNull [] a) {
-        return queryableMap.keySet().toArray(a);
+        return this.queryableMap.keySet().toArray(a);
     }
 
     @Override
     public void forEach(Consumer<? super T> action) {
-        queryableMap.keySet().forEach(action);
+        this.queryableMap.keySet().forEach(action);
     }
 
     @Override
     public <T1> T1[] toArray(@NonNull IntFunction<T1[]> generator) {
-        return queryableMap.keySet().toArray(generator);
+        return this.queryableMap.keySet().toArray(generator);
     }
 
     @Override
     public boolean add(T t) {
-        return queryableMap.putIfAbsent(t, t) == null;
+        return this.queryableMap.putIfAbsent(t, t) == null;
     }
 
     @Override
     public boolean remove(Object o) {
-        return queryableMap.remove(o) != null;
+        return this.queryableMap.remove(o) != null;
     }
 
     @Override
     public boolean containsAll(@NonNull Collection<?> c) {
-        return queryableMap.keySet().containsAll(c);
+        return this.queryableMap.keySet().containsAll(c);
     }
 
     @Override
@@ -106,12 +106,12 @@ public class QSet <T> implements Set<T>, Serializable {
 
     @Override
     public boolean retainAll(@NonNull Collection<?> c) {
-        return queryableMap.keySet().retainAll(c);
+        return this.queryableMap.keySet().retainAll(c);
     }
 
     @Override
     public boolean removeAll(@NonNull Collection<?> c) {
-        return queryableMap.keySet().removeAll(c);
+        return this.queryableMap.keySet().removeAll(c);
     }
 
     @Override

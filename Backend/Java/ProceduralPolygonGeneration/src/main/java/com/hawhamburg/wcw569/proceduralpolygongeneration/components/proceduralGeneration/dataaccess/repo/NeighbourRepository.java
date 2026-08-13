@@ -17,7 +17,7 @@ public interface NeighbourRepository extends JpaRepository<NeighbourEntity, Stri
     boolean existsByNameAndParentName(String name, String parentName);
 
     /**
-     * returns an Neighbor by its name and its parents name
+     * returns a Neighbor by its name and its parents name
      * @param name the name
      * @param parentName its parents name
      * @return the entity, if it exists, null otherwise

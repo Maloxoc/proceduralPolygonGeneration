@@ -310,15 +310,13 @@ public abstract class Model {
     public enum Available{
         SIMPLE,
         SIMPLEID,
-        OVERLAPPING,
-        GRAPH;
+        OVERLAPPING;
 
         public String tagName(){
             return switch (this) {
                 case SIMPLE -> "simpletiled";
                 case SIMPLEID -> "simpletiled_id";
                 case OVERLAPPING -> "overlapping";
-                case GRAPH -> "graph";
             };
         }
     }

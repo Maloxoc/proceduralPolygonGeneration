@@ -31,12 +31,12 @@ class TilesetServiceImpl implements TilesetService {
 
     @Override
     public List<Tileset> getTilesets() {
-        return tilesetRepository.findAll();
+        return this.tilesetRepository.findAll();
     }
 
     @Override
     public Tileset getTileset(String name) {
-        return tilesetRepository.getTilesetByName(name);
+        return this.tilesetRepository.getTilesetByName(name);
     }
 
     @Override
@@ -46,15 +46,15 @@ class TilesetServiceImpl implements TilesetService {
 
         for (String left : neighbours.keySet()) {
             for (String right : neighbours.get(left)) {
-                neighbourService.addNeighbourTo(left, right, tileset.getName());
+                this.neighbourService.addNeighbourTo(left, right, tileset.getName());
             }
-            neighbourSet.add(neighbourService.getOrCreateNeighbour(left, tileset.getName()));
+            neighbourSet.add(this.neighbourService.getOrCreateNeighbour(left, tileset.getName()));
         }
 
-        Set<TileEntity> tileEntities = tiles.stream().map(t -> tileService.getTileEntity(t, tileset.getName())).collect(Collectors.toSet());
+        Set<TileEntity> tileEntities = tiles.stream().map(t -> this.tileService.getTileEntity(t, tileset.getName())).collect(Collectors.toSet());
 
         tileset.setTiles(tileEntities);
         tileset.setNeighbors(neighbourSet);
-        tilesetRepository.save(tileset);
+        this.tilesetRepository.save(tileset);
     }
 }

@@ -28,12 +28,6 @@ class GeometryFacadeImpl implements GeometryFacade {
     }
 
     @Override
-    @PostMapping("test")
-    public void testConnection(@RequestBody int responseID) {
-        geometryService.testConnection(responseID);
-    }
-
-    @Override
     @PostMapping("mesh")
     public HalfEdgeMeshDTO generateNewMesh(@RequestBody PolygonSampleDTO polygonSampleDTO) {
         log.info("generating new mesh");
@@ -50,6 +44,7 @@ class GeometryFacadeImpl implements GeometryFacade {
         sample.setBlackBackground(false);
         sample.setDeletable(true);
         sample.setGround(false);
+
         sample.setSampleName(polygonSampleDTO.getSampleName());
         sample.setWidth((int) (inMesh.getEdges().size() * polygonSampleDTO.getSizeChange()));
         sample.setSeed(polygonSampleDTO.getSeed());
@@ -58,10 +53,8 @@ class GeometryFacadeImpl implements GeometryFacade {
         sample.setPeriodicInput(false);
         sample.setPeriodic(false);
 
-        HalfEdgeMesh outMesh = geometryService.generateNewMesh(inMesh, sample);
+        HalfEdgeMesh outMesh = this.geometryService.generateNewMesh(inMesh, sample);
 
         return outMesh.toDTO();
     }
 }
-
-//TODO: [GLOBAL] Direkte Pfadangaben durch Konfiguration oder so etwas ersetzen. Auch Magic Numbers und so ein Zeugs

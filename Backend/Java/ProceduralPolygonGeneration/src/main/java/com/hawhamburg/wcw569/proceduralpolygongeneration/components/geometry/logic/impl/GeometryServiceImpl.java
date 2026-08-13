@@ -1,6 +1,5 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.adapter.api.FrontendAdapter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.representation.edgeChain.EdgeChainRepresentation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.hierarchicalNaming.TypePath;
@@ -12,6 +11,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -28,7 +28,12 @@ import java.util.concurrent.*;
 @Service
 @Slf4j
 public class GeometryServiceImpl implements GeometryService {
-    private final FrontendAdapter frontendAdapter;
+    @Value("${typedescription.default}")
+    private String defaultTypeDescriptor;
+
+    @Value("${text.format.ending}")
+    private String textEnding;
+
     private final MeshCacheFacade meshCacheFacade;
 
     private final EntryPoint entryPoint;
@@ -37,8 +42,7 @@ public class GeometryServiceImpl implements GeometryService {
     private final Set<Class<EdgeChainRepresentation>> transformers;
 
     @Autowired
-    public GeometryServiceImpl(FrontendAdapter frontendAdapter, MeshCacheFacade meshCacheFacade, MeshTransformerScanner meshTransformerScanner, EntryPoint entryPoint, BitmapHelper helper) {
-        this.frontendAdapter = frontendAdapter;
+    public GeometryServiceImpl(MeshCacheFacade meshCacheFacade, MeshTransformerScanner meshTransformerScanner, EntryPoint entryPoint, BitmapHelper helper) {
         this.meshCacheFacade = meshCacheFacade;
         this.entryPoint = entryPoint;
         this.helper = helper;
@@ -47,15 +51,9 @@ public class GeometryServiceImpl implements GeometryService {
     }
 
     @Override
-    public void testConnection(int responseID) {
-        log.info("INCOMING CONNECTION SUCCESSFULLY RECEIVED WITH RESPONSE ID: {}", responseID);
-        frontendAdapter.testConnection(responseID);
-    }
-
-    @Override
     public HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, Sample sample) {
         log.info("Transforming Half Edge Mesh");
-        this.meshCacheFacade.saveMesh(mesh, "input");
+        this.meshCacheFacade.saveMesh(mesh, this.defaultTypeDescriptor);
 
         List<HalfEdgeMesh> generatedMeshes = runGenerationForTransformers(mesh, sample);
 
@@ -117,7 +115,7 @@ public class GeometryServiceImpl implements GeometryService {
                     .boxed()
                     .toList();
 
-            Path generatedOutput = entryPoint.getOutPath().resolve(entryPoint.runIdModel(sample, List.of(ids)) + ".txt");
+            Path generatedOutput = this.entryPoint.getOutPath().resolve(this.entryPoint.runIdModel(sample, List.of(ids)) + this.textEnding);
 
             List<List<Integer>> generatedInt = helper.loadIdMap(generatedOutput.toString());
             if (generatedInt == null || generatedInt.isEmpty()) {

@@ -8,7 +8,6 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import org.yaml.snakeyaml.util.Tuple;
 
 import java.awt.image.BufferedImage;
 import java.io.*;
@@ -45,12 +44,12 @@ public class BitmapHelper {
      * Loads a bitmap image from a file. Changed signature
      *
      * @param filename Path to the image file.
-     * @return Array of pixel data and the global ID of the loaded image.
+     * @return Array of pixel data
      * @throws IOException If the file cannot be read or is not a valid image.
      */
-    public Tuple<int[][], Long> loadBitmap(String filename) throws IOException {
-        if (verboseLoading) log.info("Loading bitmap from file {}", filename);
-        BufferedImage image = imageStoreService.loadImage(filename);
+    public int[][] loadBitmap(String filename) throws IOException {
+        if (this.verboseLoading) log.info("Loading bitmap from file {}", filename);
+        BufferedImage image = this.imageStoreService.loadImage(filename);
         int width = image.getWidth();
         int height = image.getHeight();
 
@@ -61,7 +60,7 @@ public class BitmapHelper {
             }
         }
 
-        return new Tuple<>(result, imageStoreService.getGlobalId(filename));
+        return result;
     }
 
     /**
@@ -74,7 +73,7 @@ public class BitmapHelper {
      * @throws IllegalArgumentException If the dimensions do not match the data size.
      */
     public void saveBitmap(int[][] data, int width, int height, String filename, String path) throws IOException {
-        if (verboseStoring) log.info("Saving bitmap to {}", filename);
+        if (this.verboseStoring) log.info("Saving bitmap to {}", filename);
         if (width <= 0 || height <= 0 || data.length != height || data[0].length != width) {
             log.error("wrong image dimensions {}x{} (WxH) vs. {}x{} (data-dimensions)", width, height,  data.length, data[0].length);
             throw new IllegalArgumentException();
@@ -87,7 +86,7 @@ public class BitmapHelper {
             }
         }
 
-        imageStoreService.storeImage(image, filename, path);
+        this.imageStoreService.storeImage(image, filename, path);
     }
 
     /**
@@ -99,12 +98,12 @@ public class BitmapHelper {
      * @throws IllegalArgumentException If the dimensions do not match the data size.
      */
     public void saveIdMap(long[][][] data, int width, int height, String filename){
-        if (verboseStoring) log.info("Saving id-map to {}", filename);
+        if (this.verboseStoring) log.info("Saving id-map to {}", filename);
         if (width <= 0 || height <= 0 || data.length != height || data[0].length != width) {
             log.error("wrong dimensions {}x{} (WxH) vs. {}", width, height,  data.length);
             throw new IllegalArgumentException();
         }
-        Path textPath = Paths.get(textStorage, filename);
+        Path textPath = Paths.get(this.textStorage, filename);
         String outString = buildOutputString(data, width, height);
         try (FileOutputStream out = new FileOutputStream(textPath.toFile())) {
             out.write(outString.getBytes());

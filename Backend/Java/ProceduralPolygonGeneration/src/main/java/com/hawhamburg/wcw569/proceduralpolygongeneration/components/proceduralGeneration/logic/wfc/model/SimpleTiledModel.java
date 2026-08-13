@@ -7,7 +7,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.yaml.snakeyaml.util.Tuple;
 
 import java.io.IOException;
 import java.util.*;
@@ -25,8 +24,6 @@ public class SimpleTiledModel extends Model{
     private final List<int[]> tiles;
     private int tileSize;
     private final boolean blackBackground;
-
-    private final Map<Integer, Long> globalIds = new HashMap<>();
 
     public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper) throws IOException {
         this(name, width, height, periodic, blackBackground, heuristic, tilesParameter, neighbours, bitmapHelper, defaultOutPath);
@@ -75,9 +72,8 @@ public class SimpleTiledModel extends Model{
 
             if (tile.isUnique()){
                 for (int t = 0; t < tile.getCardinality(); t++){
-                    Tuple<int[][], Long> loaded = bitmapHelper.loadBitmap("%s/%s %d".formatted(name, tileName, t));
+                    int[][] bitmapData = bitmapHelper.loadBitmap("%s/%s %d".formatted(name, tileName, t));
 
-                    int[][] bitmapData = loaded._1();
                     this.tileSize = bitmapData.length;
                     int length = tileSize * tileSize;
                     int offset = 0;
@@ -90,12 +86,11 @@ public class SimpleTiledModel extends Model{
 
                     tiles.add(bitmap);
                     tileNames.add(tile.getTileName() + " " + t);
-                    globalIds.put(tiles.size() - 1, loaded._2());
                 }
             }
             else {
-                Tuple<int[][], Long> loaded = bitmapHelper.loadBitmap("%s/%s".formatted(name, tileName));
-                int[][] bitmapData = loaded._1();
+                int[][] bitmapData = bitmapHelper.loadBitmap("%s/%s".formatted(name, tileName));
+
                 this.tileSize = bitmapData.length;
                 int length = tileSize * tileSize;
                 int offset = 0;
@@ -108,16 +103,13 @@ public class SimpleTiledModel extends Model{
 
                 tiles.add(bitmap);
                 tileNames.add(tile.getTileName() + 0);
-                globalIds.put(tiles.size() - 1, loaded._2());
 
                 for (int t = 1; t < tile.getCardinality(); t++){
                     if (t <= 3) {
                         tiles.add(rotate(tiles.get(T + t - 1), tileSize));
-                        globalIds.put(tiles.size() - 1, loaded._2());
                     }
                     if (t >= 4) {
                         tiles.add(reflect(tiles.get(T + t - 4), tileSize));
-                        globalIds.put(tiles.size() - 1, loaded._2());
                     }
                     tileNames.add(tile.getTileName() + " " + t);
                 }
@@ -189,7 +181,7 @@ public class SimpleTiledModel extends Model{
 
                 int ST = sp.size();
                 if (ST == 0){
-                    if (verboseNeighbours) log.warn("{} has no neighbors in direction {}", tileNames.get(t1), d);
+                    if (this.verboseNeighbours) log.warn("{} has no neighbors in direction {}", tileNames.get(t1), d);
                 }
                 propagator[d][t1] = new int[ST];
                 for (int st = 0; st < ST; st++){
@@ -296,44 +288,5 @@ public class SimpleTiledModel extends Model{
         } catch (IOException e) {
             log.error("Failed to save bitmap {}. Error: {}", filename, e.getMessage());
         }
-
-        saveIds(filename);
-    }
-
-    //Custom Method
-
-    /**
-     * saves the IDs of the tiles to a file
-     * @param filename the name of the file
-     */
-    private void saveIds(String filename) {
-        filename += ".txt";
-        if (observed[0] >= 0) {
-            int[][] ids = new int[MY][MX];
-            for (int y = 0; y < MY; y++) {
-                System.arraycopy(observed, y * MX, ids[y], 0, MX);
-            }
-            bitmapHelper.saveIdMap(getGlobalIds(ids), MX, MY, filename);
-        }
-        else {
-            bitmapHelper.saveIdMap(new long[][][] {{{-1}}}, 1, 1, filename);
-        }
-    }
-
-    // Custom Method
-
-    /**
-     * resolves local IDs (indices) to global IDs (e.g. Image-IDs in the IdEntry Database) in an 2D Grid
-     * @param ids the IDs to resolve
-     * @return the resolved IDs in a 2D Grid
-     */
-    private long[][][] getGlobalIds(int[][] ids) {
-        long[][][] globalIds = new long[MY][MX][1];
-        for (int y = 0; y < MY; y++) {
-            for (int x = 0; x < MX; x++) {
-                globalIds[y][x] = new long[]{this.globalIds.get(ids[y][x])};
-            }
-        }
-        return globalIds;
     }
 }

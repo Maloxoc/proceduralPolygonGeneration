@@ -25,24 +25,24 @@ public class EdgeServiceImpl implements EdgeService {
     @Override
     public List<Edge> getAllEdges() {
         log.info("Retrieving all edges");
-        return edgeRepository.findAll();
+        return this.edgeRepository.findAll();
     }
 
     @Override
     public boolean registerEdge(Edge edge) {
         log.info("Registering edge {}", edge);
 
-        if (edgeRepository.existsByDirectionXAndDirectionYAndLength(edge.getDirectionX(), edge.getDirectionY(), edge.getLength())) {
+        if (this.edgeRepository.existsByDirectionXAndDirectionYAndLength(edge.getDirectionX(), edge.getDirectionY(), edge.getLength())) {
             log.info("Edge {} already exists", edge);
             return false;
         }
 
-        edgeRepository.save(edge);
+        this.edgeRepository.save(edge);
         return true;
     }
 
     @Override
     public void deleteAllEdges() {
-        edgeRepository.deleteAll();
+        this.edgeRepository.deleteAll();
     }
 }

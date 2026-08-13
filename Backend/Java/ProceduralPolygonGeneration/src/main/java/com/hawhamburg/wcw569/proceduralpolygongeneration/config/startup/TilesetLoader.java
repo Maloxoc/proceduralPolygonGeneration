@@ -49,7 +49,7 @@ public class TilesetLoader extends WFCResourceLoader {
      */
     @Override
     public void run(String @NonNull ... args) throws IOException {
-        loadFrom(tilesetsPath);
+        loadFrom(this.tilesetsPath);
     }
 
     /**
@@ -58,14 +58,14 @@ public class TilesetLoader extends WFCResourceLoader {
      * @throws IOException if an error occurred while loading a Tileset
      */
     protected void loadFrom(String location) throws IOException {
-        if (verboseLoadingTilesets) log.info("loading tilesets from: {}", location);
+        if (this.verboseLoadingTilesets) log.info("loading tilesets from: {}", location);
 
         String root = basePath + "/" + location;
         String basePattern = "classpath*:" + root;
         Resource[] resources = resolver.getResources(basePattern + "/*.xml");
         for (Resource resource : resources) {
             String fileName = resource.getFilename();
-            if (verboseLoadingTilesets) log.info("loading tileset: {}", fileName);
+            if (this.verboseLoadingTilesets) log.info("loading tileset: {}", fileName);
             Map<String, List<String>> neighbours = new HashMap<>();
 
             assert fileName != null;
@@ -92,7 +92,7 @@ public class TilesetLoader extends WFCResourceLoader {
                     tileEntity.setWeight(Helper.get(tile, "weight", 1.0));
                     tileEntity.setSymmetry(Helper.get(tile, "symmetry", Symmetry.NONE));
 
-                    tileService.createTileEntity(tileEntity);
+                    this.tileService.createTileEntity(tileEntity);
                     tileNames.add(tileEntity.getTileName());
                 }
 
@@ -113,7 +113,7 @@ public class TilesetLoader extends WFCResourceLoader {
             Tileset tilesetEntity = new Tileset();
             tilesetEntity.setName(tileset.getTilesetName());
             tilesetEntity.setUniqueField(tileset.isUnique());
-            tilesetService.storeTileset(tilesetEntity, tileNames, neighbours);
+            this.tilesetService.storeTileset(tilesetEntity, tileNames, neighbours);
         }
     }
 }

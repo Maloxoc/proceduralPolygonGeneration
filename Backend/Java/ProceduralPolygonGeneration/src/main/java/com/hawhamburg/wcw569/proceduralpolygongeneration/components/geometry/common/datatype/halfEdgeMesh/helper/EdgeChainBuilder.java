@@ -40,7 +40,7 @@ public class EdgeChainBuilder {
      * @param direction the direction (and length) to go
      */
     public void addEdge(Vector2D direction){
-        this.currentPosition = rounder.round(this.currentPosition.add(direction));
+        this.currentPosition = this.rounder.round(this.currentPosition.add(direction));
         HalfEdgeVertex start = this.lastVertex;
         HalfEdgeVertex end = addVertex();
         HalfEdge added = this.mesh.addEdge(start, end);

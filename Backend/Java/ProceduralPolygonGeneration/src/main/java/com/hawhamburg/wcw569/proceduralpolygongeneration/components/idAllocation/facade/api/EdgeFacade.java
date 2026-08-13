@@ -27,7 +27,6 @@ public interface EdgeFacade {
     /**
      * Deletes all Edge entries.
      */
-
     @SuppressWarnings("unused")     //Is being used despite Suppression
     void reset();
 }

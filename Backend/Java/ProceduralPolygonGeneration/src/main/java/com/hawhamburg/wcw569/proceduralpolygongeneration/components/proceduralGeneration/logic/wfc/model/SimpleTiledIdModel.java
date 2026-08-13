@@ -103,7 +103,7 @@ public class SimpleTiledIdModel extends Model{
 
                 int ST = sp.size();
                 if (ST == 0){
-                    if (verboseNeighbours) log.warn("{} has no neighbors in direction {}", tileIds.get(t1), d);
+                    if (this.verboseNeighbours) log.warn("{} has no neighbors in direction {}", tileIds.get(t1), d);
                 }
                 propagator[d][t1] = new int[ST];
                 for (int st = 0; st < ST; st++){

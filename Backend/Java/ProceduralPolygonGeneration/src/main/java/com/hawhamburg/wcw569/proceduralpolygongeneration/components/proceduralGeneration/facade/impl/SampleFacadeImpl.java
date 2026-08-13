@@ -38,32 +38,32 @@ class SampleFacadeImpl implements SampleFacade {
     @Override
     @GetMapping
     public List<SampleDTO> getSamples() {
-        return sampleService.getSamples().stream().map(SampleDTO::new).toList();
+        return this.sampleService.getSamples().stream().map(SampleDTO::new).toList();
     }
 
     @Override
     @PostMapping(path = "/add")
     public boolean storeSample(@RequestBody SampleDTO sample) throws SampleWithNameAlreadyExistsException {
         log.info("Storing sample {}", sample.getSampleName());
-        if (sampleService.existsSample(sample.getSampleName())) throw new SampleWithNameAlreadyExistsException(sample.getSampleName());
+        if (this.sampleService.existsSample(sample.getSampleName())) throw new SampleWithNameAlreadyExistsException(sample.getSampleName());
         Sample sampleEntity = sample.toSampleEntity();
         sampleEntity.setDeletable(true);
-        sampleService.addSample(sampleEntity);
-        sampleService.storeSample(sampleEntity);
+        this.sampleService.addSample(sampleEntity);
+        this.sampleService.storeSample(sampleEntity);
         return true;
     }
 
     @Override
     @DeleteMapping(path = "delete")
     public boolean deleteSample(@RequestBody String sampleName) {
-        return sampleService.deleteSample(sampleName);
+        return this.sampleService.deleteSample(sampleName);
     }
 
     @Override
     @GetMapping(path = "presets")
     public List<ImagePresetDTO> getImagePresets() {
-        List<String> standalone = availableImageFacade.getStandaloneImageNames();
-        List<TilesetDTO> tilesets = tilesetFacade.getTilesets();
+        List<String> standalone = this.availableImageFacade.getStandaloneImageNames();
+        List<TilesetDTO> tilesets = this.tilesetFacade.getTilesets();
 
         List<ImagePresetDTO> presets = new ArrayList<>();
         for (TilesetDTO tileset : tilesets) {

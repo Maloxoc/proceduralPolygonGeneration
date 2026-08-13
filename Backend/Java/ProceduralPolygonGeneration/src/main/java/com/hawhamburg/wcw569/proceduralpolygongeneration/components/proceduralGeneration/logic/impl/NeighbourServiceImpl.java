@@ -20,13 +20,13 @@ class NeighbourServiceImpl implements NeighbourService {
 
     @Override
     public NeighbourEntity getOrCreateNeighbour(String name, String tilesetName) {
-        if (neighbourRepository.existsByNameAndParentName(name, tilesetName)){
-            return neighbourRepository.getNeighbourEntityByNameAndParentName(name, tilesetName);
+        if (this.neighbourRepository.existsByNameAndParentName(name, tilesetName)){
+            return this.neighbourRepository.getNeighbourEntityByNameAndParentName(name, tilesetName);
         } else{
             NeighbourEntity neighbourEntity = new NeighbourEntity();
             neighbourEntity.setName(name);
             neighbourEntity.setParentName(tilesetName);
-            neighbourRepository.save(neighbourEntity);
+            this.neighbourRepository.save(neighbourEntity);
             return neighbourEntity;
         }
     }
@@ -36,6 +36,6 @@ class NeighbourServiceImpl implements NeighbourService {
         NeighbourEntity self = getOrCreateNeighbour(name, tilesetName);
         NeighbourEntity neighbourEntity = getOrCreateNeighbour(neighbour, tilesetName);
         self.getNeighbours().add(neighbourEntity);
-        neighbourRepository.save(self);
+        this.neighbourRepository.save(self);
     }
 }

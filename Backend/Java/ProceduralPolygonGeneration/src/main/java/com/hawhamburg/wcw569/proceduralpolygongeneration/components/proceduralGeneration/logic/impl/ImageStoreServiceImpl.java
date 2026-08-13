@@ -1,7 +1,5 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.common.datatype.Datatypes;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.facade.api.IdRegistryFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity.Image;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.repo.ImageRepository;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.ImageStoreService;
@@ -39,31 +37,29 @@ class ImageStoreServiceImpl implements ImageStoreService {
 
     private final ResourceLoader resourceLoader;
     private final ImageRepository imageRepository;
-    private final IdRegistryFacade idRegistryFacade;
 
     @Autowired
-    public ImageStoreServiceImpl(ImageRepository imageRepository, ResourceLoader resourceLoader, IdRegistryFacade idRegistryFacade) {
+    public ImageStoreServiceImpl(ImageRepository imageRepository, ResourceLoader resourceLoader) {
         this.imageRepository = imageRepository;
         this.resourceLoader = resourceLoader;
-        this.idRegistryFacade = idRegistryFacade;
     }
 
     @Override
     public BufferedImage loadImage(String imageName) throws IOException {
-        if (verboseLoadingImages) log.info("Loading image from {}", imageName);
-        Image img = imageRepository.findByName(imageName);
+        if (this.verboseLoadingImages) log.info("Loading image from {}", imageName);
+        Image img = this.imageRepository.findByName(imageName);
         if  (img == null) {
             log.warn("Image {} not found", imageName);
             throw new IOException("Image not found");
         }
-        Resource resource = resourceLoader.getResource("classpath:" + img.getImagePath());
+        Resource resource = this.resourceLoader.getResource("classpath:" + img.getImagePath());
         return ImageIO.read(resource.getInputStream());
     }
 
     @Override
     public void storeImage(BufferedImage image, String imageName, String path) throws IOException {
-        Path fullPath = storageDir.resolve(imageName);
-        if (verboseStoringImages) log.info("Saving image to {}", fullPath);
+        Path fullPath = this.storageDir.resolve(imageName);
+        if (this.verboseStoringImages) log.info("Saving image to {}", fullPath);
 
         Files.createDirectories(fullPath.getParent());
         try (BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(fullPath.toFile()))) {
@@ -72,22 +68,12 @@ class ImageStoreServiceImpl implements ImageStoreService {
     }
 
     @Override
-    public long getGlobalId(String imageName) {
-        Image img = imageRepository.findByName(imageName);
-        if (img == null) {
-            log.warn("Image {} has no global ID", imageName);
-            return -1;
-        }
-        return idRegistryFacade.registerEntry(img.getId(), Datatypes.IMAGE);
-    }
-
-    @Override
     public List<Image> getImages() {
-        return imageRepository.findAll();
+        return this.imageRepository.findAll();
     }
 
     @Override
     public List<Image> getStandaloneImages() {
-        return imageRepository.findAllByNameNotContaining("/");
+        return this.imageRepository.findAllByNameNotContaining("/");
     }
 }

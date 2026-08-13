@@ -25,8 +25,8 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     protected Vector2D nextDirection(List<Long> representation) {
         long id = representation.removeFirst();
 
-        if(!vectorDictionary.contains(id)) throw new IllegalArgumentException("Invalid Edge id " + id);
-        return vectorDictionary.getValue(id);
+        if(!this.vectorDictionary.contains(id)) throw new IllegalArgumentException("Invalid Edge id " + id);
+        return this.vectorDictionary.getValue(id);
     }
 
     @Override

@@ -56,10 +56,10 @@ public class IdTile {
      */
     public Map<IdTile, AtomicInteger> getNeighbours(int direction){
         return switch (direction){
-            case 0 -> neighboursUp;
-            case 1 -> neighboursRight;
-            case 2 -> neighboursDown;
-            case 3 -> neighboursLeft;
+            case 0 -> this.neighboursUp;
+            case 1 -> this.neighboursRight;
+            case 2 -> this.neighboursDown;
+            case 3 -> this.neighboursLeft;
             default -> throw new IllegalArgumentException("Invalid direction");
         };
     }

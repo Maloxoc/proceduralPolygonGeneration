@@ -17,18 +17,18 @@ public class HalfEdgeVertexDTO {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof HalfEdgeVertexDTO that)) return false;
-        return Double.compare(getX(), that.getX()) == 0 && Double.compare(getY(), that.getY()) == 0;
+        return Double.compare(this.getX(), that.getX()) == 0 && Double.compare(this.getY(), that.getY()) == 0;
     }
 
     @Override
     public int hashCode() {
-        int hashCode = Double.hashCode(x);
-        hashCode = 31 * hashCode + Double.hashCode(y);
+        int hashCode = Double.hashCode(this.x);
+        hashCode = 31 * hashCode + Double.hashCode(this.y);
         return hashCode;
     }
 
     @Override
     public String toString() {
-        return "Half Edge Vertex at (%f, %f) represented by %d".formatted(x, y, representationalEdgeIndex);
+        return "Half Edge Vertex at (%f, %f) represented by %d".formatted(this.x, this.y, this.representationalEdgeIndex);
     }
 }

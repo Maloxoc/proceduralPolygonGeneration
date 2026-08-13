@@ -25,17 +25,17 @@ class MeshCacheServiceImpl implements MeshCacheService {
     @Override
     public void saveMesh(HalfEdgeMesh mesh, String typeDescriptor) {
         MeshCache entry = new MeshCache(mesh, typeDescriptor);
-        meshCacheRepository.save(entry);
+        this.meshCacheRepository.save(entry);
     }
 
     @Override
-    public void flushCache() {
-        meshCacheRepository.deleteAll();
+    public void clearCache() {
+        this.meshCacheRepository.deleteAll();
     }
 
     @Override
     public List<HalfEdgeMesh> getMeshesOfType(String typeDescriptor) {
-        List<MeshCache> entries = meshCacheRepository.
+        List<MeshCache> entries = this.meshCacheRepository.
                 findAllByTypeDescriptorStartingWithIgnoreCase(
                         typeDescriptor
                 );
@@ -46,10 +46,10 @@ class MeshCacheServiceImpl implements MeshCacheService {
     @Override
     public List<String> getCompatibleDescriptors(String typeDescriptors) {
         if (typeDescriptors == null || typeDescriptors.isEmpty()) {
-            return meshCacheRepository.findDistinctTypeDescriptors();
+            return this.meshCacheRepository.findDistinctTypeDescriptors();
         }
 
-        return meshCacheRepository.findDistinctTypeDescriptors(typeDescriptors);
+        return this.meshCacheRepository.findDistinctTypeDescriptors(typeDescriptors);
     }
 
     @Override

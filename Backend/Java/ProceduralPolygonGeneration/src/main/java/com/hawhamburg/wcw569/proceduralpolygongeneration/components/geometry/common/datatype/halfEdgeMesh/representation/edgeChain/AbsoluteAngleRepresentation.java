@@ -16,6 +16,6 @@ public class AbsoluteAngleRepresentation extends AbstractAngleRepresentation {
 
     @Override
     protected void updateReferenceVector(Vector2D newReferenceVector) {
-        // do nothing, lastVector should stay (1, 0)
+        // do nothing, lastVector should stay unchanged
     }
 }

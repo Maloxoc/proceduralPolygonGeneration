@@ -3,7 +3,6 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocatio
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.dataaccess.entity.Edge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.common.datatype.EdgeDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.facade.api.EdgeFacade;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.facade.api.IdRegistryFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.logic.api.EdgeService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,12 +19,10 @@ import java.util.List;
 @RequestMapping("/edges")
 class EdgeFacadeImpl implements EdgeFacade {
     private final EdgeService edgeService;
-    private final IdRegistryFacade idRegistryFacade;
 
     @Autowired
-    public EdgeFacadeImpl(EdgeService edgeService, IdRegistryFacade idRegistryFacade) {
+    public EdgeFacadeImpl(EdgeService edgeService) {
         this.edgeService = edgeService;
-        this.idRegistryFacade = idRegistryFacade;
     }
 
 
@@ -54,6 +51,5 @@ class EdgeFacadeImpl implements EdgeFacade {
     public void reset() {
         log.info("Deleting all edges");
         edgeService.deleteAllEdges();
-        idRegistryFacade.deleteEdges();
     }
 }

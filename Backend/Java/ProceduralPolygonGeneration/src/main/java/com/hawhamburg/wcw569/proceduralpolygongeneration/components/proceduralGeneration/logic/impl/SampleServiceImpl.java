@@ -63,17 +63,17 @@ class SampleServiceImpl implements SampleService {
 
     @Override
     public List<Sample> getSamples() {
-        return sampleRepository.findAll();
+        return this.sampleRepository.findAll();
     }
 
     @Override
     public Sample getSample(String sampleName) {
-        return sampleRepository.findBySampleName(sampleName);
+        return this.sampleRepository.findBySampleName(sampleName);
     }
 
     @Override
     public boolean existsSample(String sampleName) {
-        return sampleRepository.existsSampleBySampleName(sampleName);
+        return this.sampleRepository.existsSampleBySampleName(sampleName);
     }
 
     @Override
@@ -85,13 +85,13 @@ class SampleServiceImpl implements SampleService {
             } while (existsSample(sample.getSampleName() +  count++));
         }
 
-        sampleRepository.save(sample);
+        this.sampleRepository.save(sample);
     }
 
     @Override
     public void storeSample(Sample sample) {
         try {
-            Document doc = builder.parse(customSamplesFile);
+            Document doc = SampleServiceImpl.builder.parse(customSamplesFile);
             Element root = doc.getDocumentElement();
             Element sampleElement = doc.createElement(sample.getModelType().tagName());
             sampleElement.setAttribute("name", sample.getName());
@@ -113,7 +113,7 @@ class SampleServiceImpl implements SampleService {
             root.appendChild(sampleElement);
             StreamResult result = new StreamResult(customSamplesFile);
             DOMSource source = new DOMSource(doc);
-            transformer.transform(source, result);
+            SampleServiceImpl.transformer.transform(source, result);
 
         } catch (SAXException | IOException  | TransformerException e) {
             log.error(e.getMessage());
@@ -122,7 +122,7 @@ class SampleServiceImpl implements SampleService {
 
     @Override
     public boolean deleteSample(String sampleName) {
-        if (!sampleRepository.isDeletableBySampleName(sampleName)) return false;
+        if (!this.sampleRepository.isDeletableBySampleName(sampleName)) return false;
 
         try {
             Document doc = builder.parse(customSamplesFile);
@@ -145,10 +145,10 @@ class SampleServiceImpl implements SampleService {
 
             // Write the changes back to the same file
             DOMSource source = new DOMSource(doc);
-            StreamResult result = new StreamResult(customSamplesFile);
-            transformer.transform(source, result);
+            StreamResult result = new StreamResult(this.customSamplesFile);
+            SampleServiceImpl.transformer.transform(source, result);
 
-            sampleRepository.delete(sampleRepository.findBySampleName(sampleName));
+            this.sampleRepository.delete(this.sampleRepository.findBySampleName(sampleName));
         } catch (SAXException | IOException | TransformerException e) {
             log.error(e.getMessage());
             return false;
@@ -171,7 +171,7 @@ class SampleServiceImpl implements SampleService {
             File file = new File(customSamplesPath.toUri());
 
             StreamResult result = new StreamResult(file);
-            transformer.transform(source, result);
+            SampleServiceImpl.transformer.transform(source, result);
             return file;
         }
         return customSamplesPath.toFile();

@@ -68,8 +68,8 @@ class MeshCacheFacadeImpl implements MeshCacheFacade {
 
     @Override
     @DeleteMapping
-    public void flushMeshCache() {
-        this.meshCacheService.flushCache();
+    public void clearMeshCache() {
+        this.meshCacheService.clearCache();
     }
 
     /**

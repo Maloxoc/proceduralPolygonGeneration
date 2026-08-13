@@ -6,6 +6,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.logic.api.ImageStoreService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,12 +33,12 @@ class AvailableImageFacadeImpl implements AvailableImageFacade {
     @Override
     @GetMapping
     public List<String> getAvailableImageNames(){
-        return imageStoreService.getImages().parallelStream().map(Image::getName).toList();
+        return this.imageStoreService.getImages().parallelStream().map(Image::getName).toList();
     }
 
     @Override
     public List<String> getStandaloneImageNames() {
-        return imageStoreService.getStandaloneImages().parallelStream().map(Image::getName).toList();
+        return this.imageStoreService.getStandaloneImages().parallelStream().map(Image::getName).toList();
     }
 
     @Override
@@ -48,7 +49,7 @@ class AvailableImageFacadeImpl implements AvailableImageFacade {
     public @ResponseBody byte[] getImage(@PathVariable String imageName){
         try {
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-            BufferedImage img = imageStoreService.loadImage(imageName);
+            BufferedImage img = this.imageStoreService.loadImage(imageName);
             ImageIO.write(img, "png", outputStream);
             return outputStream.toByteArray();
         } catch (IOException e) {

@@ -18,7 +18,7 @@ public class Rounder implements Serializable {
     }
 
     public static Rounder get(int decimalPrecision){
-        return instances.computeIfAbsent(decimalPrecision, k -> new Rounder(decimalPrecision));
+        return Rounder.instances.computeIfAbsent(decimalPrecision, k -> new Rounder(decimalPrecision));
     }
 
     /**

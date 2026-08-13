@@ -7,11 +7,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGe
  * API for Geometry related tasks
  */
 public interface GeometryService {
-    /**
-     * Sends a "test" message to the Frontend
-     * @param responseID the message to respond to
-     */
-    void testConnection(int responseID);
 
     /**
      * generates a new Mesh

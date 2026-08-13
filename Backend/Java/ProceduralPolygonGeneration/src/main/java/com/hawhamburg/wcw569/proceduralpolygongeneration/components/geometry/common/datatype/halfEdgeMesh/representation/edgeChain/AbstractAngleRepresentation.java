@@ -23,7 +23,7 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
 
         this.angleDictionary = new NumberIdDictionary(this.getGenerator());
         this.lengthDictionary = new NumberIdDictionary(this.getGenerator());
-        this.lastVector = new Vector2D(1, 0);
+        this.lastVector = new Vector2D(1, 0);       //Start with a vector in x direction (could be any vector)
 
         encode(mesh);
     }
@@ -33,15 +33,15 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
         Long angleId = representation.removeFirst();
         Long lengthId = representation.removeFirst();
 
-        if (!angleDictionary.contains(angleId)) throw new IllegalArgumentException("invalid id encountered for angles: " + angleId);
-        if (!lengthDictionary.contains(lengthId)) throw new IllegalArgumentException("invalid id encountered for lengths: " + lengthId);
+        if (!this.angleDictionary.contains(angleId)) throw new IllegalArgumentException("invalid id encountered for angles: " + angleId);
+        if (!this.lengthDictionary.contains(lengthId)) throw new IllegalArgumentException("invalid id encountered for lengths: " + lengthId);
 
-        double currentAngle = angleDictionary.getValue(angleId);
-        double currentLength = lengthDictionary.getValue(lengthId);
+        double currentAngle = this.angleDictionary.getValue(angleId);
+        double currentLength = this.lengthDictionary.getValue(lengthId);
 
         // The angle from edge to lastVector is stored, but rotation from lastVector to edge is needed
         // angle from lastVector to edge = 360° - angle from edge to lastVector
-        Vector2D direction = lastVector.mul(currentLength).rotate(2 * Math.PI - currentAngle);
+        Vector2D direction = this.lastVector.mul(currentLength).rotate(2 * Math.PI - currentAngle);
         updateReferenceVector(direction);
         return direction;
     }

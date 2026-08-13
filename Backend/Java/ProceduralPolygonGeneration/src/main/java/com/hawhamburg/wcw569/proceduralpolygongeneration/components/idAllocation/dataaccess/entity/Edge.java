@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.dataaccess.entity;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.Rounder;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -14,7 +15,8 @@ import java.util.Objects;
 @Getter
 @Setter
 public class Edge {
-    public static final double equalThreshold = 0.001;
+    private final static Rounder positionRounder = Rounder.get(0);
+    private final static Rounder rotationRounder = Rounder.get(4);
 
 
     @Id
@@ -36,28 +38,18 @@ public class Edge {
             dy = -dy;
         }
 
-        length = Math.hypot(dx, dy);
+        this.length = Math.hypot(dx, dy);
 
         if (length == 0) {
             throw new IllegalArgumentException("Zero-length edge");
         }
 
-        directionX = round(dx / length, equalThreshold);
-        directionY = round(dy / length, equalThreshold);
-        length = round(length, 1);
+        this.directionX = Edge.rotationRounder.round(dx / this.length);
+        this.directionY = Edge.rotationRounder.round(dy / this.length);
+        this.length = Edge.positionRounder.round(this.length);
     }
 
     public Edge(){
-    }
-
-    /**
-     * Rounds a value towards a threshold
-     * @param x the value to round
-     * @param threshold the threshold to round towards
-     * @return a rounded value with the precision of equalThreshold
-     */
-    private static double round(double x, double threshold) {
-        return Math.round(x / threshold) * threshold;
     }
 
     @Override

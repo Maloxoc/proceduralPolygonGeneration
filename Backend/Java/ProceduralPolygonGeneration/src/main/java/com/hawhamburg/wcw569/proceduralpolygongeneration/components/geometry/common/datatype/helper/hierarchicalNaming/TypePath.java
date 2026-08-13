@@ -66,8 +66,8 @@ public final class TypePath {
 
         ClassValue<TypePath> cache =
                 allowInterruptedHierarchy
-                        ? LENIENT_CACHE
-                        : STRICT_CACHE;
+                        ? TypePath.LENIENT_CACHE
+                        : TypePath.STRICT_CACHE;
 
         return cache.get(type);
     }
@@ -94,7 +94,7 @@ public final class TypePath {
             throw new IllegalHierarchyStateException("Hierarchy interrupted and resumed at " + type.getName());
         }
 
-        TypePath parent = type.getSuperclass() == Object.class ? null : STRICT_CACHE.get(type.getSuperclass());
+        TypePath parent = type.getSuperclass() == Object.class ? null : TypePath.STRICT_CACHE.get(type.getSuperclass());
         return new TypePath(
                 parent,
                 annotation.value());
@@ -116,14 +116,14 @@ public final class TypePath {
         TypeHierarchy annotation = type.getAnnotation(TypeHierarchy.class);
         if (annotation == null) return null;
 
-        TypePath parent = type.getSuperclass() == Object.class ? null : LENIENT_CACHE.get(type.getSuperclass());
+        TypePath parent = type.getSuperclass() == Object.class ? null : TypePath.LENIENT_CACHE.get(type.getSuperclass());
         return new TypePath(parent, annotation.value());
     }
 
     @Override
     public String toString() {
-        if (parent == null) return name;
-        return parent + "." + name;
+        if (this.parent == null) return this.name;
+        return this.parent + "." + this.name;
     }
 
     @Override

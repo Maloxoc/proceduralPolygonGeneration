@@ -7,13 +7,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.com
  * API for exposed Geometry Tasks
  */
 public interface GeometryFacade {
-    /**
-     * invokes a WebSocket Message to test the connection
-     * TODO: remove testConnection
-     * @param responseID the Message to respond to
-     */
-    @SuppressWarnings("unused")
-    void testConnection(int responseID);
 
     /**
      * generates a new polygon given a sample

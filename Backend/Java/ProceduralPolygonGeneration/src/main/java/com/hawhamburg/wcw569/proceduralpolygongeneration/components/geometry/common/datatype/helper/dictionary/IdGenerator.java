@@ -11,6 +11,6 @@ public class IdGenerator {
      * @return the next ID
      */
     public Long next() {
-        return nextId++;
+        return this.nextId++;
     }
 }

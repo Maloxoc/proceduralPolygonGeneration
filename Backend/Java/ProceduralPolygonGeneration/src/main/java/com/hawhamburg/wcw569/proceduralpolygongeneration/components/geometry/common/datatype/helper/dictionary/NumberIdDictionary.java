@@ -24,7 +24,7 @@ public class NumberIdDictionary extends IdDictionary<Double>{
      */
     @Override
     public long getId(Double value) {
-       return super.getId(rounder.round(value));
+       return super.getId(this.rounder.round(value));
     }
 
 

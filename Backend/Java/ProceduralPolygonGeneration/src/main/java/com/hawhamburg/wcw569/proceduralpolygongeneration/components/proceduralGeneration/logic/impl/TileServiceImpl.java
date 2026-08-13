@@ -20,18 +20,18 @@ class TileServiceImpl implements TileService {
 
     @Override
     public TileEntity getTileEntity(String name, String parentName) {
-        return tileRepository.findByTileNameAndParentName(name, parentName);
+        return this.tileRepository.findByTileNameAndParentName(name, parentName);
     }
 
     @Override
     public boolean existsTileEntity(String name, String parentName) {
-        return tileRepository.existsByTileNameAndParentName(name, parentName);
+        return this.tileRepository.existsByTileNameAndParentName(name, parentName);
     }
 
     @Override
     public void createTileEntity(TileEntity tileEntity) {
         if (!existsTileEntity(tileEntity.getTileName(), tileEntity.getParentName())) {
-            tileRepository.save(tileEntity);
+            this.tileRepository.save(tileEntity);
         }
     }
 }

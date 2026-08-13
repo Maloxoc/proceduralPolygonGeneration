@@ -26,6 +26,6 @@ class TilesetFacadeImpl implements TilesetFacade {
     @Override
     @GetMapping
     public List<TilesetDTO> getTilesets() {
-        return tilesetService.getTilesets().stream().map(s -> new TilesetDTO(s.getName(), s.isUniqueField())).toList();
+        return this.tilesetService.getTilesets().stream().map(s -> new TilesetDTO(s.getName(), s.isUniqueField())).toList();
     }
 }

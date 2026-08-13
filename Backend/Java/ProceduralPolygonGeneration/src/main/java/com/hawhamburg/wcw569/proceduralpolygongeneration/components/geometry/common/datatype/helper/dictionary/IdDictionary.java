@@ -23,9 +23,9 @@ public class IdDictionary<T> {
      * @return the ID of the value
      */
     public long getId(T value) {
-        return valueToId.computeIfAbsent(value, v -> {
-            long id = generator.next();
-            idToValue.put(id, v);
+        return this.valueToId.computeIfAbsent(value, v -> {
+            long id = this.generator.next();
+            this.idToValue.put(id, v);
             return id;
         });
     }
@@ -36,7 +36,7 @@ public class IdDictionary<T> {
      * @return the Value associated with the ID
      */
     public T getValue(long id) {
-        return idToValue.get(id);
+        return this.idToValue.get(id);
     }
 
     /**
@@ -45,6 +45,6 @@ public class IdDictionary<T> {
      * @return true, if containing the value, false otherwise
      */
     public boolean contains(long id) {
-        return idToValue.containsKey(id);
+        return this.idToValue.containsKey(id);
     }
 }

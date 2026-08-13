@@ -61,9 +61,9 @@ public class HalfEdgeMesh implements Serializable {
      * @return the Vertex at the given position
      */
     public HalfEdgeVertex addVertex(Vector2D position) {
-        position = rounder.round(position);
+        position = this.rounder.round(position);
         HalfEdgeVertex vertex = new HalfEdgeVertex(position);
-        return vertices.addOrGet(vertex);
+        return this.vertices.addOrGet(vertex);
     }
 
     /**
@@ -95,14 +95,18 @@ public class HalfEdgeMesh implements Serializable {
      * @return the chain length of an edge. A single Edge has a length of 1
      */
     private int computeChainLength(HalfEdge startingEdge, Map<HalfEdge, Integer> chainLengths, Set<HalfEdge> visited){
+        // No edge given -> length 0
         if (startingEdge == null){
             return 0;
         }
 
+        // Prevents infinite loops, an already visited edge's length is dependent
+        // on the completion of the run but does not make the chain longer
         if (visited.contains(startingEdge)){
             return 0;
         }
 
+        // Edges length is already known
         if (chainLengths.containsKey(startingEdge)){
             return chainLengths.get(startingEdge);
         }
@@ -149,14 +153,14 @@ public class HalfEdgeMesh implements Serializable {
                 continue;
             }
 
-            HalfEdge self = edgeDtoToInstance.get(edgeDTO);
+            HalfEdge edge = edgeDtoToInstance.get(edgeDTO);
             HalfEdge nxt = edgeDtoToInstance.get(next);
 
-            if (self == null || nxt == null){
+            if (edge == null || nxt == null){
                 log.warn("Can not find correct edges, skipping next-pointer for {}", edgeDTO);
                 continue;
             }
-            self.setNext(nxt);
+            edge.setNext(nxt);
         }
 
         if (dto.getEdges().size() != mesh.getEdges().size()){
@@ -233,13 +237,13 @@ public class HalfEdgeMesh implements Serializable {
             HalfEdge opposite = edge.getOppositeEdge();
             HalfEdge next = edge.getNext();
 
-            HalfEdgeDTO selfDTO = edges.get(edgeToIndex.get(edge));
-            selfDTO.setOppositeIndex(edgeToIndex.get(opposite));
+            HalfEdgeDTO edgeDTO = edges.get(edgeToIndex.get(edge));
+            edgeDTO.setOppositeIndex(edgeToIndex.get(opposite));
             if (next == null){
                 continue;
             }
 
-            selfDTO.setNextIndex(edgeToIndex.get(next));
+            edgeDTO.setNextIndex(edgeToIndex.get(next));
         }
 
         //set the representatives

@@ -103,7 +103,7 @@ public final class Helper {
      * @throws SAXException if the file is malformed
      */
     public static Element getRoot(File xmlFile) throws IOException, SAXException {
-        Document document = builder.parse(xmlFile);
+        Document document = Helper.builder.parse(xmlFile);
         document.getDocumentElement().normalize();
         return document.getDocumentElement();
     }

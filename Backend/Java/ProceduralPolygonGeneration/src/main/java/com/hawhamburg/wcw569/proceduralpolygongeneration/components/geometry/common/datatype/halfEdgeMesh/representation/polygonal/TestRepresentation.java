@@ -21,10 +21,10 @@ public class TestRepresentation extends PolygonRepresentation{
 
     @Override
     protected void encode(HalfEdgeMesh mesh) {
-        otherMesh.getEdges().addAll(mesh.getEdges());
-        otherMesh.getPolygons().addAll(mesh.getPolygons());
+        this.otherMesh.getEdges().addAll(mesh.getEdges());
+        this.otherMesh.getPolygons().addAll(mesh.getPolygons());
 
-        otherMesh.getVertices().addAll(
+        this.otherMesh.getVertices().addAll(
                 mesh.getVertices().stream().
                         map((vertex) -> {
                             Vector2D pos = vertex.getPosition();
@@ -37,6 +37,6 @@ public class TestRepresentation extends PolygonRepresentation{
 
     @Override
     public HalfEdgeMesh decode(List<List<Long>> representation) {
-        return otherMesh;
+        return this.otherMesh;
     }
 }

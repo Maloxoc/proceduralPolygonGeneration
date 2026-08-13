@@ -43,9 +43,9 @@ public class SampleLoader extends WFCResourceLoader {
      */
     @Override
     public void run(String @NonNull ... args) throws IOException {
-        if (verboseLoadingSamples) log.info("loading samples from: {}", this.basePath);
-        loadFrom(samplePath);
-        loadFrom(sampleCustom);
+        if (this.verboseLoadingSamples) log.info("loading samples from: {}", this.basePath);
+        loadFrom(this.samplePath);
+        loadFrom(this.sampleCustom);
     }
 
     /**
@@ -54,12 +54,12 @@ public class SampleLoader extends WFCResourceLoader {
      * @throws IOException if an error occurred while loading a Sample
      */
     protected void loadFrom(String location) throws IOException {
-        Resource resource = resolver.getResource("classpath:" + location);
+        Resource resource = this.resolver.getResource("classpath:" + location);
 
         try {
             File xmlFile = resource.getFile();
             Element root = Helper.getRoot(xmlFile);
-            for (Element sample : Helper.elements(root, "simpletiled", "overlapping", "graph")){
+            for (Element sample : Helper.elements(root, "simpletiled", "overlapping", "simpletiled_id")){
                 SampleDTO sampleDTO = new SampleDTO();
                 sampleDTO.setName(sample.getAttribute("name"));
                 sampleDTO.setSampleName(Helper.get(sample, "sampleName", sampleDTO.getName()));
@@ -78,7 +78,7 @@ public class SampleLoader extends WFCResourceLoader {
                 sampleDTO.setHeuristic(sample.getAttribute("heuristic"));
                 sampleDTO.setModelType(sample.getTagName());
 
-                sampleService.addSample(sampleDTO.toSampleEntity());
+                this.sampleService.addSample(sampleDTO.toSampleEntity());
             }
 
         } catch (SAXException e) {

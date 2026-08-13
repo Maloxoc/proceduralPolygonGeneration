@@ -58,8 +58,8 @@ public interface MeshCacheFacade {
     List<String> getDescriptorsNext(String... subDescriptor);
 
     /**
-     * Completely deletes the mesh cache
+     * Completely clears the mesh cache
      */
     @SuppressWarnings("unused")     //is exposed
-    void flushMeshCache();
+    void clearMeshCache();
 }

@@ -39,7 +39,7 @@ public class EntryPoint {
         this.bitmapHelper = bitmapHelper;
         this.tilesetService = tilesetService;
         File directory = createIfNotExists();
-        Model.setDefaultOutPath(defaultOutPath);
+        Model.setDefaultOutPath(EntryPoint.defaultOutPath);
 
 
         log.info("Deleting previous outputs");
@@ -78,11 +78,11 @@ public class EntryPoint {
      * @return the name of the generated files
      */
     private String runModel(Model model, Sample sample) {
-        generationCounter++;
-        log.info("Starting procedural generation with WFC (Task {})",  generationCounter);
+        this.generationCounter++;
+        log.info("Starting procedural generation with WFC (Task {})",  this.generationCounter);
 
         StopWatch stopWatch = new StopWatch();
-        stopWatch.start("procedural generation " +  generationCounter);
+        stopWatch.start("procedural generation " +  this.generationCounter);
 
         Random random = new Random();
 
@@ -128,10 +128,6 @@ public class EntryPoint {
             case SIMPLE -> createSimpleModel(sample);
             case SIMPLEID -> createSimpleIdModel(sample, loadExampleInput(sample.getSampleName().length() % 2), true);
             case OVERLAPPING -> createOverlappingModel(sample);
-            case GRAPH -> {
-                log.warn("GRAPH-Model not implemented yet");
-                throw new RuntimeException("GRAPH-Model not implemented yet");
-            }
         };
     }
 
@@ -147,7 +143,7 @@ public class EntryPoint {
         int height = sample.getHeight();
         boolean periodic = sample.isPeriodic();
         Heuristic heuristic = sample.getHeuristic();
-        Tileset tileset = tilesetService.getTileset(name);
+        Tileset tileset = this.tilesetService.getTileset(name);
         Set<TileInformation> tiles = tileset.getTiles().stream().map(TileInformation::new).collect(Collectors.toSet());
         Set<NeighbourEntity> neighbours = tileset.getNeighbors();
 
@@ -236,7 +232,7 @@ public class EntryPoint {
      * @return the output path as String
      */
     public Path getOutPath(){
-        return resourceDir.resolve(defaultOutPath);
+        return EntryPoint.resourceDir.resolve(EntryPoint.defaultOutPath);
     }
 
     /**
@@ -247,8 +243,8 @@ public class EntryPoint {
     private List<List<Integer>> loadExampleInput(int nr){
         String path = "wfc/idsets/test%d.txt".formatted(nr);
 
-        path = resourceDir.resolve(path).toUri().toString();
-        return bitmapHelper.loadIdMap(path);
+        path = EntryPoint.resourceDir.resolve(path).toUri().toString();
+        return this.bitmapHelper.loadIdMap(path);
     }
 
     /**
@@ -256,7 +252,7 @@ public class EntryPoint {
      * @return the output directory
      */
     private  File createIfNotExists(){
-        Path newDir = resourceDir.resolve(EntryPoint.defaultOutPath);
+        Path newDir = EntryPoint.resourceDir.resolve(EntryPoint.defaultOutPath);
 
         if (!Files.exists(newDir)){
             try {

@@ -18,7 +18,7 @@ public interface MeshCacheService {
     /**
      * Clears the cache completely
      */
-    void flushCache();
+    void clearCache();
 
     /**
      * Collects all Meshes of a specific descriptor

@@ -88,7 +88,7 @@ public class SampleDTO {
         sampleEntity.setGround(this.isGround());
         sampleEntity.setBlackBackground(this.isBlackBackground());
         sampleEntity.setDeletable(this.isDeletable());
-        sampleEntity.setModelType(TypeConverter.convert(this.getModelType(), Model.Available.OVERLAPPING));
+        sampleEntity.setModelType(TypeConverter.convert(this.getModelType(), Model.Available.SIMPLE));
         sampleEntity.setHeuristic(TypeConverter.convert(this.getHeuristic(), Heuristic.ENTROPY));
 
         return sampleEntity;

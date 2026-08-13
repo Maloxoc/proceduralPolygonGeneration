@@ -36,7 +36,7 @@ public class ImageLoader extends WFCResourceLoader {
      */
     @Override
     public void run(String @NonNull ... args) throws IOException {
-        for (String path : loadOnStartup) {
+        for (String path : this.loadOnStartup) {
             loadFrom(path);
         }
     }
@@ -47,11 +47,11 @@ public class ImageLoader extends WFCResourceLoader {
      * @throws IOException if an error occurred while loading an image
      */
     protected void loadFrom(String location) throws IOException {
-        if (verboseLoadingImages)log.info("loading images from: {}", location);
-        String root = basePath + "/" + location;
+        if (this.verboseLoadingImages) log.info("loading images from: {}", location);
+        String root = this.basePath + "/" + location;
         String basePattern = "classpath*:" + root;
 
-        Resource[] resources = resolver.getResources(basePattern + "/**/*.png");
+        Resource[] resources = this.resolver.getResources(basePattern + "/**/*.png");
         for (Resource resource : resources) {
             String fullPath = resource.getURI().getPath();
             int start = fullPath.indexOf(root) + 1;
@@ -60,13 +60,13 @@ public class ImageLoader extends WFCResourceLoader {
             String extension = fullPath.substring(end);
 
             String fileName = fullPath.substring(start + root.length(), end);
-            String path = "/" + basePath + "/" + location + "/" + fileName + extension;
+            String path = "/" + this.basePath + "/" + location + "/" + fileName + extension;
 
             Image image = new Image();
             image.setImagePath(path);
             image.setName(fileName);
-            if (verboseLoadingImages) log.info("loading image: {}", image.getName());
-            imageRepository.save(image);
+            if (this.verboseLoadingImages) log.info("loading image: {}", image.getName());
+            this.imageRepository.save(image);
         }
     }
 }

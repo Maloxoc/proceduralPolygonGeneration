@@ -12,7 +12,7 @@ import java.util.List;
 public interface ImageStoreService {
 
     /**
-     * loads an specified image from the disk and returns it
+     * loads a specified image from the disk and returns it
      * @param imageName the name of the image
      * @return the specified image
      * @throws IOException if the path can not be resolved or file-access is restricted
@@ -27,13 +27,6 @@ public interface ImageStoreService {
      * @throws IOException if file-access is restricted
      */
     void storeImage(BufferedImage image, String imageName, String path) throws IOException;
-
-    /**
-     * returns the global ID of an image
-     * @param imageName the name to query the id for
-     * @return the global ID of the image
-     */
-    long getGlobalId(String imageName);
 
     /**
      * lists all known images in the database, not necessarily the disk

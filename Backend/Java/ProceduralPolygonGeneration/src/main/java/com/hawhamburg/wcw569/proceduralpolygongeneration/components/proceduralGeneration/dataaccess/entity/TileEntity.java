@@ -17,7 +17,7 @@ public class TileEntity {
     @Id
     @Setter(AccessLevel.NONE)
     @GeneratedValue
-    private int id;
+    private long id;
 
     private String tileName;
     private Symmetry symmetry;

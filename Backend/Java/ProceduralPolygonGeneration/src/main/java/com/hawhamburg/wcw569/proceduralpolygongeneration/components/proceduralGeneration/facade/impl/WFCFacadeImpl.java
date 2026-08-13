@@ -21,7 +21,6 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/wfc")
 public class WFCFacadeImpl implements WFCFacade {
-    //private static final CoordinateVertex<Long> invalidCoordinateVertex = new CoordinateVertex<>(-1, -1);
     private final WFCService wfcService;
     private final SampleService sampleService;
 
@@ -37,7 +36,7 @@ public class WFCFacadeImpl implements WFCFacade {
             produces = MediaType.IMAGE_PNG_VALUE
     )
     public @ResponseBody byte[] generateFromSample(@PathVariable String sampleName) throws ImageNotAvailableException{
-        return wfcService.generationFromSample(sampleService.getSample(sampleName));
+        return this.wfcService.generationFromSample(this.sampleService.getSample(sampleName));
     }
 
     @Override
@@ -62,7 +61,7 @@ public class WFCFacadeImpl implements WFCFacade {
         sample.setSymmetry(sampleDTO.getSymmetry());
         sample.setModelType(TypeConverter.convert(sampleDTO.getModelType(), Model.Available.OVERLAPPING));
         sample.setHeuristic(TypeConverter.convert(sampleDTO.getHeuristic(), Heuristic.ENTROPY));
-        return wfcService.generationFromSample(sample);
+        return this.wfcService.generationFromSample(sample);
     }
 
     /**

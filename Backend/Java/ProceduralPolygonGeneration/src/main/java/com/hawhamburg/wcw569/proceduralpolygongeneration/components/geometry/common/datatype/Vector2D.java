@@ -59,10 +59,10 @@ public record Vector2D(double x, double y) implements Serializable {
      * @return a rotated Vector
      */
     public Vector2D rotate(double radians) {
-        double x, y;
-        x = Math.cos(radians) * x() - Math.sin(radians) * y();
-        y = Math.sin(radians) * x() + Math.cos(radians) * y();
-        return new Vector2D(x, y);
+        double newX, newY;
+        newX = Math.cos(radians) * this.x - Math.sin(radians) * this.y;
+        newY = Math.sin(radians) * this.x + Math.cos(radians) * this.y;
+        return new Vector2D(newX, newY);
     }
 
     /**
@@ -91,7 +91,7 @@ public record Vector2D(double x, double y) implements Serializable {
      * @return the determinant
      */
     public double cross(Vector2D vector) {
-        return this.x() * vector.y() - this.y() * vector.x();
+        return this.x * vector.y() - this.y * vector.x();
     }
 
     /**
@@ -99,11 +99,11 @@ public record Vector2D(double x, double y) implements Serializable {
      * @return the length
      */
     public double length() {
-        return Math.hypot(this.x(), this.y());
+        return Math.hypot(this.x, this.y);
     }
 
     @Override
     public @NonNull String toString() {
-        return "(%f, %f)".formatted(this.x(), this.y());
+        return "(%f, %f)".formatted(this.x, this.y);
     }
 }

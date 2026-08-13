@@ -90,7 +90,6 @@ public final class TypeConverter{
         return switch (value.toLowerCase()){
             case "overlapping" -> Model.Available.OVERLAPPING;
             case "simpletiled" -> Model.Available.SIMPLE;
-            case "graph" -> Model.Available.GRAPH;
             case "simpletiled_id" -> Model.Available.SIMPLEID;
             default -> defaultValue;
         };

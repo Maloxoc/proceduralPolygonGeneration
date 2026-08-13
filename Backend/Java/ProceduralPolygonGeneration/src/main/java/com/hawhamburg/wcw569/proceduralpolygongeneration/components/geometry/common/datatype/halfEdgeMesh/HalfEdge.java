@@ -79,21 +79,6 @@ public class HalfEdge implements Serializable {
     }
 
     /**
-     * Searches for the earliest Edge of the edge chain this edge is in
-     * @return the edge itself if it has no predecessors, otherwise its earliest predecessor (in a loop its successor)
-     */
-    public HalfEdge getEarliest() {
-        HalfEdge last = this;
-        HalfEdge current = this.getPredecessor();
-        while (current != null && current != this) {
-            last = current;
-            current = current.getPredecessor();
-        }
-
-        return last;
-    }
-
-    /**
      * Calculates the Vector from the starting point of this edge to its ending point
      * @return the Vector from edge start to end
      */
@@ -165,11 +150,11 @@ public class HalfEdge implements Serializable {
         Vector2D end_op = getOppositeEdge().getEndVertex().getVector();
 
         String nextString;
-        if (next == null) {
+        if (this.next == null) {
             nextString = "N/A";
         }
         else {
-            nextString = "%s-%s".formatted(next.getStartVertex().getVector(), next.getEndVertex().getVector());
+            nextString = "%s-%s".formatted(this.next.getStartVertex().getVector(), this.next.getEndVertex().getVector());
         }
         return "From/to: %s-%s; op: %s-%s; next: %s".formatted(start, end, start_op, end_op, nextString);
     }

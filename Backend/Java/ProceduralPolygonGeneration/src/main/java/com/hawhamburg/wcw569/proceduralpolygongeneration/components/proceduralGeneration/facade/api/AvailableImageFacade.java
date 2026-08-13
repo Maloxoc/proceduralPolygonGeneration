@@ -27,6 +27,4 @@ public interface AvailableImageFacade {
      */
     @SuppressWarnings("unused")     //used despite suppression
     byte[] getImage(String name);
-
-    //byte[] getImageFromIDArray(long[][] ids) throws IOException;
 }

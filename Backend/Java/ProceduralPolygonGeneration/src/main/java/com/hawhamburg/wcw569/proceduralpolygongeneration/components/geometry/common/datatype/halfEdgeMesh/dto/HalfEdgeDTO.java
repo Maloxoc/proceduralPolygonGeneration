@@ -22,14 +22,14 @@ public class HalfEdgeDTO {
     @Override
     public int hashCode() {
         int hash = 17;
-        hash = 23 * hash + startingVertex;
-        hash = 31 * hash + oppositeIndex;
-        hash = 41 * hash + nextIndex;
+        hash = 23 * hash + this.startingVertex;
+        hash = 31 * hash + this.oppositeIndex;
+        hash = 41 * hash + this.nextIndex;
         return hash;
     }
 
     @Override
     public String toString() {
-        return "Half Edge starting at %d. Next pointer: %d. Opposite: %d".formatted(startingVertex, nextIndex, oppositeIndex);
+        return "Half Edge starting at %d. Next pointer: %d. Opposite: %d".formatted(this.startingVertex, this.nextIndex, this.oppositeIndex);
     }
 }

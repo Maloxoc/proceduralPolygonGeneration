@@ -15,8 +15,8 @@ public class IdTileManager {
      * @return the tile with the specified ID
      */
     public IdTile getOrCreateTile(long id){
-        idTiles.putIfAbsent(id, new IdTile(id));
-        return idTiles.get(id);
+        this.idTiles.putIfAbsent(id, new IdTile(id));
+        return this.idTiles.get(id);
     }
 
     /**
