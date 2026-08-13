@@ -26,7 +26,7 @@ public class WFCServiceImpl implements WFCService {
     @Value("${image.storage}")
     private String imageStorage;
 
-    @Value("${image.serve.format}")
+    @Value("${image.format.filetype}")
     private String imageFormat;
 
     @Autowired
