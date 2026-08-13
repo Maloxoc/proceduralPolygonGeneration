@@ -1,6 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.facade.api;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.facade.api;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.common.datatype.EdgeDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.EdgeDTO;
 
 import java.util.List;
 

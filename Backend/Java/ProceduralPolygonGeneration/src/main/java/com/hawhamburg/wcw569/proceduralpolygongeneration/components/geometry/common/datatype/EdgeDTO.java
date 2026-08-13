@@ -1,6 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.common.datatype;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.dataaccess.entity.Edge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.dataaccess.entity.Edge;
 import lombok.Getter;
 import lombok.Setter;
 

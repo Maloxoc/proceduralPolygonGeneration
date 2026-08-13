@@ -1,6 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.logic.api;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.api;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.dataaccess.entity.Edge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.dataaccess.entity.Edge;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.dataaccess.entity;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.dataaccess.entity;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.common.datatype.helper.Rounder;
 import jakarta.persistence.*;

@@ -1,8 +1,8 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.logic.impl;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.dataaccess.entity.Edge;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.dataaccess.repo.EdgeRepository;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.components.idAllocation.logic.api.EdgeService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.dataaccess.entity.Edge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.dataaccess.repo.EdgeRepository;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.logic.api.EdgeService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
