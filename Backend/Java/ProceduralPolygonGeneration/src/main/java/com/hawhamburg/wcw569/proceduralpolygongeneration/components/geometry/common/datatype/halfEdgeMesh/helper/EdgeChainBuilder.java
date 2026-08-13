@@ -9,6 +9,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.components.geometry.com
 
 /**
  * Builds HalfEdge Chains by putting together edge-Vectors
+ * TODO: Generalize as Interface/ Superclass (Interface für Builder hinzufügen, muss mit Polygondarstellung abgestimmt werden)
  */
 public class EdgeChainBuilder {
     private HalfEdgeMesh mesh;
