@@ -33,9 +33,9 @@ class NeighbourServiceImpl implements NeighbourService {
 
     @Override
     public void addNeighbourTo(String name, String neighbour, String tilesetName) {
-        NeighbourEntity self = getOrCreateNeighbour(name, tilesetName);
+        NeighbourEntity currentNeighbour = getOrCreateNeighbour(name, tilesetName);
         NeighbourEntity neighbourEntity = getOrCreateNeighbour(neighbour, tilesetName);
-        self.getNeighbours().add(neighbourEntity);
-        this.neighbourRepository.save(self);
+        currentNeighbour.getNeighbours().add(neighbourEntity);
+        this.neighbourRepository.save(currentNeighbour);
     }
 }

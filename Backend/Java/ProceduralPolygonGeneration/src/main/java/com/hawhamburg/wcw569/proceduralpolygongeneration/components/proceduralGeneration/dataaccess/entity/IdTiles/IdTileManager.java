@@ -26,9 +26,9 @@ public class IdTileManager {
      * @param direction the direction in which the neighbor can be found
      */
     public void addNeighbourTo(long id, long neighbourId, int direction){
-        IdTile self = getOrCreateTile(id);
+        IdTile currentTile = getOrCreateTile(id);
         IdTile neighbour = getOrCreateTile(neighbourId);
-        self.addNeighbour(direction, neighbour);
+        currentTile.addNeighbour(direction, neighbour);
     }
 
     /**
