@@ -29,10 +29,11 @@ public class HalfEdgeMesh implements Serializable {
     private final Rounder rounder;
 
     public HalfEdgeMesh() {
+        int accuracy = 0;
         this.edges = new QSet<>();
         this.vertices = new QSet<>();
         this.polygons = new QSet<>();
-        this.rounder = Rounder.get(0);
+        this.rounder = Rounder.get(accuracy);
     }
 
     /**
