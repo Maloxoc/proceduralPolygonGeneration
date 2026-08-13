@@ -15,6 +15,7 @@ import java.io.*;
  * BitmapHelper class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Helper.cs">Helper.cs</a>
  * Utility class for loading and saving bitmaps
  */
+//TODO: mit IdMapHelper eine Superklasse/ Interface bilden
 @Slf4j
 @Component
 public class BitmapHelper {
