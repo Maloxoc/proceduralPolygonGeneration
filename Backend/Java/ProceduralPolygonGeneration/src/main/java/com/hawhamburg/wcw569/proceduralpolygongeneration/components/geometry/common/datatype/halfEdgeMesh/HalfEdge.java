@@ -41,18 +41,6 @@ public class HalfEdge implements Serializable {
     }
 
     /**
-     * Retrieves the HalfEdge before this edge
-     * @return the edge before this edge or null, if none are present
-     */
-    public HalfEdge getPredecessor() {
-        HalfEdge predOp = getOppositeEdge().getNext();
-        if (predOp == null) {
-            return null;
-        }
-        return predOp.getOppositeEdge();
-    }
-
-    /**
      * Retrieves the Vertex this edge ends in
      * @return the ending vertex or null, if not found
      */
