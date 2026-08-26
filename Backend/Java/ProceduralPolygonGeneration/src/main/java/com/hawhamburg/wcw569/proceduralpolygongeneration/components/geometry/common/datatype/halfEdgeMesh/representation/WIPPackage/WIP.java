@@ -57,7 +57,7 @@ public class WIP {
         for(int i = 0; i < dirs.length; i++){
             Vector2D dir = polygon.get(i).normalize();
             dirs[i] = dir;
-            lengths[i] = 13.626419067382812;
+            lengths[i] = Integer.MAX_VALUE;//440.626419067382812;
         }
         long normalize = System.nanoTime();
         PolygonSolution preSolution = null;

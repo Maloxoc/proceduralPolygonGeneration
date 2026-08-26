@@ -34,6 +34,10 @@ public final class PolygonLengthSolver {
             }
         }
 
+        double maxDesiredLength = DoubleArrayUtils.max(desiredLengths);
+        double[] scaledLengths = DoubleArrayUtils.scale(desiredLengths, 1.0 / maxDesiredLength);
+
+        //TODO: Modellerstellung und Prävention trennen
         ExpressionsBasedModel model = new ExpressionsBasedModel();
 
         Variable[] length = new Variable[n];
@@ -94,7 +98,7 @@ public final class PolygonLengthSolver {
                 .weight(1.0);
 
         for (int i = 0; i < n; i++) {
-            double desired = desiredLengths[i];
+            double desired = scaledLengths[i];
             double weight = 1.0 / (desired * desired);
 
             objective.set(length[i], length[i], weight);
@@ -104,7 +108,6 @@ public final class PolygonLengthSolver {
         Optimisation.Result result = model.minimise();
 
         if (!result.getState().isFeasible()) {
-            //System.out.println("Feasible optimisation failed.");
             throw new IllegalStateException(
                     "No feasible polygon exists for the supplied directions");
         }
@@ -115,6 +118,7 @@ public final class PolygonLengthSolver {
             lengths[i] = result.doubleValue(i);
         }
 
+        lengths = DoubleArrayUtils.scale(lengths, maxDesiredLength);
         Vector2D[] vertices = buildVertices(directions, lengths);
 
         return new PolygonSolution(
