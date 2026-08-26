@@ -9,17 +9,15 @@
 ## IMPORTANT NOTE:
 - *Do NOT change the property value of image.format.filetype*
 
-## Notes:
-- Uses a port of the WaveFunctionCollapse Algorithm (https://github.com/mxgmn/WaveFunctionCollapse). See com/hawhamburg/wcw569/proceduralpolygongeneration/components/proceduralGeneration/logic/wfc/LICENSE for the license
-- Uses the JGraphT Library due to the findings in this paper:
-  @article{article,
-  author = {Michail, Dimitrios and Kinable, Joris and Naveh, Barak and Sichi, John},
-  year = {2020},
-  month = {05},
-  pages = {1-29},
-  title = {JGraphT—A Java Library for Graph Data Structures and Algorithms},
-  volume = {46},
-  journal = {ACM Transactions on Mathematical Software},
-  doi = {10.1145/3381449},
-  link = https://dl.acm.org/doi/10.1145/3381449
-  }
+## Standalone-Version
+This project heavily relies on SpringBoot as a means for communication with the Frontend. Since the actual algorithms and datastructures can exist without Spring, they are kept in a Standalone Library which can be accessed here: <<Link einfügen>>
+
+## THIRD-PARTY Libraries:
+All third-party libraries will be listed here. Their licenses can be found in the directory "LICENSES".
+Third-Party-Libraries used in this project:
+- Uses a port of the WaveFunctionCollapse Algorithm (https://github.com/mxgmn/WaveFunctionCollapse). See LICENSES/WaveFunctionCollapse_LICENSE
+- ojAlgo: LICENSES/ojAlgo_LICENSE
+- Spring Boot: LICENSES/Spring-Boot_LICENSE
+- H2 Database: LICENSES/H2_LICENSE
+- ProjectLombok: LICENSES/ProjectLombok_LICENSE
+- Jenetics: LICENSES/Jenetics_LICENSE
