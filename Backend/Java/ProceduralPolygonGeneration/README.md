@@ -21,3 +21,6 @@ Third-Party-Libraries used in this project:
 - H2 Database: LICENSES/H2_LICENSE
 - ProjectLombok: LICENSES/ProjectLombok_LICENSE
 - Jenetics: LICENSES/Jenetics_LICENSE
+
+TODO: GODOT Lizenz hinzufügen, aber vermutlich besser im Frontend als hier
+TODO: Eigene Lizenz hinzufügen
