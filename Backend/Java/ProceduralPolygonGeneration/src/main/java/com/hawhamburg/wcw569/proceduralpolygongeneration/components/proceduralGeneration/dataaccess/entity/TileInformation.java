@@ -1,7 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.dataaccess.entity;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.components.proceduralGeneration.common.helper.Triple;
 import lombok.Getter;
-import org.jgrapht.alg.util.Triple;
 
 import java.util.Objects;
 import java.util.function.Function;
@@ -68,7 +68,7 @@ public class TileInformation {
             }
         }
 
-        return Triple.of(a, b, cardinality);
+        return new Triple<>(a, b, cardinality);
     }
 
     public String getTileName(){
