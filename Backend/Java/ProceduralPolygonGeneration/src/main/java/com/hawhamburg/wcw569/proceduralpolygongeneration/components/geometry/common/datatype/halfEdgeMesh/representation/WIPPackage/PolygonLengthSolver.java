@@ -16,6 +16,24 @@ public final class PolygonLengthSolver {
             double[] desiredLengths,
             double epsilon
     ) {
+        // Limitation hinzufügen:
+            // Basiert stark auf FloatingPoint Berechnungen, hohe Zahlen führen zu Rundungsfehlern
+        // So etwas schreiben, wie "Nach empirischen Experimenten mit ojAlgo ist auffällig, dass die Bibliothek trotz der
+        // Verwendung von BigNumber implementierungen scheinbar nicht mit großen Zahlenbereichen umgehen kann. Hier ist ein
+        // Experiment zu nennen, indem gleichmäßige n-gone erzeugt wurden. Mit leichten Rundungsfehlern konnte ojAlgo bis zu
+        // Kantenlängen von (2^31)-1 umgehen. Höhere Kantenlängen wurden aufgrund der anfangenden Rundungsfehler (Bei
+        // (2^31)-1 ergibt sich eine Differenz von Start zu Endpunkt von (0,000079, -0,000078)) und der Irrelevanz für den Normalfall
+        // nicht weiter betrachtet. Ab einem n von 301 ist der berechenbare Bereich, für den ojAlgo eine Lösung findet jedoch deutlich
+        // eingeschränkt. Ab hier findet die Bibliothek nur noch Kantenlängen bis zu einer vorgegebenen Länge von etwa 441. Woran diese
+        // massive Einschränkung liegt, kann nicht eindeutig bestimmt werden.
+        // Um diese Einschränkung aufzulösen, werden die Werte, welche in ojAlgos <QP->Modell eingehen durch den größten eingehenden Wert
+        // geteilt, um diese in den Bereich [0, 1] zu normalisieren und vor dem Ausgeben des Ergebnisses wieder zurückrechnen. Diese
+        // Änderung reicht, um Polygone mit mehr als 30.000 Kanten auch bis einer vorgegebenen Länge von (2^31) - 1 zu berechnen. Bei 30.100
+        // Kanten kommt es zu einer Abweichung von (0,001283, -0,002314). Eine Grenze wurde bisher nicht entdeckt.
+        // Die Normalisierung hat einen weiteren positiven Nebeneffekt. Während die Berechnung für 300 Kanten ohne Normalisierung im Schnitt
+        // 3162.8 ms dauert, kann die Berechnung für dieselbe Anzahl Kanten mit Normalisierung in nur 301 ms abgeschlossen werden. Dies liegt
+        // vermutlich an<...>. Der akkumulierte Rundungsfehler nimmt ebenfalls leicht ab bei einer Abweichung von (0,000048, 0,000013). Bei
+        // 30100 Kanten beträgt die Berechnungszeit im Schnitt 2122ms und die Abweichung (0,001283, -0,002314)"
         int n = directions.length;
 
         if (n < 3) {
