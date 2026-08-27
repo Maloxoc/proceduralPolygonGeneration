@@ -57,19 +57,28 @@ public class WIP {
         for(int i = 0; i < dirs.length; i++){
             Vector2D dir = polygon.get(i).normalize();
             dirs[i] = dir;
-            lengths[i] = Integer.MAX_VALUE;//440.626419067382812;
+            lengths[i] = 0.1;//i % 3 + 1;//440.626419067382812;
+            //TODO: Translation!
+            //TODO: Rotation? Eigentlich nicht, es werden absolute Winkel eingegeben und absolute Polygone erwartet
         }
+
+        Vector2D[] outerPolygon = new Vector2D[]{
+                new Vector2D(10000, 10000),
+                new Vector2D(10000, -10000),
+                new Vector2D(-10000, -10000),
+                new Vector2D(-10000, 10000),
+        };
         long normalize = System.nanoTime();
         PolygonSolution preSolution = null;
         if (preCompute) {
-            PolygonLengthEvolution preSolver = new PolygonLengthEvolution(dirs, lengths, 1e-6, 1_000, 10_000, null, true, LengthError.RELATIVE);
+            PolygonLengthEvolution preSolver = new PolygonLengthEvolution(dirs, lengths, 1e-6, 1_000, 10_000, outerPolygon, true, LengthError.RELATIVE);
             preSolution = preSolver.solve(100, 1000);//PolygonLengthSolver.solve(dirs, lengths, 1);
         }
         long preSolutionTime = System.nanoTime();
 
         if (! preCompute) preSolution = new PolygonSolution(lengths, dirs, 0.0);
 
-        PolygonSolution solution = PolygonLengthSolver.solve(dirs, preSolution.lengths(), 1);
+        PolygonSolution solution = PolygonLengthSolver.solve(dirs, preSolution.lengths(), outerPolygon, 0.01);
         long postSolutionTime = System.nanoTime();
         long calcTime = System.nanoTime();
         // Erst Genetisch closen und dann über ojAlgo

@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.representation.WIPPackage;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
+import org.jspecify.annotations.NonNull;
 import org.ojalgo.optimisation.Expression;
 import org.ojalgo.optimisation.ExpressionsBasedModel;
 import org.ojalgo.optimisation.Optimisation;
@@ -12,13 +13,22 @@ public final class PolygonLengthSolver {
     }
 
     public static PolygonSolution solve(
+            Vector2D[] direction,
+            double[] desiredLengths,
+            double epsilon
+    ){
+        return solve(direction, desiredLengths, null, epsilon);
+    }
+
+    public static PolygonSolution solve(
             Vector2D[] directions,
             double[] desiredLengths,
+            Vector2D[] outerPolygon,
             double epsilon
     ) {
         // Limitation hinzufügen:
             // Basiert stark auf FloatingPoint Berechnungen, hohe Zahlen führen zu Rundungsfehlern
-        // So etwas schreiben, wie "Nach empirischen Experimenten mit ojAlgo ist auffällig, dass die Bibliothek trotz der
+        // so etwas schreiben, wie "Nach empirischen Experimenten mit ojAlgo ist auffällig, dass die Bibliothek trotz der
         // Verwendung von BigNumber implementierungen scheinbar nicht mit großen Zahlenbereichen umgehen kann. Hier ist ein
         // Experiment zu nennen, indem gleichmäßige n-gone erzeugt wurden. Mit leichten Rundungsfehlern konnte ojAlgo bis zu
         // Kantenlängen von (2^31)-1 umgehen. Höhere Kantenlängen wurden aufgrund der anfangenden Rundungsfehler (Bei
@@ -36,45 +46,96 @@ public final class PolygonLengthSolver {
         // 30100 Kanten beträgt die Berechnungszeit im Schnitt 2122ms und die Abweichung (0,001283, -0,002314)"
         int n = directions.length;
 
-        if (n < 3) {
-            throw new IllegalArgumentException("A polygon needs at least 3 edges");
-        }
-
-        if (desiredLengths.length != n) {
-            throw new IllegalArgumentException(
-                    "directions and desiredLengths must have the same length");
-        }
-
-        for (double d : desiredLengths) {
-            if (!(d > 0.0) || !Double.isFinite(d)) {
-                throw new IllegalArgumentException(
-                        "Desired lengths must be finite and > 0");
-            }
-        }
+        validateSolverInputs(n, desiredLengths);
 
         double maxDesiredLength = DoubleArrayUtils.max(desiredLengths);
-        double[] scaledLengths = DoubleArrayUtils.scale(desiredLengths, 1.0 / maxDesiredLength);
+        double scaleFactor = maxDesiredLength + 1;  //TODO: outerPolygon mit beachten
+        desiredLengths = DoubleArrayUtils.scale(desiredLengths, 1.0 / scaleFactor);
 
-        //TODO: Modellerstellung und Prävention trennen
         ExpressionsBasedModel model = new ExpressionsBasedModel();
 
-        Variable[] length = new Variable[n];
+        Variable[] length = addLengthVariable(model, n, epsilon);
+        addClosureConstraints(directions, model, n, length);
+        addLengthError(desiredLengths, model, n, length);
+        handleOuterPolygon(directions, outerPolygon, model, length);
 
-        /*
-         * Decision variables:
-         *
-         *     length[i] = length of edge i
-         *
-         * The lower bound enforces:
-         *
-         *     length[i] >= epsilon
-         */
-        for (int i = 0; i < n; i++) {
-            length[i] = model
-                    .newVariable("l" + i)
-                    .lower(epsilon);
+        return getPolygonSolution(directions, model, n, scaleFactor);
+    }
+
+    private static @NonNull PolygonSolution getPolygonSolution(Vector2D[] directions, ExpressionsBasedModel model, int n, double scaleFactor) {
+        Optimisation.Result result = model.minimise();
+
+        if (!result.getState().isFeasible()) {
+            throw new IllegalStateException(
+                    "No feasible polygon exists for the supplied directions");
         }
 
+        double[] lengths = new double[n];
+
+        for (int i = 0; i < n; i++) {
+            lengths[i] = result.doubleValue(i);
+        }
+
+        lengths = DoubleArrayUtils.scale(lengths, scaleFactor);
+        Vector2D[] vertices = buildVertices(directions, lengths);
+
+        return new PolygonSolution(
+                lengths,
+                vertices,
+                result.getValue()
+        );
+    }
+
+    private static void handleOuterPolygon(Vector2D[] directions, Vector2D[] outerPolygon, ExpressionsBasedModel model, Variable[] length) {
+        if (outerPolygon == null || outerPolygon.length < 3){
+            return;
+        }
+
+        if (isConvex(outerPolygon)) {
+            addConvexContainmentConstraints(
+                    model,
+                    length,
+                    directions,
+                    outerPolygon
+            );
+        } else {
+            addConcaveContainmentConstraints(
+                    model,
+                    length,
+                    directions,
+                    outerPolygon
+            );
+        }
+    }
+
+    private static void addLengthError(double[] desiredLengths, ExpressionsBasedModel model, int n, Variable[] length) {
+        /*
+         * Objective:
+         *
+         *     minimize sum((length[i] - desired[i])^2)
+         *
+         * Expanding:
+         *
+         *     length[i]^2
+         *     - 2 * desired[i] * length[i]
+         *     + desired[i]^2
+         *
+         * The final constant does not affect the optimum, so we omit it.
+         */
+        Expression objective = model
+                .addExpression("lengthError")
+                .weight(1.0);
+
+        for (int i = 0; i < n; i++) {
+            double desired = desiredLengths[i];
+            double weight = 1.0 / (desired * desired);
+
+            objective.set(length[i], length[i], weight);
+            objective.set(length[i], -2.0 * desired * weight);
+        }
+    }
+
+    private static void addClosureConstraints(Vector2D[] directions, ExpressionsBasedModel model, int n, Variable[] length) {
         /*
          * Closure in X:
          *
@@ -97,169 +158,48 @@ public final class PolygonLengthSolver {
             closureX.set(length[i], directions[i].x());
             closureY.set(length[i], directions[i].y());
         }
-
-        /*
-         * Objective:
-         *
-         *     minimize sum((length[i] - desired[i])^2)
-         *
-         * Expanding:
-         *
-         *     length[i]^2
-         *     - 2 * desired[i] * length[i]
-         *     + desired[i]^2
-         *
-         * The final constant does not affect the optimum, so we omit it.
-         */
-        Expression objective = model
-                .addExpression("lengthError")
-                .weight(1.0);
-
-        for (int i = 0; i < n; i++) {
-            double desired = scaledLengths[i];
-            double weight = 1.0 / (desired * desired);
-
-            objective.set(length[i], length[i], weight);
-            objective.set(length[i], -2.0 * desired * weight);
-        }
-
-        Optimisation.Result result = model.minimise();
-
-        if (!result.getState().isFeasible()) {
-            throw new IllegalStateException(
-                    "No feasible polygon exists for the supplied directions");
-        }
-
-        double[] lengths = new double[n];
-
-        for (int i = 0; i < n; i++) {
-            lengths[i] = result.doubleValue(i);
-        }
-
-        lengths = DoubleArrayUtils.scale(lengths, maxDesiredLength);
-        Vector2D[] vertices = buildVertices(directions, lengths);
-
-        return new PolygonSolution(
-                lengths,
-                vertices,
-                result.getValue()
-        );
     }
 
-    public static PolygonSolution solve2(
-            Vector2D[] directions,
-            double[] desiredLengths,
-            Vector2D[] outerPolygon,
-            double epsilon
+    private static void validateSolverInputs(
+            int n,
+            double[] desiredLengths
     ) {
-        int n = directions.length;
+        if (n < 3) {
+            throw new IllegalArgumentException("A polygon needs at least 3 edges");
+        }
 
-        ExpressionsBasedModel model = new ExpressionsBasedModel();
+        if (desiredLengths.length != n) {
+            throw new IllegalArgumentException(
+                    "directions and desiredLengths must have the same length");
+        }
 
+        for (double d : desiredLengths) {
+            if (!(d > 0.0) || !Double.isFinite(d)) {
+                throw new IllegalArgumentException(
+                        "Desired lengths must be finite and > 0");
+            }
+        }
+    }
+
+    private static Variable[] addLengthVariable(ExpressionsBasedModel model, int n, double epsilon) {
         Variable[] length = new Variable[n];
 
+        /*
+         * Decision variables:
+         *
+         *     length[i] = length of edge i
+         *
+         * The lower bound enforces:
+         *
+         *     length[i] >= epsilon
+         */
         for (int i = 0; i < n; i++) {
             length[i] = model
                     .newVariable("l" + i)
                     .lower(epsilon);
         }
 
-        /*
-         * Closure.
-         */
-        Expression closureX = model
-                .addExpression("closureX")
-                .level(0.0);
-
-        Expression closureY = model
-                .addExpression("closureY")
-                .level(0.0);
-
-        for (int i = 0; i < n; i++) {
-            closureX.set(length[i], directions[i].x());
-            closureY.set(length[i], directions[i].y());
-        }
-
-        /*
-         * Length objective.
-         */
-        Expression objective = model
-                .addExpression("lengthError")
-                .weight(1.0);
-
-        for (int i = 0; i < n; i++) {
-            double d = desiredLengths[i];
-
-            objective.set(length[i], length[i], 1.0);
-            objective.set(length[i], -2.0 * d);
-        }
-
-        /*
-         * Only add this when the outer polygon is convex.
-         */
-        /*if (isConvex(outerPolygon)) {
-            addConvexContainmentConstraints(
-                    model,
-                    length,
-                    directions,
-                    outerPolygon
-            );
-        }*/
-
-        Optimisation.Result result = model.minimise();
-
-        if (!result.getState().isFeasible()) {
-            return null; // or your own SolveResult
-        }
-
-        double[] lengths = new double[n];
-
-        for (int i = 0; i < n; i++) {
-            lengths[i] = result.doubleValue(i);
-        }
-
-        Vector2D[] vertices = buildVertices(directions, lengths);
-
-        return new PolygonSolution(
-                lengths,
-                vertices,
-                result.getValue()
-        );
-    }
-
-    private static Vector2D[] buildVertices(
-            Vector2D[] directions,
-            double[] lengths
-    ) {
-        Vector2D[] vertices = new Vector2D[directions.length];
-
-        double x = 0.0;
-        double y = 0.0;
-
-        for (int i = 0; i < directions.length; i++) {
-            vertices[i] = new Vector2D(x, y);
-
-            x += directions[i].x() * lengths[i];
-            y += directions[i].y() * lengths[i];
-        }
-
-        return vertices;
-    }
-
-    private static boolean isClosed(
-            Vector2D[] directions,
-            double[] lengths,
-            double tolerance
-    ) {
-        double x = 0.0;
-        double y = 0.0;
-
-        for (int i = 0; i < directions.length; i++) {
-            x += directions[i].x() * lengths[i];
-            y += directions[i].y() * lengths[i];
-        }
-
-        return Math.hypot(x, y) <= tolerance;
+        return length;
     }
 
     private static void addConvexContainmentConstraints(
@@ -315,5 +255,61 @@ public final class PolygonLengthSolver {
                 }
             }
         }
+    }
+
+    @SuppressWarnings("unused")
+    private static void addConcaveContainmentConstraints(
+            ExpressionsBasedModel model,
+            Variable[] lengths,
+            Vector2D[] directions,
+            Vector2D[] outer
+    ) {
+        throw new IllegalStateException("Is not implemented yet");
+    }
+
+    private static Vector2D[] buildVertices(
+            Vector2D[] directions,
+            double[] lengths
+    ) {
+        Vector2D[] vertices = new Vector2D[directions.length];
+
+        double x = 0.0;
+        double y = 0.0;
+
+        for (int i = 0; i < directions.length; i++) {
+            vertices[i] = new Vector2D(x, y);
+
+            x += directions[i].x() * lengths[i];
+            y += directions[i].y() * lengths[i];
+        }
+
+        return vertices;
+    }
+
+    private static boolean isConvex(Vector2D[] polygon) {
+        double lastAngle = Double.NaN;
+
+        int l = polygon.length;
+        for (int i = 1; i <= polygon.length; i++) {
+            Vector2D a = polygon[(i - 1) % l];
+            Vector2D b = polygon[i % l];
+            Vector2D c = polygon[(i + 1) % l];
+
+            Vector2D ab = b.sub(a);
+            Vector2D bc = c.sub(b);
+
+            if (Double.isNaN(lastAngle)) {
+                lastAngle = ab.angleTo(bc) - Math.PI;
+            }
+            else {
+                double currentAngle = ab.angleTo(bc) - Math.PI;
+
+                if (!((currentAngle < 0 && lastAngle < 0) || (currentAngle > 0 && lastAngle > 0))) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 }
