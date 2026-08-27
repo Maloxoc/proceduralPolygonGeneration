@@ -8,11 +8,11 @@
         <version>4.0.6</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.haw-hamburg.wcw569</groupId>
-    <artifactId>ProceduralPolygonGeneration</artifactId>
+    <groupId>com.haw-hamburg.wcw569.proceduralpolygongeneration</groupId>
+    <artifactId>BackendServer</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>ProceduralPolygonGeneration</name>
-    <description>ProceduralPolygonGeneration</description>
+    <name>ProceduralPolygonGenerationBackendServer</name>
+    <description>ProceduralPolygonGeneration: Backend Server</description>
     <url/>
     <licenses>
         <license/>

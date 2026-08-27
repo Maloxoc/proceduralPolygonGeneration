@@ -1,0 +1,22 @@
+package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype;
+
+import lombok.Getter;
+import lombok.Setter;
+
+/**
+ * DTO for Tilesets
+ */
+@Getter
+@Setter
+public class TilesetDTO {
+    private String tilesetName;
+    private boolean unique;
+
+    public TilesetDTO(String name, boolean unique) {
+        this.tilesetName = name;
+        this.unique = unique;
+    }
+
+    public TilesetDTO() {
+    }
+}
