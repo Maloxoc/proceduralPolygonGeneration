@@ -65,6 +65,7 @@ public class WIP {
 
         //TODO: Je größer die Zahlen, desto schneller?
         //TODO: Bei kleinen Außenpolygonen: Kanten, die 180° Winkel besitzen, bringen Modell manchmal in Unlösbaren Zustand, obwohl Modell mit gleichem Polygon ohne 180° Kante lösbar wäre
+        //TODO: Douglas-Peucker-Algorithmus?
         /*Vector2D[] outerPolygon = new Vector2D[]{
                 new Vector2D(101, 100),
                 new Vector2D(100, 101),
