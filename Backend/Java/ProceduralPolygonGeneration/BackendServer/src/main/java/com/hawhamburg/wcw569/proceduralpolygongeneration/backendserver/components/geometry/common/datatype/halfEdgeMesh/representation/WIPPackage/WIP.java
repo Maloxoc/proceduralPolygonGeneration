@@ -8,6 +8,8 @@ public class WIP {
     private static final Set<List<Vector2D>> correctPolygons;
     private static final Set<List<Vector2D>> wrongPolygons;
 
+    //TODO: PolygonBuilder bauen
+
     static {
         correctPolygons = new HashSet<>();
 
