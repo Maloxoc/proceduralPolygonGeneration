@@ -15,16 +15,16 @@ public final class PolygonLengthSolver {
     public static PolygonSolution solve(
             Vector2D[] direction,
             double[] desiredLengths,
-            double epsilon
+            double lowerBound
     ){
-        return solve(direction, desiredLengths, null, epsilon);
+        return solve(direction, desiredLengths, null, lowerBound);
     }
 
     public static PolygonSolution solve(
             Vector2D[] directions,
             double[] desiredLengths,
             Vector2D[] outerPolygon,
-            double epsilon
+            double lowerBound
     ) {
         // TODO: Limitation hinzufügen:
             // Basiert stark auf FloatingPoint Berechnungen, hohe Zahlen führen zu Rundungsfehlern
@@ -54,7 +54,7 @@ public final class PolygonLengthSolver {
 
         ExpressionsBasedModel model = new ExpressionsBasedModel();
 
-        Variable[] length = addLengthVariable(model, n, epsilon);
+        Variable[] length = addLengthVariable(model, n, lowerBound);
         addClosureConstraints(directions, model, n, length);
         addLengthError(desiredLengths, model, n, length);
         handleOuterPolygon(directions, outerPolygon, model, length);
@@ -181,7 +181,7 @@ public final class PolygonLengthSolver {
         }
     }
 
-    private static Variable[] addLengthVariable(ExpressionsBasedModel model, int n, double epsilon) {
+    private static Variable[] addLengthVariable(ExpressionsBasedModel model, int n, double lowerBound) {
         Variable[] length = new Variable[n];
 
         /*
@@ -191,12 +191,12 @@ public final class PolygonLengthSolver {
          *
          * The lower bound enforces:
          *
-         *     length[i] >= epsilon
+         *     length[i] >= lowerBound
          */
         for (int i = 0; i < n; i++) {
             length[i] = model
                     .newVariable("l" + i)
-                    .lower(epsilon);
+                    .lower(lowerBound);
         }
 
         return length;
