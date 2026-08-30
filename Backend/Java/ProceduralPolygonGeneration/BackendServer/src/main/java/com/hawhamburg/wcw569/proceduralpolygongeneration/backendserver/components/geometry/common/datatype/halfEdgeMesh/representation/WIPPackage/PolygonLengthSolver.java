@@ -26,9 +26,9 @@ public final class PolygonLengthSolver {
             Vector2D[] outerPolygon,
             double epsilon
     ) {
-        // Limitation hinzufügen:
+        // TODO: Limitation hinzufügen:
             // Basiert stark auf FloatingPoint Berechnungen, hohe Zahlen führen zu Rundungsfehlern
-        // so etwas schreiben, wie "Nach empirischen Experimenten mit ojAlgo ist auffällig, dass die Bibliothek trotz der
+        // TODO: so etwas schreiben, wie "Nach empirischen Experimenten mit ojAlgo ist auffällig, dass die Bibliothek trotz der
         // Verwendung von BigNumber implementierungen scheinbar nicht mit großen Zahlenbereichen umgehen kann. Hier ist ein
         // Experiment zu nennen, indem gleichmäßige n-gone erzeugt wurden. Mit leichten Rundungsfehlern konnte ojAlgo bis zu
         // Kantenlängen von (2^31)-1 umgehen. Höhere Kantenlängen wurden aufgrund der anfangenden Rundungsfehler (Bei
@@ -49,7 +49,7 @@ public final class PolygonLengthSolver {
         validateSolverInputs(n, desiredLengths);
 
         double maxDesiredLength = DoubleArrayUtils.max(desiredLengths);
-        double scaleFactor = maxDesiredLength + 1;  //TODO: outerPolygon mit beachten
+        double scaleFactor = maxDesiredLength;  //TODO: outerPolygon mit beachten
         desiredLengths = DoubleArrayUtils.scale(desiredLengths, 1.0 / scaleFactor);
 
         ExpressionsBasedModel model = new ExpressionsBasedModel();
@@ -211,6 +211,8 @@ public final class PolygonLengthSolver {
         int n = directions.length;
         int m = outer.length;
 
+        boolean ccw = signedArea(outer) > 0.0;
+
         for (int edge = 0; edge < m; edge++) {
 
             Vector2D a = outer[edge];
@@ -220,38 +222,56 @@ public final class PolygonLengthSolver {
             double dy = b.y() - a.y();
 
             /*
-             * For every generated vertex:
+             * cross(B-A, P-A)
              *
-             *     cross(B-A, P-A) >= 0
+             * = dx * (Py - Ay)
+             *   - dy * (Px - Ax)
              *
-             * P is the sum of all previous generated edge vectors.
+             * = dx * Py - dy * Px
+             *   - dx * Ay + dy * Ax
              *
-             *     P.x = sum(length[i] * direction[i].x)
-             *     P.y = sum(length[i] * direction[i].y)
+             * For CCW polygons:
              *
-             * Therefore:
+             *     cross >= 0
              *
-             * dx * P.y - dy * P.x >=
-             *     dx * A.y - dy * A.x
+             * For CW polygons:
+             *
+             *     cross <= 0
              */
+
             for (int vertex = 0; vertex < n; vertex++) {
 
-                Expression constraint = model
-                        .addExpression("inside_" + edge + "_" + vertex)
-                        .lower(dx * a.y() - dy * a.x());
+                Expression constraint = model.addExpression(
+                        "inside_" + edge + "_" + vertex
+                );
 
                 /*
-                 * P_vertex is the position before edge 'vertex'.
+                 * Position of the vertex:
                  *
-                 * It contains edges 0 .. vertex-1.
+                 *     P = sum(i < vertex) length[i] * direction[i]
                  */
+
                 for (int i = 0; i < vertex; i++) {
 
                     double coefficient =
                             dx * directions[i].y()
                                     - dy * directions[i].x();
 
-                    constraint.set(lengths[i], coefficient);
+                    if (ccw) {
+                        constraint.set(lengths[i], coefficient);
+                    } else {
+                        constraint.set(lengths[i], -coefficient);
+                    }
+                }
+
+                double rhs =
+                        dx * a.y()
+                                - dy * a.x();
+
+                if (ccw) {
+                    constraint.lower(rhs);
+                } else {
+                    constraint.upper(-rhs);
                 }
             }
         }
@@ -287,29 +307,52 @@ public final class PolygonLengthSolver {
     }
 
     private static boolean isConvex(Vector2D[] polygon) {
-        double lastAngle = Double.NaN;
+        int n = polygon.length;
 
-        int l = polygon.length;
-        for (int i = 1; i <= polygon.length; i++) {
-            Vector2D a = polygon[(i - 1) % l];
-            Vector2D b = polygon[i % l];
-            Vector2D c = polygon[(i + 1) % l];
+        if (n < 3) {
+            return false;
+        }
 
-            Vector2D ab = b.sub(a);
-            Vector2D bc = c.sub(b);
+        double sign = 0.0;
+        double epsilon = 1e-12;
 
-            if (Double.isNaN(lastAngle)) {
-                lastAngle = ab.angleTo(bc) - Math.PI;
+        for (int i = 0; i < n; i++) {
+            Vector2D a = polygon[i];
+            Vector2D b = polygon[(i + 1) % n];
+            Vector2D c = polygon[(i + 2) % n];
+
+            double abx = b.x() - a.x();
+            double aby = b.y() - a.y();
+
+            double bcx = c.x() - b.x();
+            double bcy = c.y() - b.y();
+
+            double cross = abx * bcy - aby * bcx;
+
+            if (Math.abs(cross) <= epsilon) {
+                continue;
             }
-            else {
-                double currentAngle = ab.angleTo(bc) - Math.PI;
 
-                if (!((currentAngle < 0 && lastAngle < 0) || (currentAngle > 0 && lastAngle > 0))) {
-                    return false;
-                }
+            if (sign == 0.0) {
+                sign = Math.signum(cross);
+            } else if (Math.signum(cross) != sign) {
+                return false;
             }
         }
 
-        return true;
+        return sign != 0.0;
+    }
+
+    private static double signedArea(Vector2D[] polygon) {
+        double area = 0.0;
+
+        for (int i = 0; i < polygon.length; i++) {
+            Vector2D a = polygon[i];
+            Vector2D b = polygon[(i + 1) % polygon.length];
+
+            area += a.x() * b.y() - b.x() * a.y();
+        }
+
+        return area * 0.5;
     }
 }
