@@ -22,7 +22,7 @@ public class WIP {
         List<Vector2D> points = new ArrayList<>();
         correctPolygons.add(points);
 
-        int stop = 40000;
+        int stop = 400;
         for(int i = 1; i <= stop; i++){
             double rotation = Math.PI * 2 * (i - 1) / stop;
             points.add(new Vector2D(1, 0).rotate(rotation));
@@ -61,12 +61,37 @@ public class WIP {
             //TODO: Rotation? Eigentlich nicht, es werden absolute Winkel eingegeben und absolute Polygone erwartet
         }
 
+        //TODO: Je größer die Zahlen, desto schneller?
+        //TODO: Bei kleinen Außenpolygonen: Kanten, die 180° Winkel besitzen, bringen Modell manchmal in Unlösbaren Zustand, obwohl Modell mit gleichem Polygon ohne 180° Kante lösbar wäre
+        /*Vector2D[] outerPolygon = new Vector2D[]{
+                new Vector2D(101, 100),
+                new Vector2D(100, 101),
+                new Vector2D(99, 100),
+                new Vector2D(100, 99),
+                new Vector2D(100.5, 99.5),
+        };*/
+        /*Vector2D[] outerPolygon = new Vector2D[]{
+                new Vector2D(10 + 100, 0 + 100),
+                new Vector2D(0 + 100, 10 + 100),
+                new Vector2D(-10 + 100, 0 + 100),
+                new Vector2D(0 + 100, -10 + 100),
+                new Vector2D(5 + 100, -5 + 100),
+        };*/
+        /*Vector2D[] outerPolygon = new Vector2D[]{
+                new Vector2D(10, 0),
+                new Vector2D(0, 10),
+                new Vector2D(-10, 0),
+                new Vector2D(0, -10),
+                new Vector2D(5, -5),
+        };*/
+
         Vector2D[] outerPolygon = new Vector2D[]{
-                new Vector2D(10000, 10000),
-                new Vector2D(10000, -10000),
-                new Vector2D(-10000, -10000),
-                new Vector2D(-10000, 10000),
+                new Vector2D(-100, 100),
+                new Vector2D(100, 100),
+                new Vector2D(100, -100),
+                new Vector2D(-100, -100),
         };
+        //Vector2D[] outerPolygon = null;
         long normalize = System.nanoTime();
         PolygonSolution preSolution = null;
         if (preCompute) {
@@ -77,7 +102,7 @@ public class WIP {
 
         if (! preCompute) preSolution = new PolygonSolution(lengths, dirs, 0.0);
 
-        PolygonSolution solution = PolygonLengthSolver.solve(dirs, preSolution.lengths(), outerPolygon, 0.01);
+        PolygonSolution solution = PolygonLengthSolver.solve(dirs, preSolution.lengths(), outerPolygon, 0.001);
         long postSolutionTime = System.nanoTime();
         long calcTime = System.nanoTime();
         // Erst Genetisch closen und dann über ojAlgo

@@ -265,14 +265,8 @@ public final class PolygonLengthSolver {
                 );
 
                 // Add Constraints to starting point
-                if (ccw){
-                    constraint.set(start[0], -dy);
-                    constraint.set(start[1], dx);
-                }
-                else {
-                    constraint.set(start[0], dy);
-                    constraint.set(start[1], -dx);
-                }
+                constraint.set(start[0], -dy);
+                constraint.set(start[1], dx);
 
 
                 /*
@@ -287,11 +281,7 @@ public final class PolygonLengthSolver {
                             dx * directions[i].y()
                                     - dy * directions[i].x();
 
-                    if (ccw) {
-                        constraint.set(lengths[i], coefficient);
-                    } else {
-                        constraint.set(lengths[i], -coefficient);
-                    }
+                    constraint.set(lengths[i], coefficient);
                 }
 
                 double rhs =
@@ -301,7 +291,7 @@ public final class PolygonLengthSolver {
                 if (ccw) {
                     constraint.lower(rhs);
                 } else {
-                    constraint.upper(-rhs);
+                    constraint.upper(rhs);
                 }
             }
         }
