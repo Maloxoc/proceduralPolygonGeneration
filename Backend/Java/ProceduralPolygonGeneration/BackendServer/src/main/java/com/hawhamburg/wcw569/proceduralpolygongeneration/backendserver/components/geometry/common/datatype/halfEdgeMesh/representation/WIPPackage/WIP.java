@@ -58,7 +58,6 @@ public class WIP {
             Vector2D dir = polygon.get(i).normalize();
             dirs[i] = dir;
             lengths[i] = 0.1;//i % 3 + 1;//440.626419067382812;
-            //TODO: Translation!
             //TODO: Rotation? Eigentlich nicht, es werden absolute Winkel eingegeben und absolute Polygone erwartet
         }
 

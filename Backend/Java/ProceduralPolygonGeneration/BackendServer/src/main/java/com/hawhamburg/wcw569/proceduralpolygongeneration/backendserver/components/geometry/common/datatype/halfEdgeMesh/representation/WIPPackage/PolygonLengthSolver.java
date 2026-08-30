@@ -49,15 +49,19 @@ public final class PolygonLengthSolver {
         validateSolverInputs(n, desiredLengths);
 
         double maxDesiredLength = DoubleArrayUtils.max(desiredLengths);
-        double scaleFactor = maxDesiredLength;  //TODO: outerPolygon mit beachten
+        double scaleFactor = Math.max(maxDesiredLength, 1);     // don't scale if lower than 1
         desiredLengths = DoubleArrayUtils.scale(desiredLengths, 1.0 / scaleFactor);
+
+        Vector2D[] scaledOuterPolygon = DoubleArrayUtils.scale(outerPolygon, 1.0 / scaleFactor);
 
         ExpressionsBasedModel model = new ExpressionsBasedModel();
 
         Variable[] length = addLengthVariable(model, n, lowerBound);
+        Variable[] start = addStartPointVariables(model);
+
         addClosureConstraints(directions, model, n, length);
         addLengthError(desiredLengths, model, n, length);
-        handleOuterPolygon(directions, outerPolygon, model, length);
+        handleOuterPolygon(directions, scaledOuterPolygon, model, length, start);
 
         return getPolygonSolution(directions, model, n, scaleFactor);
     }
@@ -77,7 +81,11 @@ public final class PolygonLengthSolver {
         }
 
         lengths = DoubleArrayUtils.scale(lengths, scaleFactor);
-        Vector2D[] vertices = buildVertices(directions, lengths);
+
+        double startX = result.doubleValue(n) * scaleFactor;
+        double startY = result.doubleValue(n + 1) * scaleFactor;
+        Vector2D startPoint = new Vector2D(startX, startY);
+        Vector2D[] vertices = buildVertices(directions, startPoint, lengths);
 
         return new PolygonSolution(
                 lengths,
@@ -86,8 +94,10 @@ public final class PolygonLengthSolver {
         );
     }
 
-    private static void handleOuterPolygon(Vector2D[] directions, Vector2D[] outerPolygon, ExpressionsBasedModel model, Variable[] length) {
+    private static void handleOuterPolygon(Vector2D[] directions, Vector2D[] outerPolygon, ExpressionsBasedModel model, Variable[] length, Variable[] start) {
         if (outerPolygon == null || outerPolygon.length < 3){
+            start[0].level(0);
+            start[1].level(0);
             return;
         }
 
@@ -95,6 +105,7 @@ public final class PolygonLengthSolver {
             addConvexContainmentConstraints(
                     model,
                     length,
+                    start,
                     directions,
                     outerPolygon
             );
@@ -102,6 +113,7 @@ public final class PolygonLengthSolver {
             addConcaveContainmentConstraints(
                     model,
                     length,
+                    start,
                     directions,
                     outerPolygon
             );
@@ -202,9 +214,16 @@ public final class PolygonLengthSolver {
         return length;
     }
 
+    private static Variable[] addStartPointVariables(ExpressionsBasedModel model) {
+        Variable startX = model.newVariable("startX");
+        Variable startY = model.newVariable("startY");
+        return new Variable[]{startX, startY};
+    }
+
     private static void addConvexContainmentConstraints(
             ExpressionsBasedModel model,
             Variable[] lengths,
+            Variable[] start,
             Vector2D[] directions,
             Vector2D[] outer
     ) {
@@ -245,6 +264,17 @@ public final class PolygonLengthSolver {
                         "inside_" + edge + "_" + vertex
                 );
 
+                // Add Constraints to starting point
+                if (ccw){
+                    constraint.set(start[0], -dy);
+                    constraint.set(start[1], dx);
+                }
+                else {
+                    constraint.set(start[0], dy);
+                    constraint.set(start[1], -dx);
+                }
+
+
                 /*
                  * Position of the vertex:
                  *
@@ -281,6 +311,7 @@ public final class PolygonLengthSolver {
     private static void addConcaveContainmentConstraints(
             ExpressionsBasedModel model,
             Variable[] lengths,
+            Variable[] start,
             Vector2D[] directions,
             Vector2D[] outer
     ) {
@@ -289,12 +320,13 @@ public final class PolygonLengthSolver {
 
     private static Vector2D[] buildVertices(
             Vector2D[] directions,
+            Vector2D start,
             double[] lengths
     ) {
         Vector2D[] vertices = new Vector2D[directions.length];
 
-        double x = 0.0;
-        double y = 0.0;
+        double x = start.x();
+        double y = start.y();
 
         for (int i = 0; i < directions.length; i++) {
             vertices[i] = new Vector2D(x, y);
