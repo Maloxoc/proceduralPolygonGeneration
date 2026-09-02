@@ -55,7 +55,7 @@ public final class PolygonLengthSolver {
         Vector2D[] scaledOuterPolygon = DoubleArrayUtils.scale(outerPolygon, 1.0 / scaleFactor);
 
         ExpressionsBasedModel model = new ExpressionsBasedModel();
-        model.options.sparse = false;
+        //model.options.sparse = false;
 
         Variable[] length = addLengthVariable(model, n, lowerBound);
         Variable[] start = addStartPointVariables(model);
