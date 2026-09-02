@@ -299,10 +299,31 @@ public class HalfEdgeMesh implements Serializable {
      * @return the Vector from (0, 0) to the Center of the mesh
      */
     public Vector2D getCenter(){
-        double xSum = this.getVertices().parallelStream().mapToDouble(v -> v.getPosition().x()).sum();
-        double ySum = this.getVertices().parallelStream().mapToDouble(v -> v.getPosition().y()).sum();
+        double xMin = this.getVertices().stream()
+                .map(HalfEdgeVertex::getPosition)
+                .map(Vector2D::x)
+                .min(Double::compareTo)
+                .orElse(0.0);
 
-        return new Vector2D(xSum, ySum).mul(1.0 / this.getVertices().size());
+        double xMax = this.getVertices().stream()
+                .map(HalfEdgeVertex::getPosition)
+                .map(Vector2D::x)
+                .max(Double::compareTo)
+                .orElse(0.0);
+
+        double yMin = this.getVertices().stream()
+                .map(HalfEdgeVertex::getPosition)
+                .map(Vector2D::y)
+                .min(Double::compareTo)
+                .orElse(0.0);
+
+        double yMax = this.getVertices().stream()
+                .map(HalfEdgeVertex::getPosition)
+                .map(Vector2D::y)
+                .max(Double::compareTo)
+                .orElse(0.0);
+
+        return new Vector2D(xMax - xMin, yMax - yMin).mul(0.5);
     }
 
     @Override
