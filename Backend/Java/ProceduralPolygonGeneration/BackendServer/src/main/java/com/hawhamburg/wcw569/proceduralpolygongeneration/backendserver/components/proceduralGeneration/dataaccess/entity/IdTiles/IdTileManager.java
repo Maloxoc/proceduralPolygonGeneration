@@ -23,7 +23,11 @@ public class IdTileManager {
      * Adds a neighbor to a Tile
      * @param id the ID of the tile to add a neighbor to
      * @param neighbourId the ID of the neighbor
-     * @param direction the direction in which the neighbor can be found
+     * @param direction the direction in which the neighbor can be found.
+     *                  Normally, directions should be considered to be <br>
+     *                          . 0 .                                   <br>
+     *                          3 C 1                                   <br>
+     *                          . 2 .                                   <br>
      */
     public void addNeighbourTo(long id, long neighbourId, int direction){
         IdTile currentTile = getOrCreateTile(id);
