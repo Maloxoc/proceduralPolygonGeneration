@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Represents a persistent Half Edge Vertex
@@ -12,7 +14,7 @@ import java.io.Serializable;
 @Getter
 @Setter
 public class HalfEdgeVertex implements Serializable {
-    private final Vector2D position;
+    private Vector2D position;
     private HalfEdge representative;
 
     public HalfEdgeVertex(Vector2D position) {
@@ -35,6 +37,23 @@ public class HalfEdgeVertex implements Serializable {
      */
     public Vector2D getVector() {
         return getPosition();
+    }
+
+    /**
+     * Collects all Edges, that are starting from this vertex
+     * @return a list of all edges starting in the given vertex
+     */
+    public List<HalfEdge> getOutgoingEdges() {
+        List<HalfEdge> outgoingEdges = new ArrayList<>();
+
+        HalfEdge first = this.getRepresentative();
+        HalfEdge current = first;
+        do {
+            outgoingEdges.add(current);
+            current = current.getOppositeEdge().getNext();
+        } while (current != null && current != first);
+
+        return outgoingEdges;
     }
 
     @Override
