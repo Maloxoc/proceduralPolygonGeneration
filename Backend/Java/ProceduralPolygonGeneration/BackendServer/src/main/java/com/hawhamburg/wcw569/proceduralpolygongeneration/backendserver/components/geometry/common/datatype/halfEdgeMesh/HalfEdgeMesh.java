@@ -284,6 +284,27 @@ public class HalfEdgeMesh implements Serializable {
         }
     }
 
+    /**
+     * Moves the mesh by adding a Vector to all its Vertices' positions
+     * @param vector the Vector the mesh is moving
+     */
+    public void translate(Vector2D vector){
+        for (HalfEdgeVertex vertex : this.vertices){
+            vertex.setPosition(vertex.getPosition().add(vector));
+        }
+    }
+
+    /**
+     * Calculates the center point of the entire mesh.
+     * @return the Vector from (0, 0) to the Center of the mesh
+     */
+    public Vector2D getCenter(){
+        double xSum = this.getVertices().parallelStream().mapToDouble(v -> v.getPosition().x()).sum();
+        double ySum = this.getVertices().parallelStream().mapToDouble(v -> v.getPosition().y()).sum();
+
+        return new Vector2D(xSum, ySum).mul(1.0 / this.getVertices().size());
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder("HalfEdgeMesh:\n");
