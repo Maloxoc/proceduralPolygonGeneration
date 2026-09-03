@@ -40,7 +40,12 @@ public class HalfEdgeVertex implements Serializable {
     }
 
     /**
-     * Collects all Edges, that are starting from this vertex
+     * Collects all Edges, that are starting from this vertex.
+     * Incoming Edges can be collected using
+     *      getOutgoingEdges().stream()
+     *                 .map(HalfEdge::getOppositeEdge)
+     *                 .toList();
+     *
      * @return a list of all edges starting in the given vertex
      */
     public List<HalfEdge> getOutgoingEdges() {
