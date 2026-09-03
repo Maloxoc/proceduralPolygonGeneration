@@ -1,5 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.impl;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.representation.WIPPackage.WIPTransformer;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.representation.WIPPackage.WIPTransformer2;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.representation.edgeChain.EdgeChainRepresentation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.hierarchicalNaming.TypePath;
@@ -8,6 +10,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshTransformerScanner;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.EntryPoint;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +31,8 @@ import java.util.concurrent.*;
 @Service
 @Slf4j
 public class GeometryServiceImpl implements GeometryService {
+    //TODO: remove bitmapHelper
+    private final BitmapHelper bitmapHelper;
     @Value("${typedescription.default}")
     private String defaultTypeDescriptor;
 
@@ -39,12 +44,13 @@ public class GeometryServiceImpl implements GeometryService {
     private final Set<Class<EdgeChainRepresentation>> transformers;
 
     @Autowired
-    public GeometryServiceImpl(MeshCacheFacade meshCacheFacade, MeshTransformerScanner meshTransformerScanner, EntryPoint entryPoint, IdMapHelper helper) {
+    public GeometryServiceImpl(MeshCacheFacade meshCacheFacade, MeshTransformerScanner meshTransformerScanner, EntryPoint entryPoint, IdMapHelper helper, BitmapHelper bitmapHelper) {
         this.meshCacheFacade = meshCacheFacade;
         this.entryPoint = entryPoint;
         this.helper = helper;
 
         this.transformers = meshTransformerScanner.getConcreteMeshTransformersForTypeAs(Long.class, EdgeChainRepresentation.class);
+        this.bitmapHelper = bitmapHelper;
     }
 
     @Override
@@ -88,6 +94,10 @@ public class GeometryServiceImpl implements GeometryService {
                 }
             }
         }
+
+        //TODO: remove WIPTransformers
+        results.add(new WIPTransformer(mesh, bitmapHelper, helper).decode(null));
+        results.add(new WIPTransformer2(mesh, bitmapHelper, helper).decode(null));
 
         return results;
     }
