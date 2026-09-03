@@ -1,8 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.representation.WIPPackage;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
 
 import java.util.*;
 
@@ -48,11 +46,11 @@ public class WIP {
                         new Vector2D(100.5, 99.5),
                 },
                 {
-                        new Vector2D(10 + 100, 0 + 100),
-                        new Vector2D(0 + 100, 10 + 100),
-                        new Vector2D(-10 + 100, 0 + 100),
-                        new Vector2D(0 + 100, -10 + 100),
-                        new Vector2D(5 + 100, -5 + 100),
+                        new Vector2D(110, 100),
+                        new Vector2D(100, 110),
+                        new Vector2D(90, 100),
+                        new Vector2D(100, 90),
+                        new Vector2D(105, 95),
                 },
                 {
                         new Vector2D(10, 0),
@@ -101,7 +99,7 @@ public class WIP {
         //TODO: Bei kleinen Außenpolygonen: Kanten, die 180° Winkel besitzen, bringen Modell manchmal in Unlösbaren Zustand, obwohl Modell mit gleichem Polygon ohne 180° Kante lösbar wäre
         //TODO: Douglas-Peucker-Algorithmus?
 
-        Vector2D[] outerPolygon = outerPolygons[4];
+        Vector2D[] outerPolygon = outerPolygons[1];
 
         long normalize = System.nanoTime();
         PolygonSolution preSolution = null;
@@ -113,7 +111,7 @@ public class WIP {
 
         if (! preCompute) preSolution = new PolygonSolution(lengths, dirs, 0.0);
 
-        PolygonSolution solution = PolygonLengthSolver.solve(dirs, preSolution.lengths(), outerPolygon, 0.001);
+        PolygonSolution solution = PolygonLengthSolver.solve(dirs, preSolution.lengths(), outerPolygon, 0.001, new Vector2D(0, 1));
         long postSolutionTime = System.nanoTime();
         long calcTime = System.nanoTime();
         // Erst Genetisch closen und dann über ojAlgo
@@ -140,7 +138,7 @@ public class WIP {
 
         long printTime = System.nanoTime();
 
-        System.out.println("Total time: " + (calcTime - start) / 1_000_000 + " (" + (printTime - start) / 1_000_000 + ") ms\n");
+        System.out.println("Total time: " + (calcTime - start) / 1_000_000 + " (" + (printTime - start) / 1_000_000 + ") ms");
         System.out.println("\tNormalization time: " + (normalize - start) / 1_000_000 + "ms");
         System.out.println("\tPre Solution time: " + (preSolutionTime - normalize) / 1_000_000 + "ms");
         System.out.println("\tPost Solution time: " + (postSolutionTime - preSolutionTime) / 1_000_000 + "ms");
