@@ -119,6 +119,8 @@ public class WIPTransformer extends HalfEdgeMeshTransformer<Object> {
                 .map(v -> new Vector2D(1, 0).rotate(v))
                 .toArray(Vector2D[]::new);
 
+        checkAngle(directions);
+
         double[] desiredLengths = new double[directions.length];
         for (int i = 0; i < directions.length; i++) {
             List<Double> selectableLengths = this.possibleLengths.get(generatedIds.get(i).longValue());
@@ -140,5 +142,22 @@ public class WIPTransformer extends HalfEdgeMeshTransformer<Object> {
 
         outMesh.translate(this.startingPoint.sub(outMesh.getCenter()));
         return outMesh;
+    }
+
+    private void checkAngle(Vector2D[] directions){
+        Vector2D currentDirection = directions[0];
+
+        double angle = 0.0;
+        for (int i = 1; i <= directions.length; i++){
+            Vector2D nextDirection = directions[i % directions.length];
+            angle += currentDirection.angleTo(nextDirection);
+            currentDirection = nextDirection;
+        }
+
+        double degrees = Math.toDegrees(angle);
+
+        System.out.println("angle: " + angle);
+        System.out.println("angle (degrees): )" + degrees);
+        System.out.println("angle / 360: " + degrees / 360);
     }
 }
