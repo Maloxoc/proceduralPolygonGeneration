@@ -21,29 +21,41 @@ public final class PolygonLengthSolver {
     }
 
     public static PolygonSolution solve(
-            Vector2D[] directions,
+            Vector2D[] direction,
             double[] desiredLengths,
             Vector2D[] outerPolygon,
             double lowerBound
-    ) {
-        // TODO: Limitation hinzufügen:
-            // Basiert stark auf FloatingPoint Berechnungen, hohe Zahlen führen zu Rundungsfehlern
-        // TODO: so etwas schreiben, wie "Nach empirischen Experimenten mit ojAlgo ist auffällig, dass die Bibliothek trotz der
-        // Verwendung von BigNumber implementierungen scheinbar nicht mit großen Zahlenbereichen umgehen kann. Hier ist ein
-        // Experiment zu nennen, indem gleichmäßige n-gone erzeugt wurden. Mit leichten Rundungsfehlern konnte ojAlgo bis zu
-        // Kantenlängen von (2^31)-1 umgehen. Höhere Kantenlängen wurden aufgrund der anfangenden Rundungsfehler (Bei
-        // (2^31)-1 ergibt sich eine Differenz von Start zu Endpunkt von (0,000079, -0,000078)) und der Irrelevanz für den Normalfall
-        // nicht weiter betrachtet. Ab einem n von 301 ist der berechenbare Bereich, für den ojAlgo eine Lösung findet jedoch deutlich
-        // eingeschränkt. Ab hier findet die Bibliothek nur noch Kantenlängen bis zu einer vorgegebenen Länge von etwa 441. Woran diese
-        // massive Einschränkung liegt, kann nicht eindeutig bestimmt werden.
-        // Um diese Einschränkung aufzulösen, werden die Werte, welche in ojAlgos <QP->Modell eingehen durch den größten eingehenden Wert
-        // geteilt, um diese in den Bereich [0, 1] zu normalisieren und vor dem Ausgeben des Ergebnisses wieder zurückrechnen. Diese
-        // Änderung reicht, um Polygone mit mehr als 30.000 Kanten auch bis einer vorgegebenen Länge von (2^31) - 1 zu berechnen. Bei 30.100
-        // Kanten kommt es zu einer Abweichung von (0,001283, -0,002314). Eine Grenze wurde bisher nicht entdeckt.
-        // Die Normalisierung hat einen weiteren positiven Nebeneffekt. Während die Berechnung für 300 Kanten ohne Normalisierung im Schnitt
-        // 3162.8 ms dauert, kann die Berechnung für dieselbe Anzahl Kanten mit Normalisierung in nur 301 ms abgeschlossen werden. Dies liegt
-        // vermutlich an<...>. Der akkumulierte Rundungsfehler nimmt ebenfalls leicht ab bei einer Abweichung von (0,000048, 0,000013). Bei
-        // 30100 Kanten beträgt die Berechnungszeit im Schnitt 2122ms und die Abweichung (0,001283, -0,002314)"
+    ){
+        return solve(direction, desiredLengths, outerPolygon, lowerBound, null);
+    }
+
+    public static PolygonSolution solve(
+            Vector2D[] directions,
+            double[] desiredLengths,
+            Vector2D[] outerPolygon,
+            double lowerBound,
+            Vector2D desiredEnd
+            ) {
+        // TODO:
+        //      Limitation hinzufügen:
+        //      Basiert stark auf FloatingPoint Berechnungen, hohe Zahlen führen zu Rundungsfehlern
+        // TODO:
+        //      so etwas schreiben, wie "Nach empirischen Experimenten mit ojAlgo ist auffällig, dass die Bibliothek trotz der
+        //      Verwendung von BigNumber implementierungen scheinbar nicht mit großen Zahlenbereichen umgehen kann. Hier ist ein
+        //      Experiment zu nennen, indem gleichmäßige n-gone erzeugt wurden. Mit leichten Rundungsfehlern konnte ojAlgo bis zu
+        //      Kantenlängen von (2^31)-1 umgehen. Höhere Kantenlängen wurden aufgrund der anfangenden Rundungsfehler (Bei
+        //      (2^31)-1 ergibt sich eine Differenz von Start zu Endpunkt von (0,000079, -0,000078)) und der Irrelevanz für den Normalfall
+        //      nicht weiter betrachtet. Ab einem n von 301 ist der berechenbare Bereich, für den ojAlgo eine Lösung findet jedoch deutlich
+        //      eingeschränkt. Ab hier findet die Bibliothek nur noch Kantenlängen bis zu einer vorgegebenen Länge von etwa 441. Woran diese
+        //      massive Einschränkung liegt, kann nicht eindeutig bestimmt werden.
+        //      Um diese Einschränkung aufzulösen, werden die Werte, welche in ojAlgos <QP->Modell eingehen durch den größten eingehenden Wert
+        //      geteilt, um diese in den Bereich [0, 1] zu normalisieren und vor dem Ausgeben des Ergebnisses wieder zurückrechnen. Diese
+        //      Änderung reicht, um Polygone mit mehr als 30.000 Kanten auch bis einer vorgegebenen Länge von (2^31) - 1 zu berechnen. Bei 30.100
+        //      Kanten kommt es zu einer Abweichung von (0,001283, -0,002314). Eine Grenze wurde bisher nicht entdeckt.
+        //      Die Normalisierung hat einen weiteren positiven Nebeneffekt. Während die Berechnung für 300 Kanten ohne Normalisierung im Schnitt
+        //      3162.8 ms dauert, kann die Berechnung für dieselbe Anzahl Kanten mit Normalisierung in nur 301 ms abgeschlossen werden. Dies liegt
+        //      vermutlich an<...>. Der akkumulierte Rundungsfehler nimmt ebenfalls leicht ab bei einer Abweichung von (0,000048, 0,000013). Bei
+        //      30100 Kanten beträgt die Berechnungszeit im Schnitt 2122ms und die Abweichung (0,001283, -0,002314)"
         int n = directions.length;
 
         validateSolverInputs(n, desiredLengths);
@@ -57,10 +69,17 @@ public final class PolygonLengthSolver {
         ExpressionsBasedModel model = new ExpressionsBasedModel();
         //model.options.sparse = false;
 
+        if (desiredEnd == null) {
+            desiredEnd = new Vector2D(0, 0);
+        }
+
+        desiredEnd = desiredEnd.mul(1.0 / scaleFactor);
+
+        System.out.println(desiredEnd.mul(scaleFactor));
         Variable[] length = addLengthVariable(model, n, lowerBound);
         Variable[] start = addStartPointVariables(model);
 
-        addClosureConstraints(directions, model, n, length);
+        addClosureConstraints(directions, model, n, length, desiredEnd);
         addLengthError(desiredLengths, model, n, length);
         handleOuterPolygon(directions, scaledOuterPolygon, model, length, start);
 
@@ -148,24 +167,34 @@ public final class PolygonLengthSolver {
         }
     }
 
-    private static void addClosureConstraints(Vector2D[] directions, ExpressionsBasedModel model, int n, Variable[] length) {
+    private static void addClosureConstraints(Vector2D[] directions, ExpressionsBasedModel model, int n, Variable[] length, Vector2D desiredEnd) {
+        double desiredX, desiredY;
+        desiredX = desiredEnd.x();
+        desiredY = desiredEnd.y();
+
+        System.out.println(desiredX + " " + desiredY);
+
         /*
          * Closure in X:
          *
-         *     sum(length[i] * direction[i].x) = 0
+         *     sum(length[i] * direction[i].x) = desiredX
+         *
+         * For start-point = end-point: desiredX = 0
          */
         Expression closureX = model
                 .addExpression("closureX")
-                .level(0.0);
+                .level(desiredX);
 
         /*
          * Closure in Y:
          *
-         *     sum(length[i] * direction[i].y) = 0
+         *     sum(length[i] * direction[i].y) = desiredY
+         *
+         * For start-point = end-point: desiredY = 0
          */
         Expression closureY = model
                 .addExpression("closureY")
-                .level(0.0);
+                .level(desiredY);
 
         for (int i = 0; i < n; i++) {
             closureX.set(length[i], directions[i].x());
@@ -259,7 +288,7 @@ public final class PolygonLengthSolver {
              *     cross <= 0
              */
 
-            for (int vertex = 0; vertex < n; vertex++) {
+            for (int vertex = 0; vertex <= n; vertex++) {
 
                 Expression constraint = model.addExpression(
                         "inside_" + edge + "_" + vertex
@@ -314,7 +343,7 @@ public final class PolygonLengthSolver {
             Vector2D start,
             double[] lengths
     ) {
-        Vector2D[] vertices = new Vector2D[directions.length];
+        Vector2D[] vertices = new Vector2D[directions.length + 1];
 
         double x = start.x();
         double y = start.y();
@@ -325,6 +354,8 @@ public final class PolygonLengthSolver {
             x += directions[i].x() * lengths[i];
             y += directions[i].y() * lengths[i];
         }
+
+        vertices[directions.length] = new Vector2D(x, y);
 
         return vertices;
     }
