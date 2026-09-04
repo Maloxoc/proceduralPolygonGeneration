@@ -9,11 +9,12 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.hierarchicalNaming.TypeHierarchy;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTileManager;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model.SimpleTiledIdModel;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.*;
 
 /**
@@ -23,8 +24,6 @@ import java.util.*;
 @TypeHierarchy("WIP2")
 public class WIPTransformer2 extends HalfEdgeMeshTransformer<Object> {
     private static HalfEdgeMesh outMesh = new HalfEdgeMesh();
-    private final BitmapHelper bitmapHelper;
-    private final IdMapHelper idMapHelper;
 
     private final NumberIdDictionary directionDictionary;
 
@@ -34,10 +33,8 @@ public class WIPTransformer2 extends HalfEdgeMeshTransformer<Object> {
 
     private final Random random;
 
-    public WIPTransformer2(HalfEdgeMesh mesh, BitmapHelper bitmapHelper, IdMapHelper idMapHelper) {
+    public WIPTransformer2(HalfEdgeMesh mesh) {
         super(mesh);
-        this.bitmapHelper = bitmapHelper;
-        this.idMapHelper = idMapHelper;
         this.possibleLengths = new HashMap<>();
 
         this.directionDictionary = new NumberIdDictionary(this.getGenerator());
@@ -102,7 +99,7 @@ public class WIPTransformer2 extends HalfEdgeMeshTransformer<Object> {
             }
         }
 
-        SimpleTiledIdModel model = new SimpleTiledIdModel(4, 1, false, Heuristic.ENTROPY, idTiles, bitmapHelper, idMapHelper);
+        SimpleTiledIdModel model = new SimpleTiledIdModel(4, 1, false, Heuristic.ENTROPY, idTiles);
 
         int counter = 0;
 
@@ -117,9 +114,16 @@ public class WIPTransformer2 extends HalfEdgeMeshTransformer<Object> {
             System.out.println(counter);
 
             String out = "%s-%s".formatted("sample_getSampleName()", num);
-            model.save(out);
+            Path path = Path.of("src/main/resources/wfc/out/");
+            List<Integer> generatedIds;
 
-            List<Integer> generatedIds = idMapHelper.loadIdMap("src/main/resources/wfc/out/" + out).getFirst();
+            try {
+                model.save(out, path);
+                generatedIds = IdMapHelper.loadIdMap(out, path).getFirst();
+            } catch (IOException e) {
+                throw new RuntimeException("Can't save data", e);
+            }
+
             Vector2D[] directions = generatedIds.stream()
                     .map(this.directionDictionary::getValue)
                     .map(v -> new Vector2D(1, 0).rotate(v))
@@ -153,7 +157,6 @@ public class WIPTransformer2 extends HalfEdgeMeshTransformer<Object> {
             } catch (IllegalStateException e) {
                 continue;
             }
-            System.out.println();
             break;
         }
 

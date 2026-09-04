@@ -3,29 +3,26 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
-import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
-import java.util.*;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.BiFunction;
 
 /**
  * OverlappingModel class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/OverlappingModel.cs">OverlappingModel.cs</a>
  */
-@Slf4j
 public class OverlappingModel extends Model{
     private final List<byte[]> patterns;
     private final List<Integer> colors;
 
-    public OverlappingModel(String name, int N, int width, int height, boolean periodicInput, boolean periodic, int symmetry, boolean ground, Heuristic heuristic, BitmapHelper bitmapHelper, IdMapHelper idMapHelper) throws IOException {
-        this(name, N, width, height, periodicInput, periodic, symmetry, ground, heuristic, bitmapHelper, idMapHelper, Model.defaultOutPath);
-    }
+    public OverlappingModel(Path resourcePath, String name, int N, int width, int height, boolean periodicInput, boolean periodic, int symmetry, boolean ground, Heuristic heuristic) throws IOException {
+        super(width, height, N, periodic, heuristic);
 
-    public OverlappingModel(String name, int N, int width, int height, boolean periodicInput, boolean periodic, int symmetry, boolean ground, Heuristic heuristic, BitmapHelper bitmapHelper, IdMapHelper idMapHelper, String outPath) throws IOException {
-        super(width, height, N, periodic, heuristic, bitmapHelper, idMapHelper, outPath);
-
-        int[][] bitmapData = bitmapHelper.loadBitmap(name);
+        int[][] bitmapData = BitmapHelper.loadBitmap(name, resourcePath);
         int SX = bitmapData[0].length;
         int SY = bitmapData.length;
         int length = SX * SY;
@@ -114,7 +111,7 @@ public class OverlappingModel extends Model{
     }
 
     @Override
-    public void save(String filename) {
+    public void save(String filename, Path path) throws IOException {
         int [] bitmap = new int[MX * MY];
         if (observed[0] >= 0){
             for (int y = 0; y < MY; y++){
@@ -163,9 +160,9 @@ public class OverlappingModel extends Model{
             prev = pack;
         }
         try {
-            bitmapHelper.saveBitmap(bitmapData, MX, MY, filename, outPath);
+            BitmapHelper.saveBitmap(bitmapData, MX, MY, filename, path);
         } catch (IOException e) {
-            log.error("Failed to save bitmap {}. Error: {}", filename, e.getMessage());
+            throw new IOException("Failed to save bitmap %s".formatted(filename), e);
         }
     }
 

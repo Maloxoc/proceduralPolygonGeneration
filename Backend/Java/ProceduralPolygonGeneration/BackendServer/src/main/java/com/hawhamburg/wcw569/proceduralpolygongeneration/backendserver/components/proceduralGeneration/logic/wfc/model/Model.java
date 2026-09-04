@@ -2,12 +2,11 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.Helper;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
-import lombok.extern.slf4j.Slf4j;
 import org.yaml.snakeyaml.util.Tuple;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.Stack;
@@ -15,7 +14,6 @@ import java.util.Stack;
 /**
  * Model class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Model.cs">Model.cs</a>
  */
-@Slf4j
 public abstract class Model {
     protected boolean[][] wave;
 
@@ -39,21 +37,12 @@ public abstract class Model {
     // Custom fields
     Heuristic heuristic;
 
-    protected final BitmapHelper bitmapHelper;
-    protected final IdMapHelper idMapHelper;
-    protected final String outPath;
-
-    protected static String defaultOutPath = "";
-
-    protected Model(int width, int height, int N, boolean periodic, Heuristic heuristic, BitmapHelper bitmapHelper, IdMapHelper idMapHelper, String outPath) {
+    protected Model(int width, int height, int N, boolean periodic, Heuristic heuristic) {
         this.MX = width;
         this.MY = height;
         this.N = N;
         this.periodic = periodic;
         this.heuristic = heuristic;
-        this.bitmapHelper = bitmapHelper;   // needed for correct image interaction
-        this.idMapHelper = idMapHelper;
-        this.outPath = outPath;
     }
 
     /**
@@ -288,19 +277,13 @@ public abstract class Model {
     /**
      * saves the generated image to a file
      * @param filename the name of the file
+     * @param path the desired path
      */
-    public abstract void save(String filename);
+    public abstract void save(String filename, Path path) throws IOException;
 
     protected static int[] dx = {-1, 0, 1, 0};
     protected static int[] dy = {0, 1, 0, -1};
     static int[] opposite = {2, 3, 0, 1};
-
-    /**
-     * Sets the default-out-path
-     */
-    public static void setDefaultOutPath(String newOutPath){
-        Model.defaultOutPath = newOutPath;
-    }
 
     //added Enum
 

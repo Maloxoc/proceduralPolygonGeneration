@@ -6,36 +6,28 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.Helper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.*;
-import java.util.List;
 
 /**
  * SimpleTiledIdModel class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/SimpleTiledModel.cs">SimpleTiledModel.cs</a>
  * Implements the simple tiled WFC Model but only for ID maps, not Bitmaps
  */
-@Slf4j
+
+//TODO: Wrapper für SimpleTiledIdModel, welcher Map<Id, ?> erhält oder so
 public class SimpleTiledIdModel extends Model{
-    @Value("${verbose.wfc.neighbours}")
-    private boolean verboseNeighbours;
+    public SimpleTiledIdModel(int width, int height, boolean periodic, Heuristic heuristic, Set<IdTile> tilesParameter){
+        super(width, height, 1, periodic, heuristic);
 
-    public SimpleTiledIdModel(int width, int height, boolean periodic, Heuristic heuristic, Set<IdTile> tilesParameter, BitmapHelper bitmapHelper, IdMapHelper idMapHelper) {
-        this(width, height, periodic, heuristic, tilesParameter, bitmapHelper, idMapHelper, Model.defaultOutPath);
-    }
-
-    public SimpleTiledIdModel(int width, int height, boolean periodic, Heuristic heuristic, Set<IdTile> tilesParameter, BitmapHelper bitmapHelper, IdMapHelper idMapHelper, String outPath){
-        super(width, height, 1, periodic, heuristic, bitmapHelper, idMapHelper, outPath);
-
-        List<Long> tileIds = new ArrayList<>();
+        //TODO: List<Long> tileIds = new ArrayList<>();
         List<Double> weightList = new ArrayList<>();
         Map<Long, Integer> firstOccurrence = new HashMap<>();
 
         for (IdTile tile : tilesParameter) {
             long tileId = tile.getId();
-            tileIds.add(tileId);
+            //TODO: tileIds.add(tileId);
             firstOccurrence.put(tileId, T++);
             weightList.add(tile.getWeight());
         }
@@ -102,9 +94,9 @@ public class SimpleTiledIdModel extends Model{
                 }
 
                 int ST = sp.size();
-                if (ST == 0){
-                    if (this.verboseNeighbours) log.warn("{} has no neighbors in direction {}", tileIds.get(t1), d);
-                }
+                /*TODO: if (ST == 0){
+                    //log.warn("{} has no neighbors in direction {}", tileIds.get(t1), d);
+                }*/
                 propagator[d][t1] = new int[ST];
                 for (int st = 0; st < ST; st++){
                     propagator[d][t1][st] = sp.get(st);
@@ -114,7 +106,7 @@ public class SimpleTiledIdModel extends Model{
     }
 
     @Override
-    public void save(String filename) {
+    public void save(String filename, Path path) throws IOException {
         long[][][] idData = new long[this.MY][this.MX][];
         if (observed[0] >= 0){
             for (int y = 0; y < MY; y++){
@@ -149,11 +141,11 @@ public class SimpleTiledIdModel extends Model{
         }
 
         int[][] bitmap = generateBitmapFromIds(idData);
-        this.idMapHelper.saveIdMap(idData, MX, MY, filename);
-        try{
-            bitmapHelper.saveBitmap(bitmap, MX, MY, filename, outPath);
-        } catch (IOException ioe){
-            log.error("Error saving bitmap", ioe);
+        try {
+            IdMapHelper.saveIdMap(idData, MX, MY, filename, path);
+            BitmapHelper.saveBitmap(bitmap, MX, MY, filename, path);
+        } catch (IOException e) {
+            throw new IOException("Failed to save bitmap %s".formatted(filename), e);
         }
     }
 

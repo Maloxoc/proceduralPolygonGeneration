@@ -1,13 +1,9 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers;
 
-import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
 
 import java.io.*;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -17,18 +13,10 @@ import java.util.List;
  * Utility class for loading and saving bitmaps
  */
 //TODO: mit BitmapHelper eine Superklasse/ Interface bilden
-@Slf4j
-@Component
-public class IdMapHelper {
-
-    @Value("${verbose.storing.bitmaps}")
-    private boolean verboseStoring;
-
-    @Value("${text.storage}")
-    private String textStorage;
-
-    @Value("${text.format.filetype}")
-    private String filetype;
+public class IdMapHelper extends DataMapHelper{
+    static {
+        setFiletype(".txt");
+    }
 
     /**
      * Saves ID data as an int-grid to a file
@@ -37,31 +25,28 @@ public class IdMapHelper {
      * @param height height of the image.
      * @param filename Path to save the file.
      * @throws IllegalArgumentException If the dimensions do not match the data size.
+     * @throws IOException If saving the map fails
      */
-    public void saveIdMap(long[][][] data, int width, int height, String filename){
-        filename += "." + this.filetype;
-        if (this.verboseStoring) log.info("Saving id-map to {}", filename);
+    public static void saveIdMap(long[][][] data, int width, int height, String filename, Path path) throws IOException {
         if (width <= 0 || height <= 0 || data.length != height || data[0].length != width) {
-            log.error("wrong dimensions {}x{} (WxH) vs. {}", width, height,  data.length);
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(String.format("wrong dimensions %dx%d (WxH) vs. %d", width, height,  data.length));
         }
-        Path textPath = Paths.get(this.textStorage, filename);
+
+        filename = resolve(filename);
+        Path textPath = path.resolve(filename);
         String outString = buildOutputString(data, width, height);
         try (FileOutputStream out = new FileOutputStream(textPath.toFile())) {
             out.write(outString.getBytes());
-        } catch (IOException e) {
-            log.error("Failed to save ID-representations {}. Error: {}", filename, e.getMessage());
         }
     }
 
     /**
      * loads a strict (all values are known) ID Map
-     * @param path the location of the map
+     * @param path the path of the maps file
      * @return an ID-Map
      */
-    public List<List<Integer>> loadIdMap(String path){
-        path += "." + this.filetype;
-        File file = new File(path);
+    public static List<List<Integer>> loadIdMap(Path path) throws IOException {
+        File file = new File(path.toUri());
         List<List<Integer>> ids = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {
             String line;
@@ -73,10 +58,20 @@ public class IdMapHelper {
                 }
             }
         } catch (IOException e) {
-            log.error("Failed to load ID-representations {}. Error: {}", path, e.getMessage());
-            return null;
+            throw new IOException("Failed to load ID-representations %s".formatted(path), e);
         }
         return ids;
+    }
+
+    /**
+     * loads a strict (all values are known) ID Map
+     * @param name the name of the map file
+     * @param path the location to the directory of the map
+     * @return an ID-Map
+     */
+    public static List<List<Integer>> loadIdMap(String name, Path path) throws IOException {
+        path = path.resolve(resolve(name));
+        return loadIdMap(path);
     }
 
     /**

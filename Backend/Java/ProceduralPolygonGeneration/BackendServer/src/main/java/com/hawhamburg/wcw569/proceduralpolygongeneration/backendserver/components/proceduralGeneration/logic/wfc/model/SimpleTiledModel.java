@@ -5,11 +5,9 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.TileInformation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.*;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -17,26 +15,18 @@ import java.util.function.Function;
 /**
  * SimpleTiledModel class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/SimpleTiledModel.cs">SimpleTiledModel.cs</a>
  */
-@Slf4j
 public class SimpleTiledModel extends Model{
-    @Value("${verbose.wfc.neighbours}")
-    private boolean verboseNeighbours;
-
     private final List<int[]> tiles;
     private int tileSize;
     private final boolean blackBackground;
 
-    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper, IdMapHelper idMapHelper) throws IOException {
-        this(name, width, height, periodic, blackBackground, heuristic, tilesParameter, neighbours, bitmapHelper, idMapHelper, defaultOutPath);
-    }
-
-    public SimpleTiledModel(String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Set<NeighbourEntity> neighbours, BitmapHelper bitmapHelper, IdMapHelper idMapHelper, String outPath) throws IOException {
-        super(width, height, 1, periodic, heuristic, bitmapHelper, idMapHelper, outPath);
+    public SimpleTiledModel(Path resourcePath, String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Set<NeighbourEntity> neighbours) throws IOException {
+        super(width, height, 1, periodic, heuristic);
 
         this.blackBackground = blackBackground;
 
         tiles = new ArrayList<>();
-        List<String> tileNames = new ArrayList<>();
+        //TODO: List<String> tileNames = new ArrayList<>();
         List<Double> weightList = new ArrayList<>();
 
         List<int[]> action = new ArrayList<>();
@@ -73,7 +63,7 @@ public class SimpleTiledModel extends Model{
 
             if (tile.isUnique()){
                 for (int t = 0; t < tile.getCardinality(); t++){
-                    int[][] bitmapData = bitmapHelper.loadBitmap("%s/%s %d".formatted(name, tileName, t));
+                    int[][] bitmapData = BitmapHelper.loadBitmap("%s %d".formatted(tileName, t), resourcePath.resolve(name));
 
                     this.tileSize = bitmapData.length;
                     int length = tileSize * tileSize;
@@ -86,11 +76,11 @@ public class SimpleTiledModel extends Model{
                     }
 
                     tiles.add(bitmap);
-                    tileNames.add(tile.getTileName() + " " + t);
+                    //TODO: tileNames.add(tile.getTileName() + " " + t);
                 }
             }
             else {
-                int[][] bitmapData = bitmapHelper.loadBitmap("%s/%s".formatted(name, tileName));
+                int[][] bitmapData = BitmapHelper.loadBitmap(tileName, resourcePath.resolve(name));
 
                 this.tileSize = bitmapData.length;
                 int length = tileSize * tileSize;
@@ -103,7 +93,7 @@ public class SimpleTiledModel extends Model{
                 }
 
                 tiles.add(bitmap);
-                tileNames.add(tile.getTileName() + 0);
+                //TODO: tileNames.add(tile.getTileName() + 0);
 
                 for (int t = 1; t < tile.getCardinality(); t++){
                     if (t <= 3) {
@@ -112,7 +102,7 @@ public class SimpleTiledModel extends Model{
                     if (t >= 4) {
                         tiles.add(reflect(tiles.get(T + t - 4), tileSize));
                     }
-                    tileNames.add(tile.getTileName() + " " + t);
+                    //TODO: tileNames.add(tile.getTileName() + " " + t);
                 }
             }
 
@@ -181,9 +171,9 @@ public class SimpleTiledModel extends Model{
                 }
 
                 int ST = sp.size();
-                if (ST == 0){
+                /*if (ST == 0){
                     if (this.verboseNeighbours) log.warn("{} has no neighbors in direction {}", tileNames.get(t1), d);
-                }
+                }*/
                 propagator[d][t1] = new int[ST];
                 for (int st = 0; st < ST; st++){
                     propagator[d][t1][st] = sp.get(st);
@@ -229,7 +219,7 @@ public class SimpleTiledModel extends Model{
     }
 
     @Override
-    public void save(String filename) {
+    public void save(String filename, Path path) throws IOException {
         int[] bitmapData = new int[MX * MY * tileSize * tileSize];
         if (observed[0] >= 0){
             for (int x = 0; x < MX; x++){
@@ -284,9 +274,9 @@ public class SimpleTiledModel extends Model{
             prev = pack;
         }
         try {
-            bitmapHelper.saveBitmap(bitmap, MX * tileSize, MY * tileSize, filename, outPath);
+            BitmapHelper.saveBitmap(bitmap, MX * tileSize, MY * tileSize, filename, path);
         } catch (IOException e) {
-            log.error("Failed to save bitmap {}. Error: {}", filename, e.getMessage());
+            throw new IOException("Failed to save bitmap %s".formatted(filename), e);
         }
     }
 }

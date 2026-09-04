@@ -2,16 +2,13 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTile;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTileManager;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.TileInformation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Tileset;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model.*;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.*;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTile;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTileManager;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.TilesetService;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model.*;
 import jakarta.annotation.PostConstruct;
@@ -39,17 +36,17 @@ public class EntryPoint {
     @Value("${default.out.path}")
     private String defaultOutPath;
 
+    @Value("${tilesets.path}")
+    private String tilesetPath;
+
+    //TODO: src/main/resources/ automatisch erfassen lassen
     private final static Path resourceDir = Paths.get("src/main/resources/");
 
     private int generationCounter = 0;
-    private final BitmapHelper bitmapHelper;
-    private final IdMapHelper idMapHelper;
     private final TilesetService tilesetService;
 
     @Autowired
-    public EntryPoint(BitmapHelper bitmapHelper, IdMapHelper idMapHelper, TilesetService tilesetService) {
-        this.bitmapHelper = bitmapHelper;
-        this.idMapHelper = idMapHelper;
+    public EntryPoint(TilesetService tilesetService) {
         this.tilesetService = tilesetService;
     }
 
@@ -61,11 +58,9 @@ public class EntryPoint {
         log.info("Deleting previous outputs");
         for (File file : Objects.requireNonNull(directory.listFiles())){
             log.info("deleting file: {}", file.getAbsolutePath());
-            //noinspection ResultOfMethodCallIgnored
-            file.delete();
+            boolean deleted = file.delete();
+            if (!deleted) log.info("failed to delete file: {}", file.getAbsolutePath());
         }
-
-        Model.setDefaultOutPath(this.defaultOutPath);
     }
 
     /**
@@ -120,9 +115,13 @@ public class EntryPoint {
 
             if (success) {
                 out = "%s-%s".formatted(sample.getSampleName(), seed);
-                model.save(out);
-                log.info("Procedural generation completed successfully");
-                break;
+                try {
+                    model.save(out, getOutPath());
+                    log.info("Procedural generation completed successfully");
+                    break;
+                } catch (IOException e) {
+                    throw new IllegalStateException("Failed to save generated data", e);
+                }
             } else {
                 log.error("Procedural generation failed due to contradiction with seed {}", seed);
             }
@@ -165,7 +164,7 @@ public class EntryPoint {
         Set<TileInformation> tiles = tileset.getTiles().stream().map(TileInformation::new).collect(Collectors.toSet());
         Set<NeighbourEntity> neighbours = tileset.getNeighbors();
 
-        return new SimpleTiledModel(name, width, height, periodic, false, heuristic, tiles, neighbours, this.bitmapHelper, this.idMapHelper);
+        return new SimpleTiledModel(this.getTilesetPath(), name, width, height, periodic, false, heuristic, tiles, neighbours);
     }
 
     /**
@@ -182,7 +181,7 @@ public class EntryPoint {
         Heuristic heuristic = sample.getHeuristic();
         boolean periodicInput = sample.isPeriodicInput();
 
-        return new OverlappingModel(name, sample.getN(), width, height, periodicInput, periodic, sample.getSymmetry(), sample.isGround(), heuristic, this.bitmapHelper, this.idMapHelper);
+        return new OverlappingModel(this.getTilesetPath(), name, sample.getN(), width, height, periodicInput, periodic, sample.getSymmetry(), sample.isGround(), heuristic);
     }
 
     /**
@@ -194,7 +193,7 @@ public class EntryPoint {
      */
     private SimpleTiledIdModel createSimpleIdModel(Sample sample, List<List<Integer>> ids, boolean setWeights) {
         Set<IdTile> tiles = extractTileInformation(ids, sample.isPeriodicInput(), setWeights);
-        return new SimpleTiledIdModel(sample.getWidth(), sample.getHeight(), sample.isPeriodic(), sample.getHeuristic(), tiles, this.bitmapHelper, this.idMapHelper);
+        return new SimpleTiledIdModel(sample.getWidth(), sample.getHeight(), sample.isPeriodic(), sample.getHeuristic(), tiles);
     }
 
     /**
@@ -253,16 +252,24 @@ public class EntryPoint {
         return EntryPoint.resourceDir.resolve(this.defaultOutPath);
     }
 
+    public Path getTilesetPath(){
+        return EntryPoint.resourceDir.resolve(this.tilesetPath);
+    }
+
     /**
-     * loads an idSet from idsets. Should not be used, is hardcoded to load from a custom directory.
+     * loads an idSet from idsets. Should not be used, is hardcoded to load from a custom directory. Should be deleted
      * @param nr the idSet to use
      * @return the 2D Map stored in the set
      */
     private List<List<Integer>> loadExampleInput(int nr){
-        String path = "wfc/idsets/test%d".formatted(nr);
+        String name = "test%d".formatted(nr);
+        String path = "wfc/idsets/";
 
-        path = EntryPoint.resourceDir.resolve(path).toUri().toString();
-        return this.idMapHelper.loadIdMap(path);
+        try {
+            return IdMapHelper.loadIdMap(name, EntryPoint.resourceDir.resolve(path));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -270,7 +277,7 @@ public class EntryPoint {
      * @return the output directory
      */
     private  File createIfNotExists(){
-        Path newDir = EntryPoint.resourceDir.resolve(this.defaultOutPath);
+        Path newDir = getOutPath();
 
         if (!Files.exists(newDir)){
             try {
