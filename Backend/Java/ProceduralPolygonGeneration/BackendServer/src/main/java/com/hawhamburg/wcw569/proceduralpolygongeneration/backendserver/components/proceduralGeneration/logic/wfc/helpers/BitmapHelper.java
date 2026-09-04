@@ -10,8 +10,8 @@ import java.nio.file.Path;
  * BitmapHelper class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Helper.cs">Helper.cs</a>
  * Utility class for loading and saving bitmaps
  */
-//TODO: mit IdMapHelper eine Superklasse/ Interface bilden
-//TODO: simplifizieren
+//TODO: merge with IdMapHelper to superclass/ Interface
+//TODO: simplify
 public class BitmapHelper extends DataMapHelper {
     private static final FileLoader<BufferedImage> fileLoader = new ImageLoader();
     static {
