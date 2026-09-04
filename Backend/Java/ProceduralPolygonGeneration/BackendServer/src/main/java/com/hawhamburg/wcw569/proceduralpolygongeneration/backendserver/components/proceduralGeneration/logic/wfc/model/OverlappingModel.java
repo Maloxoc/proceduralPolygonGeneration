@@ -160,7 +160,7 @@ public class OverlappingModel extends Model{
             prev = pack;
         }
         try {
-            BitmapHelper.saveBitmap(bitmapData, MX, MY, filename, path);
+            BitmapHelper.saveBitmap(bitmapData, filename, path);
         } catch (IOException e) {
             throw new IOException("Failed to save bitmap %s".formatted(filename), e);
         }

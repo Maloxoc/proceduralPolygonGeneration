@@ -45,18 +45,16 @@ public class BitmapHelper extends DataMapHelper {
     /**
      * Saves pixel data as a bitmap image to a file
      * @param data 2D array of pixel data.
-     * @param width Width of the image.
-     * @param height height of the image.
      * @param filename Path to save the image file.
      * @param path the path of the image.
      * @throws IOException If the file cannot be written.
      * @throws IllegalArgumentException If the dimensions do not match the data size.
      */
-    public static void saveBitmap(int[][] data, int width, int height, String filename, Path path) throws IOException {
+    public static void saveBitmap(int[][] data, String filename, Path path) throws IOException {
         Path file = path.resolve(resolve(filename));
-        if (width <= 0 || height <= 0 || data.length != height || data[0].length != width) {
-            throw new IllegalArgumentException(String.format("wrong image dimensions %dx%d (WxH) vs. %dx%d", width, height,  data.length, data[0].length));
-        }
+
+        int width = data[0].length;
+        int height = data.length;
 
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
         for (int y = 0; y < height; y++) {

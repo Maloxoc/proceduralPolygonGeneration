@@ -21,18 +21,16 @@ public class IdMapHelper extends DataMapHelper{
     /**
      * Saves ID data as an int-grid to a file
      * @param data 2D array of possibly multiple IDs.
-     * @param width Width of the image.
-     * @param height height of the image.
      * @param filename Path to save the file.
      * @throws IllegalArgumentException If the dimensions do not match the data size.
      * @throws IOException If saving the map fails
      */
-    public static void saveIdMap(long[][][] data, int width, int height, String filename, Path path) throws IOException {
-        if (width <= 0 || height <= 0 || data.length != height || data[0].length != width) {
-            throw new IllegalArgumentException(String.format("wrong dimensions %dx%d (WxH) vs. %d", width, height,  data.length));
-        }
-
+    public static void saveIdMap(long[][][] data, String filename, Path path) throws IOException {
         filename = resolve(filename);
+
+        int width = data[0].length;
+        int height = data.length;
+
         Path textPath = path.resolve(filename);
         String outString = buildOutputString(data, width, height);
         try (FileOutputStream out = new FileOutputStream(textPath.toFile())) {

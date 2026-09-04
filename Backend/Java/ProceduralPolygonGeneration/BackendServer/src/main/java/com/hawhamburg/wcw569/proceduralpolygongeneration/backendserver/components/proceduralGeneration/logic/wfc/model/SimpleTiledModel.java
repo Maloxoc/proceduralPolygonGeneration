@@ -274,7 +274,7 @@ public class SimpleTiledModel extends Model{
             prev = pack;
         }
         try {
-            BitmapHelper.saveBitmap(bitmap, MX * tileSize, MY * tileSize, filename, path);
+            BitmapHelper.saveBitmap(bitmap, filename, path);
         } catch (IOException e) {
             throw new IOException("Failed to save bitmap %s".formatted(filename), e);
         }
