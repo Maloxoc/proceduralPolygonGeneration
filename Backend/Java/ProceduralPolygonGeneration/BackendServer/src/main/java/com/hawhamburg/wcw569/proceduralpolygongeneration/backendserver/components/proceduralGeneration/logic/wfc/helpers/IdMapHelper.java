@@ -9,10 +9,10 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * BitmapHelper class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Helper.cs">Helper.cs</a>
- * Utility class for loading and saving bitmaps
+ * Modeled after BitmapHelper class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Helper.cs">Helper.cs</a>
+ * Utility class for loading and saving IdMaps
  */
-//TODO: mit BitmapHelper eine Superklasse/ Interface bilden
+//TODO: merge with BitmapHelper to superclass/ Interface
 public class IdMapHelper extends DataMapHelper{
     static {
         setFiletype(".txt");
