@@ -31,6 +31,7 @@ public abstract class DataMapHelper {
     protected static void setFiletype(String filetype) {
         int lastDot = filetype.lastIndexOf('.');
         DataMapHelper.filetype = filetype.substring(lastDot + 1);
+        //TODO: fix static context overwriting filetype
         throw new RuntimeException("filetype will be overwritten shortly");
     }
 }
