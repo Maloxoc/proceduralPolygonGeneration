@@ -2,7 +2,8 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
+
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.bitmap.BitmapMapIO;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -22,7 +23,7 @@ public class OverlappingModel extends Model{
     public OverlappingModel(Path resourcePath, String name, int N, int width, int height, boolean periodicInput, boolean periodic, int symmetry, boolean ground, Heuristic heuristic) throws IOException {
         super(width, height, N, periodic, heuristic);
 
-        int[][] bitmapData = BitmapHelper.loadBitmap(name, resourcePath);
+        int[][] bitmapData = BitmapMapIO.load(resourcePath, name);
         int SX = bitmapData[0].length;
         int SY = bitmapData.length;
         int length = SX * SY;
@@ -160,7 +161,7 @@ public class OverlappingModel extends Model{
             prev = pack;
         }
         try {
-            BitmapHelper.saveBitmap(bitmapData, filename, path);
+            BitmapMapIO.save(bitmapData, path, filename);
         } catch (IOException e) {
             throw new IOException("Failed to save bitmap %s".formatted(filename), e);
         }

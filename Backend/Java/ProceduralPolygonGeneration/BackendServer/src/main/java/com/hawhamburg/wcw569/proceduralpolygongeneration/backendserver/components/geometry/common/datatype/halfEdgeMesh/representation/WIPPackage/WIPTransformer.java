@@ -9,7 +9,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.hierarchicalNaming.TypeHierarchy;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTileManager;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.idmap.IdMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model.SimpleTiledIdModel;
 
@@ -113,7 +113,7 @@ public class WIPTransformer extends HalfEdgeMeshTransformer<Object> {
 
         try {
             model.save(out, path);
-            generatedIds = IdMapHelper.loadIdMap(out, path).getFirst();
+            generatedIds = IdMapIO.load(path, out).getFirst();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

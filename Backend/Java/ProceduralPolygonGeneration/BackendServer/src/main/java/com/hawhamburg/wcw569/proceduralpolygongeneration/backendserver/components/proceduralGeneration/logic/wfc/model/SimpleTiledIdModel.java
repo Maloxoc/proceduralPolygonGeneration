@@ -3,9 +3,9 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTile;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.Helper;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.bitmap.BitmapMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.idmap.IdMapIO;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -142,8 +142,8 @@ public class SimpleTiledIdModel extends Model{
 
         int[][] bitmap = generateBitmapFromIds(idData);
         try {
-            IdMapHelper.saveIdMap(idData, filename, path);
-            BitmapHelper.saveBitmap(bitmap, filename, path);
+            IdMapIO.save(idData, path, filename);
+            BitmapMapIO.save(bitmap, path, filename);
         } catch (IOException e) {
             throw new IOException("Failed to save bitmap %s".formatted(filename), e);
         }

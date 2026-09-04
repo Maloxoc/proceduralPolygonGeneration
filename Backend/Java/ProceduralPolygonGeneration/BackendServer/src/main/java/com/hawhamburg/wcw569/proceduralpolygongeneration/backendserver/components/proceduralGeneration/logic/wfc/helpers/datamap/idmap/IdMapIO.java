@@ -1,0 +1,103 @@
+package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.idmap;
+
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.DataMapIO;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * Loads and saves maps whose cells contain one or more numeric IDs.
+ *
+ * <p>The text format uses commas to separate cells and {@code |} to
+ * separate multiple IDs within a cell. For example:</p>
+ *
+ * <pre>
+ * 1,2,3
+ * 4|5,6,7
+ * 8,9|10|11,12
+ * </pre>
+ */
+public final class IdMapIO {
+    private static final String EXTENSION = ".txt";
+    private static final IdFileHandler FILE_HANDLER = new IdFileHandler();
+
+    private IdMapIO() {
+        // Utility class.
+    }
+
+    /**
+     * Loads an ID map from a text file.
+     * Currently only supports returning strict maps (all values are known).
+     * If more than one id is possible, the first will be chosen
+     *
+     * @return the loaded map
+     * @throws IOException if the file cannot be read or contains invalid data
+     */
+    public static List<List<Integer>> load(Path filePath) throws IOException {
+        List<List<long[]>> loaded = FILE_HANDLER.load(filePath);
+        return shaveOff(loaded);
+    }
+
+    /**
+     * See {@link IdMapIO#load(Path)}
+     */
+    public static List<List<Integer>> load(Path directory, String name) throws IOException {
+        Path file = DataMapIO.resolve(directory, name, EXTENSION);
+        return load(file);
+    }
+
+    /**
+     * Saves an ID map as a text file.
+     *
+     * @param data map data
+     * @param directory directory in which to create the map
+     * @param name map file name, with or without the {@code .txt} extension
+     * @throws IOException if the file cannot be written
+     */
+    public static void save(
+            long[][][] data,
+            Path directory,
+            String name) throws IOException {
+
+        Path file = DataMapIO.resolve(directory, name, EXTENSION);
+        FILE_HANDLER.save(convert(data), file);
+    }
+
+    /**
+     * Converts a 3d array to a 2d list of arrays
+     * @param data the array to convert
+     * @return a compatible 3d map
+     */
+    private static List<List<long[]>> convert(long[][][] data) {
+        List<List<long[]>> list = new ArrayList<>();
+
+        for (long[][] row : data) {
+            List<long[]> rowList = new ArrayList<>();
+            list.add(rowList);
+            rowList.addAll(Arrays.asList(row));
+        }
+
+        return list;
+    }
+
+    /**
+     * shaves off all unknown cells by selecting their first id
+     * @param data the data to shave off
+     * @return a converted list
+     */
+    private static List<List<Integer>> shaveOff(List<List<long[]>> data) {
+        List<List<Integer>> list = new ArrayList<>();
+        for (List<long[]> row : data) {
+            List<Integer> rowList = new ArrayList<>();
+            list.add(rowList);
+            for (long[] longs : row) {
+                rowList.add((int) longs[0]);
+            }
+        }
+
+        return list;
+    }
+}

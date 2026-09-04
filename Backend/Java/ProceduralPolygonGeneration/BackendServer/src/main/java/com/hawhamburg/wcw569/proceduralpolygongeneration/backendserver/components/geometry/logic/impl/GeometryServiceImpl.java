@@ -1,6 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.representation.WIPPackage.WIPTransformer;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.representation.WIPPackage.WIPTransformer2;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.representation.edgeChain.EdgeChainRepresentation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.hierarchicalNaming.TypePath;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.api.MeshCacheFacade;
@@ -8,7 +10,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshTransformerScanner;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.EntryPoint;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.IdMapHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.idmap.IdMapIO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -88,8 +90,8 @@ public class GeometryServiceImpl implements GeometryService {
         }
 
         //TODO: remove WIPTransformers
-        //results.add(new WIPTransformer(mesh, bitmapHelper, helper).decode(null));
-        //results.add(new WIPTransformer2(mesh, bitmapHelper, helper).decode(null));
+        results.add(new WIPTransformer(mesh).decode(null));
+        results.add(new WIPTransformer2(mesh).decode(null));
 
         return results;
     }
@@ -116,7 +118,7 @@ public class GeometryServiceImpl implements GeometryService {
 
             Path generatedOutput = this.entryPoint.getOutPath().resolve(this.entryPoint.runIdModel(sample, List.of(ids)));
 
-            List<List<Integer>> generatedInt = IdMapHelper.loadIdMap(generatedOutput);
+            List<List<Integer>> generatedInt = IdMapIO.load(generatedOutput);
             if (generatedInt.isEmpty()) {
                 return new HalfEdgeMesh();
             }

@@ -4,7 +4,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.TileInformation;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.BitmapHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.bitmap.BitmapMapIO;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -63,7 +63,7 @@ public class SimpleTiledModel extends Model{
 
             if (tile.isUnique()){
                 for (int t = 0; t < tile.getCardinality(); t++){
-                    int[][] bitmapData = BitmapHelper.loadBitmap("%s %d".formatted(tileName, t), resourcePath.resolve(name));
+                    int[][] bitmapData = BitmapMapIO.load(resourcePath.resolve(name), "%s %d".formatted(tileName, t));
 
                     this.tileSize = bitmapData.length;
                     int length = tileSize * tileSize;
@@ -80,7 +80,7 @@ public class SimpleTiledModel extends Model{
                 }
             }
             else {
-                int[][] bitmapData = BitmapHelper.loadBitmap(tileName, resourcePath.resolve(name));
+                int[][] bitmapData = BitmapMapIO.load(resourcePath.resolve(name), tileName);
 
                 this.tileSize = bitmapData.length;
                 int length = tileSize * tileSize;
@@ -274,7 +274,7 @@ public class SimpleTiledModel extends Model{
             prev = pack;
         }
         try {
-            BitmapHelper.saveBitmap(bitmap, filename, path);
+            BitmapMapIO.save(bitmap, path, filename);
         } catch (IOException e) {
             throw new IOException("Failed to save bitmap %s".formatted(filename), e);
         }
