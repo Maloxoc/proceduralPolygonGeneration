@@ -31,15 +31,6 @@ public class WFCFacadeImpl implements WFCFacade {
     }
 
     @Override
-    @GetMapping(
-            value = "/generate/{sampleName}",
-            produces = MediaType.IMAGE_PNG_VALUE
-    )
-    public @ResponseBody byte[] generateFromSample(@PathVariable String sampleName) throws ImageNotAvailableException{
-        return this.wfcService.generationFromSample(this.sampleService.getSample(sampleName));
-    }
-
-    @Override
     @PostMapping(
             value = "/generate/fromSample",
             produces = MediaType.IMAGE_PNG_VALUE

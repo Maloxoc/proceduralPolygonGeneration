@@ -42,14 +42,6 @@ public interface MeshCacheFacade {
     HalfEdgeMeshDTO getMesh(int index, String descriptor);
 
     /**
-     * Searches for all possible descriptors that can be queried given the start of an existing descriptor
-     * @param subDescriptor the start of the descriptors to query
-     * @return the possible descriptors
-     */
-    @SuppressWarnings("unused")     //is exposed
-    List<String> getDescriptors(String... subDescriptor);
-
-    /**
      * Searches for the next possible sub-descriptors that can be queried given the start of an existing descriptor
      * @param subDescriptor the start of the descriptors to query
      * @return the possible following descriptors

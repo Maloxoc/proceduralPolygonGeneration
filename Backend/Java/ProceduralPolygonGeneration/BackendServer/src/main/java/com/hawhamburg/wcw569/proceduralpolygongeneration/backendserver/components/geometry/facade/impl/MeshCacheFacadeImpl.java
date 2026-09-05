@@ -55,17 +55,13 @@ class MeshCacheFacadeImpl implements MeshCacheFacade {
     }
 
     @Override
-    @GetMapping(path = "descriptors")
-    public List<String> getDescriptors(@RequestBody String... subDescriptor) {
-        return this.meshCacheService.getCompatibleDescriptors(collectDescriptors(subDescriptor));
-    }
-
-    @Override
     @GetMapping(path = "descriptors/next")
     public List<String> getDescriptorsNext(@RequestBody String... subDescriptor) {
         return this.meshCacheService.getNextDescriptors(collectDescriptors(subDescriptor));
     }
 
+    // must be called/ requested manually, is not supported by the
+    // frontend yet as it is reserved for testing only
     @Override
     @DeleteMapping
     public void clearMeshCache() {

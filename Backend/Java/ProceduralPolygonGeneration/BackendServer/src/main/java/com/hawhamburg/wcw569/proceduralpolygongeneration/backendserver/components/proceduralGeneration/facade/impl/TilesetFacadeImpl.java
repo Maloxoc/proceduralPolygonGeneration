@@ -4,17 +4,14 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.facade.api.TilesetFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.TilesetService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.stereotype.Controller;
 
 import java.util.List;
 
 /**
  * Implementation of TilesetFacade. Exposes endpoints for Tileset-related tasks
  */
-@RestController
-@RequestMapping("/tilesets")
+@Controller
 class TilesetFacadeImpl implements TilesetFacade {
     private final TilesetService tilesetService;
 
@@ -24,7 +21,6 @@ class TilesetFacadeImpl implements TilesetFacade {
     }
 
     @Override
-    @GetMapping
     public List<TilesetDTO> getTilesets() {
         return this.tilesetService.getTilesets().stream().map(s -> new TilesetDTO(s.getName(), s.isUniqueField())).toList();
     }

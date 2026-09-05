@@ -32,30 +32,8 @@ class AvailableImageFacadeImpl implements AvailableImageFacade {
     }
 
     @Override
-    @GetMapping
-    public List<String> getAvailableImageNames(){
-        return this.imageStoreService.getImages().parallelStream().map(Image::getName).toList();
-    }
-
-    @Override
     public List<String> getStandaloneImageNames() {
         return this.imageStoreService.getStandaloneImages().parallelStream().map(Image::getName).toList();
-    }
-
-    @Override
-    @GetMapping(
-            value = "/{imageName}",
-            produces = MediaType.IMAGE_PNG_VALUE
-    )
-    public @ResponseBody byte[] getImage(@PathVariable String imageName){
-        try {
-            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-            BufferedImage img = this.imageStoreService.loadImage(imageName);
-            ImageIO.write(img, IMAGE_FORMAT, outputStream);
-            return outputStream.toByteArray();
-        } catch (IOException e) {
-            throw new ImageNotAvailableException(imageName);
-        }
     }
 
     @ExceptionHandler(ImageNotAvailableException.class)
