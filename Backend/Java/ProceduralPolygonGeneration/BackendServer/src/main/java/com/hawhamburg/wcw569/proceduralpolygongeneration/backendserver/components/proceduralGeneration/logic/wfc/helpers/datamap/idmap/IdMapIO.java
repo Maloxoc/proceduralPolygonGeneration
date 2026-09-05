@@ -37,6 +37,7 @@ public final class IdMapIO {
      * @throws IOException if the file cannot be read or contains invalid data
      */
     public static List<List<Integer>> load(Path filePath) throws IOException {
+        if (!filePath.toString().endsWith(EXTENSION)) filePath =Path.of(filePath + EXTENSION);
         List<List<long[]>> loaded = FILE_HANDLER.load(filePath);
         return shaveOff(loaded);
     }
