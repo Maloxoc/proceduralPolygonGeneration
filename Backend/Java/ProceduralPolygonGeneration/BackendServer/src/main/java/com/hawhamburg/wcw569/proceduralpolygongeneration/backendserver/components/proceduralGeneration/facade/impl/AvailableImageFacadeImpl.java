@@ -6,7 +6,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.ImageStoreService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,8 +24,7 @@ import java.util.List;
 class AvailableImageFacadeImpl implements AvailableImageFacade {
     private final ImageStoreService imageStoreService;
 
-    @Value("${image.format.filetype}")
-    private String imageFormat;
+    private final static String IMAGE_FORMAT = "png";
 
     @Autowired
     public AvailableImageFacadeImpl(ImageStoreService imageStoreService) {
@@ -53,7 +51,7 @@ class AvailableImageFacadeImpl implements AvailableImageFacade {
         try {
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
             BufferedImage img = this.imageStoreService.loadImage(imageName);
-            ImageIO.write(img, this.imageFormat, outputStream);
+            ImageIO.write(img, IMAGE_FORMAT, outputStream);
             return outputStream.toByteArray();
         } catch (IOException e) {
             throw new ImageNotAvailableException(imageName);

@@ -26,8 +26,7 @@ public class WFCServiceImpl implements WFCService {
     @Value("${image.storage}")
     private String imageStorage;
 
-    @Value("${image.format.filetype}")
-    private String imageFormat;
+    private static final String IMAGE_FORMAT = "png";
 
     @Autowired
     public WFCServiceImpl(EntryPoint entryPoint) {
@@ -37,11 +36,11 @@ public class WFCServiceImpl implements WFCService {
     @Override
     public byte[] generationFromSample(Sample sample) throws ImageNotAvailableException {
         try {
-            String storedIn = this.entryPoint.run(sample) + "." + this.imageFormat;
+            String storedIn = this.entryPoint.run(sample) + "." + IMAGE_FORMAT;
 
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
             BufferedImage img = ImageIO.read(new File(this.imageStorage + "/" + storedIn));
-            ImageIO.write(img, this.imageFormat, outputStream);
+            ImageIO.write(img, IMAGE_FORMAT, outputStream);
 
             return outputStream.toByteArray();
 

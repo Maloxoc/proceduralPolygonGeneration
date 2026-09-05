@@ -8,9 +8,6 @@
 - test (runs the tests)
 - clean (removes artifacts from previous builds)
 
-## IMPORTANT NOTE:
-- *Do NOT change the property value of image.format.filetype*
-
 ## Standalone-Version
 This project heavily relies on SpringBoot as a means for communication with the Frontend. Since the actual algorithms and datastructures can exist without Spring, they are kept in a Standalone Library which can be accessed here: <<Link einfügen>>
 
