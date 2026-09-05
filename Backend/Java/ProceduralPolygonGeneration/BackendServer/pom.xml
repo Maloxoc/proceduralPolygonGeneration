@@ -82,6 +82,12 @@
             <scope>compile</scope>
         </dependency>
 
+        <dependency>
+            <groupId>com.haw-hamburg.wcw569.proceduralpolygongeneration</groupId>
+            <artifactId>AlgorithmsDatastructures</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+
     </dependencies>
 
     <build>
