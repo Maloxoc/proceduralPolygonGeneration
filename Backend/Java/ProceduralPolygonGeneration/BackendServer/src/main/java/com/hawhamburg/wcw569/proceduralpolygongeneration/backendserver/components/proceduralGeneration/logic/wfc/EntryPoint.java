@@ -246,12 +246,16 @@ public class EntryPoint {
 
     /**
      * Returns the used output path
-     * @return the output path as String
+     * @return the output path as Path
      */
     public Path getOutPath(){
         return EntryPoint.resourceDir.resolve(this.defaultOutPath);
     }
 
+    /**
+     * Returns the used tileset path
+     * @return the tileset-path as Path
+     */
     public Path getTilesetPath(){
         return EntryPoint.resourceDir.resolve(this.tilesetPath);
     }
