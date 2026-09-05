@@ -23,10 +23,10 @@ public class SampleLoader extends WFCResourceLoader {
 
     private final SampleService sampleService;
 
-    @Value("${samples.path}")
+    @Value("${path.samples}")
     private String samplePath;
 
-    @Value("${samples.custom}")
+    @Value("${path.samples.custom}")
     private String sampleCustom;
 
     @Value("${verbose.loading.samples}")

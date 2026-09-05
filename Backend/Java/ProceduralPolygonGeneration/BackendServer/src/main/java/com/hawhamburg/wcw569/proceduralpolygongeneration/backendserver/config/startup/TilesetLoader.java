@@ -31,7 +31,7 @@ public class TilesetLoader extends WFCResourceLoader {
     private final TilesetService tilesetService;
     private final TileService tileService;
 
-    @Value("${tilesets.path}")
+    @Value("${path.tilesets}")
     private String tilesetsPath;
 
     @Value("${verbose.loading.tilesets}")
@@ -60,8 +60,7 @@ public class TilesetLoader extends WFCResourceLoader {
     protected void loadFrom(String location) throws IOException {
         if (this.verboseLoadingTilesets) log.info("loading tilesets from: {}", location);
 
-        String root = basePath + "/" + location;
-        String basePattern = "classpath*:" + root;
+        String basePattern = "classpath*:" + location;
         Resource[] resources = resolver.getResources(basePattern + "/*.xml");
         for (Resource resource : resources) {
             String fileName = resource.getFilename();

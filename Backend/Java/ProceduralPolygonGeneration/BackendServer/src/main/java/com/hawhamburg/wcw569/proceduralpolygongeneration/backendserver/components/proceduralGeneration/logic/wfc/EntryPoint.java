@@ -36,7 +36,7 @@ public class EntryPoint {
     @Value("${default.out.path}")
     private String defaultOutPath;
 
-    @Value("${tilesets.path}")
+    @Value("${path.tilesets}")
     private String tilesetPath;
 
     //TODO: src/main/resources/ automatisch erfassen lassen

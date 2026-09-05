@@ -37,7 +37,7 @@ class SampleServiceImpl implements SampleService {
     private final SampleRepository sampleRepository;
 
     // TODO fix customSamplesName can not be assigned
-    @Value("${samples.custom}")
+    @Value("${path.samples.custom}")
     @SuppressWarnings("unused")
     private static String customSamplesName;
 
