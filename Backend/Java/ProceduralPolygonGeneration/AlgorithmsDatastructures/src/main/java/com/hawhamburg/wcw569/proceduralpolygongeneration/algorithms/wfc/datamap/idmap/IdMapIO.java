@@ -1,6 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.idmap;
-
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.DataMapIO;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.idmap;
 
 import java.io.IOException;
 import java.nio.file.Path;

@@ -1,15 +1,12 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Symmetry;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model.Heuristic;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model.Model;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.util.NumberUtils;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.NumberUtils;
 
 /**
  * Utility class providing methods for conversion of XML elements to types.
  */
-@Slf4j
 @SuppressWarnings("unchecked")
 public final class TypeConverter{
     private TypeConverter(){}   //no instantiation
@@ -57,10 +54,9 @@ public final class TypeConverter{
     @SuppressWarnings("unchecked")
     private static <T extends Number> T convertNumber(String value, T defaultValue){
         try{
-            Number number = NumberUtils.parseNumber(value, defaultValue.getClass());
+            Number number = NumberUtils.parse(value, defaultValue.getClass());
             return (T) number;
         } catch (IllegalArgumentException e){
-            log.error("{} {}", e.getCause(), e.getMessage(), e);
             return defaultValue;
         }
     }

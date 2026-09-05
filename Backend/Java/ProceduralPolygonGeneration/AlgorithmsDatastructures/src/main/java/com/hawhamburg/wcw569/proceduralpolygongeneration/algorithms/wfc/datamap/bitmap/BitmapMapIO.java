@@ -1,6 +1,5 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.bitmap;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.bitmap;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.DataMapIO;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;

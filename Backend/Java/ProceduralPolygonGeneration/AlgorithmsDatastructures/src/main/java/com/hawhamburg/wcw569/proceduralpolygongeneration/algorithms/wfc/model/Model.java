@@ -1,8 +1,7 @@
 // Copyright (C) 2016 Maxim Gumin, The MIT License (MIT)
 
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.Helper;
 import org.yaml.snakeyaml.util.Tuple;
 
 import java.io.IOException;

@@ -27,7 +27,8 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * The entry point of an WFC generation. Determines what model to use and handles the outputs of WFC Models
+ * The entry point of an WFC generation. Determines what model to use and handles the outputs of WFC Models.
+ * Loosely related to the original WFC implementation: <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Program.cs">Program.cs</a>
  */
 @Slf4j
 @Component

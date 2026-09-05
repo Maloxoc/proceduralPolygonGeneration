@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms;
+package com.hawhamburg.wcw569.proceduralpolygongeneration;
 
 public class App {
     public static void main(String[] args) {

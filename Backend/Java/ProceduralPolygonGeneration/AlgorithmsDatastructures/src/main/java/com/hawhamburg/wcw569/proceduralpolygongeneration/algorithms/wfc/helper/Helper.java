@@ -1,8 +1,7 @@
 // Copyright (C) 2016 Maxim Gumin, The MIT License (MIT)
 
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.TypeConverter;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
