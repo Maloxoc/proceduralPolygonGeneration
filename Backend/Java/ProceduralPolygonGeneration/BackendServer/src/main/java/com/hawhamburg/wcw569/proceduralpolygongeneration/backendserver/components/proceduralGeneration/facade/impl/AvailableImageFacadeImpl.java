@@ -21,8 +21,6 @@ import java.util.List;
 class AvailableImageFacadeImpl implements AvailableImageFacade {
     private final ImageStoreService imageStoreService;
 
-    private final static String IMAGE_FORMAT = "png";
-
     @Autowired
     public AvailableImageFacadeImpl(ImageStoreService imageStoreService) {
         this.imageStoreService = imageStoreService;
