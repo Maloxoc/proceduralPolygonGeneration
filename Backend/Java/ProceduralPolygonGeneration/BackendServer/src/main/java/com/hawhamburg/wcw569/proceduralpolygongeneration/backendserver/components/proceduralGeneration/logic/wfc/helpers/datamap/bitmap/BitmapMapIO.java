@@ -41,7 +41,8 @@ public final class BitmapMapIO {
              for (int x = 0; x < width; x++) {
                  result[y][x] = image.getRGB(x, y);
              }
-         } return result;
+         }
+         return result;
     }
 
     /**
