@@ -39,6 +39,9 @@ public class EntryPoint {
     @Value("${path.tilesets}")
     private String tilesetPath;
 
+    @Value("${path.samples.images}")
+    private String samplePath;
+
     //TODO: src/main/resources/ automatisch erfassen lassen
     private final static Path resourceDir = Paths.get("src/main/resources/");
 
@@ -181,7 +184,7 @@ public class EntryPoint {
         Heuristic heuristic = sample.getHeuristic();
         boolean periodicInput = sample.isPeriodicInput();
 
-        return new OverlappingModel(this.getTilesetPath(), name, sample.getN(), width, height, periodicInput, periodic, sample.getSymmetry(), sample.isGround(), heuristic);
+        return new OverlappingModel(this.getSamplePath(), name, sample.getN(), width, height, periodicInput, periodic, sample.getSymmetry(), sample.isGround(), heuristic);
     }
 
     /**
@@ -258,6 +261,14 @@ public class EntryPoint {
      */
     public Path getTilesetPath(){
         return EntryPoint.resourceDir.resolve(this.tilesetPath);
+    }
+
+    /**
+     * Returns the used sample path
+     * @return the sample-path as Path
+     */
+    public Path getSamplePath(){
+        return EntryPoint.resourceDir.resolve(this.samplePath);
     }
 
     /**
