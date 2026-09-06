@@ -1,8 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.startup;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Helper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype.SampleDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.SampleService;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.Helper;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;

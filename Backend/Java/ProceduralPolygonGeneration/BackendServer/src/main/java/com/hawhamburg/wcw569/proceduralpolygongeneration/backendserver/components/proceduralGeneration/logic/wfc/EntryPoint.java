@@ -2,15 +2,15 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTile;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTileManager;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.idmap.IdMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.*;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.TileInformation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Tileset;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.TilesetService;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.idmap.IdMapIO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model.*;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.explicit.TileInformation;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileManager;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -168,7 +168,9 @@ public class EntryPoint {
         Set<TileInformation> tiles = tileset.getTiles().stream().map(TileInformation::new).collect(Collectors.toSet());
         Set<NeighbourEntity> neighbours = tileset.getNeighbors();
 
-        return new SimpleTiledModel(this.getTilesetPath(), name, width, height, periodic, false, heuristic, tiles, neighbours);
+        Map<String, Set<String>> neighbourMap = convertMap(neighbours);
+
+        return new SimpleTiledModel(this.getTilesetPath(), name, width, height, periodic, false, heuristic, tiles, neighbourMap);
     }
 
     /**
@@ -246,6 +248,25 @@ public class EntryPoint {
         }
 
         return tiles;
+    }
+
+    /**
+     * Converts a set of neighbors to a map of Strings to a set of Strings.
+     * Compatible with {@link SimpleTiledModel}
+     * @param neighbours the neighbors
+     * @return a map compatible with the simple tiled model
+     */
+    private Map<String, Set<String>> convertMap(Set<NeighbourEntity> neighbours) {
+        Map<String, Set<String>> map = new HashMap<>();
+
+        for (NeighbourEntity left : neighbours) {
+            Set<String> set = new HashSet<>();
+            map.putIfAbsent(left.getName(), set);
+            for (NeighbourEntity right : neighbours) {
+                set.add(right.getName());
+            }
+        }
+        return map;
     }
 
     /**

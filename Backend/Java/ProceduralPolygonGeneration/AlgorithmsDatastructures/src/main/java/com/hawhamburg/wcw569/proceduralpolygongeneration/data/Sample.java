@@ -35,33 +35,32 @@ public class Sample {
     private Heuristic heuristic;
 
     /**
-     * Creates a copy of the instance
-     * @return a copy
+     * Fills this instance with the values of another sample
+     * effectively creating a copy.
+     * Implemented like this due to potential subclasses.
      */
     @PublicMethod
-    public Sample copy(){
-        Sample sample = new Sample();
-        sample.setName(this.name);
-        sample.setSampleName(this.sampleName);
+    public void copyValues(Sample other) {
+        Sample sample = this;
+        sample.setName(other.name);
+        sample.setSampleName(other.sampleName);
 
-        sample.setN(this.n);
-        sample.setSize(this.size);
-        sample.setWidth(this.width);
-        sample.setHeight(this.height);
-        sample.setSymmetry(this.symmetry);
-        sample.setSeed(this.seed);
-        sample.setSampleLimit(this.sampleLimit);
+        sample.setN(other.n);
+        sample.setSize(other.size);
+        sample.setWidth(other.width);
+        sample.setHeight(other.height);
+        sample.setSymmetry(other.symmetry);
+        sample.setSeed(other.seed);
+        sample.setSampleLimit(other.sampleLimit);
 
-        sample.setPeriodic(this.periodic);
-        sample.setPeriodicInput(this.periodicInput);
-        sample.setGround(this.ground);
-        sample.setBlackBackground(this.blackBackground);
-        sample.setDeletable(this.deletable);
+        sample.setPeriodic(other.periodic);
+        sample.setPeriodicInput(other.periodicInput);
+        sample.setGround(other.ground);
+        sample.setBlackBackground(other.blackBackground);
+        sample.setDeletable(other.deletable);
 
-        sample.setModelType(this.modelType);
-        sample.setHeuristic(this.heuristic);
-
-        return sample;
+        sample.setModelType(other.modelType);
+        sample.setHeuristic(other.heuristic);
     }
 
     @Override
