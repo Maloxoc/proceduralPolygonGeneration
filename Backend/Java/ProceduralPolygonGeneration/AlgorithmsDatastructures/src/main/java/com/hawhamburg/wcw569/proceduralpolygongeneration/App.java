@@ -1,7 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration;
 
 public class App {
-    public static void main(String[] args) {
+    static void main(String[] ignored) {
         System.out.println("Hello World");
     }
 }
