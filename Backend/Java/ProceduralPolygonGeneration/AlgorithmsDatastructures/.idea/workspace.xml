@@ -4,31 +4,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/NumberUtils.java" afterDir="false" />
+    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="fix compilation warning">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/App.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/LICENSES/Jenetics_LICENSE" beforeDir="false" afterPath="$PROJECT_DIR$/LICENSES/Jenetics_LICENSE" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/LICENSES/WaveFunctionCollapse_LICENSE" beforeDir="false" afterPath="$PROJECT_DIR$/LICENSES/WaveFunctionCollapse_LICENSE" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/LICENSES/ojAlgo_LICENSE" beforeDir="false" afterPath="$PROJECT_DIR$/LICENSES/ojAlgo_LICENSE" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/common/TypeConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/helper/TypeConverter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/dataaccess/entity/Symmetry.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/helper/Symmetry.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/data/Sample.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/data/Sample.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/common/datatype/halfEdgeMesh/representation/WIPPackage/WIPTransformer.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/common/datatype/halfEdgeMesh/representation/WIPPackage/WIPTransformer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/common/datatype/halfEdgeMesh/representation/WIPPackage/WIPTransformer2.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/common/datatype/halfEdgeMesh/representation/WIPPackage/WIPTransformer2.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/facade/impl/GeometryFacadeImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/facade/impl/GeometryFacadeImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/logic/impl/GeometryServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/logic/impl/GeometryServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/common/datatype/SampleDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/common/datatype/SampleDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/dataaccess/entity/SampleEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/dataaccess/entity/SampleEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/dataaccess/entity/TileEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/dataaccess/entity/TileEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/facade/impl/WFCFacadeImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/facade/impl/WFCFacadeImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/EntryPoint.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/EntryPoint.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/NOTICE.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/NOTICE.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/helpers/Helper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/helper/Helper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/helpers/datamap/DataMapIO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/datamap/DataMapIO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/helpers/datamap/FileHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/datamap/FileHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/helpers/datamap/README" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/datamap/README" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/helpers/datamap/bitmap/BitmapMapIO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/datamap/bitmap/BitmapMapIO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/helpers/datamap/bitmap/ImageFileHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/datamap/bitmap/ImageFileHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/helpers/datamap/idmap/IdFileHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/datamap/idmap/IdFileHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/helpers/datamap/idmap/IdMapIO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/datamap/idmap/IdMapIO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/model/Heuristic.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/Heuristic.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/model/Model.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/Model.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/model/OverlappingModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/OverlappingModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/model/SimpleTiledIdModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/SimpleTiledIdModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/model/SimpleTiledModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/SimpleTiledModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/config/startup/SampleLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/config/startup/SampleLoader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/config/startup/TilesetLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/config/startup/TilesetLoader.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,6 +28,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Class" />
+        <option value="AnnotationType" />
       </list>
     </option>
   </component>
@@ -51,62 +41,65 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0000035842899975" />
-      <entry key="S60" value="1.0104957204755176" />
-      <entry key="M2" value="1.5769530382932948" />
-      <entry key="M5" value="7.680792889422854" />
-      <entry key="M10" value="18.440033964511745" />
-      <entry key="M15" value="27.28120757379622" />
-      <entry key="M30" value="45.320174603282666" />
-      <entry key="H1" value="62.7324471332526" />
-      <entry key="H2" value="75.6484785061177" />
-      <entry key="H4" value="83.66408427487158" />
-      <entry key="D1" value="91.34148286760161" />
-      <entry key="W1" value="92.76040177704344" />
+      <entry key="MS100" value="1.0000000008810848" />
+      <entry key="MS500" value="1.0156542833095863" />
+      <entry key="S2" value="1.5024078483422914" />
+      <entry key="S5" value="2.6208574939542775" />
+      <entry key="S10" value="4.470492393200274" />
+      <entry key="S30" value="9.899216935099483" />
+      <entry key="S60" value="14.39693770562653" />
+      <entry key="M2" value="19.54498511845682" />
+      <entry key="M5" value="31.86474228464108" />
+      <entry key="M10" value="47.24379591117178" />
+      <entry key="M15" value="57.17683003231599" />
+      <entry key="M30" value="73.37765407844859" />
+      <entry key="H1" value="88.40632012128907" />
+      <entry key="H2" value="110.28399704968152" />
+      <entry key="H4" value="142.4664948700832" />
+      <entry key="D1" value="205.03470780368747" />
+      <entry key="W1" value="221.93875101157136" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="6.747342968434627E-79" />
-      <entry key="S2" value="2.866046263670874E-20" />
-      <entry key="S5" value="1.5237484561288598E-8" />
-      <entry key="S10" value="1.2344020642111953E-4" />
-      <entry key="S30" value="0.049791156424548635" />
-      <entry key="S60" value="0.2231393307209748" />
-      <entry key="M2" value="0.4726423525842362" />
-      <entry key="M5" value="0.9345908419064728" />
-      <entry key="M10" value="2.8888147728303903" />
-      <entry key="M15" value="5.467255085113855" />
-      <entry key="M30" value="11.447805306639994" />
-      <entry key="H1" value="17.087063406140945" />
-      <entry key="H2" value="21.02672760011107" />
-      <entry key="H4" value="23.367259880092103" />
-      <entry key="D1" value="25.539281387662726" />
-      <entry key="W1" value="25.93362316037775" />
+      <entry key="MS100" value="4.227400919241196E-31" />
+      <entry key="MS500" value="8.418111765772386E-7" />
+      <entry key="S2" value="0.030290313191569444" />
+      <entry key="S5" value="0.24742880332071052" />
+      <entry key="S10" value="0.5205103009801201" />
+      <entry key="S30" value="1.2200219900615543" />
+      <entry key="S60" value="2.148590592694136" />
+      <entry key="M2" value="3.5093548845630504" />
+      <entry key="M5" value="5.672533513296843" />
+      <entry key="M10" value="8.628626785848443" />
+      <entry key="M15" value="12.060484351105567" />
+      <entry key="M30" value="21.712863842620227" />
+      <entry key="H1" value="33.95228259826713" />
+      <entry key="H2" value="46.99094868587303" />
+      <entry key="H4" value="60.133907304536095" />
+      <entry key="D1" value="80.8823478761704" />
+      <entry key="W1" value="86.07154468632972" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9592641193252643" />
-      <entry key="MS500" value="0.9917167307382933" />
-      <entry key="S2" value="0.9979227189990506" />
-      <entry key="S5" value="0.9991685747877609" />
-      <entry key="S10" value="0.9996588584182012" />
-      <entry key="S30" value="1.0419728225284421" />
-      <entry key="S60" value="1.215627021984413" />
-      <entry key="M2" value="2.0301305681526123" />
-      <entry key="M5" value="8.599871148799313" />
-      <entry key="M10" value="21.30370204758994" />
-      <entry key="M15" value="32.715681228913226" />
-      <entry key="M30" value="56.73274416117158" />
-      <entry key="H1" value="79.79304868043245" />
-      <entry key="H2" value="96.65891704997345" />
-      <entry key="H4" value="107.02229823975041" />
-      <entry key="D1" value="116.87911799881776" />
-      <entry key="W1" value="118.69378617512984" />
+      <entry key="MS100" value="0.01277971969030168" />
+      <entry key="MS500" value="0.42578327401204213" />
+      <entry key="S2" value="1.2360481726962504" />
+      <entry key="S5" value="2.6147283203520284" />
+      <entry key="S10" value="4.747169302087917" />
+      <entry key="S30" value="10.921218112235394" />
+      <entry key="S60" value="16.38260196995256" />
+      <entry key="M2" value="22.926621227816963" />
+      <entry key="M5" value="37.458886962951865" />
+      <entry key="M10" value="55.819893834124365" />
+      <entry key="M15" value="69.19430763614643" />
+      <entry key="M30" value="95.05925018976896" />
+      <entry key="H1" value="122.33679169550271" />
+      <entry key="H2" value="157.25955656397412" />
+      <entry key="H4" value="202.58960582999524" />
+      <entry key="D1" value="285.91427756982733" />
+      <entry key="W1" value="308.0098613525149" />
     </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2
@@ -116,35 +109,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.App.executor": "Run",
-    "JUnit.AppTest.executor": "Run",
-    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
-    "Maven.AlgorithmsDatastructures [clean].executor": "Run",
-    "Maven.AlgorithmsDatastructures [install].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/Dateien/Studium/BA/Arbeit/Implementierung/Backend/Java/ProceduralPolygonGeneration/AlgorithmsDatastructures",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Problems",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "reference.settings.project.maven.runner"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.App.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AppTest.executor&quot;: &quot;Run&quot;,
+    &quot;Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.AlgorithmsDatastructures [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.AlgorithmsDatastructures [install].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.AlgorithmsDatastructures [test].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Dateien/Studium/BA/Arbeit/Implementierung/Backend/Java/ProceduralPolygonGeneration/AlgorithmsDatastructures&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Problems&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;Errors&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures" />
@@ -152,6 +146,14 @@
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\main\java\com\hawhamburg\wcw569\proceduralpolygongeneration\algorithms\wfc" />
       <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\LICENSES" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations" />
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.explicit" />
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.data" />
     </key>
   </component>
   <component name="SharedIndexes">
@@ -162,6 +164,9 @@
       </set>
     </attachedChunks>
   </component>
+  <component name="StructureViewState">
+    <option name="selectedTab" value="Logical" />
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="" />
@@ -170,11 +175,72 @@
       <option name="presentableId" value="Default" />
       <updated>1788610604633</updated>
       <workItem from="1788610605549" duration="5242000" />
-      <workItem from="1788615873655" duration="325000" />
+      <workItem from="1788615873655" duration="931000" />
+      <workItem from="1788691574106" duration="10335000" />
+      <workItem from="1788710169571" duration="2118000" />
+      <workItem from="1788712864753" duration="561000" />
     </task>
+    <task id="LOCAL-00001" summary="Start migration from Backend-Server to AlgorithmsDatastructures. CURRENTLY NOT COMPILABLE">
+      <option name="closed" value="true" />
+      <created>1788616325611</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1788616325611</updated>
+    </task>
+    <task id="LOCAL-00002" summary="rename parameter">
+      <option name="closed" value="true" />
+      <created>1788710216670</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1788710216670</updated>
+    </task>
+    <task id="LOCAL-00003" summary="define public API (IDE specific usecase)">
+      <option name="closed" value="true" />
+      <created>1788710617845</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1788710617845</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Finish WFC migration to AlgorithmsDatastructures. BackendServer is not compilable currently">
+      <option name="closed" value="true" />
+      <created>1788710699218</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1788710699218</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Configure IntelliJ to view Public* Annotations as entry points">
+      <option name="closed" value="true" />
+      <created>1788710878573</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1788710878573</updated>
+    </task>
+    <task id="LOCAL-00006" summary="fix compilation warning">
+      <option name="closed" value="true" />
+      <created>1788711420936</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1788711420936</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Start migration from Backend-Server to AlgorithmsDatastructures. CURRENTLY NOT COMPILABLE" />
+    <MESSAGE value="rename parameter" />
+    <MESSAGE value="define public API (IDE specific usecase)" />
+    <MESSAGE value="Finish WFC migration to AlgorithmsDatastructures. BackendServer is not compilable currently" />
+    <MESSAGE value="Configure IntelliJ to view Public* Annotations as entry points" />
+    <MESSAGE value="fix compilation warning" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix compilation warning" />
   </component>
 </project>
