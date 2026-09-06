@@ -3,7 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.TypeConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype.SampleDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.exception.ImageNotAvailableException;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.facade.api.WFCFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.WFCService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model.Heuristic;
@@ -33,7 +33,7 @@ public class WFCFacadeImpl implements WFCFacade {
             produces = MediaType.IMAGE_PNG_VALUE
     )
     public @ResponseBody byte[] generateFromSample(@RequestBody SampleDTO sampleDTO) {
-        Sample sample = new Sample();
+        SampleEntity sample = new SampleEntity();
         sample.setName(sampleDTO.getName());
         sample.setSampleName(sampleDTO.getSampleName());
         sample.setN(sampleDTO.getN());

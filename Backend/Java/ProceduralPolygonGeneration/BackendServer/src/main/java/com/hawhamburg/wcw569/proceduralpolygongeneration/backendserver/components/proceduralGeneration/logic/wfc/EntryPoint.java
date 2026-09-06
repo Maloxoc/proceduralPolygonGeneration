@@ -5,7 +5,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTileManager;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.TileInformation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Tileset;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.TilesetService;
@@ -73,7 +73,7 @@ public class EntryPoint {
      * @return the name of the generated files
      * @throws IOException if an error occurred while saving the image
      */
-    public String run(Sample sample) throws IOException {
+    public String run(SampleEntity sample) throws IOException {
         return runModel(getModel(sample), sample);
     }
 
@@ -84,7 +84,7 @@ public class EntryPoint {
      * @return the name of the generated files
      * @throws IOException if an error occurred while saving the image
      */
-    public String runIdModel(Sample sample, List<List<Integer>> ids) throws IOException {
+    public String runIdModel(SampleEntity sample, List<List<Integer>> ids) throws IOException {
         return runModel(createSimpleIdModel(sample, ids, false), sample);
     }
 
@@ -94,7 +94,7 @@ public class EntryPoint {
      * @param sample the sample to run
      * @return the name of the generated files
      */
-    private String runModel(Model model, Sample sample) {
+    private String runModel(Model model, SampleEntity sample) {
         this.generationCounter++;
         log.info("Starting procedural generation with WFC (Task {})",  this.generationCounter);
 
@@ -144,7 +144,7 @@ public class EntryPoint {
      * @return a Model
      * @throws IOException if something went wrong while loading bitmaps
      */
-    private Model getModel(Sample sample) throws IOException {
+    private Model getModel(SampleEntity sample) throws IOException {
         return switch (sample.getModelType()) {
             case SIMPLE -> createSimpleModel(sample);
             case SIMPLEID -> createSimpleIdModel(sample, loadExampleInput(sample.getSampleName().length() % 2), true);
@@ -158,7 +158,7 @@ public class EntryPoint {
      * @return the SimpleTiledModel
      * @throws IOException if an error occurred while loading the tileset
      */
-    private SimpleTiledModel createSimpleModel(Sample sample) throws IOException {
+    private SimpleTiledModel createSimpleModel(SampleEntity sample) throws IOException {
         String name = sample.getName();
         int width = sample.getWidth();
         int height = sample.getHeight();
@@ -177,7 +177,7 @@ public class EntryPoint {
      * @return the SimpleTiledModel
      * @throws IOException if an error occurred while loading the tileset
      */
-    private OverlappingModel createOverlappingModel(Sample sample) throws IOException {
+    private OverlappingModel createOverlappingModel(SampleEntity sample) throws IOException {
         String name = sample.getName();
         int width = sample.getWidth();
         int height = sample.getHeight();
@@ -195,7 +195,7 @@ public class EntryPoint {
      * @param setWeights should the weights be set to their IDs?
      * @return the SimpleTiledModel
      */
-    private SimpleTiledIdModel createSimpleIdModel(Sample sample, List<List<Integer>> ids, boolean setWeights) {
+    private SimpleTiledIdModel createSimpleIdModel(SampleEntity sample, List<List<Integer>> ids, boolean setWeights) {
         Set<IdTile> tiles = extractTileInformation(ids, sample.isPeriodicInput(), setWeights);
         return new SimpleTiledIdModel(sample.getWidth(), sample.getHeight(), sample.isPeriodic(), sample.getHeuristic(), tiles);
     }

@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.TypeConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.model.Model;
@@ -52,7 +52,7 @@ public class SampleDTO {
         this.heuristic = "";
     }
 
-    public SampleDTO(Sample sample) {
+    public SampleDTO(SampleEntity sample) {
         this.name = sample.getName();
         this.sampleName = sample.getSampleName();
         this.n = sample.getN();
@@ -72,8 +72,8 @@ public class SampleDTO {
         this.heuristic = sample.getHeuristic().name().toLowerCase();
     }
 
-    public Sample toSampleEntity() {
-        Sample sampleEntity = new Sample();
+    public SampleEntity toSampleEntity() {
+        SampleEntity sampleEntity = new SampleEntity();
         sampleEntity.setName(this.getName());
         sampleEntity.setSampleName(this.getSampleName());
         sampleEntity.setN(this.getN());

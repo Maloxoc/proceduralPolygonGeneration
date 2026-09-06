@@ -1,4 +1,8 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id;
+
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethod;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodSetter;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -6,6 +10,7 @@ import java.util.Map;
 /**
  * Factory for generation of {@link IdTile} Entities
  */
+@PublicClass
 public class IdTileManager {
     private final Map<Long, IdTile> idTiles = new HashMap<>();
 
@@ -14,6 +19,7 @@ public class IdTileManager {
      * @param id the ID of the tile
      * @return the tile with the specified ID
      */
+    @PublicMethod
     public IdTile getOrCreateTile(long id){
         this.idTiles.putIfAbsent(id, new IdTile(id));
         return this.idTiles.get(id);
@@ -29,6 +35,7 @@ public class IdTileManager {
      *                          3 C 1                                   <br>
      *                          . 2 .                                   <br>
      */
+    @PublicMethod
     public void addNeighbourTo(long id, long neighbourId, int direction){
         IdTile currentTile = getOrCreateTile(id);
         IdTile neighbour = getOrCreateTile(neighbourId);
@@ -40,6 +47,7 @@ public class IdTileManager {
      * @param id the id of the tile to alter
      * @param weight the new weight
      */
+    @PublicMethodSetter
     public void setWeight(long id, double weight){
         getOrCreateTile(id).setWeight(weight);
     }

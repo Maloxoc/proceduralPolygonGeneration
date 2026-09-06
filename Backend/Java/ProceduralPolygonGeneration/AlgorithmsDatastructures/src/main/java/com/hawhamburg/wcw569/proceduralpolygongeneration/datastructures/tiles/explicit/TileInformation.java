@@ -1,23 +1,25 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.explicit;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.helper.Triple;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Triple;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodGetter;
 
 import java.util.Objects;
 import java.util.function.Function;
 
 /**
- * Represents a Tile used in the simple-tiled WFC model
+ * Represents a Tile used in the simple-tiled WFC model.
+ * Consists of {@link Tile} and its metadata.
+ * Seperate implementation because symmetryFunctions relies on Tile-data which is not set by default
  */
-@Getter
 public class TileInformation {
+    private final Tile entity;
 
-    private final TileEntity entity;
     private final Function<Integer, Integer> rotationFunction;
     private final Function<Integer, Integer> reflectionFunction;
     private final int cardinality;
 
-    public TileInformation(TileEntity entity) {
+    public TileInformation(Tile entity) {
         this.entity = entity;
 
         Triple<Function<Integer, Integer>, Function<Integer, Integer>, Integer> symmetryFunctions = calculateSymmetryFunctions();

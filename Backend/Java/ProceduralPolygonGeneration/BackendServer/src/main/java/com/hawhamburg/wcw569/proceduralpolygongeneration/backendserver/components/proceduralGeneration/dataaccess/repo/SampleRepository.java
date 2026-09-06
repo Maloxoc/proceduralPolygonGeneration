@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.repo;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -8,13 +8,13 @@ import org.springframework.data.repository.query.Param;
 /**
  * Data-access-layer for Samples. Is a JPA Repository.
  */
-public interface SampleRepository extends JpaRepository<Sample, Long> {
+public interface SampleRepository extends JpaRepository<SampleEntity, Long> {
     /**
      * searches for a sample by its name
      * @param name the name to look for
      * @return the sample, if it exists, null otherwise
      */
-    Sample findBySampleName(String name);
+    SampleEntity findBySampleName(String name);
 
     /**
      * checks, if the sample exists
@@ -28,6 +28,6 @@ public interface SampleRepository extends JpaRepository<Sample, Long> {
      * @param sampleName the name to look for
      * @return true, if the deletable field is set to true, false otherwise
      */
-    @Query("SELECT e.deletable FROM Sample e WHERE e.sampleName = :sampleNameVal")
+    @Query("SELECT e.deletable FROM SampleEntity e WHERE e.sampleName = :sampleNameVal")
     boolean isDeletableBySampleName(@Param("sampleNameVal") String sampleName);
 }

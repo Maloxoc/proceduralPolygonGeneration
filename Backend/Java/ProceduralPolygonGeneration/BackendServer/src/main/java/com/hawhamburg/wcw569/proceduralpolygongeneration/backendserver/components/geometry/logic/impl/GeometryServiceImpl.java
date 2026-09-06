@@ -8,7 +8,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.api.MeshCacheFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.GeometryService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshTransformerScanner;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.EntryPoint;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.idmap.IdMapIO;
 import lombok.extern.slf4j.Slf4j;
@@ -48,7 +48,7 @@ public class GeometryServiceImpl implements GeometryService {
     }
 
     @Override
-    public HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, Sample sample) {
+    public HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, SampleEntity sample) {
         log.info("Transforming Half Edge Mesh");
         this.meshCacheFacade.saveMesh(mesh, this.defaultTypeDescriptor);
 
@@ -67,7 +67,7 @@ public class GeometryServiceImpl implements GeometryService {
      * @param sample the sample to adhere to
      * @return the last mesh that has finished generation
      */
-    private List<HalfEdgeMesh> runGenerationForTransformers(HalfEdgeMesh mesh, Sample sample) {
+    private List<HalfEdgeMesh> runGenerationForTransformers(HalfEdgeMesh mesh, SampleEntity sample) {
         List<HalfEdgeMesh> results = new ArrayList<>();
         try (ExecutorService executor = Executors.newFixedThreadPool(this.transformers.size())) {
             List<Future<HalfEdgeMesh>> futures = new ArrayList<>();
@@ -103,7 +103,7 @@ public class GeometryServiceImpl implements GeometryService {
      * @param sample the sample to use
      * @return the newly generated mesh
      */
-    private HalfEdgeMesh generateNewMesh(Class<? extends EdgeChainRepresentation> representationClass, HalfEdgeMesh mesh, Sample sample) {
+    private HalfEdgeMesh generateNewMesh(Class<? extends EdgeChainRepresentation> representationClass, HalfEdgeMesh mesh, SampleEntity sample) {
         try {
             EdgeChainRepresentation representation = representationClass.getConstructor(HalfEdgeMesh.class).newInstance(mesh);
 

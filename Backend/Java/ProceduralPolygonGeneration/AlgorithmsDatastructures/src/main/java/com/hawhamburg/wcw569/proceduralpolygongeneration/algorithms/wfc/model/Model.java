@@ -16,29 +16,30 @@ import java.util.Stack;
  * Model class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Model.cs">Model.cs</a>
  */
 public abstract class Model {
-    protected boolean[][] wave;
+    boolean[][] wave;
 
-    protected int[][][] propagator;
+    int[][][] propagator;
     private int[][][] compatible;
-    protected int[] observed;
+    int[] observed;
 
     private Stack<Tuple<Integer, Integer>> stack;
     private int stackSize, observedSoFar;
 
-    protected int MX, MY, T, N;
-    protected boolean periodic, ground;
+    int MX, MY, T, N;
+    boolean periodic, ground;
 
-    protected double[] weights;
+    double[] weights;
     private double[] weightLogWeights, distribution;
 
-    protected int[] sumsOfOnes;
-    double sumOfWeights, sumOfWeightLogWeights, startingEntropy;
-    protected double[] sumsOfWeights, sumsOfWeightLogWeights, entropies;
+    int[] sumsOfOnes;
+    private double sumOfWeights, sumOfWeightLogWeights, startingEntropy;
+    private double[] sumsOfWeightLogWeights, entropies;
+    double[] sumsOfWeights;
 
     // Custom fields
-    Heuristic heuristic;
+    private final Heuristic heuristic;
 
-    protected Model(int width, int height, int N, boolean periodic, Heuristic heuristic) {
+    Model(int width, int height, int N, boolean periodic, Heuristic heuristic) {
         this.MX = width;
         this.MY = height;
         this.N = N;
@@ -171,7 +172,7 @@ public abstract class Model {
      * propagates information that was put on the stack
      * @return true if no contradiction was detected, false otherwise
      */
-    boolean propagate(){
+    private boolean propagate(){
         while (stackSize > 0){
             Tuple<Integer, Integer> pair = stack.pop();
             stackSize--;
@@ -284,9 +285,9 @@ public abstract class Model {
     @PublicMethod
     public abstract void save(String filename, Path path) throws IOException;
 
-    protected static int[] dx = {-1, 0, 1, 0};
-    protected static int[] dy = {0, 1, 0, -1};
-    static int[] opposite = {2, 3, 0, 1};
+    static final int[] dx = {-1, 0, 1, 0};
+    static final int[] dy = {0, 1, 0, -1};
+    private static final int[] opposite = {2, 3, 0, 1};
 
     //added Enum
 

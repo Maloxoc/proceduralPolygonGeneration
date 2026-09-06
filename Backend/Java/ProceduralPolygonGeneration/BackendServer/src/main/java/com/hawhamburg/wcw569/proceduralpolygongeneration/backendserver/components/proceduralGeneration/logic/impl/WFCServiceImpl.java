@@ -1,7 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.exception.ImageNotAvailableException;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.WFCService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.EntryPoint;
 import lombok.extern.slf4j.Slf4j;
@@ -34,7 +34,7 @@ public class WFCServiceImpl implements WFCService {
     }
 
     @Override
-    public byte[] generationFromSample(Sample sample) throws ImageNotAvailableException {
+    public byte[] generationFromSample(SampleEntity sample) throws ImageNotAvailableException {
         try {
             String storedIn = this.entryPoint.run(sample) + "." + IMAGE_FORMAT;
 

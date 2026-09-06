@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 
 import java.util.List;
 
@@ -13,14 +13,14 @@ public interface SampleService {
      * queries all known samples
      * @return a list of all samples
      */
-    List<Sample> getSamples();
+    List<SampleEntity> getSamples();
 
     /**
      * queries a sample with a name
      * @param sampleName the name
      * @return the sample with name sampleName or null, if it does not exist
      */
-    Sample getSample(String sampleName);
+    SampleEntity getSample(String sampleName);
 
     /**
      * checks if a sample exists
@@ -33,13 +33,13 @@ public interface SampleService {
      * adds a sample to known samples
      * @param sample the sample to add
      */
-    void addSample(Sample sample);
+    void addSample(SampleEntity sample);
 
     /**
      * stores a sample in the custom sample file
      * @param sample the sample to store
      */
-    void storeSample(Sample sample);
+    void storeSample(SampleEntity sample);
 
     /**
      * deletes a sample from the DB and the storage

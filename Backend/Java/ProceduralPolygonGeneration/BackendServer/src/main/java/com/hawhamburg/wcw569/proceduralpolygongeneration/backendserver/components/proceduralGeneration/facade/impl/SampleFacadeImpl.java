@@ -4,7 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype.SampleDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype.TilesetDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.exception.SampleWithNameAlreadyExistsException;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.facade.api.AvailableImageFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.facade.api.SampleFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.SampleService;
@@ -46,7 +46,7 @@ class SampleFacadeImpl implements SampleFacade {
     public boolean storeSample(@RequestBody SampleDTO sample) throws SampleWithNameAlreadyExistsException {
         log.info("Storing sample {}", sample.getSampleName());
         if (this.sampleService.existsSample(sample.getSampleName())) throw new SampleWithNameAlreadyExistsException(sample.getSampleName());
-        Sample sampleEntity = sample.toSampleEntity();
+        SampleEntity sampleEntity = sample.toSampleEntity();
         sampleEntity.setDeletable(true);
         this.sampleService.addSample(sampleEntity);
         this.sampleService.storeSample(sampleEntity);

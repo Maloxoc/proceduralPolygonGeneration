@@ -21,7 +21,7 @@ public class SimpleTiledModel extends Model{
     private int tileSize;
     private final boolean blackBackground;
 
-    public SimpleTiledModel(Path resourcePath, String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Set<NeighbourEntity> neighbours) throws IOException {
+    public SimpleTiledModel(Path resourcePath, String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Map<String, Set<String>> neighbours) throws IOException {
         super(width, height, 1, periodic, heuristic);
 
         this.blackBackground = blackBackground;
@@ -125,10 +125,11 @@ public class SimpleTiledModel extends Model{
             }
         }
 
-        for (NeighbourEntity leftNeighbour : neighbours) {
-            for(NeighbourEntity rightNeighbour : leftNeighbour.getNeighbours()) {
-                String[] left = leftNeighbour.getName().split(" ");
-                String[] right = rightNeighbour.getName().split(" ");
+        for (String leftNeighbour : neighbours.keySet()) {
+            String[] left = leftNeighbour.split(" ");
+
+            for(String rightNeighbour : neighbours.get(leftNeighbour)) {
+                String[] right = rightNeighbour.split(" ");
 
                 int L = action.get(firstOccurrence.get(left[0]))[left.length == 1 ? 0 : Integer.parseInt(left[1])], D = action.get(L)[1];
                 int R = action.get(firstOccurrence.get(right[0]))[right.length == 1 ? 0 : Integer.parseInt(right[1])], U = action.get(R)[1];
@@ -189,7 +190,7 @@ public class SimpleTiledModel extends Model{
      * @param size the size of the new tile
      * @return the new pattern as int array
      */
-    static int[] tile(BiFunction<Integer, Integer, Integer> f, int size){
+    private static int[] tile(BiFunction<Integer, Integer, Integer> f, int size){
         int[] result = new int[size * size];
         for(int y = 0; y < size; y++){
             for(int x = 0; x < size; x++){
@@ -205,7 +206,7 @@ public class SimpleTiledModel extends Model{
      * @param size the size of the bitmap
      * @return the rotated bitmap
      */
-    static int[] rotate(int[] array, int size){
+    private static int[] rotate(int[] array, int size){
         return tile((x, y) -> array[size - 1 - y + x * size], size);
     }
 
@@ -215,7 +216,7 @@ public class SimpleTiledModel extends Model{
      * @param size the size of the bitmap
      * @return the reflected bitmap
      */
-    static int[] reflect(int[] array, int size){
+    private static int[] reflect(int[] array, int size){
         return tile((x, y) -> array[size - 1 - x + y * size], size);
     }
 

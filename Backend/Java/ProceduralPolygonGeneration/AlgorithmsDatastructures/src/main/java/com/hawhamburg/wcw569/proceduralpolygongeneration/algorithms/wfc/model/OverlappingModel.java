@@ -191,7 +191,7 @@ public class OverlappingModel extends Model{
      * @param N the size of the pattern
      * @return the rotated pattern
      */
-    static byte[] rotate(byte[] p, int N){
+    private static byte[] rotate(byte[] p, int N){
         return pattern((x, y) -> p[N - 1 - y + x * N], N);
     }
 
@@ -201,7 +201,7 @@ public class OverlappingModel extends Model{
      * @param N the size of the pattern
      * @return the reflected pattern
      */
-    static byte[] reflect(byte[] p, int N){
+    private static byte[] reflect(byte[] p, int N){
         return pattern((x, y) -> p[N - 1 - x + y * N], N);
     }
 
@@ -211,7 +211,7 @@ public class OverlappingModel extends Model{
      * @param c an integer base
      * @return the hash
      */
-    static long hash(byte[] p, int c){
+    private static long hash(byte[] p, int c){
         long result = 0, power = 1;
         for (int i = 0; i < p.length; i++){
             result += (p[p.length - 1 - i] & 0xFFL) * power;    // Java bytes are signed

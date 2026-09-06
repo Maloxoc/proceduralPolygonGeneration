@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.repo.SampleRepository;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.SampleService;
 import lombok.extern.slf4j.Slf4j;
@@ -62,12 +62,12 @@ class SampleServiceImpl implements SampleService {
     }
 
     @Override
-    public List<Sample> getSamples() {
+    public List<SampleEntity> getSamples() {
         return this.sampleRepository.findAll();
     }
 
     @Override
-    public Sample getSample(String sampleName) {
+    public SampleEntity getSample(String sampleName) {
         return this.sampleRepository.findBySampleName(sampleName);
     }
 
@@ -77,7 +77,7 @@ class SampleServiceImpl implements SampleService {
     }
 
     @Override
-    public void addSample(Sample sample) {
+    public void addSample(SampleEntity sample) {
         if (existsSample(sample.getSampleName())){
             int count = 0;
             do {
@@ -89,7 +89,7 @@ class SampleServiceImpl implements SampleService {
     }
 
     @Override
-    public void storeSample(Sample sample) {
+    public void storeSample(SampleEntity sample) {
         try {
             Document doc = SampleServiceImpl.builder.parse(customSamplesFile);
             Element root = doc.getDocumentElement();

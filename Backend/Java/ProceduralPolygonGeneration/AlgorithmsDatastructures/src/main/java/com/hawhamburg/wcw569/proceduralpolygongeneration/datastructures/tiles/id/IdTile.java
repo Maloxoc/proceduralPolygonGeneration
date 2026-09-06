@@ -1,7 +1,7 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id;
 
-import lombok.Getter;
-import lombok.Setter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodGetter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodSetter;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -11,12 +11,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * Represents Tiles by nothing but an arbitrary ID.
  */
 public class IdTile {
-
-    @Getter
     private final long id;
-
-    @Getter
-    @Setter
     private double weight;
 
     private final Map<IdTile, AtomicInteger> neighboursUp;      //counts how many times a neighbor is above this tile
@@ -41,7 +36,8 @@ public class IdTile {
      * @param direction 0 -> up; 1 -> right; 2 -> down; 3 -> left
      * @param neighbour the Neighbor to add
      */
-    public void addNeighbour(int direction, IdTile neighbour){
+    //TODO: public?
+    void addNeighbour(int direction, IdTile neighbour){
         Map<IdTile, AtomicInteger> directedNeighbours = getNeighbours(direction);
         directedNeighbours.putIfAbsent(neighbour, new AtomicInteger(0));
         directedNeighbours.get(neighbour).incrementAndGet();
@@ -73,5 +69,32 @@ public class IdTile {
     @Override
     public int hashCode() {
         return Long.hashCode(getId());
+    }
+
+    /**
+     * Getter
+     * @return id
+     */
+    @PublicMethodGetter
+    public long getId() {
+        return id;
+    }
+
+    /**
+     * Getter
+     * @return weight
+     */
+    @PublicMethodGetter
+    public double getWeight() {
+        return weight;
+    }
+
+    /**
+     * Setter
+     * @param weight new weight
+     */
+    @PublicMethodSetter
+    public void setWeight(double weight) {
+        this.weight = weight;
     }
 }
