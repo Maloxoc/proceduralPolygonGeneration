@@ -2,6 +2,8 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Helper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethod;
 import org.yaml.snakeyaml.util.Tuple;
 
 import java.io.IOException;
@@ -86,6 +88,7 @@ public abstract class Model {
      * @param limit how many iterations are allowed before returning the state of the wave/ returning a success
      * @return true, if the algorithm succeeds, false otherwise
      */
+    @PublicMethod
     public boolean run(int seed, int limit){
         if (wave == null) init();
 
@@ -278,6 +281,7 @@ public abstract class Model {
      * @param filename the name of the file
      * @param path the desired path
      */
+    @PublicMethod
     public abstract void save(String filename, Path path) throws IOException;
 
     protected static int[] dx = {-1, 0, 1, 0};
@@ -294,6 +298,7 @@ public abstract class Model {
         SIMPLEID,
         OVERLAPPING;
 
+        @PublicMethod
         public String tagName(){
             return switch (this) {
                 case SIMPLE -> "simpletiled";

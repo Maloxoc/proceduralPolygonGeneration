@@ -4,6 +4,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.bitmap.BitmapMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -16,6 +17,7 @@ import java.util.function.BiFunction;
 /**
  * OverlappingModel class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/OverlappingModel.cs">OverlappingModel.cs</a>
  */
+@PublicClass
 public class OverlappingModel extends Model{
     private final List<byte[]> patterns;
     private final List<Integer> colors;

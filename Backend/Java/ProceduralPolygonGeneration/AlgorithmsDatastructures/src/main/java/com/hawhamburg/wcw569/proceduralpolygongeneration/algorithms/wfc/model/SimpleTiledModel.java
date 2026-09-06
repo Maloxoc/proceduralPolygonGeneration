@@ -2,9 +2,9 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.TileInformation;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.bitmap.BitmapMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.bitmap.BitmapMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.explicit.TileInformation;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -15,6 +15,7 @@ import java.util.function.Function;
 /**
  * SimpleTiledModel class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/SimpleTiledModel.cs">SimpleTiledModel.cs</a>
  */
+@PublicClass
 public class SimpleTiledModel extends Model{
     private final List<int[]> tiles;
     private int tileSize;

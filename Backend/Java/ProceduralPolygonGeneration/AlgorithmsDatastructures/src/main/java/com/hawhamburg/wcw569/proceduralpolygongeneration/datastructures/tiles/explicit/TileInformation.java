@@ -1,7 +1,7 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.explicit;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.helper.Triple;
-import lombok.Getter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodGetter;
 
 import java.util.Objects;
 import java.util.function.Function;
@@ -71,22 +71,6 @@ public class TileInformation {
         return new Triple<>(a, b, cardinality);
     }
 
-    public String getTileName(){
-        return getEntity().getTileName();
-    }
-
-    public Symmetry getSymmetry(){
-        return getEntity().getSymmetry();
-    }
-
-    public double getWeight(){
-        return getEntity().getWeight();
-    }
-
-    public boolean isUnique(){
-        return getEntity().isUniqueField();
-    }
-
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof TileInformation tileInformation)) return false;
@@ -96,5 +80,51 @@ public class TileInformation {
     @Override
     public int hashCode() {
         return Objects.hash(getTileName(), getSymmetry(), getCardinality());
+    }
+
+    /*
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@ GETTER + SETTER @@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     */
+
+    @PublicMethodGetter
+    public String getTileName(){
+        return getEntity().getTileName();
+    }
+
+    @PublicMethodGetter
+    public Symmetry getSymmetry(){
+        return getEntity().getSymmetry();
+    }
+
+    @PublicMethodGetter
+    public double getWeight(){
+        return getEntity().getWeight();
+    }
+
+    @PublicMethodGetter
+    public boolean isUnique(){
+        return getEntity().isUniqueField();
+    }
+
+    @PublicMethodGetter
+    public Tile getEntity() {
+        return entity;
+    }
+
+    @PublicMethodGetter
+    public Function<Integer, Integer> getRotationFunction() {
+        return rotationFunction;
+    }
+
+    @PublicMethodGetter
+    public Function<Integer, Integer> getReflectionFunction() {
+        return reflectionFunction;
+    }
+
+    @PublicMethodGetter
+    public int getCardinality() {
+        return cardinality;
     }
 }

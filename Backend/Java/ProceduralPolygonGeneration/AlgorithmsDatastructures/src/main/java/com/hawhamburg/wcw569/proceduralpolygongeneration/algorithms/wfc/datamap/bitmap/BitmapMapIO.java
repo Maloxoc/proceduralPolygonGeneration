@@ -1,6 +1,9 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.bitmap;
 
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.DataMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethod;
+
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -30,6 +33,7 @@ public final class BitmapMapIO {
      * @return a {@code [height][width]} array of ARGB pixel values
      * @throws IOException if the image cannot be read
      */
+    @PublicMethod
     public static int[][] load(Path directory, String name) throws IOException {
          Path file = DataMapIO.resolve(directory, name, EXTENSION);
          BufferedImage image = FILE_HANDLER.load(file);
@@ -53,6 +57,7 @@ public final class BitmapMapIO {
      * @throws IOException if the image cannot be written
      * @throws IllegalArgumentException if the data array is null, empty,
      */
+    @PublicMethod
     public static void save(int[][] data, Path directory, String name) throws IOException {
         int height = data.length;
         int width = data[0].length;

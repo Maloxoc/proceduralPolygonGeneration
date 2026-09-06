@@ -2,10 +2,11 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.IdTiles.IdTile;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.Helper;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.bitmap.BitmapMapIO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.helpers.datamap.idmap.IdMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.bitmap.BitmapMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.idmap.IdMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Helper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -17,6 +18,7 @@ import java.util.*;
  */
 
 //TODO: Wrapper für SimpleTiledIdModel, welcher Map<Id, ?> erhält oder so
+@PublicClass
 public class SimpleTiledIdModel extends Model{
     public SimpleTiledIdModel(int width, int height, boolean periodic, Heuristic heuristic, Set<IdTile> tilesParameter){
         super(width, height, 1, periodic, heuristic);

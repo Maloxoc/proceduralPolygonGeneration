@@ -1,5 +1,9 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.idmap;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.DataMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethod;
+
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -18,6 +22,7 @@ import java.util.List;
  * 8,9|10|11,12
  * </pre>
  */
+@PublicClass
 public final class IdMapIO {
     private static final String EXTENSION = ".txt";
     private static final IdFileHandler FILE_HANDLER = new IdFileHandler();
@@ -34,6 +39,7 @@ public final class IdMapIO {
      * @return the loaded map
      * @throws IOException if the file cannot be read or contains invalid data
      */
+    @PublicMethod
     public static List<List<Integer>> load(Path filePath) throws IOException {
         if (!filePath.toString().endsWith(EXTENSION)) filePath =Path.of(filePath + EXTENSION);
         List<List<long[]>> loaded = FILE_HANDLER.load(filePath);
@@ -43,6 +49,7 @@ public final class IdMapIO {
     /**
      * See {@link IdMapIO#load(Path)}
      */
+    @PublicMethod
     public static List<List<Integer>> load(Path directory, String name) throws IOException {
         Path file = DataMapIO.resolve(directory, name, EXTENSION);
         return load(file);
@@ -56,6 +63,7 @@ public final class IdMapIO {
      * @param name map file name, with or without the {@code .txt} extension
      * @throws IOException if the file cannot be written
      */
+    @PublicMethod
     public static void save(
             long[][][] data,
             Path directory,
