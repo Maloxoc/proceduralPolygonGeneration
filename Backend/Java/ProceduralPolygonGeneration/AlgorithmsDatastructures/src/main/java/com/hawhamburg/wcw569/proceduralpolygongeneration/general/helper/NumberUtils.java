@@ -6,7 +6,7 @@ import java.math.BigInteger;
 /**
  * Exposes functions to parse Numbers into the correct format
  */
-public class NumberUtils {
+class NumberUtils {
 
     /**
      * Converts a Number-String to a specified Number format
@@ -15,7 +15,7 @@ public class NumberUtils {
      * @return The converted Number instance
      */
     @SuppressWarnings("unchecked")
-    public static <T extends Number> T parse(String number, Class<T> convertTo) {
+    static <T extends Number> T parse(String number, Class<T> convertTo) {
         return switch (convertTo.getSimpleName()) {
             case "Integer" -> (T) Integer.valueOf(number);
             case "Double" -> (T) Double.valueOf(number);
