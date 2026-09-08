@@ -152,6 +152,7 @@ public class EntryPoint {
         };
     }
 
+    //TODO: createModel functions in Model implementations themselves?
     /**
      * Creates a simpleTiledModel WFC-Model with specified parameters
      * @param sample the specified parameters
