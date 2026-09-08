@@ -50,8 +50,8 @@ public class MeshTransformerScannerImpl implements MeshTransformerScanner {
     private void scanClassPath() {
         ClassPathScanningCandidateComponentProvider scanner = new ClassPathScanningCandidateComponentProvider(false);
 
+        //TODO: modify classpath filter
         scanner.addIncludeFilter(new AssignableTypeFilter(HalfEdgeMeshTransformer.class));
-
         Set<BeanDefinition> candidates = scanner.findCandidateComponents(HalfEdgeMeshTransformer.class.getPackageName());
         for (BeanDefinition candidate : candidates) {
             Class<? extends HalfEdgeMeshTransformer<?>> clazz;
