@@ -1,6 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.idmap;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.DataMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.DataMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethod;
 

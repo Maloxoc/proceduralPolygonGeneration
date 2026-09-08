@@ -1,7 +1,7 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.explicit;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.datastore;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Triple;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.Triple;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodGetter;
 
 import java.util.Objects;

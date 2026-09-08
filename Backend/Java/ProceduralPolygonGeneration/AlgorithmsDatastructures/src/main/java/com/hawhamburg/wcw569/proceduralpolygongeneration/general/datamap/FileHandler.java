@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap;
 
 import java.io.IOException;
 import java.nio.file.Path;

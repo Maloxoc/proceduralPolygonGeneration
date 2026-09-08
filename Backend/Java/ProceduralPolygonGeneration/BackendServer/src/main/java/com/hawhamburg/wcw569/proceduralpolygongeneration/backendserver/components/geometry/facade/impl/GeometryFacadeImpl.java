@@ -1,6 +1,5 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.TypeConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
@@ -9,6 +8,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.api.GeometryFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.GeometryService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.TypeConverter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

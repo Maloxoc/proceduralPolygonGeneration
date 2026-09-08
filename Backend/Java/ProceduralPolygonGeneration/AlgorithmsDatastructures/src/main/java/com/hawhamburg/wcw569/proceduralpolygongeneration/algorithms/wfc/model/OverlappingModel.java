@@ -3,7 +3,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.bitmap.BitmapMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.bitmap.BitmapMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass;
 
 import java.io.IOException;

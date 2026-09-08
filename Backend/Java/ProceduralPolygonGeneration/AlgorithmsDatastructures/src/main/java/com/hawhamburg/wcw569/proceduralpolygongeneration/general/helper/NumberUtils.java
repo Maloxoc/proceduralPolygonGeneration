@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.general;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;

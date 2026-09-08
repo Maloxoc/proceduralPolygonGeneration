@@ -2,7 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.data.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -17,7 +17,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-public class SampleEntity extends Sample{
+public class SampleEntity extends Sample {
 
     @Id
     @Setter(AccessLevel.NONE)

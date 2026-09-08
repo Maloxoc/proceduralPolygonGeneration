@@ -1,6 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.bitmap;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.bitmap;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.datamap.FileHandler;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.FileHandler;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

@@ -1,7 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.explicit.Tile;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Tile;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
