@@ -89,42 +89,34 @@ public class TileInformation {
     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
      */
 
-    @PublicMethodGetter
     public String getTileName(){
         return getEntity().getTileName();
     }
 
-    @PublicMethodGetter
-    public Symmetry getSymmetry(){
+    private Symmetry getSymmetry(){
         return getEntity().getSymmetry();
     }
 
-    @PublicMethodGetter
     public double getWeight(){
         return getEntity().getWeight();
     }
 
-    @PublicMethodGetter
     public boolean isUnique(){
         return getEntity().isUniqueField();
     }
 
-    @PublicMethodGetter
-    public Tile getEntity() {
+    private Tile getEntity() {
         return entity;
     }
 
-    @PublicMethodGetter
     public Function<Integer, Integer> getRotationFunction() {
         return rotationFunction;
     }
 
-    @PublicMethodGetter
     public Function<Integer, Integer> getReflectionFunction() {
         return reflectionFunction;
     }
 
-    @PublicMethodGetter
     public int getCardinality() {
         return cardinality;
     }
