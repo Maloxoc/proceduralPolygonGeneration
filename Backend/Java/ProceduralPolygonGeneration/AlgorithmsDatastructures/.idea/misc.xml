@@ -2,10 +2,10 @@
 <project version="4">
   <component name="EntryPointsManager">
     <list size="4">
-      <item index="0" class="java.lang.String" itemvalue="com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass" />
-      <item index="1" class="java.lang.String" itemvalue="com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethod" />
-      <item index="2" class="java.lang.String" itemvalue="com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodGetter" />
-      <item index="3" class="java.lang.String" itemvalue="com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodSetter" />
+      <item index="0" class="java.lang.String" itemvalue="com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass" />
+      <item index="1" class="java.lang.String" itemvalue="com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod" />
+      <item index="2" class="java.lang.String" itemvalue="com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter" />
+      <item index="3" class="java.lang.String" itemvalue="com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodSetter" />
     </list>
   </component>
   <component name="ExternalStorageConfigurationManager" enabled="true" />
