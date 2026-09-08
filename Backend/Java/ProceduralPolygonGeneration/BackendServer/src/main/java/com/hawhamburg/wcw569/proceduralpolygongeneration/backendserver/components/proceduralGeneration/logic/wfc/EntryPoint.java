@@ -95,11 +95,11 @@ public class EntryPoint {
      * @return the name of the generated files
      */
     private String runModel(Model model, SampleEntity sample) {
-        this.generationCounter++;
-        log.info("Starting procedural generation with WFC (Task {})",  this.generationCounter);
+        int task = this.generationCounter++;
+        log.info("Starting procedural generation with WFC (Task {})",  task);
 
         StopWatch stopWatch = new StopWatch();
-        stopWatch.start("procedural generation " +  this.generationCounter);
+        stopWatch.start("procedural generation " +  task);
 
         Random random = new Random();
 
