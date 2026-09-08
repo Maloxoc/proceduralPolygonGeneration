@@ -1,8 +1,7 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.hierarchicalNaming;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.exception.IllegalHierarchyStateException;
-import lombok.Getter;
-import org.jspecify.annotations.NonNull;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.IllegalHierarchyStateException;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 
 import java.util.*;
 
@@ -18,12 +17,12 @@ import java.util.*;
  * You should use reference equality (==) rather than equals()
  * Helper used for {@link TypeHierarchy} Annotations
  */
-@Getter
+@PublicClass
 public final class TypePath {
     private static final ClassValue<TypePath> STRICT_CACHE =
             new ClassValue<>() {
                 @Override
-                protected TypePath computeValue(@NonNull Class<?> type) {
+                protected TypePath computeValue(Class<?> type) {
                     return createStrict(type, false);
                 }
             };
@@ -31,7 +30,7 @@ public final class TypePath {
     private static final ClassValue<TypePath> LENIENT_CACHE =
             new ClassValue<>() {
                 @Override
-                protected TypePath computeValue(@NonNull Class<?> type) {
+                protected TypePath computeValue(Class<?> type) {
                     return createLenient(type);
                 }
             };
@@ -141,5 +140,17 @@ public final class TypePath {
     @Override
     public int hashCode() {
         return Objects.hash(this.getName(), this.getParent());
+    }
+
+    /*
+        GETTER
+     */
+
+    private TypePath getParent() {
+        return parent;
+    }
+
+    private String getName() {
+        return name;
     }
 }

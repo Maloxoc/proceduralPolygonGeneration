@@ -1,6 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.exception;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.exception;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.hierarchicalNaming.TypeHierarchy;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
 /**
  * Represents an illegal State within a hierarchy defined by {@link TypeHierarchy} Annotations

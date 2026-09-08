@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.hierarchicalNaming;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming;
 
 import java.lang.annotation.*;
 
