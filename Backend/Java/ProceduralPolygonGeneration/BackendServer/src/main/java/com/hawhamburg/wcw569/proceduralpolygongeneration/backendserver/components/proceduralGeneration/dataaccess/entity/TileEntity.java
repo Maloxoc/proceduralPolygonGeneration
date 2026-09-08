@@ -9,7 +9,11 @@ import lombok.Setter;
 
 /**
  * Persisted Tile Entity. Closely related to {@link Tile}.
- * Normal inheritance not possible due to limitations of JPA.
+ * @implNote
+ *  TileEntity intentionally redeclares the fields inherited from Tile because
+ *  normal inheritance is not possible due to limitations of JPA. Access to these
+ *  logical properties must therefore go through getters/setters rather than direct
+ *  field access, so that subclasses can provide their own backing fields.
  */
 @Entity
 @Getter

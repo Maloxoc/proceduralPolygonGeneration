@@ -12,7 +12,11 @@ import lombok.Setter;
 
 /**
  * Sample Entity. Closely related to {@link Sample}.
- * Normal inheritance not possible due to limitations of JPA
+ * @implNote
+ *  SampleEntity intentionally redeclares the fields inherited from Sample because
+ *  normal inheritance is not possible due to limitations of JPA. Access to these
+ *  logical properties must therefore go through getters/setters rather than direct
+ *  field access, so that subclasses can provide their own backing fields.
  */
 @Entity
 @Getter
