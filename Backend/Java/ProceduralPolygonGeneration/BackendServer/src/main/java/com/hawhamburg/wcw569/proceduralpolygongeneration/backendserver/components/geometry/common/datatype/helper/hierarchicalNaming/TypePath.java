@@ -62,7 +62,7 @@ public final class TypePath {
      * @throws IllegalHierarchyStateException if the hierarchy is empty or interrupted (only if interruptions are not allowed)
      */
     public static TypePath of(Class<?> type, boolean allowInterruptedHierarchy) {
-        if (!type.isAnnotationPresent(TypeHierarchy.class)) throw new IllegalHierarchyStateException("Type " + type.getName() + " is not annotated with @TypeHierarchy");
+        if (!type.isAnnotationPresent(TypeHierarchy.class)) throw new IllegalHierarchyStateException("Type " + type.getName() + " is not annotated with @" + TypeHierarchy.class.getSimpleName());
 
         ClassValue<TypePath> cache =
                 allowInterruptedHierarchy
