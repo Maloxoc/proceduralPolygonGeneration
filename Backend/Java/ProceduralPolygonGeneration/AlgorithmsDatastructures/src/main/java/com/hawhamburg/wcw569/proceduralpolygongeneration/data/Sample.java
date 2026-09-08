@@ -29,7 +29,6 @@ public class Sample {
     private boolean periodicInput;
     private boolean ground;
     private boolean blackBackground;
-    private boolean deletable;
 
     private Model.Available modelType;
     private Heuristic heuristic;
@@ -42,25 +41,24 @@ public class Sample {
     @PublicMethod
     public void copyValues(Sample other) {
         Sample sample = this;
-        sample.setName(other.name);
-        sample.setSampleName(other.sampleName);
+        sample.setName(other.getName());
+        sample.setSampleName(other.getSampleName());
 
-        sample.setN(other.n);
-        sample.setSize(other.size);
-        sample.setWidth(other.width);
-        sample.setHeight(other.height);
-        sample.setSymmetry(other.symmetry);
-        sample.setSeed(other.seed);
-        sample.setSampleLimit(other.sampleLimit);
+        sample.setN(other.getN());
+        sample.setSize(other.getSize());
+        sample.setWidth(other.getWidth());
+        sample.setHeight(other.getHeight());
+        sample.setSymmetry(other.getSymmetry());
+        sample.setSeed(other.getSeed());
+        sample.setSampleLimit(other.getSampleLimit());
 
-        sample.setPeriodic(other.periodic);
-        sample.setPeriodicInput(other.periodicInput);
-        sample.setGround(other.ground);
-        sample.setBlackBackground(other.blackBackground);
-        sample.setDeletable(other.deletable);
+        sample.setPeriodic(other.isPeriodic());
+        sample.setPeriodicInput(other.isPeriodicInput());
+        sample.setGround(other.isGround());
+        sample.setBlackBackground(other.isBlackBackground());
 
-        sample.setModelType(other.modelType);
-        sample.setHeuristic(other.heuristic);
+        sample.setModelType(other.getModelType());
+        sample.setHeuristic(other.getHeuristic());
     }
 
     @Override
@@ -238,16 +236,6 @@ public class Sample {
     @PublicMethodSetter
     public void setBlackBackground(boolean blackBackground) {
         this.blackBackground = blackBackground;
-    }
-
-    @PublicMethodGetter
-    public boolean isDeletable() {
-        return deletable;
-    }
-
-    @PublicMethodSetter
-    public void setDeletable(boolean deletable) {
-        this.deletable = deletable;
     }
 
     @PublicMethodGetter

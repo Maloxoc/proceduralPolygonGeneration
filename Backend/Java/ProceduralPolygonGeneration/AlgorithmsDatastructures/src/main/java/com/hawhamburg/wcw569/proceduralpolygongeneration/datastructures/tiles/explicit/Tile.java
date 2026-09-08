@@ -12,7 +12,6 @@ import java.util.Objects;
  */
 @PublicClass
 public class Tile {
-
     private String tileName;
     private Symmetry symmetry;
     private boolean uniqueField;

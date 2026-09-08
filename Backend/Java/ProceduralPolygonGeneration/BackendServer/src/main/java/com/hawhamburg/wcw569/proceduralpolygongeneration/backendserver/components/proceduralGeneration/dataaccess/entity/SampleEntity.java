@@ -1,5 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.data.Sample;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -9,14 +11,52 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Sample Entity
+ * Sample Entity. Closely related to {@link Sample}.
+ * Normal inheritance not possible due to limitations of JPA
  */
 @Entity
-public class SampleEntity extends Sample {
+@Getter
+@Setter
+public class SampleEntity extends Sample{
 
     @Id
-    @Getter
     @Setter(AccessLevel.NONE)
     @GeneratedValue
     private Long id;
+
+    private boolean deletable;
+
+    /*
+        ==========================================
+        ====== Fields redefined from Sample ======
+        ==========================================
+    */
+    private String name;
+    private String sampleName;
+
+    private int n;
+    private int size;
+    private int width;
+    private int height;
+    private int symmetry;
+    private int seed;
+    private int sampleLimit;
+
+    private boolean periodic;
+    private boolean periodicInput;
+    private boolean ground;
+    private boolean blackBackground;
+
+    private Model.Available modelType;
+    private Heuristic heuristic;
+
+    /**
+     * Creates a copy of this instance
+     * @return an equal but not same instance
+     */
+    public SampleEntity copy(){
+        SampleEntity copy = new SampleEntity();
+        copy.copyValues(this);
+        return copy;
+    }
 }

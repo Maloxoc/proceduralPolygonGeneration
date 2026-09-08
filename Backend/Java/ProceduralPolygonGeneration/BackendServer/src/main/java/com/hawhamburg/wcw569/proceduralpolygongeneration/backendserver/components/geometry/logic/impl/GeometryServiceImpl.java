@@ -107,9 +107,7 @@ public class GeometryServiceImpl implements GeometryService {
         try {
             EdgeChainRepresentation representation = representationClass.getConstructor(HalfEdgeMesh.class).newInstance(mesh);
 
-            SampleEntity temporary = sample;
-            sample = new SampleEntity();
-            sample.copyValues(temporary);
+            sample = sample.copy();
 
             sample.setSampleName(sample.getSampleName() + representationClass.getSimpleName());
             sample.setPeriodicInput(representation.representsLoop());
