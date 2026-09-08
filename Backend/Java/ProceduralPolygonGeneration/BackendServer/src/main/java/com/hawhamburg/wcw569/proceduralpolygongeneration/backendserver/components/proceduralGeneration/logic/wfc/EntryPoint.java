@@ -263,7 +263,7 @@ public class EntryPoint {
         for (NeighbourEntity left : neighbours) {
             Set<String> set = new HashSet<>();
             map.putIfAbsent(left.getName(), set);
-            for (NeighbourEntity right : neighbours) {
+            for (NeighbourEntity right : left.getNeighbours()) {
                 set.add(right.getName());
             }
         }
