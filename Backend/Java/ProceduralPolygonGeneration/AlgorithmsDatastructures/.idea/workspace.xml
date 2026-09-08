@@ -4,20 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="fix compilation warning">
+    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="Magical IDE changes I do not understand">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/data/Sample.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/data/Sample.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/common/datatype/halfEdgeMesh/representation/WIPPackage/WIPTransformer.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/common/datatype/halfEdgeMesh/representation/WIPPackage/WIPTransformer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/common/datatype/halfEdgeMesh/representation/WIPPackage/WIPTransformer2.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/common/datatype/halfEdgeMesh/representation/WIPPackage/WIPTransformer2.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/facade/impl/GeometryFacadeImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/facade/impl/GeometryFacadeImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/logic/impl/GeometryServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/logic/impl/GeometryServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/common/datatype/SampleDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/common/datatype/SampleDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/dataaccess/entity/SampleEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/dataaccess/entity/SampleEntity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/dataaccess/entity/TileEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/dataaccess/entity/TileEntity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/facade/impl/WFCFacadeImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/facade/impl/WFCFacadeImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/EntryPoint.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/proceduralGeneration/logic/wfc/EntryPoint.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/config/startup/SampleLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/config/startup/SampleLoader.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/config/startup/TilesetLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/config/startup/TilesetLoader.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -178,7 +166,8 @@
       <workItem from="1788615873655" duration="931000" />
       <workItem from="1788691574106" duration="10335000" />
       <workItem from="1788710169571" duration="2118000" />
-      <workItem from="1788712864753" duration="561000" />
+      <workItem from="1788712864753" duration="925000" />
+      <workItem from="1788793741305" duration="702000" />
     </task>
     <task id="LOCAL-00001" summary="Start migration from Backend-Server to AlgorithmsDatastructures. CURRENTLY NOT COMPILABLE">
       <option name="closed" value="true" />
@@ -228,7 +217,15 @@
       <option name="project" value="LOCAL" />
       <updated>1788711420936</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Magical IDE changes I do not understand">
+      <option name="closed" value="true" />
+      <created>1788713432084</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1788713432084</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -241,6 +238,7 @@
     <MESSAGE value="Finish WFC migration to AlgorithmsDatastructures. BackendServer is not compilable currently" />
     <MESSAGE value="Configure IntelliJ to view Public* Annotations as entry points" />
     <MESSAGE value="fix compilation warning" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix compilation warning" />
+    <MESSAGE value="Magical IDE changes I do not understand" />
+    <option name="LAST_COMMIT_MESSAGE" value="Magical IDE changes I do not understand" />
   </component>
 </project>
