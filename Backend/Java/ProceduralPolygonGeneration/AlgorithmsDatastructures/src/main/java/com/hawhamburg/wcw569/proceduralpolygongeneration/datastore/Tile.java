@@ -1,9 +1,9 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastore;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodGetter;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodSetter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodSetter;
 
 import java.util.Objects;
 

@@ -1,8 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.DataMapIO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethod;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 
 import java.io.IOException;
 import java.nio.file.Path;

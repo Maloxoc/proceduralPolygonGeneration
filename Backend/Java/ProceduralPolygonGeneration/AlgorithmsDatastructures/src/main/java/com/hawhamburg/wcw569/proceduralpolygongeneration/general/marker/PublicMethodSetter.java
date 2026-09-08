@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

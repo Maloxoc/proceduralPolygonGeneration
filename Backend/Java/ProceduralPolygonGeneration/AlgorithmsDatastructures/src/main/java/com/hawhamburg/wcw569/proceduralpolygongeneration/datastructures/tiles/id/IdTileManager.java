@@ -1,8 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethod;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodSetter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodSetter;
 
 import java.util.HashMap;
 import java.util.Map;

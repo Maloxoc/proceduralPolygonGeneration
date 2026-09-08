@@ -2,10 +2,10 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastore;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethod;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodGetter;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethodSetter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodSetter;
 
 import java.util.Objects;
 

@@ -2,7 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.bitmap
 
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.DataMapIO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethod;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;

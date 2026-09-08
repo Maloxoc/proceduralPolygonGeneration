@@ -6,7 +6,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.bitmap.
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap.IdMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Helper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 
 import java.io.IOException;
 import java.nio.file.Path;

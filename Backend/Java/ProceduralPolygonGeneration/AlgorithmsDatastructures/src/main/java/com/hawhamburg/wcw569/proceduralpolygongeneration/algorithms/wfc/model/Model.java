@@ -3,7 +3,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Helper;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations.PublicMethod;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import org.yaml.snakeyaml.util.Tuple;
 
 import java.io.IOException;
