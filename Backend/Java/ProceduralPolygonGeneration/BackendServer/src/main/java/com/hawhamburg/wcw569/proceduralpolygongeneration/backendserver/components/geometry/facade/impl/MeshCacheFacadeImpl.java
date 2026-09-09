@@ -4,8 +4,8 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.HalfEdgeMeshDTOConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.api.MeshCacheFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshCacheService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMesh;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

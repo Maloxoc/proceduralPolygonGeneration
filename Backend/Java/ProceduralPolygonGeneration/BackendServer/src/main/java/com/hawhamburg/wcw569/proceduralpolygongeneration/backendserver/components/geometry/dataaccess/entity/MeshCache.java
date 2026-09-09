@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.dataaccess.entity;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
