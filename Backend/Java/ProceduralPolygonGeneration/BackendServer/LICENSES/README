@@ -1,6 +1,0 @@
-This directory contains all licenses for third-
-party libraries used in this project.
-
-It also contains the license for JUnit although
-it is not included in the final compiled code.
-JUnit is only used as a testing framework.
