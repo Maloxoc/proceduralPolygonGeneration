@@ -18,9 +18,9 @@ import java.util.Map;
  * Defines functions for easier access of HalfEdgeMeshes.
  */
 @Slf4j
-public class NavigationHelper {
+public class HalfEdgeMeshDTOConverter {
     private final HalfEdgeMeshDTO halfEdgeMeshDTO;
-    public NavigationHelper(HalfEdgeMeshDTO halfEdgeMeshDTO) {
+    public HalfEdgeMeshDTOConverter(HalfEdgeMeshDTO halfEdgeMeshDTO) {
         this.halfEdgeMeshDTO = halfEdgeMeshDTO;
     }
 
@@ -95,7 +95,7 @@ public class NavigationHelper {
      */
     public static HalfEdgeMesh meshFromDTO(HalfEdgeMeshDTO dto) {
         log.info("Loading mesh from DTO");
-        NavigationHelper helper = new NavigationHelper(dto);
+        HalfEdgeMeshDTOConverter helper = new HalfEdgeMeshDTOConverter(dto);
         HalfEdgeMesh mesh = new HalfEdgeMesh();
         Map<HalfEdgeDTO, HalfEdge> edgeDtoToInstance = new HashMap<>();
 

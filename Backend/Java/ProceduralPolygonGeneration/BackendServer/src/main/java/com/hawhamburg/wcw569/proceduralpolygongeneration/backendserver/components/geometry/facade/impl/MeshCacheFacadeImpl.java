@@ -1,7 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.HalfEdgeMeshDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.NavigationHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.HalfEdgeMeshDTOConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.api.MeshCacheFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshCacheService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
@@ -90,7 +90,7 @@ class MeshCacheFacadeImpl implements MeshCacheFacade {
      * @return a mesh dto
      */
     private static HalfEdgeMeshDTO meshToDTO(HalfEdgeMesh out){
-        return NavigationHelper.dtoFromMesh(out);
+        return HalfEdgeMeshDTOConverter.dtoFromMesh(out);
     }
 
     @ExceptionHandler(NoSuchElementException.class)
