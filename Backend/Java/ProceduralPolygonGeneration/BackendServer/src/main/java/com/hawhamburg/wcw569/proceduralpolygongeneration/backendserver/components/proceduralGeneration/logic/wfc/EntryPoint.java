@@ -282,7 +282,7 @@ public class EntryPoint {
      * Returns the used tileset path
      * @return the tileset-path as Path
      */
-    public Path getTilesetPath(){
+    private Path getTilesetPath(){
         return EntryPoint.resourceDir.resolve(this.tilesetPath);
     }
 
@@ -290,7 +290,7 @@ public class EntryPoint {
      * Returns the used sample path
      * @return the sample-path as Path
      */
-    public Path getSamplePath(){
+    private Path getSamplePath(){
         return EntryPoint.resourceDir.resolve(this.samplePath);
     }
 

@@ -20,7 +20,7 @@ import java.util.Map;
 @Slf4j
 public class HalfEdgeMeshDTOConverter {
     private final HalfEdgeMeshDTO halfEdgeMeshDTO;
-    public HalfEdgeMeshDTOConverter(HalfEdgeMeshDTO halfEdgeMeshDTO) {
+    private HalfEdgeMeshDTOConverter(HalfEdgeMeshDTO halfEdgeMeshDTO) {
         this.halfEdgeMeshDTO = halfEdgeMeshDTO;
     }
 
@@ -29,7 +29,7 @@ public class HalfEdgeMeshDTOConverter {
      * @param halfEdgeDTO the edge to consider
      * @return the edges next edge or null, if none are present
      */
-    public HalfEdgeDTO getNext(HalfEdgeDTO halfEdgeDTO) {
+    private HalfEdgeDTO getNext(HalfEdgeDTO halfEdgeDTO) {
         int nextIndex = halfEdgeDTO.getNextIndex();
         if (nextIndex == -1) {
             return null;
@@ -43,7 +43,7 @@ public class HalfEdgeMeshDTOConverter {
      * @param halfEdgeDTO the edge to consider
      * @return the edges opposite edge or null, if none are present
      */
-    public HalfEdgeDTO getOpposite(HalfEdgeDTO halfEdgeDTO) {
+    private HalfEdgeDTO getOpposite(HalfEdgeDTO halfEdgeDTO) {
         if (halfEdgeDTO == null) return null;
 
         int oppositeIndex = halfEdgeDTO.getOppositeIndex();
@@ -58,7 +58,7 @@ public class HalfEdgeMeshDTOConverter {
      * @param halfEdgeDTO the edge to consider
      * @return the starting vertex or null, if not found
      */
-    public HalfEdgeVertexDTO getStart(HalfEdgeDTO halfEdgeDTO) {
+    private HalfEdgeVertexDTO getStart(HalfEdgeDTO halfEdgeDTO) {
         if (halfEdgeDTO == null) return null;
         int startingVertex = halfEdgeDTO.getStartingVertex();
         if (startingVertex == -1) {
@@ -72,7 +72,7 @@ public class HalfEdgeMeshDTOConverter {
      * @param halfEdgeDTO the edge to consider
      * @return the ending vertex or null, if not found
      */
-    public HalfEdgeVertexDTO getEnd(HalfEdgeDTO halfEdgeDTO) {
+    private HalfEdgeVertexDTO getEnd(HalfEdgeDTO halfEdgeDTO) {
         HalfEdgeDTO oppositeHalfEdgeDTO = getOpposite(halfEdgeDTO);
         return getStart(oppositeHalfEdgeDTO);
     }
@@ -82,7 +82,7 @@ public class HalfEdgeMeshDTOConverter {
      * @param vertex the Vertex to consider
      * @return the Vector from (0, 0) to the Vertex
      */
-    public Vector2D getVector(HalfEdgeVertexDTO vertex) {
+    private Vector2D getVector(HalfEdgeVertexDTO vertex) {
         return new Vector2D(vertex.getX(), vertex.getY());
     }
 
