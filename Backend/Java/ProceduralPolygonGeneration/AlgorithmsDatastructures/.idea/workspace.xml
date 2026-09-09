@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="Migrate classes to temporary package + update dependencies/ imports">
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="change IDE settings">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/facade/impl/GeometryFacadeImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/facade/impl/GeometryFacadeImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/facade/impl/MeshCacheFacadeImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/facade/impl/MeshCacheFacadeImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,61 +31,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0068644996038043" />
-      <entry key="MS500" value="1.4838360031702618" />
-      <entry key="S2" value="3.0189726897943054" />
-      <entry key="S5" value="4.781569199792565" />
-      <entry key="S10" value="6.572275715215146" />
-      <entry key="S30" value="11.511475239993707" />
-      <entry key="S60" value="15.299587897237705" />
-      <entry key="M2" value="18.604786134002875" />
-      <entry key="M5" value="21.68109503693692" />
-      <entry key="M10" value="24.430563926672452" />
-      <entry key="M15" value="27.399073709621305" />
-      <entry key="M30" value="35.70368314922705" />
-      <entry key="H1" value="49.647913128686994" />
-      <entry key="H2" value="79.53965489901252" />
-      <entry key="H4" value="133.26760174321498" />
-      <entry key="D1" value="273.1160379683339" />
-      <entry key="W1" value="319.2608779721891" />
+      <entry key="MS100" value="1.0017590020821778" />
+      <entry key="MS500" value="1.428522554488326" />
+      <entry key="S2" value="3.055203747356092" />
+      <entry key="S5" value="4.033941279152101" />
+      <entry key="S10" value="4.477740202799014" />
+      <entry key="S30" value="4.819302011589089" />
+      <entry key="S60" value="5.154206469735541" />
+      <entry key="M2" value="7.318590787689646" />
+      <entry key="M5" value="14.482805224843254" />
+      <entry key="M10" value="21.1636267207181" />
+      <entry key="M15" value="25.80544524813423" />
+      <entry key="M30" value="36.113960941922535" />
+      <entry key="H1" value="51.34782417290403" />
+      <entry key="H2" value="81.85122655412742" />
+      <entry key="H4" value="135.996306707813" />
+      <entry key="D1" value="277.3347501596528" />
+      <entry key="W1" value="324.1302490883902" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="5.196364299710511E-230" />
-      <entry key="S5" value="2.7234731376888047E-92" />
-      <entry key="S10" value="2.413699734260108E-46" />
-      <entry key="S30" value="1.4243244485803975E-15" />
-      <entry key="S60" value="9.104781074475326E-8" />
-      <entry key="M2" value="8.774163499107447E-4" />
-      <entry key="M5" value="0.32266843851309684" />
-      <entry key="M10" value="3.348162659196348" />
-      <entry key="M15" value="8.002213074598155" />
-      <entry key="M30" value="20.343452323217196" />
-      <entry key="H1" value="34.58931637877982" />
-      <entry key="H2" value="52.815945469643516" />
-      <entry key="H4" value="78.44846846619338" />
-      <entry key="D1" value="135.3675476092099" />
-      <entry key="W1" value="152.75625801805188" />
+      <entry key="S2" value="9.402990763499678E-284" />
+      <entry key="S5" value="8.672606939553272E-114" />
+      <entry key="S10" value="4.307214759856281E-57" />
+      <entry key="S30" value="3.7220313229630244E-19" />
+      <entry key="S60" value="1.47182120243592E-9" />
+      <entry key="M2" value="1.1155742893119756E-4" />
+      <entry key="M5" value="0.14140787528866566" />
+      <entry key="M10" value="2.2164865654310875" />
+      <entry key="M15" value="6.0783048941686575" />
+      <entry key="M30" value="17.730085926848307" />
+      <entry key="H1" value="32.291265928334624" />
+      <entry key="H2" value="51.03129681418091" />
+      <entry key="H4" value="77.11169375248842" />
+      <entry key="D1" value="134.98034171390506" />
+      <entry key="W1" value="152.69376069945872" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.965940801211574" />
-      <entry key="MS500" value="1.4727202834154536" />
-      <entry key="S2" value="3.0137251474858497" />
-      <entry key="S5" value="4.778329691584227" />
-      <entry key="S10" value="6.570081317481384" />
-      <entry key="S30" value="11.510196468456044" />
-      <entry key="S60" value="15.298716119628828" />
-      <entry key="M2" value="18.605099265518188" />
-      <entry key="M5" value="22.001771395639068" />
-      <entry key="M10" value="27.77033589217266" />
-      <entry key="M15" value="35.38838420198809" />
-      <entry key="M30" value="56.03118880886166" />
-      <entry key="H1" value="84.2236613703175" />
-      <entry key="H2" value="132.34452510148432" />
-      <entry key="H4" value="211.7066450174249" />
-      <entry key="D1" value="408.4801798807774" />
-      <entry key="W1" value="472.01655946980173" />
+      <entry key="MS100" value="0.9676354129429942" />
+      <entry key="MS500" value="1.4186898284966105" />
+      <entry key="S2" value="3.0501460731208776" />
+      <entry key="S5" value="4.0313250925258135" />
+      <entry key="S10" value="4.4762999808202615" />
+      <entry key="S30" value="4.818788267646864" />
+      <entry key="S60" value="5.153931229807621" />
+      <entry key="M2" value="7.318498894160129" />
+      <entry key="M5" value="14.623287123813567" />
+      <entry key="M10" value="23.374532115175896" />
+      <entry key="M15" value="31.873931931619722" />
+      <entry key="M30" value="53.83013989829955" />
+      <entry key="H1" value="83.62641897896498" />
+      <entry key="H2" value="132.87182012006573" />
+      <entry key="H4" value="213.0987347680986" />
+      <entry key="D1" value="412.31169573394465" />
+      <entry key="W1" value="476.8234334769223" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -193,7 +193,7 @@
       <workItem from="1788793741305" duration="702000" />
       <workItem from="1788864355767" duration="2881000" />
       <workItem from="1788868531828" duration="10335000" />
-      <workItem from="1788949896905" duration="5332000" />
+      <workItem from="1788949896905" duration="5856000" />
     </task>
     <task id="LOCAL-00001" summary="Start migration from Backend-Server to AlgorithmsDatastructures. CURRENTLY NOT COMPILABLE">
       <option name="closed" value="true" />
@@ -307,7 +307,23 @@
       <option name="project" value="LOCAL" />
       <updated>1788955016599</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="Magical IDE changes I do not understand">
+      <option name="closed" value="true" />
+      <created>1788955356408</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1788955356408</updated>
+    </task>
+    <task id="LOCAL-00016" summary="change IDE settings">
+      <option name="closed" value="true" />
+      <created>1788955365305</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1788955365305</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -331,13 +347,14 @@
     <MESSAGE value="Finish WFC migration to AlgorithmsDatastructures. BackendServer is not compilable currently" />
     <MESSAGE value="Configure IntelliJ to view Public* Annotations as entry points" />
     <MESSAGE value="fix compilation warning" />
-    <MESSAGE value="Magical IDE changes I do not understand" />
     <MESSAGE value="alter package structure" />
     <MESSAGE value="weaken access modifiers" />
     <MESSAGE value="rename annotation package" />
     <MESSAGE value="move classes to temporary package" />
     <MESSAGE value="change message" />
     <MESSAGE value="Migrate classes to temporary package + update dependencies/ imports" />
-    <option name="LAST_COMMIT_MESSAGE" value="Migrate classes to temporary package + update dependencies/ imports" />
+    <MESSAGE value="Magical IDE changes I do not understand" />
+    <MESSAGE value="change IDE settings" />
+    <option name="LAST_COMMIT_MESSAGE" value="change IDE settings" />
   </component>
 </project>
