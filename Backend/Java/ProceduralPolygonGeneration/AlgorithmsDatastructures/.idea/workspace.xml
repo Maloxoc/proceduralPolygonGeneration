@@ -4,10 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="change IDE settings">
+    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="update JUnit dependency">
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/general/Vector2DTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/general/numberUtils/NumberParserTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/facade/impl/GeometryFacadeImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/facade/impl/GeometryFacadeImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/facade/impl/MeshCacheFacadeImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/facade/impl/MeshCacheFacadeImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/numberUtils/NumberParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/numberUtils/NumberParser.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/AppTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/AppTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,8 +19,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
         <option value="AnnotationType" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -31,61 +33,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0017590020821778" />
-      <entry key="MS500" value="1.428522554488326" />
-      <entry key="S2" value="3.055203747356092" />
-      <entry key="S5" value="4.033941279152101" />
-      <entry key="S10" value="4.477740202799014" />
-      <entry key="S30" value="4.819302011589089" />
-      <entry key="S60" value="5.154206469735541" />
-      <entry key="M2" value="7.318590787689646" />
-      <entry key="M5" value="14.482805224843254" />
-      <entry key="M10" value="21.1636267207181" />
-      <entry key="M15" value="25.80544524813423" />
-      <entry key="M30" value="36.113960941922535" />
-      <entry key="H1" value="51.34782417290403" />
-      <entry key="H2" value="81.85122655412742" />
-      <entry key="H4" value="135.996306707813" />
-      <entry key="D1" value="277.3347501596528" />
-      <entry key="W1" value="324.1302490883902" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="4.281596968345426E-137" />
+      <entry key="S2" value="8.089123210384392E-35" />
+      <entry key="S5" value="2.3090653339196307E-14" />
+      <entry key="S10" value="1.5573550917829364E-7" />
+      <entry key="S30" value="0.006904847823009729" />
+      <entry key="S60" value="0.11608716959259414" />
+      <entry key="M2" value="0.5978754482152099" />
+      <entry key="M5" value="3.040502767148877" />
+      <entry key="M10" value="9.84549764320392" />
+      <entry key="M15" value="18.321990052099387" />
+      <entry key="M30" value="42.37714532434273" />
+      <entry key="H1" value="82.26728321899928" />
+      <entry key="H2" value="144.1977508504526" />
+      <entry key="H4" value="231.0553055651422" />
+      <entry key="D1" value="461.03273201650296" />
+      <entry key="W1" value="544.6919026180964" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="9.402990763499678E-284" />
-      <entry key="S5" value="8.672606939553272E-114" />
-      <entry key="S10" value="4.307214759856281E-57" />
-      <entry key="S30" value="3.7220313229630244E-19" />
-      <entry key="S60" value="1.47182120243592E-9" />
-      <entry key="M2" value="1.1155742893119756E-4" />
-      <entry key="M5" value="0.14140787528866566" />
-      <entry key="M10" value="2.2164865654310875" />
-      <entry key="M15" value="6.0783048941686575" />
-      <entry key="M30" value="17.730085926848307" />
-      <entry key="H1" value="32.291265928334624" />
-      <entry key="H2" value="51.03129681418091" />
-      <entry key="H4" value="77.11169375248842" />
-      <entry key="D1" value="134.98034171390506" />
-      <entry key="W1" value="152.69376069945872" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000003178293433" />
+      <entry key="S10" value="1.000635476025504" />
+      <entry key="S30" value="1.1433855960700752" />
+      <entry key="S60" value="1.7631270066518008" />
+      <entry key="M2" value="3.095418962517271" />
+      <entry key="M5" value="6.420433693553266" />
+      <entry key="M10" value="13.793027829269306" />
+      <entry key="M15" value="22.452314695268267" />
+      <entry key="M30" value="44.49134029587911" />
+      <entry key="H1" value="70.94508908514116" />
+      <entry key="H2" value="101.75849512570095" />
+      <entry key="H4" value="141.16580349319315" />
+      <entry key="D1" value="238.16422566114773" />
+      <entry key="W1" value="271.573124385388" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9676354129429942" />
-      <entry key="MS500" value="1.4186898284966105" />
-      <entry key="S2" value="3.0501460731208776" />
-      <entry key="S5" value="4.0313250925258135" />
-      <entry key="S10" value="4.4762999808202615" />
-      <entry key="S30" value="4.818788267646864" />
-      <entry key="S60" value="5.153931229807621" />
-      <entry key="M2" value="7.318498894160129" />
-      <entry key="M5" value="14.623287123813567" />
-      <entry key="M10" value="23.374532115175896" />
-      <entry key="M15" value="31.873931931619722" />
-      <entry key="M30" value="53.83013989829955" />
-      <entry key="H1" value="83.62641897896498" />
-      <entry key="H2" value="132.87182012006573" />
-      <entry key="H4" value="213.0987347680986" />
-      <entry key="D1" value="412.31169573394465" />
-      <entry key="W1" value="476.8234334769223" />
+      <entry key="MS100" value="1.5641997510538486E-8" />
+      <entry key="MS500" value="0.027469986278493348" />
+      <entry key="S2" value="0.407112662585349" />
+      <entry key="S5" value="0.6980491032415148" />
+      <entry key="S10" value="0.8360070524643483" />
+      <entry key="S30" value="1.0828121595429632" />
+      <entry key="S60" value="1.8260953916411498" />
+      <entry key="M2" value="3.644593593808954" />
+      <entry key="M5" value="9.411295099364201" />
+      <entry key="M10" value="23.579743632598486" />
+      <entry key="M15" value="40.70982092755508" />
+      <entry key="M30" value="86.80465551784447" />
+      <entry key="H1" value="153.16198669487386" />
+      <entry key="H2" value="245.92138004335408" />
+      <entry key="H4" value="372.1978657667984" />
+      <entry key="D1" value="699.1903702651208" />
+      <entry key="W1" value="816.2639365135707" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -99,37 +101,39 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.App.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AppTest.executor&quot;: &quot;Run&quot;,
-    &quot;Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.AlgorithmsDatastructures [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.AlgorithmsDatastructures [install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.AlgorithmsDatastructures [test].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/Dateien/Studium/BA/Arbeit/Implementierung/Backend/Java/ProceduralPolygonGeneration/AlgorithmsDatastructures&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Problems&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;Errors&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.App.executor": "Run",
+    "Application.WIP.executor": "Run",
+    "JUnit.AppTest.executor": "Run",
+    "JUnit.NumberParserTest.executor": "Run",
+    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
+    "Maven.AlgorithmsDatastructures [clean].executor": "Run",
+    "Maven.AlgorithmsDatastructures [install].executor": "Run",
+    "Maven.AlgorithmsDatastructures [test].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/Dateien/Studium/BA/Arbeit/Implementierung/Backend/Java/ProceduralPolygonGeneration/AlgorithmsDatastructures",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Problems",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "Errors"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures" />
@@ -193,7 +197,8 @@
       <workItem from="1788793741305" duration="702000" />
       <workItem from="1788864355767" duration="2881000" />
       <workItem from="1788868531828" duration="10335000" />
-      <workItem from="1788949896905" duration="5856000" />
+      <workItem from="1788949896905" duration="12295000" />
+      <workItem from="1788966948470" duration="3801000" />
     </task>
     <task id="LOCAL-00001" summary="Start migration from Backend-Server to AlgorithmsDatastructures. CURRENTLY NOT COMPILABLE">
       <option name="closed" value="true" />
@@ -323,7 +328,55 @@
       <option name="project" value="LOCAL" />
       <updated>1788955365305</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="move classes from temporary package to more appropriate package">
+      <option name="closed" value="true" />
+      <created>1788956850411</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1788956850411</updated>
+    </task>
+    <task id="LOCAL-00018" summary="fix inaccesibility errors">
+      <option name="closed" value="true" />
+      <created>1788956988775</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1788956988776</updated>
+    </task>
+    <task id="LOCAL-00019" summary="update TODO">
+      <option name="closed" value="true" />
+      <created>1788957925748</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1788957925748</updated>
+    </task>
+    <task id="LOCAL-00020" summary="include JUnit license">
+      <option name="closed" value="true" />
+      <created>1788961728774</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1788961728774</updated>
+    </task>
+    <task id="LOCAL-00021" summary="update TODO">
+      <option name="closed" value="true" />
+      <created>1788961739630</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1788961739630</updated>
+    </task>
+    <task id="LOCAL-00022" summary="update JUnit dependency">
+      <option name="closed" value="true" />
+      <created>1788961938040</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1788961938040</updated>
+    </task>
+    <option name="localTasksCounter" value="23" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -355,6 +408,11 @@
     <MESSAGE value="Migrate classes to temporary package + update dependencies/ imports" />
     <MESSAGE value="Magical IDE changes I do not understand" />
     <MESSAGE value="change IDE settings" />
-    <option name="LAST_COMMIT_MESSAGE" value="change IDE settings" />
+    <MESSAGE value="move classes from temporary package to more appropriate package" />
+    <MESSAGE value="fix inaccesibility errors" />
+    <MESSAGE value="include JUnit license" />
+    <MESSAGE value="update TODO" />
+    <MESSAGE value="update JUnit dependency" />
+    <option name="LAST_COMMIT_MESSAGE" value="update JUnit dependency" />
   </component>
 </project>
