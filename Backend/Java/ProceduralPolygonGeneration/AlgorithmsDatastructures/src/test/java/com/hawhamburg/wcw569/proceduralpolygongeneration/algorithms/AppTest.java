@@ -16,12 +16,12 @@ class AppTest {
     @Test
     void testApp()
     {
-        assertTrue( true );
+        assertTrue(true);
     }
 
     @Test
     void testApp2()
     {
-        assertFalse( false );
+        assertFalse(false);
     }
 }
