@@ -1,9 +1,10 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.representation.polygonal;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeVertex;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeVertex;
 
 import java.util.List;
 
@@ -11,6 +12,7 @@ import java.util.List;
  * Implementation of PolygonRepresentation for testing.
  */
 @TypeHierarchy("test")
+@PublicClass
 public class TestRepresentation extends PolygonRepresentation{
     private final HalfEdgeMesh otherMesh = new HalfEdgeMesh();
 

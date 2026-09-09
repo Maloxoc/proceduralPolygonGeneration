@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.representation.WIPPackage;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.Vector2D;
 
 import java.util.*;
 
@@ -68,7 +68,7 @@ public class WIP {
                 null
         };
     }
-    public static void main(String[] args) {
+    static void main(String[] ignored) {
         for(List<Vector2D> directions : correctPolygons){
             System.out.println("Correct Polygon:");
             checkPolygon(directions, false);
@@ -80,11 +80,11 @@ public class WIP {
         }
     }
 
-    public static void checkPolygon(List<Vector2D> polygon){
-        checkPolygon(polygon, false);
+    private static void checkPolygon(List<Vector2D> polygon){
+        checkPolygon(polygon, true);
     }
 
-    public static void checkPolygon(List<Vector2D> polygon, boolean preCompute){
+    private static void checkPolygon(List<Vector2D> polygon, boolean preCompute){
         long start = System.nanoTime();
         double[] lengths = new double[polygon.size()];
         Vector2D[] dirs = new Vector2D[polygon.size()];

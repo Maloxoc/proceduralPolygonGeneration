@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.representation.WIPPackage;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.Vector2D;
 import io.jenetics.DoubleChromosome;
 import io.jenetics.DoubleGene;
 import io.jenetics.Genotype;
@@ -9,7 +9,7 @@ import io.jenetics.engine.EvolutionResult;
 
 import java.util.Arrays;
 
-public final class PolygonLengthEvolution {
+final class PolygonLengthEvolution {
 
     private final Vector2D[] directions;
     private final double[] desiredLengths;
@@ -22,7 +22,7 @@ public final class PolygonLengthEvolution {
     private final boolean useTranslation;
     private final LengthError lengthError;
 
-    public PolygonLengthEvolution(
+    PolygonLengthEvolution(
             Vector2D[] directions,
             double[] desiredLengths,
             double epsilon,
@@ -42,7 +42,7 @@ public final class PolygonLengthEvolution {
         this.lengthError = lengthError;
     }
 
-    public PolygonSolution solve(int populationSize, int generations) {
+    PolygonSolution solve(int populationSize, int generations) {
         int n = this.directions.length;
 
         int geneCount = n + (useTranslation ? 2 : 0);

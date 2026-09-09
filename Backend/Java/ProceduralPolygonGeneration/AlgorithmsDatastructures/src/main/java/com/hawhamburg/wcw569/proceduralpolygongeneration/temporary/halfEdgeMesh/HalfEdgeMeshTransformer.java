@@ -1,9 +1,10 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.dictionary.IdGenerator;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
-import lombok.Getter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.helper.dictionary.IdGenerator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,14 +13,14 @@ import java.util.List;
  * representation the simpletiled Model can work with.
  * @param <T> How the Mesh will be represented in a List
  */
-@Getter
 @TypeHierarchy("transformer")
+@PublicClass
 public abstract class HalfEdgeMeshTransformer <T> {
-    protected final List<T> representation;
-    protected final HalfEdgeMesh mesh;
-    protected final IdGenerator generator;
+    private final List<T> representation;
+    private final HalfEdgeMesh mesh;
+    private final IdGenerator generator;
 
-    protected Vector2D startingPoint;
+    private Vector2D startingPoint;
 
     protected HalfEdgeMeshTransformer(HalfEdgeMesh mesh) {
         this.representation = new ArrayList<>();
@@ -42,5 +43,32 @@ public abstract class HalfEdgeMeshTransformer <T> {
      * @param representation the representation to turn into a mesh
      * @return the MeshDTO represented by representation
      */
+    @PublicMethod
     public abstract HalfEdgeMesh decode(List<T> representation);
+
+    /*
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@ GETTER + SETTER @@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     */
+
+    public List<T> getRepresentation() {
+        return this.representation;
+    }
+
+    public HalfEdgeMesh getMesh() {
+        return this.mesh;
+    }
+
+    protected IdGenerator getGenerator() {
+        return this.generator;
+    }
+
+    protected Vector2D getStartingPoint() {
+        return this.startingPoint;
+    }
+
+    protected void setStartingPoint(Vector2D startingPoint) {
+        this.startingPoint = startingPoint;
+    }
 }

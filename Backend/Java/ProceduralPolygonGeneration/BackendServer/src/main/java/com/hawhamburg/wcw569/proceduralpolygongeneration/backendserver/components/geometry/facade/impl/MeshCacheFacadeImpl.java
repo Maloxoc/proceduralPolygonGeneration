@@ -1,10 +1,11 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.dto.HalfEdgeMeshDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.HalfEdgeMeshDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.NavigationHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.api.MeshCacheFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshCacheService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMesh;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -39,7 +40,7 @@ class MeshCacheFacadeImpl implements MeshCacheFacade {
     @Override
     @GetMapping
     public HalfEdgeMeshDTO getLatestMesh(@RequestBody String descriptor) {
-        return this.meshCacheService.getMeshesOfType(descriptor).getLast().toDTO();
+        return meshToDTO(this.meshCacheService.getMeshesOfType(descriptor).getLast());
     }
 
     @Override
@@ -49,9 +50,9 @@ class MeshCacheFacadeImpl implements MeshCacheFacade {
         List<HalfEdgeMesh> meshes = this.meshCacheService.getMeshesOfType(descriptor);
         if (meshes.size() < index) return null;
 
-        if (meshes.size() <= index) return meshes.getLast().toDTO();
+        if (meshes.size() <= index) return meshToDTO(meshes.getLast());
 
-        return meshes.get(index).toDTO();
+        return meshToDTO(meshes.get(index));
     }
 
     @Override
@@ -81,6 +82,15 @@ class MeshCacheFacadeImpl implements MeshCacheFacade {
         }
         desc.deleteCharAt(desc.length() - 1);
         return desc.toString();
+    }
+
+    /**
+     * Transforms a {@link HalfEdgeMesh} into a DTO
+     * @param out the mesh to transform
+     * @return a mesh dto
+     */
+    private static HalfEdgeMeshDTO meshToDTO(HalfEdgeMesh out){
+        return NavigationHelper.dtoFromMesh(out);
     }
 
     @ExceptionHandler(NoSuchElementException.class)

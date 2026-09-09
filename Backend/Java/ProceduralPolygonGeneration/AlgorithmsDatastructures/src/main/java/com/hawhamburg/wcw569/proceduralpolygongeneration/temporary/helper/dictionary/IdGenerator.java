@@ -10,7 +10,7 @@ public class IdGenerator {
      * calculates the next ID
      * @return the next ID
      */
-    public Long next() {
+    Long next() {
         return this.nextId++;
     }
 }

@@ -1,17 +1,20 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.representation.WIPPackage;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
-import org.jspecify.annotations.NonNull;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.Vector2D;
 import org.ojalgo.optimisation.Expression;
 import org.ojalgo.optimisation.ExpressionsBasedModel;
 import org.ojalgo.optimisation.Optimisation;
 import org.ojalgo.optimisation.Variable;
 
+@PublicClass
 public final class PolygonLengthSolver {
 
     private PolygonLengthSolver() {
     }
 
+    @PublicMethod
     public static PolygonSolution solve(
             Vector2D[] direction,
             double[] desiredLengths,
@@ -20,6 +23,7 @@ public final class PolygonLengthSolver {
         return solve(direction, desiredLengths, null, lowerBound);
     }
 
+    @PublicMethod
     public static PolygonSolution solve(
             Vector2D[] direction,
             double[] desiredLengths,
@@ -29,6 +33,7 @@ public final class PolygonLengthSolver {
         return solve(direction, desiredLengths, outerPolygon, lowerBound, null);
     }
 
+    @PublicMethod
     public static PolygonSolution solve(
             Vector2D[] directions,
             double[] desiredLengths,
@@ -67,7 +72,6 @@ public final class PolygonLengthSolver {
         Vector2D[] scaledOuterPolygon = DoubleArrayUtils.scale(outerPolygon, 1.0 / scaleFactor);
 
         ExpressionsBasedModel model = new ExpressionsBasedModel();
-        //model.options.sparse = false;
 
         if (desiredEnd == null) {
             desiredEnd = new Vector2D(0, 0);
@@ -75,7 +79,6 @@ public final class PolygonLengthSolver {
 
         desiredEnd = desiredEnd.mul(1.0 / scaleFactor);
 
-        System.out.println(desiredEnd.mul(scaleFactor));
         Variable[] length = addLengthVariable(model, n, lowerBound);
         Variable[] start = addStartPointVariables(model);
 
@@ -86,7 +89,7 @@ public final class PolygonLengthSolver {
         return getPolygonSolution(directions, model, n, scaleFactor);
     }
 
-    private static @NonNull PolygonSolution getPolygonSolution(Vector2D[] directions, ExpressionsBasedModel model, int n, double scaleFactor) {
+    private static PolygonSolution getPolygonSolution(Vector2D[] directions, ExpressionsBasedModel model, int n, double scaleFactor) {
         Optimisation.Result result = model.minimise();
 
         if (!result.getState().isFeasible()) {
@@ -171,8 +174,6 @@ public final class PolygonLengthSolver {
         double desiredX, desiredY;
         desiredX = desiredEnd.x();
         desiredY = desiredEnd.y();
-
-        System.out.println(desiredX + " " + desiredY);
 
         /*
          * Closure in X:

@@ -2,13 +2,14 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.dto.HalfEdgeMeshDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.dto.PolygonSampleDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.HalfEdgeMeshDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.PolygonSampleDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.NavigationHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.api.GeometryFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.GeometryService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.TypeConverter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMesh;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +33,7 @@ class GeometryFacadeImpl implements GeometryFacade {
     public HalfEdgeMeshDTO generateNewMesh(@RequestBody PolygonSampleDTO polygonSampleDTO) {
         log.info("generating new mesh");
 
-        HalfEdgeMesh inMesh = HalfEdgeMesh.fromDTO(polygonSampleDTO.getMesh());
+        HalfEdgeMesh inMesh = NavigationHelper.meshFromDTO(polygonSampleDTO.getMesh());
 
         SampleEntity sample = new SampleEntity();
         sample.setName("");
@@ -55,6 +56,6 @@ class GeometryFacadeImpl implements GeometryFacade {
 
         HalfEdgeMesh outMesh = this.geometryService.generateNewMesh(inMesh, sample);
 
-        return outMesh.toDTO();
+        return NavigationHelper.dtoFromMesh(outMesh);
     }
 }

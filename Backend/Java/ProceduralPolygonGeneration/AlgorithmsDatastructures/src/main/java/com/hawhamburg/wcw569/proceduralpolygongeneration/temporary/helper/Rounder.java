@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.helper;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.Vector2D;
 
 import java.io.Serializable;
 import java.util.Map;
@@ -18,7 +18,7 @@ public class Rounder implements Serializable {
     }
 
     public static Rounder get(int decimalPrecision){
-        return Rounder.instances.computeIfAbsent(decimalPrecision, k -> new Rounder(decimalPrecision));
+        return Rounder.instances.computeIfAbsent(decimalPrecision, Rounder::new);
     }
 
     /**

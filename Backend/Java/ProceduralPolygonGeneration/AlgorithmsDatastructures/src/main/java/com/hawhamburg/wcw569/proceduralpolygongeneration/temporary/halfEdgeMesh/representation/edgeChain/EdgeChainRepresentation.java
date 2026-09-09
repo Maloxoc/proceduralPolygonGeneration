@@ -1,14 +1,13 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.representation.edgeChain;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdge;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeVertex;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.helper.EdgeChainBuilder;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMeshTransformer;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
-import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMeshTransformer;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeVertex;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.helper.EdgeChainBuilder;
 
 import java.util.*;
 
@@ -16,17 +15,15 @@ import java.util.*;
  * Base class used to represent Edge chains for use in the simpletiled WFC Model. Transforms a {@link HalfEdgeMesh} into a
  * representation the simpletiled Model can work with.
  */
-@Slf4j
-@Getter
 @TypeHierarchy("edgeChain")
 public abstract class EdgeChainRepresentation extends HalfEdgeMeshTransformer<Long> {
     private final List<HalfEdge> longestChain;
 
-    protected EdgeChainRepresentation(HalfEdgeMesh mesh) {
+    EdgeChainRepresentation(HalfEdgeMesh mesh) {
         super(mesh);
         this.longestChain = mesh.getStartOfLongestChain().collectChain();
         HalfEdgeVertex first = this.getLongestChain().getFirst().getStartVertex();
-        this.startingPoint = first.getPosition();
+        this.setStartingPoint(first.getPosition());
     }
 
     /**
@@ -50,9 +47,9 @@ public abstract class EdgeChainRepresentation extends HalfEdgeMeshTransformer<Lo
     public HalfEdgeMesh decode(List<Long> representation){
         representation = new ArrayList<>(representation);
 
-        EdgeChainBuilder builder = new EdgeChainBuilder(this.startingPoint);
+        EdgeChainBuilder builder = new EdgeChainBuilder(this.getStartingPoint());
         if (this.preBuildCheckup(representation)){
-            log.info("Pre build checkup failed, trying to adjust input");
+            System.out.println("Pre build checkup failed, trying to adjust input");
         }
 
         while (!representation.isEmpty()){
@@ -67,7 +64,18 @@ public abstract class EdgeChainRepresentation extends HalfEdgeMeshTransformer<Lo
      * Checks, whether the representation represents a loop
      * @return true, if a loop is represented, false otherwise
      */
+    @PublicMethod
     public boolean representsLoop(){
         return this.longestChain.getFirst().isLoop();
+    }
+
+    /*
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@@@ GETTER @@@@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     */
+
+    List<HalfEdge> getLongestChain() {
+        return longestChain;
     }
 }

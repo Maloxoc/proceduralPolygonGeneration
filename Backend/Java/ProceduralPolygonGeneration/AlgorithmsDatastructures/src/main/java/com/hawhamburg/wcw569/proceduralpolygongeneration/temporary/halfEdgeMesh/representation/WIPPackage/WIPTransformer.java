@@ -2,16 +2,17 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.SimpleTiledIdModel;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdge;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMeshTransformer;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeVertex;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.dictionary.NumberIdDictionary;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileManager;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap.IdMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMeshTransformer;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeVertex;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.helper.dictionary.NumberIdDictionary;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -22,6 +23,7 @@ import java.util.*;
  *      WARNING, THIS IS STILL WIP AND SHOULD BE REPLACED WITH A REAL IMPLEMENTATION
  */
 @TypeHierarchy("WIP")
+@PublicClass
 public class WIPTransformer extends HalfEdgeMeshTransformer<Object> {
     private static HalfEdgeMesh outMesh = new HalfEdgeMesh();
 
@@ -82,7 +84,7 @@ public class WIPTransformer extends HalfEdgeMeshTransformer<Object> {
             }
         }
 
-        this.startingPoint = mesh.getCenter();
+        this.setStartingPoint(mesh.getCenter());
         this.neighbourhood = neighbors;
     }
 
@@ -144,7 +146,7 @@ public class WIPTransformer extends HalfEdgeMeshTransformer<Object> {
             outMesh.addEdge(vertices[i], vertices[(i + 1) % vertices.length]);
         }
 
-        outMesh.translate(this.startingPoint.sub(outMesh.getCenter()));
+        outMesh.translate(this.getStartingPoint().sub(outMesh.getCenter()));
         return outMesh;
     }
 

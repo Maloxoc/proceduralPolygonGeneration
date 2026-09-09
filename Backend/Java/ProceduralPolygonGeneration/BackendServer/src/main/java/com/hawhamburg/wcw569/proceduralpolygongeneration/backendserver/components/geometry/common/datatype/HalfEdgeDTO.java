@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.dto;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype;
 
 import lombok.Getter;
 import lombok.Setter;

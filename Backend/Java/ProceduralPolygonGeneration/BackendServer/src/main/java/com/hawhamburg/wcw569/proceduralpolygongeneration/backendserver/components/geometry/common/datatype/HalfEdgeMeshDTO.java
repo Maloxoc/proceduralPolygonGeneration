@@ -1,7 +1,8 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.dto;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,6 +10,7 @@ import java.util.List;
 /**
  * DTO for HalfEdgeMeshes
  */
+@Slf4j
 @Getter
 @Setter
 public class HalfEdgeMeshDTO {

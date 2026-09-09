@@ -1,8 +1,10 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
-import lombok.Getter;
-import lombok.Setter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodSetter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.Vector2D;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -13,8 +15,7 @@ import java.util.Set;
 /**
  * Represents a persistent Half Edge
  */
-@Getter
-@Setter
+@PublicClass
 public class HalfEdge implements Serializable {
     private final HalfEdgeVertex startVertex;
     private final HalfEdge oppositeEdge;
@@ -36,6 +37,7 @@ public class HalfEdge implements Serializable {
      * @param endVertex the second Vertex
      * @return the HalfEdge from startVertex to endVertex. To get the opposite, use HalfEdge.getOpposite()
      */
+    @PublicMethod
     public static HalfEdge createEdge(HalfEdgeVertex startVertex, HalfEdgeVertex endVertex) {
         return new HalfEdge(startVertex, endVertex);
     }
@@ -44,6 +46,7 @@ public class HalfEdge implements Serializable {
      * Retrieves the Vertex this edge ends in
      * @return the ending vertex or null, if not found
      */
+    @PublicMethod
     public HalfEdgeVertex getEndVertex() {
         return getOppositeEdge().getStartVertex();
     }
@@ -52,6 +55,7 @@ public class HalfEdge implements Serializable {
      * Gathers all edges that are forming the polygon represented this edge
      * @return A list of edges if the polygon is closed or an empty list otherwise
      */
+    @PublicMethod
     public List<HalfEdge> getPolygon() {
         List<HalfEdge> polygon = new ArrayList<>();
         Set<HalfEdge> edgeSet = new HashSet<>();
@@ -70,6 +74,7 @@ public class HalfEdge implements Serializable {
      * Calculates the Vector from the starting point of this edge to its ending point
      * @return the Vector from edge start to end
      */
+    @PublicMethod
     public Vector2D getVector() {
         Vector2D start, end;
 
@@ -83,6 +88,7 @@ public class HalfEdge implements Serializable {
      * Checks, if this edge is part of a loop
      * @return true, if the edge is part of a loop, false otherwise
      */
+    @PublicMethod
     public boolean isLoop(){
         HalfEdge current = this;
         do {
@@ -96,6 +102,7 @@ public class HalfEdge implements Serializable {
      * Collects the chain of Edges after this edge
      * @return a list of edges following the starting edge
      */
+    @PublicMethod
     public List<HalfEdge> collectChain(){
         List<HalfEdge> chain = new ArrayList<>();
         Set<HalfEdge> visited = new HashSet<>();
@@ -145,5 +152,31 @@ public class HalfEdge implements Serializable {
             nextString = "%s-%s".formatted(this.next.getStartVertex().getVector(), this.next.getEndVertex().getVector());
         }
         return "From/to: %s-%s; op: %s-%s; next: %s".formatted(start, end, start_op, end_op, nextString);
+    }
+
+
+    /*
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@ GETTER + SETTER @@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     */
+
+    public HalfEdgeVertex getStartVertex() {
+        return startVertex;
+    }
+
+    @PublicMethodGetter
+    public HalfEdge getOppositeEdge() {
+        return oppositeEdge;
+    }
+
+    @PublicMethodGetter
+    public HalfEdge getNext() {
+        return next;
+    }
+
+    @PublicMethodSetter
+    public void setNext(HalfEdge next) {
+        this.next = next;
     }
 }

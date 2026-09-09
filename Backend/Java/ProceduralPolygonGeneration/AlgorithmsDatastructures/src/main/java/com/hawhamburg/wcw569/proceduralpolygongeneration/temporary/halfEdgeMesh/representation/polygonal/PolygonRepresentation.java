@@ -1,8 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.representation.polygonal;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMeshTransformer;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMeshTransformer;
 
 import java.util.List;
 
@@ -13,8 +13,8 @@ import java.util.List;
  * Single Polygons can be considered a row in a 2D Array
  */
 @TypeHierarchy("polygon")
-public abstract class PolygonRepresentation extends HalfEdgeMeshTransformer<List<Long>> {
-    protected PolygonRepresentation(HalfEdgeMesh mesh) {
+abstract class PolygonRepresentation extends HalfEdgeMeshTransformer<List<Long>> {
+    PolygonRepresentation(HalfEdgeMesh mesh) {
         super(mesh);
     }
 

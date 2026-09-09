@@ -1,10 +1,11 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.representation.edgeChain;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdge;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.dictionary.IdDictionary;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.helper.dictionary.IdDictionary;
 
 import java.util.List;
 
@@ -12,6 +13,7 @@ import java.util.List;
  * Transforms the longest consecutive line in a HalfEdgeMesh into an edge chain and transforms it into an ID List.
  */
 @TypeHierarchy("directEdge")
+@PublicClass
 public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     private final IdDictionary<Vector2D> vectorDictionary;
 
@@ -40,7 +42,7 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
 
         for (HalfEdge edge : longestChain){
             Vector2D vector = edge.getVector();
-            this.representation.add(this.vectorDictionary.getId(vector));
+            this.getRepresentation().add(this.vectorDictionary.getId(vector));
         }
     }
 }

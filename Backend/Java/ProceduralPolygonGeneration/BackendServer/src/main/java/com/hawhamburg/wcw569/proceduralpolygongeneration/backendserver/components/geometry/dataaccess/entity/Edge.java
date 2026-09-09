@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.dataaccess.entity;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.Rounder;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.helper.Rounder;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;

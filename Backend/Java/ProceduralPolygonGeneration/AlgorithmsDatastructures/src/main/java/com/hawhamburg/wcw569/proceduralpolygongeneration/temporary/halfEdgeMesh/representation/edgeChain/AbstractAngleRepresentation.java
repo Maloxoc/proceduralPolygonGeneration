@@ -1,11 +1,11 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.representation.edgeChain;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdge;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.dictionary.IdDictionary;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.dictionary.NumberIdDictionary;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdge;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.helper.dictionary.IdDictionary;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.helper.dictionary.NumberIdDictionary;
 
 import java.util.List;
 
@@ -16,9 +16,9 @@ import java.util.List;
 public abstract class AbstractAngleRepresentation extends EdgeChainRepresentation{
     private final IdDictionary<Double> angleDictionary;
     private final IdDictionary<Double> lengthDictionary;
-    protected Vector2D lastVector;
+    Vector2D lastVector;
 
-    public AbstractAngleRepresentation(HalfEdgeMesh mesh) {
+    AbstractAngleRepresentation(HalfEdgeMesh mesh) {
         super(mesh);
 
         this.angleDictionary = new NumberIdDictionary(this.getGenerator());
@@ -74,6 +74,7 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
     @Override
     protected void encode(HalfEdgeMesh mesh) {
         List<HalfEdge> longestChain = this.getLongestChain();
+        List<Long> representation = this.getRepresentation();
         for (int i = 0; i <= longestChain.size() - 1; i++) {
             HalfEdge edge = longestChain.get(i);
             Vector2D vector = edge.getVector();
@@ -81,8 +82,8 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
             double angle = vector.angleTo(this.lastVector);
             double length = vector.length();
 
-            this.representation.add(this.angleDictionary.getId(angle));
-            this.representation.add(this.lengthDictionary.getId(length));
+            representation.add(this.angleDictionary.getId(angle));
+            representation.add(this.lengthDictionary.getId(length));
             this.updateReferenceVector(vector);
         }
 

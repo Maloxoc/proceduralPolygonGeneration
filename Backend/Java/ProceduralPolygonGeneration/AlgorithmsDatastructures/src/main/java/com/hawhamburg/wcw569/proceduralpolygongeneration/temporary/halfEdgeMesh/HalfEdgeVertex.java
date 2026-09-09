@@ -1,8 +1,9 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.halfEdgeMesh;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.Vector2D;
-import lombok.Getter;
-import lombok.Setter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.temporary.Vector2D;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -11,13 +12,12 @@ import java.util.List;
 /**
  * Represents a persistent Half Edge Vertex
  */
-@Getter
-@Setter
+@PublicClass
 public class HalfEdgeVertex implements Serializable {
     private Vector2D position;
     private HalfEdge representative;
 
-    public HalfEdgeVertex(Vector2D position) {
+    HalfEdgeVertex(Vector2D position) {
         this.position = position;
     }
 
@@ -35,6 +35,7 @@ public class HalfEdgeVertex implements Serializable {
      * Returns the positional Vector of this Vertex
      * @return the Vector from (0, 0) to the Vertex
      */
+    @PublicMethod
     public Vector2D getVector() {
         return getPosition();
     }
@@ -48,6 +49,7 @@ public class HalfEdgeVertex implements Serializable {
      *
      * @return a list of all edges starting in the given vertex
      */
+    @PublicMethod
     public List<HalfEdge> getOutgoingEdges() {
         List<HalfEdge> outgoingEdges = new ArrayList<>();
 
@@ -84,5 +86,25 @@ public class HalfEdgeVertex implements Serializable {
             sb.append("Edge to %s".formatted(vectorTo));
         }
         return sb.toString();
+    }
+
+    /*
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@ GETTER + SETTER @@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     */
+
+    @PublicMethodGetter
+    public Vector2D getPosition() {
+        return position;
+    }
+
+    void setPosition(Vector2D position) {
+        this.position = position;
+    }
+
+    @PublicMethodGetter
+    public HalfEdge getRepresentative() {
+        return representative;
     }
 }
