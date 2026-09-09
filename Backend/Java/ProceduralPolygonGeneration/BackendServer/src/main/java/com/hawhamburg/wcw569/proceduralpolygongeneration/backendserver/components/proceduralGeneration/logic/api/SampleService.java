@@ -16,13 +16,6 @@ public interface SampleService {
     List<SampleEntity> getSamples();
 
     /**
-     * queries a sample with a name
-     * @param sampleName the name
-     * @return the sample with name sampleName or null, if it does not exist
-     */
-    SampleEntity getSample(String sampleName);
-
-    /**
      * checks if a sample exists
      * @param sampleName the name of the sample
      * @return true if exists, false otherwise

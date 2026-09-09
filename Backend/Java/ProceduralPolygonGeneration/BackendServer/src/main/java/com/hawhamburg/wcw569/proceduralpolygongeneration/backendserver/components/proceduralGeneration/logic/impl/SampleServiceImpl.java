@@ -67,11 +67,6 @@ class SampleServiceImpl implements SampleService {
     }
 
     @Override
-    public SampleEntity getSample(String sampleName) {
-        return this.sampleRepository.findBySampleName(sampleName);
-    }
-
-    @Override
     public boolean existsSample(String sampleName) {
         return this.sampleRepository.existsSampleBySampleName(sampleName);
     }
