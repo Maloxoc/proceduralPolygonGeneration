@@ -23,8 +23,8 @@ public class NumberParser {
             case "Long" -> (T) Long.valueOf(number);
             case "Short" -> (T) Short.valueOf(number);
             case "Byte" -> (T) Byte.valueOf(number);
-            case "BigInteger" -> (T) BigInteger.valueOf(Long.parseLong(number));
-            case "BigDecimal" -> (T) BigDecimal.valueOf(Double.parseDouble(number));
+            case "BigInteger" -> (T) new BigInteger(number);
+            case "BigDecimal" -> (T) new BigDecimal(number);
             default -> throw new IllegalStateException("Unexpected value: " + convertTo.getSimpleName());
         };
     }
