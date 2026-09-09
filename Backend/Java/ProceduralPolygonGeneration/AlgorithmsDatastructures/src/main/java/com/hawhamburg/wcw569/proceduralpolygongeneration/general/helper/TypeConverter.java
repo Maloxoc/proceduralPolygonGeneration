@@ -3,6 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.NumberParser;
 
 /**
  * Utility class providing methods for conversion of XML elements to types.
@@ -54,7 +55,7 @@ public final class TypeConverter{
     @SuppressWarnings("unchecked")
     private static <T extends Number> T convertNumber(String value, T defaultValue){
         try{
-            Number number = NumberUtils.parse(value, defaultValue.getClass());
+            Number number = NumberParser.parse(value, defaultValue.getClass());
             return (T) number;
         } catch (IllegalArgumentException e){
             return defaultValue;
