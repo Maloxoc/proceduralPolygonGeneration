@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.IllegalHierarchyStateException;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.NotNull;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
 
@@ -23,7 +24,7 @@ public final class TypePath {
     private static final ClassValue<TypePath> STRICT_CACHE =
             new ClassValue<>() {
                 @Override
-                protected TypePath computeValue(Class<?> type) {
+                protected TypePath computeValue(@NotNull Class<?> type) {
                     return createStrict(type, false);
                 }
             };
@@ -31,7 +32,7 @@ public final class TypePath {
     private static final ClassValue<TypePath> LENIENT_CACHE =
             new ClassValue<>() {
                 @Override
-                protected TypePath computeValue(Class<?> type) {
+                protected TypePath computeValue(@NotNull Class<?> type) {
                     return createLenient(type);
                 }
             };
