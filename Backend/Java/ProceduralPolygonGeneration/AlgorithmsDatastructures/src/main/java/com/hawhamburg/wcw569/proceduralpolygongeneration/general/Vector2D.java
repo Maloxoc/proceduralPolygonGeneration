@@ -5,7 +5,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicCl
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 
 import java.io.Serializable;
-import java.util.Objects;
 
 /**
  * Class representing a simple Vector2D of doubles
