@@ -1,9 +1,11 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.general;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.NotNull;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * Class representing a simple Vector2D of doubles
@@ -12,6 +14,7 @@ import java.io.Serializable;
  */
 @PublicClass
 public record Vector2D(double x, double y) implements Serializable {
+    private static final double THRESHOLD = 1.0E-12;
 
     /**
      * adds another vector to this vector
@@ -60,6 +63,7 @@ public record Vector2D(double x, double y) implements Serializable {
     @PublicMethod
     public Vector2D normalize() {
         double length = this.length();
+        if (length == 0) throw new ArithmeticException("Cannot normalize a zero vector");
         return this.mul(1.0 / length);
     }
 
@@ -83,9 +87,10 @@ public record Vector2D(double x, double y) implements Serializable {
      */
     @PublicMethod
     public double angleTo(Vector2D vector) {
+        if (this.length() == 0 || vector.length() == 0) throw new ArithmeticException("Vectors can not be of length 0");
         double rad = Math.atan2(this.cross(vector), this.dot(vector));
         if (rad < 0) rad += 2 * Math.PI;
-        return rad;
+        return rad  % (2 * Math.PI);
     }
 
     /**
@@ -118,7 +123,15 @@ public record Vector2D(double x, double y) implements Serializable {
     }
 
     @Override
-    public String toString() {
+    public @NotNull String toString() {
         return "(%f, %f)".formatted(this.x, this.y);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Vector2D(double x1, double y1))) return false;
+        return
+                Math.abs(this.x - x1) < THRESHOLD &&
+                Math.abs(this.y - y1) < THRESHOLD;
     }
 }

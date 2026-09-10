@@ -9,6 +9,6 @@ import java.lang.annotation.Target;
  * Custom NotNull annotation to reduce dependencies on further libraries
  */
 @Retention(RetentionPolicy.SOURCE)
-@Target(ElementType.PARAMETER)
+@Target({ElementType.TYPE_USE, ElementType.PARAMETER})
 public @interface NotNull {
 }
