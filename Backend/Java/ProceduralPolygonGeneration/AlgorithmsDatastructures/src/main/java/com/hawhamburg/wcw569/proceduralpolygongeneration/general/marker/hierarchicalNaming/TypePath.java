@@ -2,6 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarc
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.IllegalHierarchyStateException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
 
 import java.util.*;
 
@@ -146,11 +147,13 @@ public final class TypePath {
         GETTER
      */
 
-    private TypePath getParent() {
+    @PublicMethodGetter
+    public TypePath getParent() {
         return parent;
     }
 
-    private String getName() {
+    @PublicMethodGetter
+    public String getName() {
         return name;
     }
 }

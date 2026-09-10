@@ -1,12 +1,19 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.hierarchicalNaming;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.marker.hierarchicalNaming;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.IllegalHierarchyStateException;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
 import org.junit.jupiter.api.Test;
 
 import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TypeHierarchyTests {
+class TypeHierarchyTests {
+
+    /**
+     * Tests if a hierarchy is successfully created while using the strict approach
+     */
     @Test
     void strictHierarchySucceeds() {
         assertEquals(
@@ -15,6 +22,9 @@ public class TypeHierarchyTests {
         );
     }
 
+    /**
+     * Tests if a hierarchy is successfully created while using the lenient approach
+     */
     @Test
     void interruptedHierarchyCanBeIgnored() {
         assertEquals(
@@ -26,28 +36,43 @@ public class TypeHierarchyTests {
                 TypePath.of(Cat.class, true).toString());
     }
 
+    /**
+     * Tests if a hierarchy is correctly rejected when an interruption was detected
+     * That is later resumed
+     */
     @Test
     void interruptedHierarchyThrowsWhenStrict() {
         assertThrows(
-                IllegalArgumentException.class,
+                IllegalHierarchyStateException.class,
                 () -> TypePath.of(Dog.class));
 
         assertThrows(
-                IllegalArgumentException.class,
+                IllegalHierarchyStateException.class,
                 () -> TypePath.of(Cat.class));
     }
 
+    /**
+     * Tests, if a hierarchy is correctly rejected when the subjected class is not annotated
+     * with {@link TypeHierarchy}
+     */
     @Test
     void firstClassMustBeAnnotated() {
         assertThrows(
-                IllegalArgumentException.class,
+                IllegalHierarchyStateException.class,
                 () -> TypePath.of(TypeHierarchyTests.class));
 
         assertThrows(
-                IllegalArgumentException.class,
+                IllegalHierarchyStateException.class,
                 () -> TypePath.of(String.class));
+
+        assertThrows(
+                IllegalHierarchyStateException.class,
+                () -> TypePath.of(Helium.class));
     }
 
+    /**
+     * Tests, if the Objects handled by the strict and lenient approach are different
+     */
     @Test
     void interruptedAndStrictCachesAreIndependent() {
         TypePath strict = TypePath.of(Cardinal.class);
@@ -58,6 +83,9 @@ public class TypeHierarchyTests {
         assertEquals(strict, lenient);
     }
 
+    /**
+     * Tests, if the cache is returning the same instance even if called from multiple sources
+     */
     @Test
     void cacheReturnsSameInstance() {
         TypePath first = TypePath.of(Calcium.class);
@@ -69,6 +97,9 @@ public class TypeHierarchyTests {
         assertEquals("atom.calcium", TypePath.of(Calcium.class, true).toString());
     }
 
+    /**
+     * Positive tests for equality
+     */
     @Test
     void testEquals() {
         TypePath first = TypePath.of(Calcium.class, true);
@@ -77,6 +108,9 @@ public class TypeHierarchyTests {
         assertEquals(first, second);
     }
 
+    /**
+     * Negative tests for equality
+     */
     @Test
     void testNotEquals() {
         TypePath first = TypePath.of(Calcium.class, true);
@@ -84,48 +118,66 @@ public class TypeHierarchyTests {
         assertNotEquals(first, second);
     }
 
+    /**
+     * Tests, if the parent chain is correct for a strict TypePath
+     */
     @Test
     void parentChainIsCorrectStrict() {
         parentChainIsCorrect(false);
     }
 
-    private static void parentChainIsCorrect(boolean strict) {
-        TypePath path = TypePath.of(Cardinal.class, strict);
-
-        assertEquals("cardinal", path.getName());
-
-        path = path.getParent();
-        assertEquals("bird", path.getName());
-        assertSame(path, TypePath.of(Bird.class, strict));
-
-        path = path.getParent();
-        assertSame(path, TypePath.of(Animal.class, strict));
-        assertEquals("animal", path.getName());
-
-        path = path.getParent();
-        assertSame(path, TypePath.of(Living.class, strict));
-        assertEquals("living", path.getName());
-
-        assertNull(path.getParent());
-    }
-
+    /**
+     * Tests, if the parent chain is correct for a lenient TypePath
+     */
     @Test
     void parentChainIsCorrectLenient() {
         parentChainIsCorrect(true);
     }
 
+    /**
+     * Hard coded check for correct parent chain of {@link Cardinal}
+     * @param lenient if the lenient approach should be used
+     */
+    private static void parentChainIsCorrect(boolean lenient) {
+        TypePath path = TypePath.of(Cardinal.class, lenient);
+
+        assertEquals("cardinal", path.getName());
+
+        path = path.getParent();
+        assertEquals("bird", path.getName());
+        assertSame(path, TypePath.of(Bird.class, lenient));
+
+        path = path.getParent();
+        assertSame(path, TypePath.of(Animal.class, lenient));
+        assertEquals("animal", path.getName());
+
+        path = path.getParent();
+        assertSame(path, TypePath.of(Living.class, lenient));
+        assertEquals("living", path.getName());
+
+        assertNull(path.getParent());
+    }
+
+    /**
+     * Checks, if the creation of a {@link TypePath} is thread safe
+     */
     @Test
     void parallelExecutionNotCreatingMultipleInstances(){
         int amount = 100;
 
         TypePath[] paths = IntStream.range(0, amount)
                 .parallel()
-                .mapToObj(i -> TypePath.of(Cardinal.class))
+                .mapToObj(_ -> TypePath.of(Cardinal.class))
                 .toArray(TypePath[]::new);
 
-        for (int i = 1; i < amount; i++) {
-            assertSame(paths[0], paths[i]);
-        }
+        do {
+            TypePath reference = paths[0];
+            for (int i = 0; i < amount; i++) {
+                TypePath current = paths[i];
+                assertSame(reference, current);
+                paths[i] = current.getParent();
+            }
+        } while (paths[0] != null);
     }
 
 
@@ -159,4 +211,6 @@ public class TypeHierarchyTests {
 
     @TypeHierarchy("calcium")
     private static class Calcium extends Atom {}
+
+    private static class Helium extends Atom {}
 }
