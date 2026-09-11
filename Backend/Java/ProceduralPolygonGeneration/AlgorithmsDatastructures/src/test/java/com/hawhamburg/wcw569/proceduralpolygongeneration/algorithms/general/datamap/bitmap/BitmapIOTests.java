@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.datastore.bitmap;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.bitmap;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.bitmap.BitmapMapIO;
 import org.junit.jupiter.api.AfterAll;
@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Stream;
 
-import static com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.datastore.DatamapTestHelper.*;
+import static com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.DatamapTestHelper.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**

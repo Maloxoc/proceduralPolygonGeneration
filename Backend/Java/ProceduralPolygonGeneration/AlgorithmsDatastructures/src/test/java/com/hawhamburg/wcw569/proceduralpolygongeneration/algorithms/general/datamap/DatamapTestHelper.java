@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.datastore;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap;
 
 import java.io.File;
 import java.io.IOException;
