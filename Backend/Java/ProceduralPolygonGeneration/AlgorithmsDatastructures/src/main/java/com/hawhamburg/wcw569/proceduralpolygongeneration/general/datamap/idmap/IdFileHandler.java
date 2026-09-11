@@ -10,13 +10,15 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * Reads and writes id maps
  */
 final class IdFileHandler extends FileHandler<List<List<long[]>>> {
     private static final String CELL_SEPARATOR = ",";
-    private static final String ID_SEPARATOR = "\\|";
+    private static final String ID_SEPARATOR = "|";
+    private static final String ID_SEPARATOR_PATTERN = Pattern.quote(ID_SEPARATOR);
 
     @Override
     public List<List<long[]>> load(Path file) throws IOException {
@@ -32,7 +34,7 @@ final class IdFileHandler extends FileHandler<List<List<long[]>>> {
                 List<long[]> row = new ArrayList<>();
 
                 for (String cell : line.split(CELL_SEPARATOR, -1)) {
-                    String[] values = cell.trim().split(ID_SEPARATOR);
+                    String[] values = cell.trim().split(ID_SEPARATOR_PATTERN);
 
                     long[] ids = new long[values.length];
 
@@ -56,7 +58,8 @@ final class IdFileHandler extends FileHandler<List<List<long[]>>> {
     @Override
     public void save(List<List<long[]>> data, File file) throws IOException {
         try (BufferedWriter writer = Files.newBufferedWriter(file.toPath())) {
-            for (List<long[]> datum : data) {
+            for (int i = 0; i < data.size(); i++) {
+                List<long[]> datum = data.get(i);
                 for (int x = 0; x < datum.size(); x++) {
                     if (x > 0) {
                         writer.write(CELL_SEPARATOR);
@@ -64,16 +67,18 @@ final class IdFileHandler extends FileHandler<List<List<long[]>>> {
 
                     long[] ids = datum.get(x);
 
-                    for (int i = 0; i < ids.length; i++) {
-                        if (i > 0) {
-                            writer.write("|");
+                    for (int j = 0; j < ids.length; j++) {
+                        if (j > 0) {
+                            writer.write(ID_SEPARATOR);
                         }
 
-                        writer.write(Long.toString(ids[i]));
+                        writer.write(Long.toString(ids[j]));
                     }
                 }
 
-                writer.newLine();
+                if (i < data.size() - 1) {
+                    writer.newLine();
+                }
             }
         }
     }
