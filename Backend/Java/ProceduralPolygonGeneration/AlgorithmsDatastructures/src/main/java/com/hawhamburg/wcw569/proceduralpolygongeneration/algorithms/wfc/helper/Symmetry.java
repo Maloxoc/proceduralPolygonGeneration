@@ -9,5 +9,17 @@ public enum Symmetry {
     I,
     F,
     DIAGONAL,
-    NONE
+    NONE;
+
+    @Override
+    public String toString() {
+        return switch (this){
+            case L -> "l";
+            case T -> "t";
+            case I -> "i";
+            case F -> "f";
+            case DIAGONAL -> "\\";
+            case NONE -> "x";
+        };
+    }
 }
