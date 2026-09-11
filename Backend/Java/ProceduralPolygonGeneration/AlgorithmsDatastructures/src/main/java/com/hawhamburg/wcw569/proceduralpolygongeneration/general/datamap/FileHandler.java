@@ -1,6 +1,8 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
@@ -8,7 +10,7 @@ import java.nio.file.Path;
  *
  * @param <T> the in-memory representation handled by this handler
  */
-public interface FileHandler <T>{
+public abstract class FileHandler <T>{
     /**
      * Loads data from a file.
      *
@@ -16,7 +18,7 @@ public interface FileHandler <T>{
      * @return the deserialized data
      * @throws IOException if the file cannot be read or parsed
      */
-    T load(Path file) throws IOException;
+    public abstract T load(Path file) throws IOException;
 
     /**
      * Stores data in a file.
@@ -25,5 +27,17 @@ public interface FileHandler <T>{
      * @param file the file to write
      * @throws IOException if the file cannot be written
      */
-    void save(T data, Path file) throws IOException;
+    public void save(T data, Path file) throws IOException{
+        Path parent = file.getParent();
+        if(parent == null) throw new IOException("specified path has no parent directory");
+
+        if (!Files.exists(parent)) Files.createDirectories(parent);
+
+        save(data, file.toFile());
+    }
+
+    /**
+     * @see FileHandler#save(Object, Path)
+     */
+    protected abstract void save(T data, File file) throws IOException;
 }

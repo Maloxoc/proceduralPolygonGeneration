@@ -2,9 +2,9 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.FileHandler;
 
-import javax.imageio.ImageIO;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -12,9 +12,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Reads and writes bitmap images using {@link ImageIO}.
+ * Reads and writes id maps
  */
-final class IdFileHandler implements FileHandler<List<List<long[]>>> {
+final class IdFileHandler extends FileHandler<List<List<long[]>>> {
     private static final String CELL_SEPARATOR = ",";
     private static final String ID_SEPARATOR = "\\|";
 
@@ -54,8 +54,8 @@ final class IdFileHandler implements FileHandler<List<List<long[]>>> {
     }
 
     @Override
-    public void save(List<List<long[]>> data, Path file) throws IOException {
-        try (BufferedWriter writer = Files.newBufferedWriter(file)) {
+    public void save(List<List<long[]>> data, File file) throws IOException {
+        try (BufferedWriter writer = Files.newBufferedWriter(file.toPath())) {
             for (List<long[]> datum : data) {
                 for (int x = 0; x < datum.size(); x++) {
                     if (x > 0) {

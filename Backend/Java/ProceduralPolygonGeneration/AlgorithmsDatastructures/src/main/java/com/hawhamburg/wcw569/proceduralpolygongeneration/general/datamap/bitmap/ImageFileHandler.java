@@ -4,13 +4,14 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.FileHan
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 
 /**
  * Reads and writes bitmap images using {@link ImageIO}.
  */
-final class ImageFileHandler implements FileHandler<BufferedImage> {
+final class ImageFileHandler extends FileHandler<BufferedImage> {
 
     @Override
     public BufferedImage load(Path file) throws IOException {
@@ -24,8 +25,8 @@ final class ImageFileHandler implements FileHandler<BufferedImage> {
     }
 
     @Override
-    public void save(BufferedImage image, Path file) throws IOException {
-        if (!ImageIO.write(image, "png", file.toFile())) {
+    public void save(BufferedImage image, File file) throws IOException {
+        if (!ImageIO.write(image, "png", file)) {
             throw new IOException("No PNG writer available.");
         }
     }
