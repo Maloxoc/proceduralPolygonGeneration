@@ -1,0 +1,70 @@
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.helper;
+
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.QSet;
+import org.junit.jupiter.api.BeforeEach;
+
+import java.util.*;
+import java.util.function.Consumer;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+/**
+ * Tests for {@link QSet}. Uses the Integer type.
+ */
+abstract class QSetTestBase {
+    private static final Random RANDOM = new Random();
+    private static final int MIN_VALUE = 0;
+    private static final int MAX_VALUE = 100;
+
+    static final Set<Integer> ALL_VALUES = IntStream.range(MIN_VALUE, MAX_VALUE).boxed().collect(Collectors.toSet());
+
+    final QSet<Integer> set = new QSet<>();
+    final Set<Integer> addedValues = new HashSet<>();
+
+    final List<Consumer<Integer>> singleWriters = List.of(
+            set::add,
+            set::remove,
+            set::addOrGet,
+            (_) -> set.clear()
+    );
+
+    final List<Consumer<Collection<Integer>>> multiWriters = List.of(
+            set::addAll,
+            set::removeAll,
+            set::retainAll
+    );
+
+    /**
+     * Gets all writer lambdas as Arguments ready to be called
+     */
+    List<Runnable> getWriteLambdas(){
+        List<Runnable> list = new ArrayList<>();
+        for (Consumer<Integer> singleWriter : singleWriters){
+            int randomValue = RANDOM.nextInt(MIN_VALUE, MAX_VALUE + 1);
+            list.add(() -> singleWriter.accept(randomValue));
+        }
+
+        for (Consumer<Collection<Integer>> multiWriter : multiWriters){
+            list.add(() -> multiWriter.accept(ALL_VALUES));
+        }
+
+        return list;
+    }
+
+    @BeforeEach
+    void setUp(){
+        set.clear();
+        Set<Integer> randomValue = getRandomValues();
+        addedValues.addAll(randomValue);
+        set.addAll(randomValue);
+    }
+
+    /**
+     * Generates a random set of values between {@link MIN_VALUE} and {@link MAX_VALUE}
+     * @return the generated Set
+     */
+    Set<Integer> getRandomValues(){
+        return IntStream.range(MIN_VALUE, MAX_VALUE).filter(_ -> RANDOM.nextBoolean()).boxed().collect(Collectors.toSet());
+    }
+
+}

@@ -1,21 +1,27 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.ConcurrentWriteException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.NotNull;
 
 import java.io.Serializable;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.function.IntFunction;
+import java.util.function.Supplier;
 
 /**
- * Queryable Hashset, can retrieve Instances.
+ * Queryable Hashset, can retrieve Instances. Is not thread safe.
+ * Should a concurrent write access be detected, throws an {@link ConcurrentWriteException}
  * @param <T> the Type of the Elements in the Set
  */
 public class QSet <T> implements Set<T>, Serializable {
     private final Map<T, T> queryableMap;
+    private final AtomicBoolean writable;
 
     public QSet() {
         this.queryableMap = new HashMap<>();
+        this.writable = new AtomicBoolean(true);
     }
 
     /**
@@ -80,12 +86,27 @@ public class QSet <T> implements Set<T>, Serializable {
     }
 
     @Override
-    public boolean add(T t) {
+    public boolean add(T e) {
+        return this.safeWrite(() -> _add(e));
+    }
+
+    /**
+     * @see Set#add(Object)
+     */
+    private boolean _add(T t) {
         return this.queryableMap.putIfAbsent(t, t) == null;
     }
 
     @Override
     public boolean remove(Object o) {
+        return this.safeWrite(() -> _remove(o));
+    }
+
+    /**
+     * @see Set#remove(Object)
+     */
+    private boolean _remove(Object o) {
+        //noinspection SuspiciousMethodCalls
         return this.queryableMap.remove(o) != null;
     }
 
@@ -95,26 +116,69 @@ public class QSet <T> implements Set<T>, Serializable {
     }
 
     @Override
-    public boolean addAll(Collection<? extends T> c) {
+    public boolean addAll(@NotNull Collection<? extends T> c) {
+        return this.safeWrite(() -> _addAll(c));
+    }
+
+    /**
+     * @see Set#addAll(Collection)
+     */
+    private boolean _addAll(Collection<? extends T> c) {
         boolean modified = false;
         for (T t : c){
-            if(add(t)) modified = true;
+            if(_add(t)) modified = true;
         }
         return modified;
     }
 
     @Override
     public boolean retainAll(@NotNull Collection<?> c) {
-        return this.queryableMap.keySet().retainAll(c);
+        return this.safeWrite(() -> this.queryableMap.keySet().retainAll(c));
     }
 
     @Override
     public boolean removeAll(@NotNull Collection<?> c) {
-        return this.queryableMap.keySet().removeAll(c);
+        return this.safeWrite(() -> this.queryableMap.keySet().removeAll(c));
     }
 
     @Override
     public void clear() {
+        this.safeWrite(() -> {_clear(); return null;});     //safeWrite requires return type
+    }
+
+    /**
+     * @see Set#clear()
+     */
+    private void _clear() {
         this.queryableMap.clear();
+    }
+
+    /**
+     * Begins a write block
+     */
+    private void beginWrite(){
+        if(!this.writable.compareAndSet(true, false)){
+            throw new ConcurrentWriteException("write already in progress");
+        }
+    }
+
+    /**
+     * ends a write block
+     */
+    private void endWrite(){
+        this.writable.set(true);
+    }
+
+    /**
+     * Encapsulates a method between {@link #beginWrite()} and {@link #endWrite()}, making it detect concurrent access
+     * @param method the method to call
+     * @return the result of the secured operation
+     * @param <E> the expected output format
+     */
+    private <E> E safeWrite(Supplier<E> method) {
+        beginWrite();
+        E result = method.get();
+        endWrite();
+        return result;
     }
 }
