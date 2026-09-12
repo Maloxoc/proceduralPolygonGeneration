@@ -1,5 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.NotNull;
+
 import java.io.Serializable;
 import java.util.*;
 import java.util.function.Consumer;
@@ -53,17 +55,17 @@ public class QSet <T> implements Set<T>, Serializable {
     }
 
     @Override
-    public Iterator<T> iterator() {
+    public @NotNull Iterator<T> iterator() {
         return this.queryableMap.keySet().iterator();
     }
 
     @Override
-    public Object [] toArray() {
+    public Object @NotNull [] toArray() {
         return this.queryableMap.keySet().toArray();
     }
 
     @Override
-    public <T1> T1 [] toArray(T1 [] a) {
+    public <T1> T1 @NotNull [] toArray(T1 @NotNull [] a) {
         return this.queryableMap.keySet().toArray(a);
     }
 
@@ -73,7 +75,7 @@ public class QSet <T> implements Set<T>, Serializable {
     }
 
     @Override
-    public <T1> T1[] toArray(IntFunction<T1[]> generator) {
+    public <T1> T1[] toArray(@NotNull IntFunction<T1[]> generator) {
         return this.queryableMap.keySet().toArray(generator);
     }
 
@@ -88,7 +90,7 @@ public class QSet <T> implements Set<T>, Serializable {
     }
 
     @Override
-    public boolean containsAll(Collection<?> c) {
+    public boolean containsAll(@NotNull Collection<?> c) {
         return this.queryableMap.keySet().containsAll(c);
     }
 
@@ -102,12 +104,12 @@ public class QSet <T> implements Set<T>, Serializable {
     }
 
     @Override
-    public boolean retainAll(Collection<?> c) {
+    public boolean retainAll(@NotNull Collection<?> c) {
         return this.queryableMap.keySet().retainAll(c);
     }
 
     @Override
-    public boolean removeAll(Collection<?> c) {
+    public boolean removeAll(@NotNull Collection<?> c) {
         return this.queryableMap.keySet().removeAll(c);
     }
 
