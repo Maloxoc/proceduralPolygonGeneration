@@ -12,14 +12,18 @@ import java.util.stream.IntStream;
  * Tests for {@link QSet}. Uses the Integer type.
  */
 abstract class QSetTestBase {
-    private static final Random RANDOM = new Random();
-    private static final int MIN_VALUE = 0;
-    private static final int MAX_VALUE = 100;
+    private final Random RANDOM = new Random();
 
-    static final Set<Integer> ALL_VALUES = IntStream.range(MIN_VALUE, MAX_VALUE).boxed().collect(Collectors.toSet());
+    //Starts at 1000 to leave Java's Integer Cache.
+    //This forces the creation of Equal, but not same instances
+    private static final int MIN_VALUE = 1000;
+    private static final int MAX_VALUE = 1100;
+    static final int MAX_CONTAINED_VALUES = MAX_VALUE - MIN_VALUE + 1;
+
+    static final Set<Integer> ALL_VALUES = IntStream.range(MIN_VALUE, MAX_VALUE + 1).boxed().collect(Collectors.toSet());
 
     final QSet<Integer> set = new QSet<>();
-    final Set<Integer> addedValues = new HashSet<>();
+    final Set<Integer> referenceSet = new HashSet<>();
 
     final List<Consumer<Integer>> singleWriters = List.of(
             set::add,
@@ -55,7 +59,7 @@ abstract class QSetTestBase {
     void setUp(){
         set.clear();
         Set<Integer> randomValue = getRandomValues();
-        addedValues.addAll(randomValue);
+        referenceSet.addAll(randomValue);
         set.addAll(randomValue);
     }
 
@@ -64,7 +68,14 @@ abstract class QSetTestBase {
      * @return the generated Set
      */
     Set<Integer> getRandomValues(){
-        return IntStream.range(MIN_VALUE, MAX_VALUE).filter(_ -> RANDOM.nextBoolean()).boxed().collect(Collectors.toSet());
+        return IntStream.range(MIN_VALUE, MAX_VALUE + 1).filter(_ -> RANDOM.nextBoolean()).boxed().collect(Collectors.toSet());
+    }
+
+    Integer getInstanceFromReference(int i){
+        for (Integer instance : referenceSet) {
+            if (instance.equals(i)) return instance;
+        }
+        return null;
     }
 
 }
