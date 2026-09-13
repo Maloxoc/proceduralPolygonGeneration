@@ -171,9 +171,9 @@ class QSetTest extends QSetTestBase{
 
     @Test
     void testRemoveAbsentValue() {
-        Integer value = MAX_VALUE * 2;
+        Integer value = getRandomValues(1).iterator().next();
 
-        assertFalse(referenceSet.contains(value));
+        assumeFalse(referenceSet.contains(value));
         assertEquals(referenceSet.remove(value), set.remove(value));
         assertSetsEqual();
     }

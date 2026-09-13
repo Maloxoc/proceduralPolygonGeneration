@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.ConcurrentWriteException;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.StateChangeAbortedException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.NotNull;
 
 import java.io.Serializable;
@@ -11,9 +12,19 @@ import java.util.function.IntFunction;
 import java.util.function.Supplier;
 
 /**
- * Queryable Hashset, can retrieve Instances. Is not thread safe.
- * Should a concurrent write access be detected, throws an {@link ConcurrentWriteException}
- * @param <T> the Type of the Elements in the Set
+ * A set that preserves the original instance of each inserted element
+ * and allows retrieval of that instance using an equal query object.
+ *
+ * <p>The set is not generally thread-safe. Write operations are guarded
+ * by a fail-fast write gate: if a write operation is already in progress,
+ * a concurrent write attempt throws {@link ConcurrentWriteException}
+ * rather than waiting.</p>
+ *
+ * <p>The first write operation to successfully acquire the gate proceeds
+ * normally. The gate is released when the operation completes, including
+ * when it throws an exception.</p>
+ *
+ * @param <T> the element type
  */
 public class QSet <T> implements Set<T>, Serializable {
     private final Map<T, T> queryableMap;
@@ -177,8 +188,14 @@ public class QSet <T> implements Set<T>, Serializable {
      */
     private <E> E safeWrite(Supplier<E> method) {
         beginWrite();
-        E result = method.get();
-        endWrite();
-        return result;
+        try {
+            return method.get();
+        }
+        catch (Exception e){
+            throw new StateChangeAbortedException("An exception occurred while writing:", e);
+        }
+        finally {
+            endWrite();
+        }
     }
 }
