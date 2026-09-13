@@ -4,12 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="update JUnit dependency">
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/general/Vector2DTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/general/numberUtils/NumberParserTest.java" afterDir="false" />
+    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="implement IdDictionaryTest">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/numberUtils/NumberParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/numberUtils/NumberParser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/AppTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/AppTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,6 +16,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="AnnotationType" />
+        <option value="Exception" />
         <option value="Class" />
       </list>
     </option>
@@ -33,61 +30,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="4.281596968345426E-137" />
-      <entry key="S2" value="8.089123210384392E-35" />
-      <entry key="S5" value="2.3090653339196307E-14" />
-      <entry key="S10" value="1.5573550917829364E-7" />
-      <entry key="S30" value="0.006904847823009729" />
-      <entry key="S60" value="0.11608716959259414" />
-      <entry key="M2" value="0.5978754482152099" />
-      <entry key="M5" value="3.040502767148877" />
-      <entry key="M10" value="9.84549764320392" />
-      <entry key="M15" value="18.321990052099387" />
-      <entry key="M30" value="42.37714532434273" />
-      <entry key="H1" value="82.26728321899928" />
-      <entry key="H2" value="144.1977508504526" />
-      <entry key="H4" value="231.0553055651422" />
-      <entry key="D1" value="461.03273201650296" />
-      <entry key="W1" value="544.6919026180964" />
+      <entry key="MS100" value="2.049717037088486E-8" />
+      <entry key="MS500" value="0.02951326035683631" />
+      <entry key="S2" value="0.6584979829277373" />
+      <entry key="S5" value="1.5642655325035697" />
+      <entry key="S10" value="2.153652854706842" />
+      <entry key="S30" value="3.1819136930354968" />
+      <entry key="S60" value="4.8349991784513175" />
+      <entry key="M2" value="7.588130209336619" />
+      <entry key="M5" value="15.910036885221926" />
+      <entry key="M10" value="30.679293889711847" />
+      <entry key="M15" value="44.84412836564648" />
+      <entry key="M30" value="78.53436712829225" />
+      <entry key="H1" value="117.40107139725674" />
+      <entry key="H2" value="169.43647231439584" />
+      <entry key="H4" value="312.1712004360153" />
+      <entry key="D1" value="1474.6590649170053" />
+      <entry key="W1" value="2302.6065803267666" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000003178293433" />
-      <entry key="S10" value="1.000635476025504" />
-      <entry key="S30" value="1.1433855960700752" />
-      <entry key="S60" value="1.7631270066518008" />
-      <entry key="M2" value="3.095418962517271" />
-      <entry key="M5" value="6.420433693553266" />
-      <entry key="M10" value="13.793027829269306" />
-      <entry key="M15" value="22.452314695268267" />
-      <entry key="M30" value="44.49134029587911" />
-      <entry key="H1" value="70.94508908514116" />
-      <entry key="H2" value="101.75849512570095" />
-      <entry key="H4" value="141.16580349319315" />
-      <entry key="D1" value="238.16422566114773" />
-      <entry key="W1" value="271.573124385388" />
+      <entry key="S2" value="1.0000464392873094" />
+      <entry key="S5" value="1.0392444728812105" />
+      <entry key="S10" value="1.451785868259515" />
+      <entry key="S30" value="3.883969603608001" />
+      <entry key="S60" value="6.226916118907849" />
+      <entry key="M2" value="9.06764192567905" />
+      <entry key="M5" value="15.638063633574932" />
+      <entry key="M10" value="25.87657550095663" />
+      <entry key="M15" value="35.50199562104469" />
+      <entry key="M30" value="57.95890218884083" />
+      <entry key="H1" value="83.31733117375524" />
+      <entry key="H2" value="115.64806850925399" />
+      <entry key="H4" value="202.23963795172446" />
+      <entry key="D1" value="903.9220988559288" />
+      <entry key="W1" value="1390.0390946893622" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.5641997510538486E-8" />
-      <entry key="MS500" value="0.027469986278493348" />
-      <entry key="S2" value="0.407112662585349" />
-      <entry key="S5" value="0.6980491032415148" />
-      <entry key="S10" value="0.8360070524643483" />
-      <entry key="S30" value="1.0828121595429632" />
-      <entry key="S60" value="1.8260953916411498" />
-      <entry key="M2" value="3.644593593808954" />
-      <entry key="M5" value="9.411295099364201" />
-      <entry key="M10" value="23.579743632598486" />
-      <entry key="M15" value="40.70982092755508" />
-      <entry key="M30" value="86.80465551784447" />
-      <entry key="H1" value="153.16198669487386" />
-      <entry key="H2" value="245.92138004335408" />
-      <entry key="H4" value="372.1978657667984" />
-      <entry key="D1" value="699.1903702651208" />
-      <entry key="W1" value="816.2639365135707" />
+      <entry key="MS100" value="9.986163522724583E-5" />
+      <entry key="MS500" value="0.18782912475299457" />
+      <entry key="S2" value="1.2886698179210538" />
+      <entry key="S5" value="2.4290559385899253" />
+      <entry key="S10" value="3.4821807849911983" />
+      <entry key="S30" value="6.953284067376986" />
+      <entry key="S60" value="10.963614559976309" />
+      <entry key="M2" value="16.569762784034356" />
+      <entry key="M5" value="31.455747066470536" />
+      <entry key="M10" value="56.45569143931981" />
+      <entry key="M15" value="80.24580582169803" />
+      <entry key="M30" value="136.4045631446757" />
+      <entry key="H1" value="200.65227191097557" />
+      <entry key="H2" value="285.038050466797" />
+      <entry key="H4" value="514.3713676663718" />
+      <entry key="D1" value="2378.5549424303535" />
+      <entry key="W1" value="3692.6400398579717" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -101,44 +98,65 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.App.executor": "Run",
-    "Application.WIP.executor": "Run",
-    "JUnit.AppTest.executor": "Run",
-    "JUnit.NumberParserTest.executor": "Run",
-    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
-    "Maven.AlgorithmsDatastructures [clean].executor": "Run",
-    "Maven.AlgorithmsDatastructures [install].executor": "Run",
-    "Maven.AlgorithmsDatastructures [test].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/Dateien/Studium/BA/Arbeit/Implementierung/Backend/Java/ProceduralPolygonGeneration/AlgorithmsDatastructures",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Problems",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "Errors"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.App.executor&quot;: &quot;Debug&quot;,
+    &quot;Application.DatamapTestHelper.executor&quot;: &quot;Run&quot;,
+    &quot;Application.QSet.executor&quot;: &quot;Run&quot;,
+    &quot;Application.WIP.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AppTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BitmapIOTests.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.IdDictionaryTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.IdMapIOTests.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.NumberIdDictionaryTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.NumberParserTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.QSetConcurrencyTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.QSetTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RounderTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TypeConverterTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TypeHierarchyTests.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.Vector2DInvariantsTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.Vector2DTest.executor&quot;: &quot;Run&quot;,
+    &quot;Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.AlgorithmsDatastructures [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.AlgorithmsDatastructures [install].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.AlgorithmsDatastructures [test].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Dateien/Studium/BA/Arbeit/Implementierung/Backend/Java/ProceduralPolygonGeneration/AlgorithmsDatastructures/src/test/resources/test/availableResources&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;SDKs&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;Errors&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker" />
+    </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\availableResources" />
       <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\availableResources\text" />
+      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\availableResources\images" />
+      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\availableResources" />
       <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\main\java\com\hawhamburg\wcw569\proceduralpolygongeneration\algorithms\wfc" />
       <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\LICENSES" />
     </key>
@@ -146,9 +164,11 @@
       <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.helper.dictionary" />
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.helper" />
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.datastore.idmap" />
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.numberUtils" />
       <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations" />
-      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.explicit" />
-      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.data" />
     </key>
   </component>
   <component name="RunManager">
@@ -174,8 +194,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-63390994e64e-intellij.indexing.shared.core-IU-262.8665.337" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.8665.337" />
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10315.125" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10315.125" />
       </set>
     </attachedChunks>
   </component>
@@ -198,7 +218,16 @@
       <workItem from="1788864355767" duration="2881000" />
       <workItem from="1788868531828" duration="10335000" />
       <workItem from="1788949896905" duration="12295000" />
-      <workItem from="1788966948470" duration="3801000" />
+      <workItem from="1788966948470" duration="4699000" />
+      <workItem from="1788971678344" duration="496000" />
+      <workItem from="1788972267873" duration="88000" />
+      <workItem from="1788972391891" duration="5000" />
+      <workItem from="1789037236837" duration="18265000" />
+      <workItem from="1789121641986" duration="16012000" />
+      <workItem from="1789213732689" duration="2436000" />
+      <workItem from="1789216301488" duration="13402000" />
+      <workItem from="1789300859478" duration="15367000" />
+      <workItem from="1789334788718" duration="41000" />
     </task>
     <task id="LOCAL-00001" summary="Start migration from Backend-Server to AlgorithmsDatastructures. CURRENTLY NOT COMPILABLE">
       <option name="closed" value="true" />
@@ -376,7 +405,207 @@
       <option name="project" value="LOCAL" />
       <updated>1788961938040</updated>
     </task>
-    <option name="localTasksCounter" value="23" />
+    <task id="LOCAL-00023" summary="remove padding spaces">
+      <option name="closed" value="true" />
+      <created>1788970948537</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1788970948537</updated>
+    </task>
+    <task id="LOCAL-00024" summary="Implement NumberParserTest">
+      <option name="closed" value="true" />
+      <created>1788970967901</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1788970967901</updated>
+    </task>
+    <task id="LOCAL-00025" summary="fix rounding/ massive precision loss for BigInteger/ BigDecimal">
+      <option name="closed" value="true" />
+      <created>1788971009372</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1788971009372</updated>
+    </task>
+    <task id="LOCAL-00026" summary="initial commit">
+      <option name="closed" value="true" />
+      <created>1788971021144</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1788971021144</updated>
+    </task>
+    <task id="LOCAL-00027" summary="initial commitMagical IDE changes I do not understand">
+      <option name="closed" value="true" />
+      <created>1788971040614</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1788971040614</updated>
+    </task>
+    <task id="LOCAL-00028" summary="improve TypeHierarchyTests">
+      <option name="closed" value="true" />
+      <created>1789039409025</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1789039409025</updated>
+    </task>
+    <task id="LOCAL-00029" summary="add NotNull annotation">
+      <option name="closed" value="true" />
+      <created>1789039641499</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1789039641499</updated>
+    </task>
+    <task id="LOCAL-00030" summary="implement Vector2DTest">
+      <option name="closed" value="true" />
+      <created>1789049314928</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1789049314928</updated>
+    </task>
+    <task id="LOCAL-00031" summary="improve Vector2DTest">
+      <option name="closed" value="true" />
+      <created>1789049994695</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1789049994695</updated>
+    </task>
+    <task id="LOCAL-00032" summary="add AI generated invariant test">
+      <option name="closed" value="true" />
+      <created>1789050497020</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1789050497020</updated>
+    </task>
+    <task id="LOCAL-00033" summary="remove unused import">
+      <option name="closed" value="true" />
+      <created>1789050527649</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1789050527649</updated>
+    </task>
+    <task id="LOCAL-00034" summary="implement tests for Rounder">
+      <option name="closed" value="true" />
+      <created>1789060155967</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1789060155967</updated>
+    </task>
+    <task id="LOCAL-00035" summary="implement BitmapIOTests">
+      <option name="closed" value="true" />
+      <created>1789139318683</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1789139318683</updated>
+    </task>
+    <task id="LOCAL-00036" summary="implement IdMapIOTests">
+      <option name="closed" value="true" />
+      <created>1789142787424</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1789142787424</updated>
+    </task>
+    <task id="LOCAL-00037" summary="fix bugs in IdFileHandler">
+      <option name="closed" value="true" />
+      <created>1789142798811</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1789142798811</updated>
+    </task>
+    <task id="LOCAL-00038" summary="move tests to correct package">
+      <option name="closed" value="true" />
+      <created>1789142997790</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1789142997790</updated>
+    </task>
+    <task id="LOCAL-00039" summary="implement TypeConverterTest">
+      <option name="closed" value="true" />
+      <created>1789145966660</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1789145966660</updated>
+    </task>
+    <task id="LOCAL-00040" summary="readd NotNull annotations">
+      <option name="closed" value="true" />
+      <created>1789218885560</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1789218885560</updated>
+    </task>
+    <task id="LOCAL-00041" summary="add more settings">
+      <option name="closed" value="true" />
+      <created>1789231869099</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1789231869099</updated>
+    </task>
+    <task id="LOCAL-00042" summary="add QSet concurrency tests">
+      <option name="closed" value="true" />
+      <created>1789232741254</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1789232741254</updated>
+    </task>
+    <task id="LOCAL-00043" summary="move tests to own package">
+      <option name="closed" value="true" />
+      <created>1789301156275</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1789301156275</updated>
+    </task>
+    <task id="LOCAL-00044" summary="Implement QSetTest">
+      <option name="closed" value="true" />
+      <created>1789306669468</created>
+      <option name="number" value="00044" />
+      <option name="presentableId" value="LOCAL-00044" />
+      <option name="project" value="LOCAL" />
+      <updated>1789306669468</updated>
+    </task>
+    <task id="LOCAL-00045" summary="improve QSet tests">
+      <option name="closed" value="true" />
+      <created>1789328019566</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1789328019566</updated>
+    </task>
+    <task id="LOCAL-00046" summary="improve QSet">
+      <option name="closed" value="true" />
+      <created>1789330276803</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1789330276803</updated>
+    </task>
+    <task id="LOCAL-00047" summary="implement IdDictionaryTest">
+      <option name="closed" value="true" />
+      <created>1789334431465</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1789334431465</updated>
+    </task>
+    <option name="localTasksCounter" value="48" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -394,25 +623,52 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Start migration from Backend-Server to AlgorithmsDatastructures. CURRENTLY NOT COMPILABLE" />
-    <MESSAGE value="rename parameter" />
-    <MESSAGE value="define public API (IDE specific usecase)" />
-    <MESSAGE value="Finish WFC migration to AlgorithmsDatastructures. BackendServer is not compilable currently" />
-    <MESSAGE value="Configure IntelliJ to view Public* Annotations as entry points" />
-    <MESSAGE value="fix compilation warning" />
-    <MESSAGE value="alter package structure" />
-    <MESSAGE value="weaken access modifiers" />
-    <MESSAGE value="rename annotation package" />
-    <MESSAGE value="move classes to temporary package" />
-    <MESSAGE value="change message" />
-    <MESSAGE value="Migrate classes to temporary package + update dependencies/ imports" />
-    <MESSAGE value="Magical IDE changes I do not understand" />
-    <MESSAGE value="change IDE settings" />
-    <MESSAGE value="move classes from temporary package to more appropriate package" />
-    <MESSAGE value="fix inaccesibility errors" />
-    <MESSAGE value="include JUnit license" />
-    <MESSAGE value="update TODO" />
-    <MESSAGE value="update JUnit dependency" />
-    <option name="LAST_COMMIT_MESSAGE" value="update JUnit dependency" />
+    <MESSAGE value="remove padding spaces" />
+    <MESSAGE value="Implement NumberParserTest" />
+    <MESSAGE value="fix rounding/ massive precision loss for BigInteger/ BigDecimal" />
+    <MESSAGE value="initial commit" />
+    <MESSAGE value="initial commitMagical IDE changes I do not understand" />
+    <MESSAGE value="improve TypeHierarchyTests" />
+    <MESSAGE value="add NotNull annotation" />
+    <MESSAGE value="implement Vector2DTest" />
+    <MESSAGE value="improve Vector2DTest" />
+    <MESSAGE value="add AI generated invariant test" />
+    <MESSAGE value="remove unused import" />
+    <MESSAGE value="implement tests for Rounder" />
+    <MESSAGE value="implement BitmapIOTests" />
+    <MESSAGE value="implement IdMapIOTests" />
+    <MESSAGE value="fix bugs in IdFileHandler" />
+    <MESSAGE value="move tests to correct package" />
+    <MESSAGE value="implement TypeConverterTest" />
+    <MESSAGE value="readd NotNull annotations" />
+    <MESSAGE value="add more settings" />
+    <MESSAGE value="add QSet concurrency tests" />
+    <MESSAGE value="move tests to own package" />
+    <MESSAGE value="Implement QSetTest" />
+    <MESSAGE value="improve QSet tests" />
+    <MESSAGE value="improve QSet" />
+    <MESSAGE value="implement IdDictionaryTest" />
+    <option name="LAST_COMMIT_MESSAGE" value="implement IdDictionaryTest" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/general/marker/hierarchicalNaming/TypeHierarchyTests.java</url>
+          <line>173</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <condition expression="MAX_CONTAINED_VALUES &gt; set.size()" language="JAVA" />
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/general/helper/qsetTests/QSetTest.java</url>
+          <line>79</line>
+          <option name="timeStamp" value="6" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
