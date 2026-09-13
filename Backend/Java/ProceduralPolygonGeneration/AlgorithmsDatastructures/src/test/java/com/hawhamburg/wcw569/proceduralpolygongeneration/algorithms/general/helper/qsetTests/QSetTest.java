@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 /**
  * Tests for {@link QSet}. Uses the Integer type.
@@ -16,9 +17,7 @@ class QSetTest extends QSetTestBase{
 
     @Test
     void testGet(){
-        Set<Integer> randomValue = getRandomValues();
-
-        for(Integer i : randomValue){
+        for(Integer i : ALL_VALUES){
             if (referenceSet.contains(i)){
                 assertOriginalInstanceIsExtractedCorrectly(i, set::get);
             }
@@ -43,9 +42,7 @@ class QSetTest extends QSetTestBase{
 
     @Test
     void testGetOrAdd(){
-        Set<Integer> randomValue = getRandomValues();
-
-        for(Integer i : randomValue){
+        for(Integer i : ALL_VALUES){
             if (referenceSet.contains(i)){
                 assertOriginalInstanceIsExtractedCorrectly(i, set::addOrGet);
             }
@@ -63,6 +60,7 @@ class QSetTest extends QSetTestBase{
         assertTrue(set.containsAll(referenceSet));
         assertTrue(referenceSet.containsAll(set));
 
+        assumeFalse(referenceSet.isEmpty());
         set.remove(referenceSet.iterator().next());
         assertFalse(set.containsAll(referenceSet));
     }
@@ -71,14 +69,16 @@ class QSetTest extends QSetTestBase{
     void testAddAll(){
         int size = set.size();
         assertFalse(set.addAll(referenceSet));
-        assertEquals(size, referenceSet.size());
+        assertEquals(size, set.size());
+        assertSetsEqual();
 
-        Set<Integer> randomValues = getRandomValues();
+        Set<Integer> randomValues = getRandomValuesInRange();
         assertEquals(referenceSet.addAll(randomValues), set.addAll(randomValues));
-        assertEquals(referenceSet.size(), set.size());
+        assertSetsEqual();
 
         assertEquals(referenceSet.addAll(ALL_VALUES), set.addAll(ALL_VALUES));
         assertEquals(MAX_CONTAINED_VALUES, set.size());
+        assertSetsEqual();
     }
 
     @Test
@@ -101,6 +101,11 @@ class QSetTest extends QSetTestBase{
 
     @Test
     void testIsEmpty() {
+        for (Integer i : getRandomValues(99)){
+            assertFalse(set.isEmpty());
+            set.remove(i);
+        }
+
         for (Integer i : referenceSet){
             assertFalse(set.isEmpty());
             set.remove(i);
@@ -111,7 +116,7 @@ class QSetTest extends QSetTestBase{
 
     @RepeatedTest(5)
     void testContains() {
-        Set<Integer> randomValues = getRandomValues();
+        Set<Integer> randomValues = getRandomValuesInRange();
         for(Integer i : randomValues){
             assertEquals(referenceSet.contains(i), set.contains(i));
         }
@@ -119,11 +124,11 @@ class QSetTest extends QSetTestBase{
 
     @RepeatedTest(5)
     void testAdd() {
-        Set<Integer> randomValues = getRandomValues();
+        Set<Integer> randomValues = getRandomValuesInRange();
         for(Integer i : randomValues){
             boolean added = set.add(i);
             assertEquals(referenceSet.add(i), added);
-            assertEquals(referenceSet.size(), set.size());
+            assertSetsEqual();
             if(!added) {
                 assertOriginalInstanceIsExtractedCorrectly(i, set::get);
             }
@@ -132,30 +137,26 @@ class QSetTest extends QSetTestBase{
 
     @RepeatedTest(5)
     void testRemove() {
-        Set<Integer> randomValues = getRandomValues();
+        Set<Integer> randomValues = getRandomValuesInRange();
         for(Integer i : randomValues){
             assertEquals(referenceSet.remove(i), set.remove(i));
-            assertEquals(referenceSet.size(), set.size());
+            assertSetsEqual();
             assertNull(set.get(i));
         }
     }
 
     @RepeatedTest(5)
     void testRetainAll() {
-        Set<Integer> randomValues = getRandomValues();
+        Set<Integer> randomValues = getRandomValuesInRange();
         assertEquals(referenceSet.retainAll(randomValues), set.retainAll(randomValues));
-        assertEquals(referenceSet.size(), set.size());
-        assertTrue(set.containsAll(referenceSet));
-        assertTrue(referenceSet.containsAll(set));
+        assertSetsEqual();
     }
 
     @RepeatedTest(5)
     void testRemoveAll() {
-        Set<Integer> randomValues = getRandomValues();
+        Set<Integer> randomValues = getRandomValuesInRange();
         assertEquals(referenceSet.removeAll(randomValues), set.removeAll(randomValues));
-        assertEquals(referenceSet.size(), set.size());
-        assertTrue(set.containsAll(referenceSet));
-        assertTrue(referenceSet.containsAll(set));
+        assertSetsEqual();
     }
 
     @SuppressWarnings("ConstantValue")
@@ -166,5 +167,14 @@ class QSetTest extends QSetTestBase{
         assertTrue(set.isEmpty());
         //noinspection SizeReplaceableByIsEmpty,SimplifiableAssertion
         assertTrue(set.size() == 0);
+    }
+
+    @Test
+    void testRemoveAbsentValue() {
+        Integer value = MAX_VALUE * 2;
+
+        assertFalse(referenceSet.contains(value));
+        assertEquals(referenceSet.remove(value), set.remove(value));
+        assertSetsEqual();
     }
 }
