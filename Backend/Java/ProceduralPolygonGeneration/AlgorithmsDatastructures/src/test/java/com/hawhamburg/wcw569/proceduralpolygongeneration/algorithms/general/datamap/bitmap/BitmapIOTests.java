@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.bitmap;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.DatamapTestHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.TestIOHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.bitmap.BitmapMapIO;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Stream;
 
-import static com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.DatamapTestHelper.*;
+import static com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.TestIOHelper.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -31,22 +31,22 @@ class BitmapIOTests {
     private final List<File> pngFiles;
 
     private final Path tempDir;
-    private final DatamapTestHelper datamapTestHelper;
+    private final TestIOHelper testIOHelper;
 
     BitmapIOTests(@TempDir Path tempDir) {
         this.tempDir = tempDir;
-        this.datamapTestHelper = new DatamapTestHelper(this.tempDir);
-        this.pngFiles = this.datamapTestHelper.getFiles(availablePath, EXTENSION);
+        this.testIOHelper = new TestIOHelper(this.tempDir);
+        this.pngFiles = this.testIOHelper.getFiles(availablePath, EXTENSION);
     }
 
     @BeforeAll
     void setUp() throws IOException {
-        this.datamapTestHelper.createGeneratedDirectory();
+        this.testIOHelper.createGeneratedDirectory();
     }
 
     @AfterAll
     void tearDown() throws IOException {
-        this.datamapTestHelper.clearGeneratedDirectory();
+        this.testIOHelper.clearGeneratedDirectory();
     }
 
     private Stream<Arguments> getPNGFiles() {
@@ -64,7 +64,7 @@ class BitmapIOTests {
     @MethodSource("getPNGFiles")
     void testLoadAndSave(File pngFile) throws IOException {
         Path inPath = Path.of(pngFile.getParent());
-        Path outPath =  this.datamapTestHelper.getPathInGenerated(inPath);
+        Path outPath =  this.testIOHelper.getPathInGenerated(inPath);
 
         String name = pngFile.getName();
         int[][] png = BitmapMapIO.load(inPath, name);

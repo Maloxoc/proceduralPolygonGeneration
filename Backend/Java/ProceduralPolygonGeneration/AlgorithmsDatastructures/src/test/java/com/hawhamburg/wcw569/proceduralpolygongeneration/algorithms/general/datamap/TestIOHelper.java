@@ -1,7 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap;
 
 import org.junit.jupiter.api.TestInstance;
-import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
 import java.io.IOException;
@@ -15,12 +14,12 @@ import java.util.Objects;
  * Utility class for file related tests
  */
 @TestInstance(TestInstance.Lifecycle.PER_METHOD)
-public final class DatamapTestHelper {
+public final class TestIOHelper {
     private static final Path basePath = Path.of("src/test/resources/test/");
     public static final Path availablePath = basePath.resolve("availableResources");
 
     private final Path tempDir;
-    public DatamapTestHelper(Path tempDir) {
+    public TestIOHelper(Path tempDir) {
         this.tempDir = tempDir;
     }
 
