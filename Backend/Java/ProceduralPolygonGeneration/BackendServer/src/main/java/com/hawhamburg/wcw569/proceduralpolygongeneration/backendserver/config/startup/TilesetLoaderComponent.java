@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.startup;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.dataloader.TilesetLoader;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.TileEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Tileset;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.TileService;
@@ -26,7 +27,7 @@ import java.util.Set;
  */
 @Slf4j
 @Component
-public class TilesetLoader extends WFCResourceLoader {
+public class TilesetLoaderComponent extends WFCResourceLoader {
     private final TilesetService tilesetService;
     private final TileService tileService;
 
@@ -36,7 +37,7 @@ public class TilesetLoader extends WFCResourceLoader {
     @Value("${verbose.loading.tilesets}")
     private boolean verboseLoadingTilesets;
 
-    public TilesetLoader(TilesetService tilesetService, TileService tileService) {
+    public TilesetLoaderComponent(TilesetService tilesetService, TileService tileService) {
         this.tilesetService = tilesetService;
         this.tileService = tileService;
     }
@@ -76,7 +77,7 @@ public class TilesetLoader extends WFCResourceLoader {
 
             boolean isUnique = false;
             try{
-                Tuple<List<Tile>, Map<String, Set<String>>> tileSetTuple = com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.dataloader.TilesetLoader.loadTiles(path);
+                Tuple<List<Tile>, Map<String, Set<String>>> tileSetTuple = TilesetLoader.loadTiles(path);
                 for (Tile tile : tileSetTuple.getFirst()){
                     TileEntity entity = new TileEntity();
                     entity.setParentName(tile.getParentName());

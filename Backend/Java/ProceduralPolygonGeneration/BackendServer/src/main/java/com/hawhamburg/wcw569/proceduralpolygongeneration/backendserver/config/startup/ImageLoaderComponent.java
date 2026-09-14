@@ -15,7 +15,7 @@ import java.io.IOException;
  */
 @Slf4j
 @Component
-public class ImageLoader extends WFCResourceLoader {
+public class ImageLoaderComponent extends WFCResourceLoader {
 
     private final ImageRepository imageRepository;
 
@@ -25,7 +25,7 @@ public class ImageLoader extends WFCResourceLoader {
     @Value("${verbose.loading.images}")
     private boolean verboseLoadingImages;
 
-    public ImageLoader(ImageRepository imageRepository) {
+    public ImageLoaderComponent(ImageRepository imageRepository) {
         this.imageRepository = imageRepository;
     }
 

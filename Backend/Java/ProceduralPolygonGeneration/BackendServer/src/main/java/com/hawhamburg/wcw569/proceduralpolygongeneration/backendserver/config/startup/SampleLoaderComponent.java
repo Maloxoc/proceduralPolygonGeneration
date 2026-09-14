@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.startup;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.dataloader.SampleLoader;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.SampleService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
@@ -19,7 +20,7 @@ import java.util.List;
  */
 @Slf4j
 @Component
-public class SampleLoader extends WFCResourceLoader {
+public class SampleLoaderComponent extends WFCResourceLoader {
 
     private final SampleService sampleService;
 
@@ -32,7 +33,7 @@ public class SampleLoader extends WFCResourceLoader {
     @Value("${verbose.loading.samples}")
     private boolean verboseLoadingSamples;
 
-    public SampleLoader(SampleService sampleService) {
+    public SampleLoaderComponent(SampleService sampleService) {
         this.sampleService = sampleService;
     }
 
@@ -58,7 +59,7 @@ public class SampleLoader extends WFCResourceLoader {
 
         try {
             Path xmlFile = resource.getFilePath();
-            List<Sample> samples = com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.dataloader.SampleLoader.loadSamples(xmlFile);
+            List<Sample> samples = SampleLoader.loadSamples(xmlFile);
 
             for (Sample sample : samples) {
                 SampleEntity sampleEntity = new SampleEntity();
