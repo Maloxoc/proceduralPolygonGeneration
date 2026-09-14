@@ -14,12 +14,12 @@ import java.util.Objects;
  * Utility class for file related tests
  */
 @TestInstance(TestInstance.Lifecycle.PER_METHOD)
-public final class TestIOHelper {
+public final class TestIOUtility {
     private static final Path basePath = Path.of("src/test/resources/test/");
     public static final Path availablePath = basePath.resolve("availableResources");
 
     private final Path tempDir;
-    public TestIOHelper(Path tempDir) {
+    public TestIOUtility(Path tempDir) {
         this.tempDir = tempDir;
     }
 

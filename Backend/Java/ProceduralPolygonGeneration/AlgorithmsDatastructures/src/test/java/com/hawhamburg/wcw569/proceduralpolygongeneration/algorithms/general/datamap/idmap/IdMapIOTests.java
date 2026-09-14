@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.idmap;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.TestIOHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.TestIOUtility;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap.IdMapIO;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Stream;
 
-import static com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.TestIOHelper.*;
+import static com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.TestIOUtility.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -32,22 +32,22 @@ class IdMapIOTests {
     private final List<File> txtFiles;
 
     private final Path tempDir;
-    private final TestIOHelper testIOHelper;
+    private final TestIOUtility testIOUtility;
 
     IdMapIOTests(@TempDir Path tempDir) {
         this.tempDir = tempDir;
-        this.testIOHelper = new TestIOHelper(this.tempDir);
-        this.txtFiles = this.testIOHelper.getFiles(availablePath, EXTENSION);
+        this.testIOUtility = new TestIOUtility(this.tempDir);
+        this.txtFiles = this.testIOUtility.getFiles(availablePath, EXTENSION);
     }
 
     @BeforeAll
     void setUp() throws IOException {
-        this.testIOHelper.createGeneratedDirectory();
+        this.testIOUtility.createGeneratedDirectory();
     }
 
     @AfterAll
     void tearDown() throws IOException {
-        this.testIOHelper.clearGeneratedDirectory();
+        this.testIOUtility.clearGeneratedDirectory();
     }
 
     private Stream<Arguments> getTXTFiles() {
@@ -67,7 +67,7 @@ class IdMapIOTests {
     @MethodSource("getTXTFiles")
     void testLoadAndSave(File txtFile) throws IOException {
         Path inPath = Path.of(txtFile.getParent());
-        Path outPath =  this.testIOHelper.getPathInGenerated(inPath);
+        Path outPath =  this.testIOUtility.getPathInGenerated(inPath);
 
         String name = txtFile.getName();
         List<List<Integer>> map = IdMapIO.load(inPath, name);
