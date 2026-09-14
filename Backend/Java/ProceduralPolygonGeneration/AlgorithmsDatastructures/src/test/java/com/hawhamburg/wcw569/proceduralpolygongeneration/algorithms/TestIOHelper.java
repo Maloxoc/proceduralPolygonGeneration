@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms;
 
 import org.junit.jupiter.api.TestInstance;
 
