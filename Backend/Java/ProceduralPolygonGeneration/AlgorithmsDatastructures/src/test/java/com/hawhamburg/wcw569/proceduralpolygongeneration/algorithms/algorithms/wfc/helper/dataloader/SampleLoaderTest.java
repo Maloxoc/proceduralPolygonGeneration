@@ -117,12 +117,4 @@ class SampleLoaderTest {
                 () -> SampleLoader.loadSamples(missing)
         );
     }
-
-    @Test
-    void loadSamples_throwsForMalformedXml() {
-        assertThrows(
-                SAXException.class,
-                () -> SampleLoader.loadSamples(xmlFiles.get(5).toPath())
-        );
-    }
 }

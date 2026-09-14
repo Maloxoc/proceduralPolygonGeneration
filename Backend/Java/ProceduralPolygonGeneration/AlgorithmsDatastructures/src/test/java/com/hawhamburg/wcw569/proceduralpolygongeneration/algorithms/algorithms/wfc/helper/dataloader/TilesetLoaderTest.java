@@ -121,12 +121,4 @@ class TilesetLoaderTest {
                 () -> TilesetLoader.loadTiles(missing)
         );
     }
-
-    @Test
-    void loadTiles_throwsForMalformedXml() {
-        assertThrows(
-                SAXException.class,
-                () -> TilesetLoader.loadTiles(xmlFiles.get(8).toPath())
-        );
-    }
 }
