@@ -37,7 +37,7 @@ class IdMapIOTests {
     IdMapIOTests(@TempDir Path tempDir) {
         this.tempDir = tempDir;
         this.testIOUtility = new TestIOUtility(this.tempDir);
-        this.txtFiles = this.testIOUtility.getFiles(availablePath, EXTENSION);
+        this.txtFiles = TestIOUtility.getFiles(availablePath, EXTENSION);
     }
 
     @BeforeAll

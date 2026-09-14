@@ -36,7 +36,7 @@ class BitmapIOTests {
     BitmapIOTests(@TempDir Path tempDir) {
         this.tempDir = tempDir;
         this.testIOUtility = new TestIOUtility(this.tempDir);
-        this.pngFiles = this.testIOUtility.getFiles(availablePath, EXTENSION);
+        this.pngFiles = TestIOUtility.getFiles(availablePath, EXTENSION);
     }
 
     @BeforeAll

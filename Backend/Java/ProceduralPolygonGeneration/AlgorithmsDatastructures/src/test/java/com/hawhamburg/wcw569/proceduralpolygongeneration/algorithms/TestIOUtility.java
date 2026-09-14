@@ -68,7 +68,7 @@ public final class TestIOUtility {
      * @param extension the extension to look for
      * @return a list of Files in the given directory having the given extension
      */
-    public List<File> getFiles(Path directory, String extension) {
+    public static List<File> getFiles(Path directory, String extension) {
         File directoryFile = directory.toFile();
         if (!directoryFile.isDirectory()) directoryFile = directoryFile.getParentFile();
 
