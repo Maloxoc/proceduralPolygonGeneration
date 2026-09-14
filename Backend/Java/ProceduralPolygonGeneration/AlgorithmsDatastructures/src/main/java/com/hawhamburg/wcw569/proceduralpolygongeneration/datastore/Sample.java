@@ -29,6 +29,7 @@ public class Sample {
     private boolean periodicInput;
     private boolean ground;
     private boolean blackBackground;
+    private boolean deletable;
 
     private Model.Available modelType;
     private Heuristic heuristic;
@@ -56,6 +57,7 @@ public class Sample {
         sample.setPeriodicInput(other.isPeriodicInput());
         sample.setGround(other.isGround());
         sample.setBlackBackground(other.isBlackBackground());
+        sample.setDeletable(other.isDeletable());
 
         sample.setModelType(other.getModelType());
         sample.setHeuristic(other.getHeuristic());
@@ -74,6 +76,7 @@ public class Sample {
                 isPeriodic() == sample.isPeriodic() &&
                 isPeriodicInput() == sample.isPeriodicInput() &&
                 isGround() == sample.isGround() &&
+                isDeletable() == sample.isDeletable() &&
                 isBlackBackground() == sample.isBlackBackground() &&
                 Objects.equals(getName(), sample.getName()) &&
                 Objects.equals(getSampleName(), sample.getSampleName()) &&
@@ -236,6 +239,16 @@ public class Sample {
     @PublicMethodSetter
     public void setBlackBackground(boolean blackBackground) {
         this.blackBackground = blackBackground;
+    }
+
+    @PublicMethodGetter
+    public boolean isDeletable() {
+        return deletable;
+    }
+
+    @PublicMethodSetter
+    public void setDeletable(boolean deletable) {
+        this.deletable = deletable;
     }
 
     @PublicMethodGetter
