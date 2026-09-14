@@ -1,9 +1,11 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.bitmap;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.DatamapTestHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.bitmap.BitmapMapIO;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -28,18 +30,23 @@ class BitmapIOTests {
     private static final String EXTENSION = ".png";
     private final List<File> pngFiles;
 
-    BitmapIOTests() {
-        this.pngFiles = getFiles(availablePath, EXTENSION);
+    private final Path tempDir;
+    private final DatamapTestHelper datamapTestHelper;
+
+    BitmapIOTests(@TempDir Path tempDir) {
+        this.tempDir = tempDir;
+        this.datamapTestHelper = new DatamapTestHelper(this.tempDir);
+        this.pngFiles = this.datamapTestHelper.getFiles(availablePath, EXTENSION);
     }
 
     @BeforeAll
-    static void setUp() throws IOException {
-        createGeneratedDirectory();
+    void setUp() throws IOException {
+        this.datamapTestHelper.createGeneratedDirectory();
     }
 
     @AfterAll
     void tearDown() throws IOException {
-        clearGeneratedDirectory();
+        this.datamapTestHelper.clearGeneratedDirectory();
     }
 
     private Stream<Arguments> getPNGFiles() {
@@ -57,7 +64,7 @@ class BitmapIOTests {
     @MethodSource("getPNGFiles")
     void testLoadAndSave(File pngFile) throws IOException {
         Path inPath = Path.of(pngFile.getParent());
-        Path outPath =  getPathInGenerated(inPath);
+        Path outPath =  this.datamapTestHelper.getPathInGenerated(inPath);
 
         String name = pngFile.getName();
         int[][] png = BitmapMapIO.load(inPath, name);
@@ -92,8 +99,8 @@ class BitmapIOTests {
         BufferedImage image = generateRandomImage(width, height);
         int[][] bitmap = getBitmap(image);
 
-        BitmapMapIO.save(bitmap, generatedPath, imageName);
-        int[][] loadedBitmap = BitmapMapIO.load(generatedPath, imageName);
+        BitmapMapIO.save(bitmap, this.tempDir, imageName);
+        int[][] loadedBitmap = BitmapMapIO.load(this.tempDir, imageName);
 
         assertEquals(bitmap.length, loadedBitmap.length);
         assertEquals(bitmap[0].length, loadedBitmap[0].length);

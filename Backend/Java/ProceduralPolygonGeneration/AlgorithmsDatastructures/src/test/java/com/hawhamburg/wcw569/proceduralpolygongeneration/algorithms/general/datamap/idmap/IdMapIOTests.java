@@ -1,9 +1,11 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.idmap;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.DatamapTestHelper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap.IdMapIO;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -29,18 +31,23 @@ class IdMapIOTests {
     private static final String EXTENSION = ".txt";
     private final List<File> txtFiles;
 
-    IdMapIOTests() {
-        this.txtFiles = getFiles(availablePath, EXTENSION);
+    private final Path tempDir;
+    private final DatamapTestHelper datamapTestHelper;
+
+    IdMapIOTests(@TempDir Path tempDir) {
+        this.tempDir = tempDir;
+        this.datamapTestHelper = new DatamapTestHelper(this.tempDir);
+        this.txtFiles = this.datamapTestHelper.getFiles(availablePath, EXTENSION);
     }
 
     @BeforeAll
-    static void setUp() throws IOException {
-        createGeneratedDirectory();
+    void setUp() throws IOException {
+        this.datamapTestHelper.createGeneratedDirectory();
     }
 
     @AfterAll
     void tearDown() throws IOException {
-        clearGeneratedDirectory();
+        this.datamapTestHelper.clearGeneratedDirectory();
     }
 
     private Stream<Arguments> getTXTFiles() {
@@ -60,7 +67,7 @@ class IdMapIOTests {
     @MethodSource("getTXTFiles")
     void testLoadAndSave(File txtFile) throws IOException {
         Path inPath = Path.of(txtFile.getParent());
-        Path outPath =  getPathInGenerated(inPath);
+        Path outPath =  this.datamapTestHelper.getPathInGenerated(inPath);
 
         String name = txtFile.getName();
         List<List<Integer>> map = IdMapIO.load(inPath, name);
@@ -89,8 +96,8 @@ class IdMapIOTests {
     void testSaveAndLoad(int width, int height, long minId, long maxId) throws IOException{
         String fileName = "_temp_random_ids";
         long[][][] data = generateRandomData(width, height, minId, maxId);
-        IdMapIO.save(data, generatedPath, fileName);
-        long[][][] loadedData = convertMap(IdMapIO.load(generatedPath, fileName));
+        IdMapIO.save(data, this.tempDir, fileName);
+        long[][][] loadedData = convertMap(IdMapIO.load(this.tempDir, fileName));
 
         assertEquals(data.length, loadedData.length);
         if (data.length > 0) assertEquals(data[0].length, loadedData[0].length);
