@@ -3,6 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.TypeConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import org.w3c.dom.Element;
 import org.xml.sax.SAXException;
@@ -65,7 +66,7 @@ public class SampleLoader {
         sample.setSymmetry(XMLHelper.get(currentElement, "symmetry", 8));
         sample.setDeletable(XMLHelper.get(currentElement, "deletable", false));
         sample.setHeuristic(XMLHelper.get(currentElement, "heuristic", Heuristic.ENTROPY));
-        sample.setModelType(XMLHelper.get(currentElement, currentElement.getTagName(), Model.Available.SIMPLE));
+        sample.setModelType(TypeConverter.convert(currentElement.getTagName(), Model.Available.SIMPLE));
 
         return sample;
     }
