@@ -4,6 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * API for tileset-related tasks
@@ -29,5 +30,5 @@ public interface TilesetService {
      * @param tiles its tiles
      * @param neighbours the tilesets neighbor-definition
      */
-    void storeTileset(Tileset tileset, List<String> tiles, Map<String, List<String>> neighbours);
+    void storeTileset(Tileset tileset, List<String> tiles, Map<String, Set<String>> neighbours);
 }

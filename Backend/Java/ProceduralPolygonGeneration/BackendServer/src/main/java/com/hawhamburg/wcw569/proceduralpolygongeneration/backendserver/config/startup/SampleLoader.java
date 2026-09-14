@@ -1,18 +1,18 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.startup;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Helper;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype.SampleDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.SampleService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
-import org.w3c.dom.Element;
 import org.xml.sax.SAXException;
 
-import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.util.List;
 
 /**
  * Loads Samples on startup
@@ -57,28 +57,13 @@ public class SampleLoader extends WFCResourceLoader {
         Resource resource = this.resolver.getResource("classpath:" + location);
 
         try {
-            File xmlFile = resource.getFile();
-            Element root = Helper.getRoot(xmlFile);
-            for (Element sample : Helper.elements(root, "simpletiled", "overlapping", "simpletiled_id")){
-                SampleDTO sampleDTO = new SampleDTO();
-                sampleDTO.setName(sample.getAttribute("name"));
-                sampleDTO.setSampleName(Helper.get(sample, "sampleName", sampleDTO.getName()));
-                sampleDTO.setN(Helper.get(sample, "N", 3));
-                sampleDTO.setLimit(Helper.get(sample, "limit", -1));
-                sampleDTO.setPeriodic(Helper.get(sample, "periodic", false));
-                sampleDTO.setPeriodicInput(Helper.get(sample, "periodicInput", true));
-                sampleDTO.setGround(Helper.get(sample, "ground", false));
-                sampleDTO.setSize(Helper.get(sample, "size", 48));
-                sampleDTO.setHeight(Helper.get(sample, "height", sampleDTO.getSize()));
-                sampleDTO.setWidth(Helper.get(sample, "width", sampleDTO.getSize()));
-                sampleDTO.setSeed(Helper.get(sample, "seed", -1));
-                sampleDTO.setBlackBackground(Helper.get(sample, "blackBackground", false));
-                sampleDTO.setSymmetry(Helper.get(sample, "symmetry", 8));
-                sampleDTO.setDeletable(Helper.get(sample, "deletable", false));
-                sampleDTO.setHeuristic(sample.getAttribute("heuristic"));
-                sampleDTO.setModelType(sample.getTagName());
+            Path xmlFile = resource.getFilePath();
+            List<Sample> samples = com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.dataloader.SampleLoader.loadSamples(xmlFile);
 
-                this.sampleService.addSample(sampleDTO.toSampleEntity());
+            for (Sample sample : samples) {
+                SampleEntity sampleEntity = new SampleEntity();
+                sampleEntity.copyValues(sample);
+                this.sampleService.addSample(sampleEntity);
             }
 
         } catch (SAXException e) {

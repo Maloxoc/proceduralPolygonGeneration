@@ -40,7 +40,7 @@ class TilesetServiceImpl implements TilesetService {
     }
 
     @Override
-    public void storeTileset(Tileset tileset, List<String> tiles, Map<String, List<String>> neighbours) {
+    public void storeTileset(Tileset tileset, List<String> tiles, Map<String, Set<String>> neighbours) {
         Set<NeighbourEntity> neighbourSet = new HashSet<>();
 
         for (String left : neighbours.keySet()) {

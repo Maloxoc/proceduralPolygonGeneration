@@ -1,26 +1,25 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.startup;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Helper;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype.TilesetDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.TileEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Tileset;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.TileService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.TilesetService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Tile;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.Tuple;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
-import org.w3c.dom.Element;
 import org.xml.sax.SAXException;
 
-import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Loads Tilesets on startup
@@ -63,55 +62,41 @@ public class TilesetLoader extends WFCResourceLoader {
         String basePattern = "classpath*:" + location;
         Resource[] resources = resolver.getResources(basePattern + "/*.xml");
         for (Resource resource : resources) {
+            Path path = Paths.get(resource.getURI());
             String fileName = resource.getFilename();
             if (this.verboseLoadingTilesets) log.info("loading tileset: {}", fileName);
-            Map<String, List<String>> neighbours = new HashMap<>();
+            Map<String, Set<String>> neighbours;
+            List<String> tileNames = new ArrayList<>();
 
             assert fileName != null;
             String name = fileName.substring(0, fileName.lastIndexOf('.'));
 
-            TilesetDTO tileset = new TilesetDTO();
-            tileset.setTilesetName(name);
+            Tileset tilesetEntity = new Tileset();
+            tilesetEntity.setName(name);
 
-            File xmlFile = resource.getFile();
-            List<String> tileNames = new ArrayList<>();
-            try {
-                Element rootElement = Helper.getRoot(xmlFile);
-                boolean isUnique = Helper.get(rootElement, "unique", false);
-                tileset.setUnique(isUnique);
+            boolean isUnique = false;
+            try{
+                Tuple<List<Tile>, Map<String, Set<String>>> tileSetTuple = com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.dataloader.TilesetLoader.loadTiles(path);
+                for (Tile tile : tileSetTuple.getFirst()){
+                    TileEntity entity = new TileEntity();
+                    entity.setParentName(tile.getParentName());
+                    entity.setSymmetry(tile.getSymmetry());
+                    entity.setTileName(tile.getTileName());
+                    entity.setUniqueField(tile.isUniqueField());
+                    entity.setWeight(tile.getWeight());
+                    this.tileService.createTileEntity(entity);
 
-                Element tiles = Helper.elements(rootElement, "tiles").getFirst();
-
-                for (Element tile : Helper.elements(tiles, "tile")) {
-                    TileEntity tileEntity = new TileEntity();
-                    tileEntity.setParentName(name);
-
-                    tileEntity.setUniqueField(tileset.isUnique());
-                    tileEntity.setTileName(Helper.get(tile, "name", ""));
-                    tileEntity.setWeight(Helper.get(tile, "weight", 1.0));
-                    tileEntity.setSymmetry(Helper.get(tile, "symmetry", Symmetry.NONE));
-
-                    this.tileService.createTileEntity(tileEntity);
-                    tileNames.add(tileEntity.getTileName());
+                    isUnique = entity.isUniqueField();
+                    tileNames.add(entity.getTileName());
                 }
 
-                Element Neighbours = Helper.elements(rootElement, "neighbors").getFirst();
-                List<Element> neighbourList = Helper.elements(Neighbours, "neighbor");
-                for (Element neighbour : neighbourList) {
-                    String l = neighbour.getAttribute("left");
-                    if (!neighbours.containsKey(l)) {
-                        neighbours.put(l, new ArrayList<>());
-                    }
-                    neighbours.get(l).add(neighbour.getAttribute("right"));
-                }
+                neighbours = tileSetTuple.getSecond();
+                tilesetEntity.setUniqueField(isUnique);
             } catch (SAXException | IOException e) {
                 log.error("Error parsing tilesets from: {}", resource.getFilename(), e);
                 continue;
             }
 
-            Tileset tilesetEntity = new Tileset();
-            tilesetEntity.setName(tileset.getTilesetName());
-            tilesetEntity.setUniqueField(tileset.isUnique());
             this.tilesetService.storeTileset(tilesetEntity, tileNames, neighbours);
         }
     }
