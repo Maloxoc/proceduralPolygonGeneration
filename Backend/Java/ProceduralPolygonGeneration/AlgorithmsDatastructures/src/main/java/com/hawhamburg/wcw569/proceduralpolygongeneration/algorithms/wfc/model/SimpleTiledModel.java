@@ -2,6 +2,7 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.BitmapConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.bitmap.BitmapMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.TileInformation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
@@ -64,36 +65,12 @@ public class SimpleTiledModel extends Model{
 
             if (tile.isUnique()){
                 for (int t = 0; t < tile.getCardinality(); t++){
-                    int[][] bitmapData = BitmapMapIO.load(resourcePath.resolve(name), "%s %d".formatted(tileName, t));
-
-                    this.tileSize = bitmapData.length;
-                    int length = tileSize * tileSize;
-                    int offset = 0;
-
-                    int[] bitmap = new int[length];
-                    for (int[] x : bitmapData){
-                        System.arraycopy(x, 0, bitmap, offset, this.tileSize);
-                        offset += tileSize;
-                    }
-
-                    tiles.add(bitmap);
+                    extractBitmap(resourcePath, name, "%s %d".formatted(tileName, t));
                     //TODO: tileNames.add(tile.getTileName() + " " + t);
                 }
             }
             else {
-                int[][] bitmapData = BitmapMapIO.load(resourcePath.resolve(name), tileName);
-
-                this.tileSize = bitmapData.length;
-                int length = tileSize * tileSize;
-                int offset = 0;
-
-                int[] bitmap = new int[length];
-                for (int[] x : bitmapData){
-                    System.arraycopy(x, 0, bitmap, offset, bitmapData.length);
-                    offset += tileSize;
-                }
-
-                tiles.add(bitmap);
+                extractBitmap(resourcePath, name, tileName);
                 //TODO: tileNames.add(tile.getTileName() + 0);
 
                 for (int t = 1; t < tile.getCardinality(); t++){
@@ -267,18 +244,30 @@ public class SimpleTiledModel extends Model{
                 }
             }
         }
-        int[][] bitmap = new int[MY * tileSize][MX * tileSize];
-        int prev = 0;
-        int counter = 0;
-        for (int pack = MX * tileSize; counter < MY * tileSize ;pack += MX * tileSize){
-            System.arraycopy(bitmapData, prev, bitmap[counter], 0, MX * tileSize);
-            counter++;
-            prev = pack;
+
+        BitmapConverter.saveBitmap(bitmapData, MX * tileSize, MY * tileSize, path, filename);
+    }
+
+    /**
+     * Extracts a single tile from a specified location and adds it to the tile-repository
+     * @param resourcePath the path to the resources
+     * @param tilesetName the name of the current tileset
+     * @param tileName the name of the tile to load
+     * @throws IOException if an error occurs while loading the file
+     */
+    private void extractBitmap(Path resourcePath, String tilesetName, String tileName) throws IOException {
+        int[][] bitmapData = BitmapMapIO.load(resourcePath.resolve(tilesetName), tileName);
+
+        this.tileSize = bitmapData.length;
+        int length = tileSize * tileSize;
+        int offset = 0;
+
+        int[] bitmap = new int[length];
+        for (int[] x : bitmapData){
+            System.arraycopy(x, 0, bitmap, offset, bitmapData.length);
+            offset += tileSize;
         }
-        try {
-            BitmapMapIO.save(bitmap, path, filename);
-        } catch (IOException e) {
-            throw new IOException("Failed to save bitmap %s".formatted(filename), e);
-        }
+
+        tiles.add(bitmap);
     }
 }

@@ -3,6 +3,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.BitmapConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.bitmap.BitmapMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 
@@ -115,7 +116,7 @@ public class OverlappingModel extends Model{
 
     @Override
     public void save(String filename, Path path) throws IOException {
-        int [] bitmap = new int[MX * MY];
+        int[] bitmap = new int[MX * MY];
         if (observed[0] >= 0){
             for (int y = 0; y < MY; y++){
                 int dy = y < MY - N + 1 ? 0 : N - 1;
@@ -154,19 +155,7 @@ public class OverlappingModel extends Model{
             }
         }
 
-        int[][] bitmapData = new int[MY][MX];
-        int prev = 0;
-        int counter = 0;
-        for (int pack = MX; counter < MY; pack += MX){
-            System.arraycopy(bitmap, prev, bitmapData[counter], 0, MX);
-            counter++;
-            prev = pack;
-        }
-        try {
-            BitmapMapIO.save(bitmapData, path, filename);
-        } catch (IOException e) {
-            throw new IOException("Failed to save bitmap %s".formatted(filename), e);
-        }
+        BitmapConverter.saveBitmap(bitmap, MX, MY, path, filename);
     }
 
     /**
