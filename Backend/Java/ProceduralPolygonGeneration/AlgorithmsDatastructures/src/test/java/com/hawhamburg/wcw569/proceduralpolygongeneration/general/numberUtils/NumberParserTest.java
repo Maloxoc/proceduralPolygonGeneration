@@ -1,6 +1,5 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.numberUtils;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.NumberParser;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;

@@ -1,8 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.helper.dictionary;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictionary;
 
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictionary.IdGenerator;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictionary.NumberIdDictionary;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.Rounder;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;

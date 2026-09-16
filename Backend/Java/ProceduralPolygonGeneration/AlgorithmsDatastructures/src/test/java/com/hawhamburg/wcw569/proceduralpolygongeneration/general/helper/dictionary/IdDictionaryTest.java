@@ -1,8 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.helper.dictionary;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictionary;
 
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictionary.IdDictionary;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictionary.IdGenerator;
 import org.junit.jupiter.api.*;
 
 import java.util.HashMap;

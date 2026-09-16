@@ -1,7 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.datamap.idmap;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.TestIOUtility;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap.IdMapIO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.TestIOUtility;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.TestInstance;
@@ -18,7 +17,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Stream;
 
-import static com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.TestIOUtility.*;
+import static com.hawhamburg.wcw569.proceduralpolygongeneration.TestIOUtility.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**

@@ -1,8 +1,7 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.algorithms.wfc.helper.dataloader;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.dataloader;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.TestIOUtility;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.TestIOUtility;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.dataloader.TilesetLoader;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Tile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.Tuple;
 import org.junit.jupiter.api.Test;

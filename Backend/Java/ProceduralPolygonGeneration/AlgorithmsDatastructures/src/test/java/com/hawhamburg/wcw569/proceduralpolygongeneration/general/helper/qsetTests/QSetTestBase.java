@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.helper.qsetTests;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.qsetTests;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.QSet;
 import org.junit.jupiter.api.BeforeEach;

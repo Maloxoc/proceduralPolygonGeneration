@@ -1,9 +1,8 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.helper;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.TypeConverter;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;

@@ -1,7 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.numberUtils;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.Rounder;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;

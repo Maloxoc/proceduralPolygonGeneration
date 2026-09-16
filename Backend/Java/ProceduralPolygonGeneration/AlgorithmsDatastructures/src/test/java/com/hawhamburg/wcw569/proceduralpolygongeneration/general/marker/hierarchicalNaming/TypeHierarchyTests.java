@@ -1,8 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.marker.hierarchicalNaming;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.IllegalHierarchyStateException;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
 import org.junit.jupiter.api.Test;
 
 import java.util.stream.IntStream;
