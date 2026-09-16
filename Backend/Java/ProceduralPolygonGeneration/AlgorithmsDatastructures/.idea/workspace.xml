@@ -4,14 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="refactor ModelTests into superclass">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/marker/PublicConstructor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="change Settings profile">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/OverlappingModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/OverlappingModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/SimpleTiledModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/SimpleTiledModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/helper/qsetTests/QSetTestBase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/helper/qsetTests/QSetTestBase.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,61 +35,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0168629411953818" />
-      <entry key="MS500" value="1.4426681278528328" />
-      <entry key="S2" value="2.13782732947418" />
-      <entry key="S5" value="3.1302433231637994" />
-      <entry key="S10" value="3.8594708583627297" />
-      <entry key="S30" value="4.735625603037526" />
-      <entry key="S60" value="5.7674036536332185" />
-      <entry key="M2" value="8.222631391922102" />
-      <entry key="M5" value="14.87488554500933" />
-      <entry key="M10" value="25.604567194225062" />
-      <entry key="M15" value="36.602792666720696" />
-      <entry key="M30" value="71.46934057858039" />
-      <entry key="H1" value="142.88713571875616" />
-      <entry key="H2" value="276.1093778875393" />
-      <entry key="H4" value="496.1837390880814" />
-      <entry key="D1" value="1847.1920575492927" />
-      <entry key="W1" value="2976.8746857159385" />
+      <entry key="MS100" value="1.0000000000000007" />
+      <entry key="MS500" value="1.0011571957639367" />
+      <entry key="S2" value="1.397165470076036" />
+      <entry key="S5" value="2.5327863544310256" />
+      <entry key="S10" value="3.4868951668832002" />
+      <entry key="S30" value="5.295008583439138" />
+      <entry key="S60" value="7.196938235301537" />
+      <entry key="M2" value="10.265331443707906" />
+      <entry key="M5" value="17.531104624131626" />
+      <entry key="M10" value="28.529204035555413" />
+      <entry key="M15" value="39.607391665120524" />
+      <entry key="M30" value="74.50494179029805" />
+      <entry key="H1" value="145.9153693603669" />
+      <entry key="H2" value="279.2002622447735" />
+      <entry key="H4" value="499.46646836830604" />
+      <entry key="D1" value="1851.1256317398836" />
+      <entry key="W1" value="2981.6291281418507" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.1190569751808227E-81" />
-      <entry key="S2" value="6.321432866746349E-21" />
-      <entry key="S5" value="1.1149607895445259E-8" />
-      <entry key="S10" value="1.4857505223481225E-4" />
-      <entry key="S30" value="0.09982665312777594" />
-      <entry key="S60" value="0.6587770491061161" />
-      <entry key="M2" value="2.5707230218011854" />
-      <entry key="M5" value="9.500705298192855" />
-      <entry key="M10" value="19.788557221837795" />
-      <entry key="M15" value="29.19319111358263" />
-      <entry key="M30" value="57.305760573067865" />
-      <entry key="H1" value="110.31593727674844" />
-      <entry key="H2" value="200.18833636390798" />
-      <entry key="H4" value="341.438886149301" />
-      <entry key="D1" value="1170.7874926413547" />
-      <entry key="W1" value="1843.2479109517005" />
+      <entry key="MS500" value="5.245643144639781E-125" />
+      <entry key="S2" value="9.301482346450777E-32" />
+      <entry key="S5" value="5.180292100961592E-13" />
+      <entry key="S10" value="1.0127289356978087E-6" />
+      <entry key="S30" value="0.018927603074217512" />
+      <entry key="S60" value="0.28685539026354384" />
+      <entry key="M2" value="1.6963582064350835" />
+      <entry key="M5" value="8.045272486240481" />
+      <entry key="M10" value="18.209859146110677" />
+      <entry key="M15" value="27.61912235664701" />
+      <entry key="M30" value="55.73941838786558" />
+      <entry key="H1" value="108.79785550422939" />
+      <entry key="H2" value="198.80614696905764" />
+      <entry key="H4" value="340.2581214512698" />
+      <entry key="D1" value="1170.1117149369497" />
+      <entry key="W1" value="1843.0958845724165" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9690398212255479" />
-      <entry key="MS500" value="1.4305645928395538" />
-      <entry key="S2" value="2.1339131390328645" />
-      <entry key="S5" value="3.128178355278312" />
-      <entry key="S10" value="3.858309308096865" />
-      <entry key="S30" value="4.825299647751317" />
-      <entry key="S60" value="6.398570287228034" />
-      <entry key="M2" value="10.750195906137616" />
-      <entry key="M5" value="24.322540924883263" />
-      <entry key="M10" value="45.33706264795448" />
-      <entry key="M15" value="65.73813396020215" />
-      <entry key="M30" value="128.7128603940783" />
-      <entry key="H1" value="253.13977004096003" />
-      <entry key="H2" value="476.2380597324377" />
-      <entry key="H4" value="837.5691922660629" />
-      <entry key="D1" value="3017.947143485402" />
-      <entry key="W1" value="4820.115312790071" />
+      <entry key="MS100" value="3.0283993611623974E-13" />
+      <entry key="MS500" value="0.004282200620631357" />
+      <entry key="S2" value="0.6229171809349496" />
+      <entry key="S5" value="2.063085661229423" />
+      <entry key="S10" value="3.205771001116338" />
+      <entry key="S30" value="5.204446363453081" />
+      <entry key="S60" value="7.415950565040095" />
+      <entry key="M2" value="11.904763629141234" />
+      <entry key="M5" value="25.51994289615826" />
+      <entry key="M10" value="46.68169598326298" />
+      <entry key="M15" value="67.16792644768267" />
+      <entry key="M30" value="130.1818896664239" />
+      <entry key="H1" value="254.64982691611655" />
+      <entry key="H2" value="477.9466833593413" />
+      <entry key="H4" value="839.6710999825985" />
+      <entry key="D1" value="3021.204918396648" />
+      <entry key="W1" value="4824.717723683027" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -136,6 +131,7 @@
     "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
     "Maven.AlgorithmsDatastructures [clean].executor": "Run",
     "Maven.AlgorithmsDatastructures [install].executor": "Run",
+    "Maven.AlgorithmsDatastructures [testAll ].executor": "Run",
     "Maven.AlgorithmsDatastructures [test].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
@@ -192,7 +188,7 @@
       <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.helper.dictionary" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Maven.AlgorithmsDatastructures [testAll ]">
     <configuration name="App" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.hawhamburg.wcw569.proceduralpolygongeneration.App" />
       <module name="AlgorithmsDatastructures" />
@@ -206,6 +202,42 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="AlgorithmsDatastructures [testAll ]" type="MavenRunConfiguration" factoryName="Maven">
+      <MavenSettings>
+        <option name="myGeneralSettings" />
+        <option name="myRunnerSettings" />
+        <option name="myRunnerParameters">
+          <MavenRunnerParameters>
+            <option name="cmdOptions" />
+            <option name="profiles">
+              <set />
+            </option>
+            <option name="goals">
+              <list>
+                <option value="test" />
+                <option value="-DexcludedGroups=" />
+                <option value="-DkeepWFCOutput=true" />
+              </list>
+            </option>
+            <option name="multimoduleDir" />
+            <option name="pomFileName" value="pom.xml" />
+            <option name="profilesMap">
+              <map />
+            </option>
+            <option name="projectsCmdOptionValues">
+              <list />
+            </option>
+            <option name="resolveToWorkspace" value="false" />
+            <option name="workingDirPath" value="$PROJECT_DIR$" />
+          </MavenRunnerParameters>
+        </option>
+      </MavenSettings>
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="Application.App" />
+      <item itemvalue="Maven.AlgorithmsDatastructures [testAll ]" />
+    </list>
     <recent_temporary>
       <list>
         <item itemvalue="Application.App" />
@@ -251,23 +283,7 @@
       <workItem from="1789334788718" duration="41000" />
       <workItem from="1789373619290" duration="7184000" />
       <workItem from="1789380863938" duration="9163000" />
-      <workItem from="1789556628151" duration="16708000" />
-    </task>
-    <task id="LOCAL-00015" summary="Magical IDE changes I do not understand">
-      <option name="closed" value="true" />
-      <created>1788955356408</created>
-      <option name="number" value="00015" />
-      <option name="presentableId" value="LOCAL-00015" />
-      <option name="project" value="LOCAL" />
-      <updated>1788955356408</updated>
-    </task>
-    <task id="LOCAL-00016" summary="change IDE settings">
-      <option name="closed" value="true" />
-      <created>1788955365305</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
-      <option name="project" value="LOCAL" />
-      <updated>1788955365305</updated>
+      <workItem from="1789556628151" duration="18064000" />
     </task>
     <task id="LOCAL-00017" summary="move classes from temporary package to more appropriate package">
       <option name="closed" value="true" />
@@ -645,7 +661,23 @@
       <option name="project" value="LOCAL" />
       <updated>1789573481301</updated>
     </task>
-    <option name="localTasksCounter" value="64" />
+    <task id="LOCAL-00064" summary="add @PublicConstructor interface">
+      <option name="closed" value="true" />
+      <created>1789573783059</created>
+      <option name="number" value="00064" />
+      <option name="presentableId" value="LOCAL-00064" />
+      <option name="project" value="LOCAL" />
+      <updated>1789573783059</updated>
+    </task>
+    <task id="LOCAL-00065" summary="change Settings profile">
+      <option name="closed" value="true" />
+      <created>1789573802220</created>
+      <option name="number" value="00065" />
+      <option name="presentableId" value="LOCAL-00065" />
+      <option name="project" value="LOCAL" />
+      <updated>1789573802220</updated>
+    </task>
+    <option name="localTasksCounter" value="66" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -663,8 +695,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="move tests to correct package" />
-    <MESSAGE value="implement TypeConverterTest" />
     <MESSAGE value="readd NotNull annotations" />
     <MESSAGE value="add more settings" />
     <MESSAGE value="add QSet concurrency tests" />
@@ -688,7 +718,9 @@
     <MESSAGE value="remove AppTest.java" />
     <MESSAGE value="implement manual WFC tests" />
     <MESSAGE value="refactor ModelTests into superclass" />
-    <option name="LAST_COMMIT_MESSAGE" value="refactor ModelTests into superclass" />
+    <MESSAGE value="add @PublicConstructor interface" />
+    <MESSAGE value="change Settings profile" />
+    <option name="LAST_COMMIT_MESSAGE" value="change Settings profile" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
