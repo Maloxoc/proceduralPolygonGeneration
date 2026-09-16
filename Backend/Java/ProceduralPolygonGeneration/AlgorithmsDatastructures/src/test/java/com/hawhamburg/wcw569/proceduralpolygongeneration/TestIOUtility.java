@@ -17,6 +17,8 @@ import java.util.Objects;
 public final class TestIOUtility {
     private static final Path basePath = Path.of("src/test/resources/test/");
     public static final Path availablePath = basePath.resolve("availableResources");
+    public static final Path wfcPath = basePath.resolve("wfcResources");
+    public static final Path wfcOutput = basePath.resolve("wfcOutput");
 
     private final Path tempDir;
     public TestIOUtility(Path tempDir) {
@@ -55,6 +57,8 @@ public final class TestIOUtility {
 
         for (File file : Objects.requireNonNull(directory.listFiles())) {
             if (file.isDirectory()) clearDirectory(file);
+
+            if (file.getName().equals("README")) continue;
 
             if (!file.delete()){
                 System.out.println("Could not delete file: " + file.getAbsolutePath());

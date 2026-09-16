@@ -1,0 +1,13 @@
+<samples>
+    <simpletiled name="Summer" sampleName="Summer1" size="10" periodic="False" periodicInput="False" seed="0" limit="-1" blackBackground="True" heuristic="mrv"/>
+    <simpletiled name="Summer" sampleName="Summer1" size="10" periodic="False" periodicInput="True" seed="0" limit="-1" blackBackground="True" heuristic="mrv"/>
+    <simpletiled name="Summer" sampleName="Summer1" size="10" periodic="True" periodicInput="False" seed="0" limit="-1" blackBackground="True" heuristic="mrv"/>
+    <simpletiled name="Summer" sampleName="Summer1" size="10" periodic="True" periodicInput="True" seed="0" limit="-1" blackBackground="True" heuristic="mrv"/>
+    <simpletiled name="Summer" sampleName="Summer1" size="10" periodic="False" periodicInput="False" seed="0" limit="-1" blackBackground="False" heuristic="mrv"/>
+    <simpletiled name="Summer" sampleName="Summer1" size="10" periodic="False" periodicInput="False" seed="0" limit="25" blackBackground="False" heuristic="mrv"/>
+    <simpletiled name="Summer" sampleName="Summer1" size="10" periodic="False" periodicInput="False" seed="0" limit="25" blackBackground="False" heuristic="entropy"/>
+    <simpletiled name="Summer" sampleName="Summer1" size="10" periodic="False" periodicInput="False" seed="0" limit="25" blackBackground="False" heuristic="scanline"/>
+    <simpletiled name="Summer" sampleName="Summer1" size="10" periodic="False" periodicInput="False" seed="0" limit="25" blackBackground="True" heuristic="mrv"/>
+    <simpletiled name="Summer" sampleName="Summer1" size="10" periodic="False" periodicInput="False" seed="0" limit="25" blackBackground="True" heuristic="entropy"/>
+    <simpletiled name="Summer" sampleName="Summer1" size="10" periodic="False" periodicInput="False" seed="0" limit="25" blackBackground="True" heuristic="scanline"/>
+</samples>

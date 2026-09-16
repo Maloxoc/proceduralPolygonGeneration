@@ -18,8 +18,8 @@ import java.util.function.Function;
  */
 @PublicClass
 public class SimpleTiledModel extends Model{
+    int tileSize;
     private final List<int[]> tiles;
-    private int tileSize;
     private final boolean blackBackground;
 
     public SimpleTiledModel(Path resourcePath, String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Map<String, Set<String>> neighbours) throws IOException {
