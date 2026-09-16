@@ -19,8 +19,8 @@ abstract class QSetTestBase {
 
     //Starts at 1000 to leave Java's Integer Cache.
     //This forces the creation of Equal, but not same instances
-    static final int MIN_VALUE = 1000;
-    static final int MAX_VALUE = 1100;
+    private static final int MIN_VALUE = 1000;
+    private static final int MAX_VALUE = 1100;
     static final int MAX_CONTAINED_VALUES = MAX_VALUE - MIN_VALUE + 1;
 
     static final Set<Integer> ALL_VALUES = IntStream.range(MIN_VALUE, MAX_VALUE + 1).boxed().collect(Collectors.toSet());
@@ -28,14 +28,14 @@ abstract class QSetTestBase {
     final QSet<Integer> set = new QSet<>();
     final Set<Integer> referenceSet = new HashSet<>();
 
-    final List<Consumer<Integer>> singleWriters = List.of(
+    private final List<Consumer<Integer>> singleWriters = List.of(
             set::add,
             set::remove,
             set::addOrGet,
             (_) -> set.clear()
     );
 
-    final List<Consumer<Collection<Integer>>> multiWriters = List.of(
+    private final List<Consumer<Collection<Integer>>> multiWriters = List.of(
             set::addAll,
             set::removeAll,
             set::retainAll

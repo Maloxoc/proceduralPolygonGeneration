@@ -4,8 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="implement IdDictionaryTest">
+    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="refactor ModelTests into superclass">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/marker/PublicConstructor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/OverlappingModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/OverlappingModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/SimpleTiledModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/SimpleTiledModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/helper/qsetTests/QSetTestBase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/helper/qsetTests/QSetTestBase.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,67 +30,71 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../../.." />
   </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/src/test/resources/test/availableResources/samples/06broken.xml" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/src/test/resources/test/availableResources/tilesets/08broken.xml" root0="SKIP_HIGHLIGHTING" />
+  </component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.049717037088486E-8" />
-      <entry key="MS500" value="0.02951326035683631" />
-      <entry key="S2" value="0.6584979829277373" />
-      <entry key="S5" value="1.5642655325035697" />
-      <entry key="S10" value="2.153652854706842" />
-      <entry key="S30" value="3.1819136930354968" />
-      <entry key="S60" value="4.8349991784513175" />
-      <entry key="M2" value="7.588130209336619" />
-      <entry key="M5" value="15.910036885221926" />
-      <entry key="M10" value="30.679293889711847" />
-      <entry key="M15" value="44.84412836564648" />
-      <entry key="M30" value="78.53436712829225" />
-      <entry key="H1" value="117.40107139725674" />
-      <entry key="H2" value="169.43647231439584" />
-      <entry key="H4" value="312.1712004360153" />
-      <entry key="D1" value="1474.6590649170053" />
-      <entry key="W1" value="2302.6065803267666" />
+      <entry key="MS100" value="1.0168629411953818" />
+      <entry key="MS500" value="1.4426681278528328" />
+      <entry key="S2" value="2.13782732947418" />
+      <entry key="S5" value="3.1302433231637994" />
+      <entry key="S10" value="3.8594708583627297" />
+      <entry key="S30" value="4.735625603037526" />
+      <entry key="S60" value="5.7674036536332185" />
+      <entry key="M2" value="8.222631391922102" />
+      <entry key="M5" value="14.87488554500933" />
+      <entry key="M10" value="25.604567194225062" />
+      <entry key="M15" value="36.602792666720696" />
+      <entry key="M30" value="71.46934057858039" />
+      <entry key="H1" value="142.88713571875616" />
+      <entry key="H2" value="276.1093778875393" />
+      <entry key="H4" value="496.1837390880814" />
+      <entry key="D1" value="1847.1920575492927" />
+      <entry key="W1" value="2976.8746857159385" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000464392873094" />
-      <entry key="S5" value="1.0392444728812105" />
-      <entry key="S10" value="1.451785868259515" />
-      <entry key="S30" value="3.883969603608001" />
-      <entry key="S60" value="6.226916118907849" />
-      <entry key="M2" value="9.06764192567905" />
-      <entry key="M5" value="15.638063633574932" />
-      <entry key="M10" value="25.87657550095663" />
-      <entry key="M15" value="35.50199562104469" />
-      <entry key="M30" value="57.95890218884083" />
-      <entry key="H1" value="83.31733117375524" />
-      <entry key="H2" value="115.64806850925399" />
-      <entry key="H4" value="202.23963795172446" />
-      <entry key="D1" value="903.9220988559288" />
-      <entry key="W1" value="1390.0390946893622" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.1190569751808227E-81" />
+      <entry key="S2" value="6.321432866746349E-21" />
+      <entry key="S5" value="1.1149607895445259E-8" />
+      <entry key="S10" value="1.4857505223481225E-4" />
+      <entry key="S30" value="0.09982665312777594" />
+      <entry key="S60" value="0.6587770491061161" />
+      <entry key="M2" value="2.5707230218011854" />
+      <entry key="M5" value="9.500705298192855" />
+      <entry key="M10" value="19.788557221837795" />
+      <entry key="M15" value="29.19319111358263" />
+      <entry key="M30" value="57.305760573067865" />
+      <entry key="H1" value="110.31593727674844" />
+      <entry key="H2" value="200.18833636390798" />
+      <entry key="H4" value="341.438886149301" />
+      <entry key="D1" value="1170.7874926413547" />
+      <entry key="W1" value="1843.2479109517005" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="9.986163522724583E-5" />
-      <entry key="MS500" value="0.18782912475299457" />
-      <entry key="S2" value="1.2886698179210538" />
-      <entry key="S5" value="2.4290559385899253" />
-      <entry key="S10" value="3.4821807849911983" />
-      <entry key="S30" value="6.953284067376986" />
-      <entry key="S60" value="10.963614559976309" />
-      <entry key="M2" value="16.569762784034356" />
-      <entry key="M5" value="31.455747066470536" />
-      <entry key="M10" value="56.45569143931981" />
-      <entry key="M15" value="80.24580582169803" />
-      <entry key="M30" value="136.4045631446757" />
-      <entry key="H1" value="200.65227191097557" />
-      <entry key="H2" value="285.038050466797" />
-      <entry key="H4" value="514.3713676663718" />
-      <entry key="D1" value="2378.5549424303535" />
-      <entry key="W1" value="3692.6400398579717" />
+      <entry key="MS100" value="0.9690398212255479" />
+      <entry key="MS500" value="1.4305645928395538" />
+      <entry key="S2" value="2.1339131390328645" />
+      <entry key="S5" value="3.128178355278312" />
+      <entry key="S10" value="3.858309308096865" />
+      <entry key="S30" value="4.825299647751317" />
+      <entry key="S60" value="6.398570287228034" />
+      <entry key="M2" value="10.750195906137616" />
+      <entry key="M5" value="24.322540924883263" />
+      <entry key="M10" value="45.33706264795448" />
+      <entry key="M15" value="65.73813396020215" />
+      <entry key="M30" value="128.7128603940783" />
+      <entry key="H1" value="253.13977004096003" />
+      <entry key="H2" value="476.2380597324377" />
+      <entry key="H4" value="837.5691922660629" />
+      <entry key="D1" value="3017.947143485402" />
+      <entry key="W1" value="4820.115312790071" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -98,77 +108,88 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.App.executor&quot;: &quot;Debug&quot;,
-    &quot;Application.DatamapTestHelper.executor&quot;: &quot;Run&quot;,
-    &quot;Application.QSet.executor&quot;: &quot;Run&quot;,
-    &quot;Application.WIP.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AppTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BitmapIOTests.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.IdDictionaryTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.IdMapIOTests.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.NumberIdDictionaryTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.NumberParserTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.QSetConcurrencyTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.QSetTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RounderTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TypeConverterTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TypeHierarchyTests.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.Vector2DInvariantsTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.Vector2DTest.executor&quot;: &quot;Run&quot;,
-    &quot;Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.AlgorithmsDatastructures [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.AlgorithmsDatastructures [install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.AlgorithmsDatastructures [test].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/Dateien/Studium/BA/Arbeit/Implementierung/Backend/Java/ProceduralPolygonGeneration/AlgorithmsDatastructures/src/test/resources/test/availableResources&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;SDKs&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;Errors&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.App.executor": "Debug",
+    "Application.DatamapTestHelper.executor": "Run",
+    "Application.QSet.executor": "Run",
+    "Application.WIP.executor": "Run",
+    "JUnit.AppTest.executor": "Run",
+    "JUnit.BitmapIOTests.executor": "Run",
+    "JUnit.DatamapTestHelper.executor": "Run",
+    "JUnit.IdDictionaryTest.executor": "Run",
+    "JUnit.IdMapIOTests.executor": "Run",
+    "JUnit.IncompleteSimpletiledModelTest.executor": "Run",
+    "JUnit.NumberIdDictionaryTest.executor": "Run",
+    "JUnit.NumberParserTest.executor": "Run",
+    "JUnit.OverlappingModelTest.executor": "Run",
+    "JUnit.QSetConcurrencyTest.executor": "Run",
+    "JUnit.QSetTest.executor": "Run",
+    "JUnit.RounderTest.executor": "Run",
+    "JUnit.SampleLoaderTest.executor": "Run",
+    "JUnit.SimpletiledModelTest.executor": "Run",
+    "JUnit.TilesetLoaderTest.executor": "Run",
+    "JUnit.TypeConverterTest.executor": "Run",
+    "JUnit.TypeHierarchyTests.executor": "Run",
+    "JUnit.Vector2DInvariantsTest.executor": "Run",
+    "JUnit.Vector2DTest.executor": "Run",
+    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
+    "Maven.AlgorithmsDatastructures [clean].executor": "Run",
+    "Maven.AlgorithmsDatastructures [install].executor": "Run",
+    "Maven.AlgorithmsDatastructures [test].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/Dateien/Studium/BA/Arbeit/Implementierung/Backend/Java/ProceduralPolygonGeneration/AlgorithmsDatastructures/src/test/resources/test/wfcOutput/simpletiled",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "SDKs",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "Errors"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
       <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\availableResources" />
-      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures" />
+      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\wfcOutput\simpletiled" />
+      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\wfcOutput\overlapping" />
+      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\wfcOutput" />
+      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\wfcResources\samples" />
+      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\wfcResources\tilesets" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test" />
       <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\availableResources\text" />
       <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\availableResources\images" />
       <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\test\resources\test\availableResources" />
       <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\main\java\com\hawhamburg\wcw569\proceduralpolygongeneration\algorithms\wfc" />
-      <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\LICENSES" />
     </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model" />
       <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration" />
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker" />
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model" />
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper" />
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper" />
       <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.helper.dictionary" />
-      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.helper" />
-      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.datastore.idmap" />
-      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.general.numberUtils" />
-      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.general.annotations" />
     </key>
   </component>
   <component name="RunManager">
@@ -228,118 +249,9 @@
       <workItem from="1789216301488" duration="13402000" />
       <workItem from="1789300859478" duration="15367000" />
       <workItem from="1789334788718" duration="41000" />
-    </task>
-    <task id="LOCAL-00001" summary="Start migration from Backend-Server to AlgorithmsDatastructures. CURRENTLY NOT COMPILABLE">
-      <option name="closed" value="true" />
-      <created>1788616325611</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1788616325611</updated>
-    </task>
-    <task id="LOCAL-00002" summary="rename parameter">
-      <option name="closed" value="true" />
-      <created>1788710216670</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1788710216670</updated>
-    </task>
-    <task id="LOCAL-00003" summary="define public API (IDE specific usecase)">
-      <option name="closed" value="true" />
-      <created>1788710617845</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1788710617845</updated>
-    </task>
-    <task id="LOCAL-00004" summary="Finish WFC migration to AlgorithmsDatastructures. BackendServer is not compilable currently">
-      <option name="closed" value="true" />
-      <created>1788710699218</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1788710699218</updated>
-    </task>
-    <task id="LOCAL-00005" summary="Configure IntelliJ to view Public* Annotations as entry points">
-      <option name="closed" value="true" />
-      <created>1788710878573</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1788710878573</updated>
-    </task>
-    <task id="LOCAL-00006" summary="fix compilation warning">
-      <option name="closed" value="true" />
-      <created>1788711420936</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1788711420936</updated>
-    </task>
-    <task id="LOCAL-00007" summary="Magical IDE changes I do not understand">
-      <option name="closed" value="true" />
-      <created>1788713432084</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
-      <option name="project" value="LOCAL" />
-      <updated>1788713432084</updated>
-    </task>
-    <task id="LOCAL-00008" summary="Magical IDE changes I do not understand">
-      <option name="closed" value="true" />
-      <created>1788864375293</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1788864375293</updated>
-    </task>
-    <task id="LOCAL-00009" summary="alter package structure">
-      <option name="closed" value="true" />
-      <created>1788871656256</created>
-      <option name="number" value="00009" />
-      <option name="presentableId" value="LOCAL-00009" />
-      <option name="project" value="LOCAL" />
-      <updated>1788871656256</updated>
-    </task>
-    <task id="LOCAL-00010" summary="weaken access modifiers">
-      <option name="closed" value="true" />
-      <created>1788871712008</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
-      <option name="project" value="LOCAL" />
-      <updated>1788871712008</updated>
-    </task>
-    <task id="LOCAL-00011" summary="rename annotation package">
-      <option name="closed" value="true" />
-      <created>1788877782913</created>
-      <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
-      <option name="project" value="LOCAL" />
-      <updated>1788877782913</updated>
-    </task>
-    <task id="LOCAL-00012" summary="move classes to temporary package">
-      <option name="closed" value="true" />
-      <created>1788881249915</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
-      <option name="project" value="LOCAL" />
-      <updated>1788881249915</updated>
-    </task>
-    <task id="LOCAL-00013" summary="change message">
-      <option name="closed" value="true" />
-      <created>1788954856753</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
-      <option name="project" value="LOCAL" />
-      <updated>1788954856753</updated>
-    </task>
-    <task id="LOCAL-00014" summary="Migrate classes to temporary package + update dependencies/ imports">
-      <option name="closed" value="true" />
-      <created>1788955016598</created>
-      <option name="number" value="00014" />
-      <option name="presentableId" value="LOCAL-00014" />
-      <option name="project" value="LOCAL" />
-      <updated>1788955016599</updated>
+      <workItem from="1789373619290" duration="7184000" />
+      <workItem from="1789380863938" duration="9163000" />
+      <workItem from="1789556628151" duration="16708000" />
     </task>
     <task id="LOCAL-00015" summary="Magical IDE changes I do not understand">
       <option name="closed" value="true" />
@@ -605,7 +517,135 @@
       <option name="project" value="LOCAL" />
       <updated>1789334431465</updated>
     </task>
-    <option name="localTasksCounter" value="48" />
+    <task id="LOCAL-00048" summary="add TODO">
+      <option name="closed" value="true" />
+      <created>1789374348078</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1789374348078</updated>
+    </task>
+    <task id="LOCAL-00049" summary="add Sample and Tileset Loaders">
+      <option name="closed" value="true" />
+      <created>1789382038530</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1789382038530</updated>
+    </task>
+    <task id="LOCAL-00050" summary="use temporary directory instead of clearing predefined directory">
+      <option name="closed" value="true" />
+      <created>1789384855757</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
+      <option name="project" value="LOCAL" />
+      <updated>1789384855758</updated>
+    </task>
+    <task id="LOCAL-00051" summary="rename class">
+      <option name="closed" value="true" />
+      <created>1789384985096</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1789384985096</updated>
+    </task>
+    <task id="LOCAL-00052" summary="move class">
+      <option name="closed" value="true" />
+      <created>1789385011815</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
+      <option name="project" value="LOCAL" />
+      <updated>1789385011815</updated>
+    </task>
+    <task id="LOCAL-00053" summary="rename class">
+      <option name="closed" value="true" />
+      <created>1789385057056</created>
+      <option name="number" value="00053" />
+      <option name="presentableId" value="LOCAL-00053" />
+      <option name="project" value="LOCAL" />
+      <updated>1789385057056</updated>
+    </task>
+    <task id="LOCAL-00054" summary="implement SampleLoaderTest">
+      <option name="closed" value="true" />
+      <created>1789387030350</created>
+      <option name="number" value="00054" />
+      <option name="presentableId" value="LOCAL-00054" />
+      <option name="project" value="LOCAL" />
+      <updated>1789387030350</updated>
+    </task>
+    <task id="LOCAL-00055" summary="fix bug">
+      <option name="closed" value="true" />
+      <created>1789387036713</created>
+      <option name="number" value="00055" />
+      <option name="presentableId" value="LOCAL-00055" />
+      <option name="project" value="LOCAL" />
+      <updated>1789387036713</updated>
+    </task>
+    <task id="LOCAL-00056" summary="make TestIOUtility.getFiles static">
+      <option name="closed" value="true" />
+      <created>1789387358983</created>
+      <option name="number" value="00056" />
+      <option name="presentableId" value="LOCAL-00056" />
+      <option name="project" value="LOCAL" />
+      <updated>1789387358983</updated>
+    </task>
+    <task id="LOCAL-00057" summary="implement TilesetLoaderTest">
+      <option name="closed" value="true" />
+      <created>1789388759740</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
+      <option name="project" value="LOCAL" />
+      <updated>1789388759740</updated>
+    </task>
+    <task id="LOCAL-00058" summary="remove broken -&gt; throws test">
+      <option name="closed" value="true" />
+      <created>1789389007274</created>
+      <option name="number" value="00058" />
+      <option name="presentableId" value="LOCAL-00058" />
+      <option name="project" value="LOCAL" />
+      <updated>1789389007274</updated>
+    </task>
+    <task id="LOCAL-00059" summary="extract bitmap conversion as good as possible">
+      <option name="closed" value="true" />
+      <created>1789560414147</created>
+      <option name="number" value="00059" />
+      <option name="presentableId" value="LOCAL-00059" />
+      <option name="project" value="LOCAL" />
+      <updated>1789560414147</updated>
+    </task>
+    <task id="LOCAL-00060" summary="remove unnecessary middle package">
+      <option name="closed" value="true" />
+      <created>1789562517939</created>
+      <option name="number" value="00060" />
+      <option name="presentableId" value="LOCAL-00060" />
+      <option name="project" value="LOCAL" />
+      <updated>1789562517939</updated>
+    </task>
+    <task id="LOCAL-00061" summary="remove AppTest.java">
+      <option name="closed" value="true" />
+      <created>1789570881514</created>
+      <option name="number" value="00061" />
+      <option name="presentableId" value="LOCAL-00061" />
+      <option name="project" value="LOCAL" />
+      <updated>1789570881514</updated>
+    </task>
+    <task id="LOCAL-00062" summary="implement manual WFC tests">
+      <option name="closed" value="true" />
+      <created>1789570921905</created>
+      <option name="number" value="00062" />
+      <option name="presentableId" value="LOCAL-00062" />
+      <option name="project" value="LOCAL" />
+      <updated>1789570921905</updated>
+    </task>
+    <task id="LOCAL-00063" summary="refactor ModelTests into superclass">
+      <option name="closed" value="true" />
+      <created>1789573481301</created>
+      <option name="number" value="00063" />
+      <option name="presentableId" value="LOCAL-00063" />
+      <option name="project" value="LOCAL" />
+      <updated>1789573481301</updated>
+    </task>
+    <option name="localTasksCounter" value="64" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -623,21 +663,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="remove padding spaces" />
-    <MESSAGE value="Implement NumberParserTest" />
-    <MESSAGE value="fix rounding/ massive precision loss for BigInteger/ BigDecimal" />
-    <MESSAGE value="initial commit" />
-    <MESSAGE value="initial commitMagical IDE changes I do not understand" />
-    <MESSAGE value="improve TypeHierarchyTests" />
-    <MESSAGE value="add NotNull annotation" />
-    <MESSAGE value="implement Vector2DTest" />
-    <MESSAGE value="improve Vector2DTest" />
-    <MESSAGE value="add AI generated invariant test" />
-    <MESSAGE value="remove unused import" />
-    <MESSAGE value="implement tests for Rounder" />
-    <MESSAGE value="implement BitmapIOTests" />
-    <MESSAGE value="implement IdMapIOTests" />
-    <MESSAGE value="fix bugs in IdFileHandler" />
     <MESSAGE value="move tests to correct package" />
     <MESSAGE value="implement TypeConverterTest" />
     <MESSAGE value="readd NotNull annotations" />
@@ -648,21 +673,56 @@
     <MESSAGE value="improve QSet tests" />
     <MESSAGE value="improve QSet" />
     <MESSAGE value="implement IdDictionaryTest" />
-    <option name="LAST_COMMIT_MESSAGE" value="implement IdDictionaryTest" />
+    <MESSAGE value="add TODO" />
+    <MESSAGE value="add Sample and Tileset Loaders" />
+    <MESSAGE value="use temporary directory instead of clearing predefined directory" />
+    <MESSAGE value="move class" />
+    <MESSAGE value="rename class" />
+    <MESSAGE value="implement SampleLoaderTest" />
+    <MESSAGE value="fix bug" />
+    <MESSAGE value="make TestIOUtility.getFiles static" />
+    <MESSAGE value="implement TilesetLoaderTest" />
+    <MESSAGE value="remove broken -&gt; throws test" />
+    <MESSAGE value="extract bitmap conversion as good as possible" />
+    <MESSAGE value="remove unnecessary middle package" />
+    <MESSAGE value="remove AppTest.java" />
+    <MESSAGE value="implement manual WFC tests" />
+    <MESSAGE value="refactor ModelTests into superclass" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor ModelTests into superclass" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/general/marker/hierarchicalNaming/TypeHierarchyTests.java</url>
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/marker/hierarchicalNaming/TypeHierarchyTests.java</url>
           <line>173</line>
           <option name="timeStamp" value="4" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <condition expression="MAX_CONTAINED_VALUES &gt; set.size()" language="JAVA" />
-          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/general/helper/qsetTests/QSetTest.java</url>
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/helper/qsetTests/QSetTest.java</url>
           <line>79</line>
           <option name="timeStamp" value="6" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/datamap/idmap/IdMapIOTests.java</url>
+          <line>44</line>
+          <option name="timeStamp" value="7" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/helper/dataloader/SampleLoaderTest.java</url>
+          <line>32</line>
+          <option name="timeStamp" value="8" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/SimpletiledModelTest.java</url>
+          <line>58</line>
+          <option name="timeStamp" value="15" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/AbstractWFCManualTest.java</url>
+          <line>69</line>
+          <option name="timeStamp" value="17" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
