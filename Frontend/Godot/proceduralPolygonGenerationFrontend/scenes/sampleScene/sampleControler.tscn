@@ -243,6 +243,8 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="GeneratedTexture" type="TextureRect" parent="SampleControlPanel/SampleViewPanel/Container" unique_id=504969214]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
 size_flags_vertical = 3
 expand_mode = 1
