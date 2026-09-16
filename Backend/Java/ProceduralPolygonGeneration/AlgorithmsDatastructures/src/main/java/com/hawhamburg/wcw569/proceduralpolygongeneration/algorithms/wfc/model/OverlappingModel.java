@@ -6,6 +6,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.BitmapConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.bitmap.BitmapMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -23,6 +24,7 @@ public class OverlappingModel extends Model{
     private final List<byte[]> patterns;
     private final List<Integer> colors;
 
+    @PublicConstructor
     public OverlappingModel(Path resourcePath, String name, int N, int width, int height, boolean periodicInput, boolean periodic, int symmetry, boolean ground, Heuristic heuristic) throws IOException {
         super(width, height, N, periodic, heuristic);
 

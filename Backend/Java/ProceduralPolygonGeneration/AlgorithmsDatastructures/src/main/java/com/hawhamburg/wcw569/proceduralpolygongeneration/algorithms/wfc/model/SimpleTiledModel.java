@@ -6,6 +6,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.B
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.bitmap.BitmapMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.TileInformation;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -22,6 +23,7 @@ public class SimpleTiledModel extends Model{
     private final List<int[]> tiles;
     private final boolean blackBackground;
 
+    @PublicConstructor
     public SimpleTiledModel(Path resourcePath, String name, int width, int height, boolean periodic, boolean blackBackground, Heuristic heuristic, Set<TileInformation> tilesParameter, Map<String, Set<String>> neighbours) throws IOException {
         super(width, height, 1, periodic, heuristic);
 
