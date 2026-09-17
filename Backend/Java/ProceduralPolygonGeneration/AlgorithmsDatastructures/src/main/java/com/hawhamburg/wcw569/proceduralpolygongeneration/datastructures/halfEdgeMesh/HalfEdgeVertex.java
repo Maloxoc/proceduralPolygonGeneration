@@ -35,7 +35,6 @@ public class HalfEdgeVertex implements Serializable {
      * Returns the positional Vector of this Vertex
      * @return the Vector from (0, 0) to the Vertex
      */
-    @PublicMethod
     public Vector2D getVector() {
         return getPosition();
     }
@@ -49,7 +48,6 @@ public class HalfEdgeVertex implements Serializable {
      *
      * @return a list of all edges starting in the given vertex
      */
-    @PublicMethod
     public List<HalfEdge> getOutgoingEdges() {
         List<HalfEdge> outgoingEdges = new ArrayList<>();
 

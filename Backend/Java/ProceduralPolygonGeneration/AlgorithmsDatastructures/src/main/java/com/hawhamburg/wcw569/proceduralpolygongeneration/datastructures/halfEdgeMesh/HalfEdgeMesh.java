@@ -67,7 +67,6 @@ public class HalfEdgeMesh implements Serializable {
      * Searches for the edge with the longest chain in the mesh
      * @return the start of the longest edge-chain
      */
-    @PublicMethod
     public HalfEdge getStartOfLongestChain(){
         Map<HalfEdge, Integer> chainLengths = new HashMap<>();
 
@@ -135,7 +134,6 @@ public class HalfEdgeMesh implements Serializable {
      * Moves the mesh by adding a Vector to all its Vertices' positions
      * @param vector the Vector the mesh is moving
      */
-    @PublicMethod
     public void translate(Vector2D vector){
         for (HalfEdgeVertex vertex : this.vertices){
             vertex.setPosition(vertex.getPosition().add(vector));
@@ -146,7 +144,6 @@ public class HalfEdgeMesh implements Serializable {
      * Calculates the center point of the entire mesh.
      * @return the Vector from (0, 0) to the Center of the mesh
      */
-    @PublicMethod
     public Vector2D getCenter(){
         double xMin = this.getVertices().stream()
                 .map(HalfEdgeVertex::getPosition)
