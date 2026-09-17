@@ -84,7 +84,7 @@ public class WIPTransformer extends HalfEdgeMeshTransformer<Object> {
             }
         }
 
-        this.setStartingPoint(mesh.getCenter());
+        this.setStartingPoint(mesh.getVector());
         this.neighbourhood = neighbors;
     }
 
@@ -146,7 +146,7 @@ public class WIPTransformer extends HalfEdgeMeshTransformer<Object> {
             outMesh.addEdge(vertices[i], vertices[(i + 1) % vertices.length]);
         }
 
-        outMesh.translate(this.getStartingPoint().sub(outMesh.getCenter()));
+        outMesh.translate(this.getStartingPoint().sub(outMesh.getVector()));
         return outMesh;
     }
 

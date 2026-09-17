@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.helper.Geometric;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
@@ -16,7 +17,7 @@ import java.util.Set;
  * Represents a persistent Half Edge
  */
 @PublicClass
-public class HalfEdge implements Serializable {
+public class HalfEdge implements Serializable, Geometric {
     private final HalfEdgeVertex startVertex;
     private final HalfEdge oppositeEdge;
     private HalfEdge next = null;

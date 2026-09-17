@@ -1,9 +1,9 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.helper.Translatable;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -13,7 +13,7 @@ import java.util.List;
  * Represents a persistent Half Edge Vertex
  */
 @PublicClass
-public class HalfEdgeVertex implements Serializable {
+public class HalfEdgeVertex implements Serializable, Translatable {
     private Vector2D position;
     private HalfEdge representative;
 
@@ -37,6 +37,12 @@ public class HalfEdgeVertex implements Serializable {
      */
     public Vector2D getVector() {
         return getPosition();
+    }
+
+    @Override
+    public boolean translate(Vector2D vector) {
+        this.setPosition(this.getPosition().add(vector));
+        return true;
     }
 
     /**
@@ -97,7 +103,7 @@ public class HalfEdgeVertex implements Serializable {
         return position;
     }
 
-    void setPosition(Vector2D position) {
+    private void setPosition(Vector2D position) {
         this.position = position;
     }
 

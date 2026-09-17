@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.helper.Translatable;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
@@ -14,7 +15,7 @@ import java.util.*;
  * Represents Half Edge Mesh.
  */
 @PublicClass
-public class HalfEdgeMesh implements Serializable {
+public class HalfEdgeMesh implements Serializable, Translatable {
 
     // Maps are supposed to be Sets too, but sets are missing "get(Object o)" methods.
     private final QSet<HalfEdge> edges;
@@ -134,17 +135,20 @@ public class HalfEdgeMesh implements Serializable {
      * Moves the mesh by adding a Vector to all its Vertices' positions
      * @param vector the Vector the mesh is moving
      */
-    public void translate(Vector2D vector){
+    public boolean translate(Vector2D vector){
+        boolean changed = false;
         for (HalfEdgeVertex vertex : this.vertices){
-            vertex.setPosition(vertex.getPosition().add(vector));
+            changed |= vertex.translate(vector);
         }
+
+        return changed;
     }
 
     /**
      * Calculates the center point of the entire mesh.
      * @return the Vector from (0, 0) to the Center of the mesh
      */
-    public Vector2D getCenter(){
+    public Vector2D getVector(){
         double xMin = this.getVertices().stream()
                 .map(HalfEdgeVertex::getPosition)
                 .map(Vector2D::x)
