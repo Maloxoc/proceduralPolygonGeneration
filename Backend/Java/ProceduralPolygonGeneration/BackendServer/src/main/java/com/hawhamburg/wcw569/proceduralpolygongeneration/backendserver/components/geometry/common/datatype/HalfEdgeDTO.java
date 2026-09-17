@@ -9,9 +9,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class HalfEdgeDTO {
-    private int startingVertex;
-    private int oppositeIndex;
-    private int nextIndex;
+    private int startingVertex = -1;
+    private int oppositeIndex = -1;
+    private int nextIndex = -1;
 
     @Override
     public boolean equals(Object o) {
