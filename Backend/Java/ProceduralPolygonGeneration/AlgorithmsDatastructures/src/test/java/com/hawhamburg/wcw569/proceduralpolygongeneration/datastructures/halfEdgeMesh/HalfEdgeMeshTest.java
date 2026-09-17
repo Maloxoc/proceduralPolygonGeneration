@@ -216,4 +216,39 @@ class HalfEdgeMeshTest {
 
         assertNull(mesh.getStartOfLongestChain());
     }
+
+
+    @Test
+    void equalsReturnsTrueForEqualMeshes() {
+        HalfEdgeMesh mesh1 = new HalfEdgeMesh();
+        HalfEdgeMesh mesh2 = new HalfEdgeMesh();
+
+        assertEquals(mesh1, mesh2);
+
+        HalfEdgeVertex a1 = mesh1.addVertex(new Vector2D(1, 0));
+        HalfEdgeVertex a2 = mesh2.addVertex(new Vector2D(1, 0));
+
+        HalfEdgeVertex b1 = mesh1.addVertex(ZERO);
+        HalfEdgeVertex b2 = mesh2.addVertex(ZERO);
+
+        assertEquals(mesh1, mesh2);
+
+        HalfEdge e1 = mesh1.addEdge(a1, b1);
+        HalfEdge e2 = mesh2.addEdge(a2, b2);
+
+        assertEquals(mesh1, mesh2);
+
+        e1.setNext(e1.getOppositeEdge());
+
+        assertNotEquals(mesh1, mesh2);
+
+        e2.setNext(e2.getOppositeEdge());
+
+        assertEquals(mesh1, mesh2);
+
+        mesh1.translate(ONE);
+        mesh2.translate(ONE);
+
+        assertEquals(mesh1, mesh2);
+    }
 }

@@ -1,11 +1,11 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.helper.Translatable;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.QSet;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.QSet;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.Rounder;
 
 import java.io.Serializable;
@@ -205,12 +205,20 @@ public class HalfEdgeMesh implements Serializable, Translatable {
         return sb.toString();
     }
 
+    /**
+     * WARNING: 2 meshes that were translated to be equal may evaluate to false. This is a known bug
+     * @param o the reference object with which to compare.
+     * @return true if equals, false otherwise
+     */
     @Override
     public boolean equals(Object o) {
+        // TODO: Translation may break equals
         if (this == o) return true;
         if (!(o instanceof HalfEdgeMesh that)) return false;
-        if (!this.vertices.equals(that.vertices)) return false;
-        if (!this.edges.equals(that.edges)) return false;
+
+        if (!(this.vertices.containsAll(that.vertices) && that.vertices.containsAll(this.vertices))) return false;
+
+        if (!(this.edges.containsAll(that.edges) && that.edges.containsAll(this.edges))) return false;
 
         for (HalfEdge edge : this.edges) {
             HalfEdge counterpart = that.edges.get(edge);
