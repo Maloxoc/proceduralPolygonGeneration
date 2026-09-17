@@ -30,6 +30,7 @@ class HalfEdgeVertexTest {
     @Test
     void testCanBeReferencedInSet(){
         HalfEdgeVertex v1 = new HalfEdgeVertex(ZERO);
+        HalfEdgeVertex v2 = new HalfEdgeVertex(ONE);
         Set<HalfEdgeVertex> set = new HashSet<>();
         set.add(v1);
 
@@ -37,6 +38,7 @@ class HalfEdgeVertexTest {
 
         assertTrue(v1.translate(ONE));
         assertTrue(set.contains(v1));
+        assertTrue(set.add(v2));
     }
 
     @Test

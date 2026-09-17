@@ -14,15 +14,22 @@ import java.util.List;
  */
 @PublicClass
 public class HalfEdgeVertex implements Serializable, Translatable {
-    private Vector2D position;
+    private final Vector2D position;
     private HalfEdge representative;
 
-    HalfEdgeVertex(Vector2D position) {
-        this.position = position;
-    }
+    private Vector2D offset;
 
     HalfEdgeVertex(double x, double y) {
-        this.position = new Vector2D(x, y);
+        this(new Vector2D(x, y));
+    }
+
+    HalfEdgeVertex(Vector2D position) {
+        this(position, new Vector2D(0, 0));
+    }
+
+    HalfEdgeVertex(Vector2D position, Vector2D offset) {
+        this.position = position;
+        this.offset = offset;
     }
 
     public void setRepresentative(HalfEdge representative) {
@@ -36,15 +43,7 @@ public class HalfEdgeVertex implements Serializable, Translatable {
      * @return the Vector from (0, 0) to the Vertex
      */
     public Vector2D getVector() {
-        return getPosition();
-    }
-
-    @Override
-    public boolean translate(Vector2D vector) {
-        if (vector.equals(new Vector2D(0, 0))) return false;
-
-        this.setPosition(this.getPosition().add(vector));
-        return true;
+        return getPosition().add(this.offset);
     }
 
     /**
@@ -74,7 +73,7 @@ public class HalfEdgeVertex implements Serializable, Translatable {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof HalfEdgeVertex that)) return false;
-        return this.getPosition().equals(that.getPosition());
+        return this.getVector().equals(that.getVector());
     }
 
     @Override
@@ -86,7 +85,7 @@ public class HalfEdgeVertex implements Serializable, Translatable {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder("Half Edge Vertex at %s represented by ".formatted(getPosition()));
+        StringBuilder sb = new StringBuilder("Half Edge Vertex at %s represented by ".formatted(getVector()));
         HalfEdge representative = this.getRepresentative();
         if (representative == null)  sb.append("null");
         else {
@@ -97,9 +96,9 @@ public class HalfEdgeVertex implements Serializable, Translatable {
     }
 
     /*
-    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-    @@@@@@@@@@@@@@ GETTER + SETTER @@@@@@@@@@@@@@@
-    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@@@ GETTER @@@@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
      */
 
     @PublicMethodGetter
@@ -107,12 +106,15 @@ public class HalfEdgeVertex implements Serializable, Translatable {
         return position;
     }
 
-    private void setPosition(Vector2D position) {
-        this.position = position;
-    }
-
     @PublicMethodGetter
     public HalfEdge getRepresentative() {
         return representative;
+    }
+
+    @Override
+    public boolean translate(Vector2D vector) {
+        if (vector.equals(new Vector2D(0, 0))) return false;
+        this.offset = this.offset.add(vector);
+        return true;
     }
 }

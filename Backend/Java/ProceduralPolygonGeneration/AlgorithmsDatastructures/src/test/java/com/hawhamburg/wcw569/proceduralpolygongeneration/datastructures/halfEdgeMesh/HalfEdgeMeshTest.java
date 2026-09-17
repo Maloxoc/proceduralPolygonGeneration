@@ -3,8 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdg
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import org.junit.jupiter.api.Test;
 
-import static com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMeshTestUtilities.ZERO;
-import static com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMeshTestUtilities.assertVectorEquals;
+import static com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMeshTestUtilities.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -98,13 +97,23 @@ class HalfEdgeMeshTest {
         HalfEdgeMesh mesh = new HalfEdgeMesh();
 
         HalfEdgeVertex a = mesh.addVertex(ZERO);
-        HalfEdgeVertex b = mesh.addVertex(new Vector2D(2, 3));
+        HalfEdgeVertex b = mesh.addVertex(ONE.mul(5));
+        Vector2D translation = new Vector2D(10, 20);
 
-        boolean changed = mesh.translate(new Vector2D(10, 20));
+        Vector2D center = mesh.getVector();
+        assertEquals(new Vector2D(2.5, 2.5), center);
+        boolean changed = mesh.translate(translation);
 
         assertTrue(changed);
-        assertVectorEquals(new Vector2D(10, 20), a.getPosition());
-        assertVectorEquals(new Vector2D(12, 23), b.getPosition());
+        assertEquals(center.add(translation), mesh.getVector());
+
+        HalfEdgeVertex c = mesh.addVertex(ZERO.add(translation));
+        HalfEdgeVertex d = mesh.addVertex(ONE.mul(5).add(translation));
+
+        assertSame(a, c);
+        assertSame(b, d);
+
+        assertEquals(2, mesh.getVertices().size());
     }
 
     @Test

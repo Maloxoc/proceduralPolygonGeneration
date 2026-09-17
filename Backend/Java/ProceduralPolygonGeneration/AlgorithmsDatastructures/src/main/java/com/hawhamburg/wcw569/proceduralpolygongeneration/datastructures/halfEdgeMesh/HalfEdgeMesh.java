@@ -23,12 +23,16 @@ public class HalfEdgeMesh implements Serializable, Translatable {
     private final QSet<HalfEdge> polygons;
     private final Rounder rounder;
 
+    private Vector2D offset;
+
     public HalfEdgeMesh() {
         int accuracy = 0;
         this.edges = new QSet<>();
         this.vertices = new QSet<>();
         this.polygons = new QSet<>();
         this.rounder = Rounder.get(accuracy);
+
+        this.offset = new Vector2D(0, 0);
     }
 
     /**
@@ -59,8 +63,8 @@ public class HalfEdgeMesh implements Serializable, Translatable {
      */
     @PublicMethod
     public HalfEdgeVertex addVertex(Vector2D position) {
-        position = this.rounder.round(position);
-        HalfEdgeVertex vertex = new HalfEdgeVertex(position);
+        position = this.rounder.round(position.sub(this.offset));
+        HalfEdgeVertex vertex = new HalfEdgeVertex(position, this.offset);
         return this.vertices.addOrGet(vertex);
     }
 
@@ -137,13 +141,14 @@ public class HalfEdgeMesh implements Serializable, Translatable {
      */
     public boolean translate(Vector2D vector){
         vector = this.rounder.round(vector);
+        if (vector.equals(new Vector2D(0, 0))) return false;
+        this.offset = this.offset.add(vector);
 
-        boolean changed = false;
-        for (HalfEdgeVertex vertex : this.vertices){
-            changed |= vertex.translate(vector);
+        for (HalfEdgeVertex vertex : this.getVertices()){
+            vertex.translate(vector);
         }
 
-        return changed;
+        return true;
     }
 
     /**
@@ -175,7 +180,7 @@ public class HalfEdgeMesh implements Serializable, Translatable {
                 .max(Double::compareTo)
                 .orElse(0.0);
 
-        return new Vector2D(xMax + xMin, yMax + yMin).mul(0.5);
+        return new Vector2D(xMax + xMin, yMax + yMin).mul(0.5).add(this.offset);
     }
 
     @Override
@@ -198,6 +203,30 @@ public class HalfEdgeMesh implements Serializable, Translatable {
         }
 
         return sb.toString();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof HalfEdgeMesh that)) return false;
+        if (!this.vertices.equals(that.vertices)) return false;
+        if (!this.edges.equals(that.edges)) return false;
+
+        for (HalfEdge edge : this.edges) {
+            HalfEdge counterpart = that.edges.get(edge);
+            if (!Objects.equals(edge.getNext(), counterpart.getNext())) return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * No changes, meshes should not be used in a Hashed context.
+     * @return this instances object identifier
+     */
+    @Override
+    public int hashCode() {
+        return super.hashCode();
     }
 
     /*
