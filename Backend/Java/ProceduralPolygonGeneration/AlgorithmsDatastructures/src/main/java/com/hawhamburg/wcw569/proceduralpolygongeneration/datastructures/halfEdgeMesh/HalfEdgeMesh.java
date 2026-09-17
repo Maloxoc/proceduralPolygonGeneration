@@ -206,7 +206,9 @@ public class HalfEdgeMesh implements Serializable, Translatable {
     }
 
     /**
-     * WARNING: 2 meshes that were translated to be equal may evaluate to false. This is a known bug
+     * WARNING: 2 meshes that were translated to be equal may evaluate to false. This is a known bug.
+     * Since this method is primarily used for testing, this bug can be easily avoided, but should be kept in mind.
+     * The current implementation is therefore acceptable albeit not correct.
      * @param o the reference object with which to compare.
      * @return true if equals, false otherwise
      */
