@@ -1,6 +1,5 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
@@ -18,7 +17,7 @@ class HalfEdgeVertexTest {
     @Test
     void equalsTest(){
         HalfEdgeVertex v1 = new HalfEdgeVertex(ZERO);
-        HalfEdgeVertex v2 = new HalfEdgeVertex(new Vector2D(0,0));  // same values, different instances
+        HalfEdgeVertex v2 = new HalfEdgeVertex(0, 0);  // same values, different instances
         HalfEdgeVertex v3 = new HalfEdgeVertex(ONE);
 
         assertEquals(v1, v2);
@@ -62,8 +61,8 @@ class HalfEdgeVertexTest {
 
         assertTrue(a.getOutgoingEdges().isEmpty());
 
-        // Around vertex a, outgoing edges are:
-        // a -> b, then a -> c via the opposite of ca.
+        // Around vertex 'a', outgoing edges are:
+        // 'a' -> 'b', then 'a' -> 'c' via the opposite of ca.
         ab.setNext(bc);
         bc.setNext(ca);
         ca.setNext(ab);
@@ -71,6 +70,11 @@ class HalfEdgeVertexTest {
         a.setRepresentative(ab);
         b.setRepresentative(bc);
         c.setRepresentative(ca);
+
+        // may not be wanted, needs investigation
+        ab.getOppositeEdge().setNext(ca.getOppositeEdge());
+        bc.getOppositeEdge().setNext(ab.getOppositeEdge());
+        ca.getOppositeEdge().setNext(bc.getOppositeEdge());
 
         List<HalfEdge> outgoing = a.getOutgoingEdges();
 

@@ -30,7 +30,7 @@ public class TestRepresentation extends PolygonRepresentation{
                 mesh.getVertices().stream().
                         map((vertex) -> {
                             Vector2D pos = vertex.getPosition();
-                            HalfEdgeVertex v = new HalfEdgeVertex(pos.y(), pos.x());
+                            HalfEdgeVertex v = otherMesh.addVertex(new Vector2D(pos.y(), pos.x()));
                             v.setRepresentative(vertex.getRepresentative());
                                 return v;
                             }

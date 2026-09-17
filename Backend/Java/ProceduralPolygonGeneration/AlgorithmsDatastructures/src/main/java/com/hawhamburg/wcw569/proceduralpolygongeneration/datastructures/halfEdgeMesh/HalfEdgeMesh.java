@@ -136,6 +136,8 @@ public class HalfEdgeMesh implements Serializable, Translatable {
      * @param vector the Vector the mesh is moving
      */
     public boolean translate(Vector2D vector){
+        vector = this.rounder.round(vector);
+
         boolean changed = false;
         for (HalfEdgeVertex vertex : this.vertices){
             changed |= vertex.translate(vector);
@@ -173,7 +175,7 @@ public class HalfEdgeMesh implements Serializable, Translatable {
                 .max(Double::compareTo)
                 .orElse(0.0);
 
-        return new Vector2D(xMax - xMin, yMax - yMin).mul(0.5);
+        return new Vector2D(xMax + xMin, yMax + yMin).mul(0.5);
     }
 
     @Override

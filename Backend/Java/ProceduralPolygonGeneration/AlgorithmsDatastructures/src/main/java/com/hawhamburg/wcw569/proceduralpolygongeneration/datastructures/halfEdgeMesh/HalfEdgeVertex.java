@@ -21,7 +21,7 @@ public class HalfEdgeVertex implements Serializable, Translatable {
         this.position = position;
     }
 
-    public HalfEdgeVertex(double x, double y) {
+    HalfEdgeVertex(double x, double y) {
         this.position = new Vector2D(x, y);
     }
 
@@ -41,6 +41,8 @@ public class HalfEdgeVertex implements Serializable, Translatable {
 
     @Override
     public boolean translate(Vector2D vector) {
+        if (vector.equals(new Vector2D(0, 0))) return false;
+
         this.setPosition(this.getPosition().add(vector));
         return true;
     }
@@ -56,8 +58,9 @@ public class HalfEdgeVertex implements Serializable, Translatable {
      */
     public List<HalfEdge> getOutgoingEdges() {
         List<HalfEdge> outgoingEdges = new ArrayList<>();
-
         HalfEdge first = this.getRepresentative();
+        if (first == null) return outgoingEdges;
+
         HalfEdge current = first;
         do {
             outgoingEdges.add(current);
@@ -69,6 +72,7 @@ public class HalfEdgeVertex implements Serializable, Translatable {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (!(o instanceof HalfEdgeVertex that)) return false;
         return this.getPosition().equals(that.getPosition());
     }
