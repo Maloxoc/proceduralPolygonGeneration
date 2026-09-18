@@ -200,6 +200,25 @@ public class QSet <T> implements Set<T>, Serializable {
     }
 
     /**
+     * Rehashes the entire Set
+     */
+    public void rehash(){
+        this.safeWrite(this::_rehash);
+    }
+
+    /**
+     * @see #rehash()
+     */
+    private void _rehash() {
+        Map<T, T> newQueryableMap = new HashMap<>(this.queryableMap.size());
+
+        for (T t : this.queryableMap.values()){
+            newQueryableMap.put(t, t);
+        }
+        this.queryableMap = newQueryableMap;
+    }
+
+    /**
      * Begins a write block
      */
     private void beginWrite(){
