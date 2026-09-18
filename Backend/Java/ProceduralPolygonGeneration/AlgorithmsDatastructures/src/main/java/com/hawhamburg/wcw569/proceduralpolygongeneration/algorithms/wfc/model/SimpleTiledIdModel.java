@@ -7,6 +7,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap.I
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Helper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -20,6 +21,7 @@ import java.util.*;
 //TODO: Wrapper für SimpleTiledIdModel, welcher Map<Id, ?> erhält oder so
 @PublicClass
 public class SimpleTiledIdModel extends Model{
+    @PublicConstructor
     public SimpleTiledIdModel(int width, int height, boolean periodic, Heuristic heuristic, Set<IdTile> tilesParameter){
         super(width, height, 1, periodic, heuristic);
 

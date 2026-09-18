@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.representation.polygonal;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
@@ -16,6 +17,7 @@ import java.util.List;
 public class TestRepresentation extends PolygonRepresentation{
     private final HalfEdgeMesh otherMesh = new HalfEdgeMesh();
 
+    @PublicConstructor
     public TestRepresentation(HalfEdgeMesh mesh) {
         super(mesh);
         encode(mesh);
@@ -29,7 +31,7 @@ public class TestRepresentation extends PolygonRepresentation{
         this.otherMesh.getVertices().addAll(
                 mesh.getVertices().stream().
                         map((vertex) -> {
-                            Vector2D pos = vertex.getPosition();
+                            Vector2D pos = vertex.getVector();
                             HalfEdgeVertex v = otherMesh.addVertex(new Vector2D(pos.y(), pos.x()));
                             v.setRepresentative(vertex.getRepresentative());
                                 return v;

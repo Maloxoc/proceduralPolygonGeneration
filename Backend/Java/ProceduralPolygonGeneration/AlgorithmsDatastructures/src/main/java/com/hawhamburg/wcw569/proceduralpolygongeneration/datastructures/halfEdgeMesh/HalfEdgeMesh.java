@@ -4,6 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdge
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.QSet;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.Rounder;
@@ -25,6 +26,7 @@ public class HalfEdgeMesh implements Serializable, Translatable {
 
     private Vector2D offset;
 
+    @PublicConstructor
     public HalfEdgeMesh() {
         int accuracy = 0;
         this.edges = new QSet<>();
@@ -159,25 +161,25 @@ public class HalfEdgeMesh implements Serializable, Translatable {
      */
     public Vector2D getVector(){
         double xMin = this.getVertices().stream()
-                .map(HalfEdgeVertex::getPosition)
+                .map(HalfEdgeVertex::getVector)
                 .map(Vector2D::x)
                 .min(Double::compareTo)
                 .orElse(0.0);
 
         double xMax = this.getVertices().stream()
-                .map(HalfEdgeVertex::getPosition)
+                .map(HalfEdgeVertex::getVector)
                 .map(Vector2D::x)
                 .max(Double::compareTo)
                 .orElse(0.0);
 
         double yMin = this.getVertices().stream()
-                .map(HalfEdgeVertex::getPosition)
+                .map(HalfEdgeVertex::getVector)
                 .map(Vector2D::y)
                 .min(Double::compareTo)
                 .orElse(0.0);
 
         double yMax = this.getVertices().stream()
-                .map(HalfEdgeVertex::getPosition)
+                .map(HalfEdgeVertex::getVector)
                 .map(Vector2D::y)
                 .max(Double::compareTo)
                 .orElse(0.0);

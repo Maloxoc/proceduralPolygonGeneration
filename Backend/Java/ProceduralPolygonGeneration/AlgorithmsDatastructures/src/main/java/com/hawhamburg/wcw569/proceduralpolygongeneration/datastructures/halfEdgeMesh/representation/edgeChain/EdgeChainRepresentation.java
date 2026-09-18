@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.representation.edgeChain;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
@@ -16,6 +17,7 @@ import java.util.*;
  * representation the simpletiled Model can work with.
  */
 @TypeHierarchy("edgeChain")
+@PublicClass
 public abstract class EdgeChainRepresentation extends HalfEdgeMeshTransformer<Long> {
     private final List<HalfEdge> longestChain;
 
@@ -23,7 +25,7 @@ public abstract class EdgeChainRepresentation extends HalfEdgeMeshTransformer<Lo
         super(mesh);
         this.longestChain = mesh.getStartOfLongestChain().collectChain();
         HalfEdgeVertex first = this.getLongestChain().getFirst().getStartVertex();
-        this.setStartingPoint(first.getPosition());
+        this.setStartingPoint(first.getVector());
     }
 
     /**

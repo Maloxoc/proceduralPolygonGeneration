@@ -1,8 +1,11 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+
 /**
  * Stores Symmetry Values
  */
+@PublicClass
 public enum Symmetry {
     L,
     T,

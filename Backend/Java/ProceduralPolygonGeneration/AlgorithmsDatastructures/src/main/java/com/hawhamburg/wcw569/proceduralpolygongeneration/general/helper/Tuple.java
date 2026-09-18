@@ -1,10 +1,12 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
 
 /**
  * Stores 2 arbitrary values in a single instance
  */
+@PublicClass
 public class Tuple<A, B> {
     private final A first;
     private final B second;

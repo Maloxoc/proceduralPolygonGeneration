@@ -4,6 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.He
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.TypeConverter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import org.w3c.dom.Element;
 import org.xml.sax.SAXException;
@@ -16,6 +17,7 @@ import java.util.List;
 /**
  * Defines functions for loading Samples from an XML-file
  */
+@PublicClass
 public class SampleLoader {
     private SampleLoader() {   // No instantiation
     }

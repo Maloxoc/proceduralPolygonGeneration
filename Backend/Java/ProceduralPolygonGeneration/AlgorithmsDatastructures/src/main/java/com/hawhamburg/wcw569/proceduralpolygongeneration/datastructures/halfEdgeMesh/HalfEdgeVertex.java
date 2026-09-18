@@ -42,6 +42,7 @@ public class HalfEdgeVertex implements Serializable, Translatable {
      * Returns the positional Vector of this Vertex
      * @return the Vector from (0, 0) to the Vertex
      */
+    @PublicMethodGetter
     public Vector2D getVector() {
         return getPosition().add(this.offset);
     }

@@ -3,6 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Tile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.Tuple;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import org.w3c.dom.Element;
 import org.xml.sax.SAXException;
@@ -14,6 +15,7 @@ import java.util.*;
 /**
  * Defines functions for loading Tilesets from an XML-file
  */
+@PublicClass
 public class TilesetLoader {
     private TilesetLoader() {   // No instantiation
     }

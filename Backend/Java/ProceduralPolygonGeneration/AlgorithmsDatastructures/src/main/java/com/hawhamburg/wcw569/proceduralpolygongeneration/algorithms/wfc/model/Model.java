@@ -3,6 +3,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Helper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import org.yaml.snakeyaml.util.Tuple;
 
@@ -15,6 +16,7 @@ import java.util.Stack;
 /**
  * Model class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Model.cs">Model.cs</a>
  */
+@PublicClass
 public abstract class Model {
     boolean[][] wave;
 

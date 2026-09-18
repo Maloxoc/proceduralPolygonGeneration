@@ -9,7 +9,7 @@ import java.lang.annotation.Target;
  * Used to mark methods as reachable from the outside.
  * Used for IDE configuration only.
  */
-@Target({ElementType.METHOD, ElementType.CONSTRUCTOR})
+@Target({ElementType.METHOD})
 @Retention(RetentionPolicy.SOURCE)
 public @interface PublicMethod {
 }

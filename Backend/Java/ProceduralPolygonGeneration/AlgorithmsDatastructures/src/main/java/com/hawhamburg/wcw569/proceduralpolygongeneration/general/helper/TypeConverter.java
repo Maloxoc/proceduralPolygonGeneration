@@ -3,11 +3,13 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.NumberParser;
 
 /**
  * Utility class providing methods for conversion of XML elements to types.
  */
+@PublicClass
 @SuppressWarnings("unchecked")
 public final class TypeConverter{
     private TypeConverter(){}   //no instantiation

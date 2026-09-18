@@ -10,6 +10,7 @@ import java.io.Serializable;
  * Class representing a simple Vector2D of doubles
  * @param x the x component
  * @param y the y component
+ * @implNote Methods are not used in the backend project, should remain annotated anyway.
  */
 @PublicClass
 public record Vector2D(double x, double y) implements Serializable {

@@ -1,46 +1,40 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.representation.WIPPackage;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import org.ojalgo.optimisation.Expression;
 import org.ojalgo.optimisation.ExpressionsBasedModel;
 import org.ojalgo.optimisation.Optimisation;
 import org.ojalgo.optimisation.Variable;
 
-@PublicClass
-public final class PolygonLengthSolver {
+final class PolygonLengthSolver {
 
     private PolygonLengthSolver() {
     }
 
-    @PublicMethod
-    public static PolygonSolution solve(
+    static PolygonSolution solve(
             Vector2D[] direction,
             double[] desiredLengths,
-            double lowerBound
+            @SuppressWarnings("SameParameterValue") double lowerBound
     ){
         return solve(direction, desiredLengths, null, lowerBound);
     }
 
-    @PublicMethod
-    public static PolygonSolution solve(
+    private static PolygonSolution solve(
             Vector2D[] direction,
             double[] desiredLengths,
-            Vector2D[] outerPolygon,
+            @SuppressWarnings("SameParameterValue") Vector2D[] outerPolygon,
             double lowerBound
     ){
         return solve(direction, desiredLengths, outerPolygon, lowerBound, null);
     }
 
-    @PublicMethod
-    public static PolygonSolution solve(
+    static PolygonSolution solve(
             Vector2D[] directions,
             double[] desiredLengths,
             Vector2D[] outerPolygon,
             double lowerBound,
             Vector2D desiredEnd
-            ) {
+    ) {
         // TODO:
         //      Limitation hinzufügen:
         //      Basiert stark auf FloatingPoint Berechnungen, hohe Zahlen führen zu Rundungsfehlern
@@ -61,6 +55,8 @@ public final class PolygonLengthSolver {
         //      3162.8 ms dauert, kann die Berechnung für dieselbe Anzahl Kanten mit Normalisierung in nur 301 ms abgeschlossen werden. Dies liegt
         //      vermutlich an<...>. Der akkumulierte Rundungsfehler nimmt ebenfalls leicht ab bei einer Abweichung von (0,000048, 0,000013). Bei
         //      30100 Kanten beträgt die Berechnungszeit im Schnitt 2122ms und die Abweichung (0,001283, -0,002314)"
+        //
+        //      Suppressions entfernen
         int n = directions.length;
 
         validateSolverInputs(n, desiredLengths);

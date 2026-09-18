@@ -6,6 +6,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileManager;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap.IdMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
@@ -35,6 +36,7 @@ public class WIPTransformer extends HalfEdgeMeshTransformer<Object> {
 
     private final Random random;
 
+    @PublicConstructor
     public WIPTransformer(HalfEdgeMesh mesh) {
         super(mesh);
         this.possibleLengths = new HashMap<>();

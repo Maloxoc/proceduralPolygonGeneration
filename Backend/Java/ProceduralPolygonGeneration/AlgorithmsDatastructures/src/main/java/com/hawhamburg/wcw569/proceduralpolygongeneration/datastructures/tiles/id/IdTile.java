@@ -1,7 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodSetter;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -10,6 +10,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * Represents Tiles by nothing but an arbitrary ID.
  */
+@PublicClass
 public class IdTile {
     private final long id;
     private double weight;
@@ -84,7 +85,6 @@ public class IdTile {
      * Getter
      * @return weight
      */
-    @PublicMethodGetter
     public double getWeight() {
         return weight;
     }
@@ -93,8 +93,7 @@ public class IdTile {
      * Setter
      * @param weight new weight
      */
-    @PublicMethodSetter
-    public void setWeight(double weight) {
+    void setWeight(double weight) {
         this.weight = weight;
     }
 }

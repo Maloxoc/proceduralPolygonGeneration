@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 
 import java.io.Serializable;
 import java.util.Map;
@@ -9,6 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Helper-Class that rounds float and double values toward a given amount of decimals. Keeps track of its own instances
  */
+@PublicClass
 public class Rounder implements Serializable {
     private static final Map<Integer, Rounder> instances = new ConcurrentHashMap<>();
 

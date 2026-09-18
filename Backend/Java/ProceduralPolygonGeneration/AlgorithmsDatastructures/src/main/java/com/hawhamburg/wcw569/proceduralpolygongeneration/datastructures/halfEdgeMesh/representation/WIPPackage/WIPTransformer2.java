@@ -6,6 +6,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileManager;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap.IdMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
@@ -35,6 +36,7 @@ public class WIPTransformer2 extends HalfEdgeMeshTransformer<Object> {
 
     private final Random random;
 
+    @PublicConstructor
     public WIPTransformer2(HalfEdgeMesh mesh) {
         super(mesh);
         this.possibleLengths = new HashMap<>();
@@ -144,14 +146,14 @@ public class WIPTransformer2 extends HalfEdgeMeshTransformer<Object> {
             HalfEdgeVertex startVertex = polygon.getFirst().getStartVertex();
             HalfEdgeVertex endVertex = polygon.get(opIndex).getEndVertex();
 
-            startPosition = startVertex.getPosition();
-            Vector2D endPosition = endVertex.getPosition();
+            startPosition = startVertex.getVector();
+            Vector2D endPosition = endVertex.getVector();
 
             Vector2D vector = endPosition.sub(startPosition);
 
             Vector2D[] polyArray = polygon.stream()
                     .map(HalfEdge::getStartVertex)
-                    .map(HalfEdgeVertex::getPosition)
+                    .map(HalfEdgeVertex::getVector)
                     .toArray(Vector2D[]::new);
 
             try {
@@ -170,7 +172,7 @@ public class WIPTransformer2 extends HalfEdgeMeshTransformer<Object> {
             vertices[index++] = outMesh.addVertex(vertex.add(translation));
         }
 
-        System.out.println(vertices[vertices.length - 1].getPosition().sub(vertices[0].getPosition()));
+        System.out.println(vertices[vertices.length - 1].getVector().sub(vertices[0].getVector()));
 
         for (int i = 0; i < vertices.length; i++) {
             outMesh.addEdge(vertices[i], vertices[(i + 1) % vertices.length]);

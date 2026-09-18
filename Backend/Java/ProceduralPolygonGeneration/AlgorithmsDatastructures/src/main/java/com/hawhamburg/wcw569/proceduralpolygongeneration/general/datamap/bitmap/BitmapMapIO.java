@@ -33,7 +33,7 @@ public final class BitmapMapIO {
      * @return a {@code [height][width]} array of ARGB pixel values
      * @throws IOException if the image cannot be read
      */
-    @PublicMethod
+    @PublicMethod       //is not used in the backend project, but should remain @PublicMethod
     public static int[][] load(Path directory, String name) throws IOException {
          Path file = DataMapIO.resolve(directory, name, EXTENSION);
          BufferedImage image = FILE_HANDLER.load(file);
@@ -57,7 +57,7 @@ public final class BitmapMapIO {
      * @throws IOException if the image cannot be written
      * @throws IllegalArgumentException if the data array is null, empty,
      */
-    @PublicMethod
+    @PublicMethod       //is not used in the backend project, but should remain @PublicMethod
     public static void save(int[][] data, Path directory, String name) throws IOException {
         int height = data.length;
         int width = data[0].length;

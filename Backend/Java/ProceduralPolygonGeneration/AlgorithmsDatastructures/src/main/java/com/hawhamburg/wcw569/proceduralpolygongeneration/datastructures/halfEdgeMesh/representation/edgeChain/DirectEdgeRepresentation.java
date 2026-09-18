@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.representation.edgeChain;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
@@ -17,6 +18,7 @@ import java.util.List;
 public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     private final IdDictionary<Vector2D> vectorDictionary;
 
+    @PublicConstructor
     public DirectEdgeRepresentation(HalfEdgeMesh mesh) {
         super(mesh);
         this.vectorDictionary = new IdDictionary<>(this.getGenerator());

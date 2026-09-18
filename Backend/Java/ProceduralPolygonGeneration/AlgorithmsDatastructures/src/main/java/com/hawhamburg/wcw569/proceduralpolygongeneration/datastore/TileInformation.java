@@ -2,6 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastore;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.Triple;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 
 import java.util.Objects;
 import java.util.function.Function;
@@ -9,8 +10,9 @@ import java.util.function.Function;
 /**
  * Represents a Tile used in the simple-tiled WFC model.
  * Consists of {@link Tile} and its metadata.
- * Seperate implementation because symmetryFunctions relies on Tile-data which is not set by default
+ * Separate implementation because symmetryFunctions relies on Tile-data which is not set by default
  */
+@PublicClass
 public class TileInformation {
     private final Tile entity;
 
