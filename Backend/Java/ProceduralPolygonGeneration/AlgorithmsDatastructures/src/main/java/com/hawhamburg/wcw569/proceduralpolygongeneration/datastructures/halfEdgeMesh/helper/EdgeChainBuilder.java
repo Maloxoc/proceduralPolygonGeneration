@@ -1,10 +1,10 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.helper;
 
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.Rounder;
 
 /**

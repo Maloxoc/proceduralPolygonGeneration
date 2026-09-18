@@ -1,16 +1,17 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.representation.edgeChain;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMeshTransformer;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.helper.EdgeChainBuilder;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Base class used to represent Edge chains for use in the simpletiled WFC Model. Transforms a {@link HalfEdgeMesh} into a

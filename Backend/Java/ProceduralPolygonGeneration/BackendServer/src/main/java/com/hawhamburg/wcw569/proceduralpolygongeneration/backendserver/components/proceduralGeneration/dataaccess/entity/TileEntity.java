@@ -2,7 +2,9 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Tile;
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
