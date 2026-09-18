@@ -24,10 +24,17 @@ import java.util.function.Supplier;
  * normally. The gate is released when the operation completes, including
  * when it throws an exception.</p>
  *
+ * <p>Concurrent reads are permitted, but behavior is unspecified if a read overlaps a write.
+ * Elements must not be mutated in a way that changes their equals()/hashCode() contract
+ * while stored in the set.
+ * If such mutation occurs, {@link #rehash()} must be called before querying the set.</p>
+ *
+ * Does not allow null references to be stored.
+ *
  * @param <T> the element type
  */
 public class QSet <T> implements Set<T>, Serializable {
-    private final Map<T, T> queryableMap;
+    private Map<T, T> queryableMap;         //should it be volatile (keyword)?
     private final AtomicBoolean writable;
 
     public QSet() {
@@ -50,8 +57,18 @@ public class QSet <T> implements Set<T>, Serializable {
      * @return the instance or an instance already present in the set
      */
     public T addOrGet(T query){
-        this.add(query);
-        return this.get(query);
+        Objects.requireNonNull(query);
+        return this.safeWrite(() -> this._addOrGet(query));
+    }
+
+    private T _addOrGet(T query){
+        T existing = this.queryableMap.get(query);
+        if(existing != null){
+            return existing;
+        }
+
+        this.queryableMap.put(query, query);
+        return query;
     }
 
     @Override
@@ -73,7 +90,24 @@ public class QSet <T> implements Set<T>, Serializable {
 
     @Override
     public @NotNull Iterator<T> iterator() {
-        return this.queryableMap.keySet().iterator();
+        Iterator<T> delegate = this.queryableMap.keySet().iterator();
+
+        return new Iterator<>() {
+            @Override
+            public boolean hasNext() {
+                return delegate.hasNext();
+            }
+
+            @Override
+            public T next() {
+                return delegate.next();
+            }
+
+            @Override
+            public void remove() {
+                throw new UnsupportedOperationException();
+            }
+        };
     }
 
     @Override
@@ -105,6 +139,7 @@ public class QSet <T> implements Set<T>, Serializable {
      * @see Set#add(Object)
      */
     private boolean _add(T t) {
+        Objects.requireNonNull(t);
         return this.queryableMap.putIfAbsent(t, t) == null;
     }
 
@@ -154,7 +189,7 @@ public class QSet <T> implements Set<T>, Serializable {
 
     @Override
     public void clear() {
-        this.safeWrite(() -> {_clear(); return null;});     //safeWrite requires return type
+        this.safeWrite(this::_clear);
     }
 
     /**
@@ -197,5 +232,14 @@ public class QSet <T> implements Set<T>, Serializable {
         finally {
             endWrite();
         }
+    }
+
+    private void safeWrite(Runnable action) {
+        safeWrite(
+                () -> {
+                    action.run();
+                    return null;
+                }
+                );
     }
 }
