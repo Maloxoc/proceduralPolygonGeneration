@@ -140,9 +140,11 @@ class HalfEdgeTest {
 
         a.translate(ONE);
 
-        assertTrue(set.contains(first));
+        // Hash of Edge 'first' and 'third' changes (adjacent to Vertex 'a'),
+        // therefore set becomes inconsistent
+        assertFalse(set.contains(first));
         assertTrue(set.contains(second));
-        assertTrue(set.contains(third));
+        assertFalse(set.contains(third));
     }
 
     @Test

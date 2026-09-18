@@ -37,8 +37,12 @@ class HalfEdgeVertexTest {
         assertTrue(set.contains(v1));
 
         assertTrue(v1.translate(ONE));
-        assertTrue(set.contains(v1));
+
+        //Hash is changed, therefore set is inconsistent
+        assertFalse(set.contains(v1));
         assertTrue(set.add(v2));
+        assertEquals(v1, v2);
+        assertEquals(v1.hashCode(), v2.hashCode());
     }
 
     @Test

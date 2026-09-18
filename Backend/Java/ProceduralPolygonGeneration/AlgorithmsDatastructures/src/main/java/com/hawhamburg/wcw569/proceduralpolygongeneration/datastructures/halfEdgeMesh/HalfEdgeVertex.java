@@ -14,22 +14,15 @@ import java.util.List;
  */
 @PublicClass
 public class HalfEdgeVertex implements Serializable, Translatable {
-    private final Vector2D position;
+    private Vector2D position;
     private HalfEdge representative;
-
-    private Vector2D offset;
 
     HalfEdgeVertex(double x, double y) {
         this(new Vector2D(x, y));
     }
 
     HalfEdgeVertex(Vector2D position) {
-        this(position, new Vector2D(0, 0));
-    }
-
-    HalfEdgeVertex(Vector2D position, Vector2D offset) {
         this.position = position;
-        this.offset = offset;
     }
 
     public void setRepresentative(HalfEdge representative) {
@@ -44,7 +37,7 @@ public class HalfEdgeVertex implements Serializable, Translatable {
      */
     @PublicMethodGetter
     public Vector2D getVector() {
-        return getPosition().add(this.offset);
+        return this.getPosition();
     }
 
     /**
@@ -55,6 +48,7 @@ public class HalfEdgeVertex implements Serializable, Translatable {
      *                 .toList();
      *
      * @return a list of all edges starting in the given vertex
+     * TODO: Not all outgoing edges are detected, what about the mesh   0<-1->2?
      */
     public List<HalfEdge> getOutgoingEdges() {
         List<HalfEdge> outgoingEdges = new ArrayList<>();
@@ -70,21 +64,20 @@ public class HalfEdgeVertex implements Serializable, Translatable {
         return outgoingEdges;
     }
 
-    /**
-     * @implNote The current implementation does not hold the invariant
-     *      a.equals(b) -> a.hashCode() == b.hashCode().
-     */
+    @Override
+    public boolean translate(Vector2D vector) {
+        if (vector.equals(new Vector2D(0, 0))) return false;
+        this.position = this.position.add(vector);
+        return true;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof HalfEdgeVertex that)) return false;
-        return this.getVector().equals(that.getVector());
+        return this.getVector().equals(that.getPosition());
     }
 
-    /**
-     * @implNote The current implementation does not hold the invariant
-     *      a.equals(b) -> a.hashCode() == b.hashCode()
-     */
     @Override
     public int hashCode() {
         int hashCode = 17;
@@ -109,8 +102,8 @@ public class HalfEdgeVertex implements Serializable, Translatable {
     @@@@@@@@@@@@@@@@@@ GETTER @@@@@@@@@@@@@@@@@@@
     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
      */
-
     // TODO implement rehash method
+
     private Vector2D getPosition() {
         return position;
     }
@@ -118,12 +111,5 @@ public class HalfEdgeVertex implements Serializable, Translatable {
     @PublicMethodGetter
     public HalfEdge getRepresentative() {
         return representative;
-    }
-
-    @Override
-    public boolean translate(Vector2D vector) {
-        if (vector.equals(new Vector2D(0, 0))) return false;
-        this.offset = this.offset.add(vector);
-        return true;
     }
 }

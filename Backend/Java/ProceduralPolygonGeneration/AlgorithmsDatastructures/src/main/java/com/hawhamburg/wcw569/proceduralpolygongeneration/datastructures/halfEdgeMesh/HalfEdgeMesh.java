@@ -24,8 +24,6 @@ public class HalfEdgeMesh implements Serializable, Translatable {
     private final QSet<HalfEdge> polygons;
     private final Rounder rounder;
 
-    private Vector2D offset;
-
     @PublicConstructor
     public HalfEdgeMesh() {
         int accuracy = 0;
@@ -33,8 +31,6 @@ public class HalfEdgeMesh implements Serializable, Translatable {
         this.vertices = new QSet<>();
         this.polygons = new QSet<>();
         this.rounder = Rounder.get(accuracy);
-
-        this.offset = new Vector2D(0, 0);
     }
 
     /**
@@ -65,10 +61,8 @@ public class HalfEdgeMesh implements Serializable, Translatable {
      */
     @PublicMethod
     public HalfEdgeVertex addVertex(Vector2D position) {
-        // new Vertices are normalized to the local coordinate system, but are given the
-        // offset to calculate world coordinates to calculate their position themselves.
-        position = this.rounder.round(position.sub(this.offset));
-        HalfEdgeVertex vertex = new HalfEdgeVertex(position, this.offset);
+        position = this.rounder.round(position);
+        HalfEdgeVertex vertex = new HalfEdgeVertex(position);
         return this.vertices.addOrGet(vertex);
     }
 
@@ -146,13 +140,23 @@ public class HalfEdgeMesh implements Serializable, Translatable {
     public boolean translate(Vector2D vector){
         vector = this.rounder.round(vector);
         if (vector.equals(new Vector2D(0, 0))) return false;
-        this.offset = this.offset.add(vector);
 
+        boolean translated = false;
         for (HalfEdgeVertex vertex : this.getVertices()){
-            vertex.translate(vector);
+            translated |= vertex.translate(vector);
         }
 
-        return true;
+        this.rehashSets();
+        return translated;
+    }
+
+    /**
+     * Rehashes all sets
+     */
+    private void rehashSets() {
+        this.polygons.rehash();
+        this.edges.rehash();
+        this.vertices.rehash();
     }
 
     /**
@@ -184,7 +188,7 @@ public class HalfEdgeMesh implements Serializable, Translatable {
                 .max(Double::compareTo)
                 .orElse(0.0);
 
-        return new Vector2D(xMax + xMin, yMax + yMin).mul(0.5).add(this.offset);
+        return new Vector2D(xMax + xMin, yMax + yMin).mul(0.5);
     }
 
     @Override
@@ -210,15 +214,16 @@ public class HalfEdgeMesh implements Serializable, Translatable {
     }
 
     /**
-     * WARNING: 2 meshes that were translated to be equal may evaluate to false. This is a known bug.
-     * Since this method is primarily used for testing, this bug can be easily avoided, but should be kept in mind.
+     * WARNING: 2 meshes that were translated to be equal may evaluate to false.
+     * This is a known bug that should be fixed by now (see HalfEdgeMeshTest#).
+     * Since this method is primarily used for testing, this bug can be easily avoided,
+     * but should be kept in mind.
      * The current implementation is therefore acceptable albeit not correct.
      * @param o the reference object with which to compare.
      * @return true if equals, false otherwise
      */
     @Override
     public boolean equals(Object o) {
-        // TODO: Translation may break equals
         if (this == o) return true;
         if (!(o instanceof HalfEdgeMesh that)) return false;
 

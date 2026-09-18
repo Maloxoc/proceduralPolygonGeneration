@@ -251,4 +251,91 @@ class HalfEdgeMeshTest {
 
         assertEquals(mesh1, mesh2);
     }
+
+    @Test
+    void equalsReturnsFalseForDifferentMeshes() {
+        HalfEdgeMesh mesh1 = new HalfEdgeMesh();
+        HalfEdgeMesh mesh2 = new HalfEdgeMesh();
+        assertEquals(mesh1, mesh2);
+
+        HalfEdgeVertex a1 = mesh1.addVertex(new Vector2D(1, 0));
+        assertNotEquals(mesh1, mesh2);
+
+        HalfEdgeVertex a2 = mesh2.addVertex(new Vector2D(0, 1));
+        assertNotEquals(mesh1, mesh2);
+
+        HalfEdgeVertex b1 = mesh1.addVertex(new Vector2D(0, 1));
+        assertNotEquals(mesh1, mesh2);
+
+        HalfEdgeVertex b2 = mesh2.addVertex(new Vector2D(1, 0));
+        assertEquals(mesh1, mesh2);
+
+        mesh1.translate(ONE);
+        assertNotEquals(mesh1, mesh2);
+
+        mesh2.translate(ONE);
+        assertEquals(mesh1, mesh2);
+
+        HalfEdge ab = mesh1.addEdge(a1, b1);
+        assertNotEquals(mesh1, mesh2);
+
+        HalfEdge ba = mesh2.addEdge(a2, b2);
+        assertEquals(mesh1, mesh2);
+
+        ab.setNext(ab.getOppositeEdge());
+        assertNotEquals(mesh1, mesh2);
+
+        //2 different directions were connected to next
+        ba.setNext(ba.getOppositeEdge());
+        assertNotEquals(mesh1, mesh2);
+
+        ba.setNext(null);
+        ba.getOppositeEdge().setNext(ba);
+        assertEquals(mesh1, mesh2);
+    }
+
+    @Test
+    void equalsReturnsTrueForTranslatedMeshes() {
+        HalfEdgeMesh mesh1 = new HalfEdgeMesh();
+        HalfEdgeMesh mesh2 = new HalfEdgeMesh();
+
+        Vector2D a = new Vector2D(1, 1);
+        Vector2D b = new Vector2D(2, 2);
+        Vector2D c = new Vector2D(1, 2);
+
+        Vector2D translation1 = TEN;
+        Vector2D translation2 = NEG_TEN;
+
+        HalfEdgeVertex a1 = mesh1.addVertex(a.add(translation2));
+        HalfEdgeVertex b1 = mesh1.addVertex(b.add(translation2));
+        HalfEdgeVertex c1 = mesh1.addVertex(c.add(translation2));
+
+        HalfEdgeVertex a2 = mesh2.addVertex(a.add(translation1));
+        HalfEdgeVertex b2 = mesh2.addVertex(b.add(translation1));
+        HalfEdgeVertex c2 = mesh2.addVertex(c.add(translation1));
+
+        mesh1.addEdge(a1, b1);
+        mesh1.addEdge(b1, c1);
+        mesh1.addEdge(c1, a1);
+
+        mesh2.addEdge(a2, b2);
+        mesh2.addEdge(b2, c2);
+        mesh2.addEdge(c2, a2);
+
+        assertNotEquals(mesh1, mesh2);
+
+        mesh1.translate(translation1);
+        mesh2.translate(translation2);
+
+        assertEquals(mesh1, mesh2);
+
+        mesh1.addEdge(a1, b1);
+        assertEquals(mesh1, mesh2);
+
+        mesh1.addVertex(RANDOM_A);
+        assertNotEquals(mesh1, mesh2);
+
+        mesh2.addVertex(RANDOM_A);
+        assertEquals(mesh1, mesh2);
+    }
 }
