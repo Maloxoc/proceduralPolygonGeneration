@@ -69,6 +69,10 @@ public class HalfEdgeVertex implements Serializable, Translatable {
         return outgoingEdges;
     }
 
+    /**
+     * @implNote The current implementation does not hold the invariant
+     *      a.equals(b) -> a.hashCode() == b.hashCode().
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -76,6 +80,10 @@ public class HalfEdgeVertex implements Serializable, Translatable {
         return this.getVector().equals(that.getVector());
     }
 
+    /**
+     * @implNote The current implementation does not hold the invariant
+     *      a.equals(b) -> a.hashCode() == b.hashCode()
+     */
     @Override
     public int hashCode() {
         int hashCode = 17;
@@ -101,8 +109,8 @@ public class HalfEdgeVertex implements Serializable, Translatable {
     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
      */
 
-    @PublicMethodGetter
-    public Vector2D getPosition() {
+    // TODO implement rehash method
+    private Vector2D getPosition() {
         return position;
     }
 

@@ -63,6 +63,8 @@ public class HalfEdgeMesh implements Serializable, Translatable {
      */
     @PublicMethod
     public HalfEdgeVertex addVertex(Vector2D position) {
+        // new Vertices are normalized to the local coordinate system, but are given the
+        // offset to calculate world coordinates to calculate their position themselves.
         position = this.rounder.round(position.sub(this.offset));
         HalfEdgeVertex vertex = new HalfEdgeVertex(position, this.offset);
         return this.vertices.addOrGet(vertex);
