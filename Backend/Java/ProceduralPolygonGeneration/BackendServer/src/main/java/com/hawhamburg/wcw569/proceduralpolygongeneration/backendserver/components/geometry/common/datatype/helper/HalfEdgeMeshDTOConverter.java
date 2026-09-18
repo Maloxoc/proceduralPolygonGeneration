@@ -189,7 +189,7 @@ public class HalfEdgeMeshDTOConverter {
             vertexToIndex.put(vertex, vertices.size());
             HalfEdgeVertexDTO vertexDTO = new HalfEdgeVertexDTO();
 
-            Vector2D pos = vertex.getPosition();
+            Vector2D pos = vertex.getVector();
             vertexDTO.setX(pos.x());
             vertexDTO.setY(pos.y());
 
