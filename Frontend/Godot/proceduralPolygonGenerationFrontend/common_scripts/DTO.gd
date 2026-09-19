@@ -106,13 +106,46 @@ func copy() -> DTO:
 			continue
 
 		var value = get(prop_name)
+		
+		if value is Array:
+			var target: Array = instance.get(prop_name)
+			target.clear()
+			
+			for item in value:
+				target.append(_copy_value(item))
 
-		if value is Array or value is Dictionary:
-			instance.set(prop_name, _collect(value))
+		elif value is Dictionary:
+			var target: Dictionary = instance.get(prop_name)
+			target.clear()
+			
+			for key in value:
+				target[key] = _copy_value(value[key]);
 		else:
 			instance.set(prop_name, value)
 
 	return instance
+
+func _copy_value(value):
+	if value is DTO:
+		return value.copy()
+	
+	if value is Array:
+		var result := []
+		
+		for item in value:
+			result.append(_copy_value(item))
+		
+		return result
+	
+	if value is Dictionary:
+		var result := {}
+		
+		for key in value:
+			result[key] = _copy_value(value[key])
+			
+		return result
+	
+	return value
 	
 
 class Edge extends DTO:
