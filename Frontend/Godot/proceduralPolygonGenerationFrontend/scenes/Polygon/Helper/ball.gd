@@ -4,7 +4,7 @@ class_name Ball
 
 signal selection_changed(id: int, selected: bool)
 
-var selected = false : set = change_selected
+var selected := false : set = change_selected
 var fixed := false : set = fixate
 var index := -1
 

@@ -103,10 +103,10 @@ func move(vec: Vector2) -> void:
 	local_position.position += vec
 
 func zoom(scale_ratio: float) -> void:
-	var c = local_position.get_viewport_rect().size * 0.5
+	var c := local_position.get_viewport_rect().size * 0.5
 
-	var old_scale = local_position.scale
-	var new_scale = old_scale * scale_ratio
+	var old_scale := local_position.scale
+	var new_scale := old_scale * scale_ratio
 
 	local_position.position = c + (local_position.position - c) * scale_ratio
 

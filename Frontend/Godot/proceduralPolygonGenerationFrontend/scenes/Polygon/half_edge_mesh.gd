@@ -1,7 +1,7 @@
-## represents a custom Half Edge Mesh Datastructure. 
+## represents a custom Half Edge Mesh datastructure. 
 ## Vertices are indexed because they should only exist 
 ## once and Godot does not allow custom Hash-functions 
-## like e.g. Java. Similar reason for storing edges seperately
+## like e.g. Java. Similar reason for storing edges separately
 extends Node2D
 
 class_name HalfEdgeMesh
@@ -45,8 +45,8 @@ func _update_edges(p1: Vector2, p2: Vector2) -> bool:
 	print((p2-p1).normalized())
 	print("==================")
 	
-	var new_edge = new_edges[0]
-	var new_edge_op = new_edges[1]
+	var new_edge := new_edges[0]
+	var new_edge_op := new_edges[1]
 	
 	_update_next_pointers(new_edge, new_edge_op)
 	return true
@@ -90,7 +90,7 @@ func _add_vertex(v: Vector2) -> int:
 	if idx != -1:
 		return idx
 	
-	var new_vertex = HalfEdgeVertex.new().with(self, v)
+	var new_vertex := HalfEdgeVertex.new().with(self, v)
 	
 	vertex_set[v] = vertex_count
 	vertices[vertex_count] = new_vertex
@@ -138,8 +138,8 @@ func _add_lines(p1: Vector2, p2: Vector2) -> void:
 
 #TODO: remove pointer, if new edge invalidates polygon
 func _update_next_pointers(edge: HalfEdge, edge_op: HalfEdge) -> void:
-	var start_vertex = vertices[edge.start]
-	var end_vertex = vertices[edge_op.start]
+	var start_vertex := vertices[edge.start]
+	var end_vertex := vertices[edge_op.start]
 	
 	start_vertex.update_pointers()
 	end_vertex.update_pointers()
@@ -196,7 +196,7 @@ func _handle_selection_changed(idx: int, new_val: bool):
 	
 func _is_counter_clockwise(edge: HalfEdge) -> bool:
 	var face := edge.get_polygon()
-	var n = face.size()
+	var n := face.size()
 	if n < 3:
 		return false  # Not a valid polygon
 	
@@ -222,13 +222,13 @@ static func point_in_polygon(polygon: Array[Vector2], point: Vector2) -> bool:
 	var j := n - 1
 	
 	for i in range(n):
-		var p_i = polygon[i]
-		var p_j = polygon[j]
+		var p_i := polygon[i]
+		var p_j := polygon[j]
 		
-		var x_i = p_i.x
-		var y_i = p_i.y
-		var x_j = p_j.x
-		var y_j = p_j.y
+		var x_i: float = p_i.x
+		var y_i: float = p_i.y
+		var x_j: float = p_j.x
+		var y_j: float = p_j.y
 		# Check if the point's y-coord is between the edge's y-coords
 		# AND if the ray extending to the right intersects the edge
 		if ((y_i > y) != (y_j > y)) and (x < ((x_j - x_i) * (y - y_i) / (y_j - y_i) + x_i)):
@@ -349,7 +349,7 @@ func load_from_dto_deprecated(dto: DTO.MeshDTO) -> void:
 	
 	
 	for vertex: DTO.VertexDTO in dto.vertices:
-		var coord = Vector2(vertex.x, vertex.y)
+		var coord := Vector2(vertex.x, vertex.y)
 		self._add_vertex(coord)
 	
 	var edges_to_entities: Dictionary[int, HalfEdge] = {}
@@ -359,8 +359,8 @@ func load_from_dto_deprecated(dto: DTO.MeshDTO) -> void:
 		var v1 := dto.vertices[edge.startingVertex]
 		var v2 := dto.vertices[opposite.startingVertex]
 		
-		var p1 = Vector2(v1.x, v1.y)
-		var p2 = Vector2(v2.x, v2.y)
+		var p1 := Vector2(v1.x, v1.y)
+		var p2 := Vector2(v2.x, v2.y)
 		
 		var added_edges := self._insert_edges(p1, p2)
 		if added_edges.size() == 2:
@@ -382,7 +382,7 @@ func load_from_dto_deprecated(dto: DTO.MeshDTO) -> void:
 	#BUG: When generating a new chain, edges can directly go backward, effectively creating dangling edges. This is probably wanted, should be analysed though.
 	counter = 0
 	for vertex: DTO.VertexDTO in dto.vertices:
-		var coord = Vector2(vertex.x, vertex.y)
+		var coord := Vector2(vertex.x, vertex.y)
 		var idx := self._add_vertex(coord)
 		var rep_edge_idx := int(vertex.representationalEdgeIndex)
 		var v := self.vertices[idx]
@@ -466,7 +466,7 @@ class HalfEdgeVertex:
 		var outgoing_angles: Array[float] = self.angles.keys()
 		outgoing_angles.sort()
 		
-		var last_angle = outgoing_angles[-1]
+		var last_angle := outgoing_angles[-1]
 		for angle in outgoing_angles:
 			var current_incoming_edge := outgoing_edges[angles[angle]].opposite
 			var last_outgoing_edge := outgoing_edges[angles[last_angle]]

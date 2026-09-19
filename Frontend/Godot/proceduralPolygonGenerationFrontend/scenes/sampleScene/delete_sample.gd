@@ -1,7 +1,7 @@
 extends HTTPRequest
 
 const URL := "http://localhost:8080/samples/delete"
-var custom_header = ["Content-Type: text/plain"]
+var custom_header: Array[String] = ["Content-Type: text/plain"]
 
 var last_deleted: String
 

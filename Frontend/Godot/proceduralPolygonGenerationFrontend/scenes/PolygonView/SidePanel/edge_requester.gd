@@ -1,7 +1,7 @@
 extends HTTPRequest
 
 var url := "http://localhost:8080/edges"
-var custom_header = ["Content-Type: application/json"]
+var custom_header: Array[String] = ["Content-Type: application/json"]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

@@ -155,7 +155,7 @@ func _on_generate_from_sample_request_completed(result: int, response_code: int,
 
 func _set_image_from_bytes_array(bytes: PackedByteArray) -> void:
 	var image := Image.new()
-	var error = image.load_png_from_buffer(bytes)
+	var error := image.load_png_from_buffer(bytes)
 	if error == OK:
 		_display_image(image)
 	else:
@@ -196,7 +196,7 @@ func _on_load_samples_request_completed(result: int, response_code: int, _header
 		var err := json.parse(body.get_string_from_utf8())
 		if err == OK:
 			for elem in json.data:
-				var sample = DTO.Sample.new().from_json(elem)
+				var sample := DTO.Sample.new().from_json(elem)
 				samples.append(sample)
 		
 		$LoadSamplesButton.clear()

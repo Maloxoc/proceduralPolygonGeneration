@@ -3,11 +3,11 @@ extends VBoxContainer
 
 var text := ""
 
-@onready var _item_selection = $TypeDescEdit/Overlay/ItemSelection
-@onready var _overlay = $TypeDescEdit/Overlay
-@onready var _type_desc_edit = $TypeDescEdit
-@onready var _requester = $RequestNextDescriptors
-@onready var _timer = $TextChangeTimer
+@onready var _item_selection := $TypeDescEdit/Overlay/ItemSelection
+@onready var _overlay := $TypeDescEdit/Overlay
+@onready var _type_desc_edit := $TypeDescEdit
+@onready var _requester := $RequestNextDescriptors
+@onready var _timer := $TextChangeTimer
 
 func _ready() -> void:
 	pass
@@ -29,7 +29,7 @@ func _add_decriptors(descriptors: Array[String]) -> void:
 		_item_selection.add_item(s)
 	
 	_item_selection.add_item("..")
-	self.call_deferred("_check_item_selection_position")
+	self._check_item_selection_position.call_deferred()
 
 func _check_item_selection_position():
 	var global_rect: Rect2 = _item_selection.get_global_rect()

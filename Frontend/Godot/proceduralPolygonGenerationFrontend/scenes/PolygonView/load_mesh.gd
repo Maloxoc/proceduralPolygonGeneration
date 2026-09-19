@@ -4,10 +4,10 @@ signal new_mesh_received(mesh: DTO.MeshDTO)
 
 var url := "http://localhost:8080/cache/mesh"
 
-var custom_header = ["Content-Type: text/plain"]
+var custom_header: Array[String] = ["Content-Type: text/plain"]
 
 func load_mesh(n: String, i: int):
-	var out = url
+	var out := url
 	if i >= 0:
 		out += "/{0}".format([i])
 	
@@ -20,6 +20,6 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 		var json := JSON.new()
 		var err := json.parse(body.get_string_from_utf8())
 		if err == OK:
-			var mesh = DTO.MeshDTO.new().from_json(json.data)
+			var mesh := DTO.MeshDTO.new().from_json(json.data)
 		
 			new_mesh_received.emit(mesh)

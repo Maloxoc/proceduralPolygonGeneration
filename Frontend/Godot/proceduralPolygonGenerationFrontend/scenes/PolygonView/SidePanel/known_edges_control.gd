@@ -44,7 +44,7 @@ func _on_menu_toggle_toggled() -> void:
 
 
 func _on_edge_requester_request_completed(_result: int, _response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
-	var json = JSON.new()
+	var json := JSON.new()
 	var err := json.parse(body.get_string_from_utf8())
 	
 	if err == OK:
@@ -55,7 +55,7 @@ func _on_edge_requester_request_completed(_result: int, _response_code: int, _he
 
 
 func _on_edge_registerer_edge_added(body: PackedByteArray, p1: Vector2, p2: Vector2) -> void:
-	var json = JSON.new()
+	var json := JSON.new()
 	var err := json.parse(body.get_string_from_utf8())
 	if err == OK:
 		if json.data:

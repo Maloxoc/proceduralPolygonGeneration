@@ -3,10 +3,10 @@ extends HTTPRequest
 signal new_mesh_received(mesh: DTO.MeshDTO)
 
 var url := "http://localhost:8080/geometry/mesh"
-var custom_header = ["Content-Type: application/json"]
+var custom_header: Array[String] = ["Content-Type: application/json"]
 
 func generate_new_polygon(mesh: HalfEdgeMesh, sample: DTO.PolygonSample):
-	var mesh_dto = DTO.MeshDTO.new().empty()
+	var mesh_dto := DTO.MeshDTO.new().empty()
 	
 	var conversion_table: Dictionary[int, int] = {}
 	
@@ -50,6 +50,6 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 		var json := JSON.new()
 		var err := json.parse(body.get_string_from_utf8())
 		if err == OK:
-			var mesh = DTO.MeshDTO.new().from_json(json.data)
+			var mesh := DTO.MeshDTO.new().from_json(json.data)
 		
 			new_mesh_received.emit(mesh)
