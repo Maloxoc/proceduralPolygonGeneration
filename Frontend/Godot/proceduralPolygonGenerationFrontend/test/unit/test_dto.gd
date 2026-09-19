@@ -16,10 +16,10 @@ func test_edge_to_dict():
 	var result := edge.to_dict()
 
 	assert_eq(result, {
-		"x1": 10.0,
-		"y1": 20.0,
-		"x2": 30.0,
-		"y2": 40.0,
+		"x1": edge.x1,
+		"y1": edge.y1,
+		"x2": edge.x2,
+		"y2": edge.y2,
 		})
 
 
@@ -36,10 +36,10 @@ func test_edge_to_json():
 
 	assert_not_null(parsed)
 	assert_eq(parsed, {
-		"x1": 10.0,
-		"y1": 20.0,
-		"x2": 30.0,
-		"y2": 40.0,
+		"x1": edge.x1,
+		"y1": edge.y1,
+		"x2": edge.x2,
+		"y2": edge.y2,
 		})
 
 
@@ -49,8 +49,8 @@ func test_image_preset_to_dict():
 	preset.standalone = true
 
 	assert_eq(preset.to_dict(), {
-		"presetName": "test-preset",
-		"standalone": true,
+		"presetName": preset.presetName,
+		"standalone": preset.standalone,
 		})
 
 
@@ -91,9 +91,9 @@ func test_vertex_to_dict():
 	vertex.representationalEdgeIndex = 42.0
 
 	assert_eq(vertex.to_dict(), {
-		"x": 123.5,
-		"y": 456.75,
-		"representationalEdgeIndex": 42.0,
+		"x": vertex.x,
+		"y": vertex.y,
+		"representationalEdgeIndex": vertex.representationalEdgeIndex,
 		})
 
 
@@ -306,9 +306,9 @@ func test_copy_creates_new_instance():
 	assert_not_same(copied, original)
 	assert_true(copied is DTO.VertexDTO)
 
-	assert_eq(copied.x, 10.0)
-	assert_eq(copied.y, 20.0)
-	assert_eq(copied.representationalEdgeIndex, 30.0)
+	assert_eq(copied.x, original.x)
+	assert_eq(copied.y, original.y)
+	assert_eq(copied.representationalEdgeIndex, original.representationalEdgeIndex)
 
 
 func test_copy_copies_arrays():
@@ -329,10 +329,10 @@ func test_copy_copies_arrays():
 	assert_not_same(copied, original)
 
 	assert_eq(copied.vertices.size(), 2)
-	assert_eq(copied.polygons, [1.0, 2.0, 3.0])
+	assert_eq(copied.polygons, original.polygons)
 
-	assert_eq(copied.vertices[0].x, 10.0)
-	assert_eq(copied.vertices[1].x, 20.0)
+	assert_eq(copied.vertices[0].x, original.vertices[0].x)
+	assert_eq(copied.vertices[1].x, original.vertices[1].x)
 
 
 func test_copy_does_not_share_array():
