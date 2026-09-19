@@ -20,7 +20,7 @@ func register_edge(p1: Vector2, p2: Vector2):
 	last_p1 = p1
 	last_p2 = p2
 	
-	var edge = DTO.Edge.new().with(p1, p2)
+	var edge := DTO.Edge.new().with(p1, p2)
 	request(url, custom_header, HTTPClient.Method.METHOD_POST, edge.to_json())
 	
 
