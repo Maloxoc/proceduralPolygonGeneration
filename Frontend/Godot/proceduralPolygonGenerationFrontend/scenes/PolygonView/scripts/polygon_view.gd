@@ -14,7 +14,6 @@ var carrying_edge := false
 var panning := false
 var last_mouse_pos : Vector2
 
-# TODO: Polygon is reduced to a single line. Rename + remove unneccesary code
 @onready var drawline: SimpleLine = $HalfEdgeContainer.get_drawline()
 
 # Called when the node enters the scene tree for the first time.
