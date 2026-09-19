@@ -9,7 +9,7 @@ class_name HalfEdgeMesh
 signal new_edge_created(p1: Vector2, p2: Vector2)
 
 const point_scene := preload("res://scenes/Polygon/Helper/ball.tscn")
-const simple_line_scene := preload("res://scenes/Polygon/Helper/SimpleLine.tscn")
+const simple_line_scene := preload("res://scenes/Polygon/Helper/simple_line.tscn")
 @export var first_color := Color.WHITE
 @export var second_color := Color.BLACK
 
