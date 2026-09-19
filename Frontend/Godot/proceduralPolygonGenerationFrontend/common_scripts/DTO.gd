@@ -1,6 +1,6 @@
 class_name DTO
 
-const excluded_names: Array[String] = ["RefCounted", "script", "Built-in script", "DTOs.gd"]
+const excluded_names: Array[String] = ["RefCounted", "script", "Built-in script", "dto.gd"]
 
 #WARNING: very unstable function, may break any minute
 func from_json(json_data) -> DTO:
