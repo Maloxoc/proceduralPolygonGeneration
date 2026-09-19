@@ -25,6 +25,10 @@ GlobalConsts="*uid://df2sa8wj71j23"
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+
 [input]
 
 DrawLine={
