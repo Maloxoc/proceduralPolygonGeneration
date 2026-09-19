@@ -136,7 +136,6 @@ func _add_lines(p1: Vector2, p2: Vector2) -> void:
 	
 	children.append_array([line1, line2])
 
-#TODO: remove pointer, if new edge invalidates polygon
 func _update_next_pointers(edge: HalfEdge, edge_op: HalfEdge) -> void:
 	var start_vertex := vertices[edge.start]
 	var end_vertex := vertices[edge_op.start]
@@ -241,8 +240,6 @@ static func point_in_polygon(polygon: Array[Vector2], point: Vector2) -> bool:
 	
 	return inside
 	
-# TODO: I currently don't know, why this is working, but apparently it is.
-# You should not expect much when trying to change this code
 func get_best_polygon(v: Vector2) -> Array[Vector2]:
 	for e in polygon_representations:
 		var polygon_idxs := e.get_polygon()
