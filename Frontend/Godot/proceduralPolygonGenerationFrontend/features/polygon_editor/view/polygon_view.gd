@@ -3,7 +3,7 @@ extends Control
 @export
 var zoom_factor := 0.9
 
-static var edge_representation := preload("res://scenes/PolygonView/SidePanel/edge_representation.tscn")
+static var edge_representation := preload("res://features/polygon_editor/view/side_panel/edge_representation.tscn")
 
 var react := false
 var connected := false
