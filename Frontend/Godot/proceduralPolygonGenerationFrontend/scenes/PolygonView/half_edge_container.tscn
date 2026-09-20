@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ug2fslqdq7mv" path="res://features/polygon_editor/visuals/half_edge_mesh_controller.tscn" id="1_40dty"]
 [ext_resource type="Script" uid="uid://c6wmeraulfdfd" path="res://scenes/PolygonView/half_edge_container.gd" id="1_ovapt"]
-[ext_resource type="Script" uid="uid://c8ujeykdtv4vj" path="res://scenes/Polygon/Helper/simple_line.gd" id="3_wa6ft"]
+[ext_resource type="Script" uid="uid://c8ujeykdtv4vj" path="res://features/polygon_editor/visuals/helper/simple_line.gd" id="3_wa6ft"]
 [ext_resource type="Script" uid="uid://dyhrrni1gljha" path="res://scenes/PolygonView/generate_new_polygon.gd" id="4_ct04e"]
 [ext_resource type="Script" uid="uid://dfir7edhibkdw" path="res://scenes/PolygonView/load_mesh.gd" id="5_ct04e"]
 

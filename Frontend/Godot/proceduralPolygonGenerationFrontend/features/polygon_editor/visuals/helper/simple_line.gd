@@ -2,7 +2,7 @@ extends Line2D
 
 class_name SimpleLine
 
-var point_scene := preload("res://scenes/Polygon/Helper/ball.tscn")
+var point_scene := preload("res://features/polygon_editor/visuals/helper/ball.tscn")
 var point_balls: Array[Ball] = []
 
 func _process(_delta: float) -> void:
