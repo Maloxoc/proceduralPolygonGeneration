@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dbjmaxtuv4ll1"]
 
-[ext_resource type="Script" uid="uid://cbuxq1p0a7pwm" path="res://scenes/PolygonView/PolygonGeneration/polygon_generation_menu.gd" id="1_wdr25"]
+[ext_resource type="Script" uid="uid://cbuxq1p0a7pwm" path="res://features/polygon_editor/view/generation/polygon_generation_menu.gd" id="1_wdr25"]
 [ext_resource type="Script" uid="uid://dppy3empo50ek" path="res://shared_ui/text_option_button/text_option_button.gd" id="2_dex75"]
-[ext_resource type="Script" uid="uid://c8qunb7w7ms7s" path="res://scenes/PolygonView/PolygonGeneration/request_next_descriptors.gd" id="3_cdl5b"]
-[ext_resource type="Script" uid="uid://c23v3efckelmc" path="res://scenes/PolygonView/PolygonGeneration/type_desc_edit_container.gd" id="3_rf0n6"]
+[ext_resource type="Script" uid="uid://c8qunb7w7ms7s" path="res://features/polygon_editor/view/generation/request_next_descriptors.gd" id="3_cdl5b"]
+[ext_resource type="Script" uid="uid://c23v3efckelmc" path="res://features/polygon_editor/view/generation/type_desc_edit_container.gd" id="3_rf0n6"]
 
 [node name="PolygonGenerationMenu" type="PanelContainer" unique_id=1201390685]
 self_modulate = Color(1, 1, 1, 0)
