@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjc7k31xhtu8i" path="res://scenes/sampleScene/sample_controler.gd" id="1_4dq5p"]
 [ext_resource type="Script" uid="uid://dsw28gjots617" path="res://scenes/sampleScene/size_control.gd" id="2_5hh1n"]
-[ext_resource type="Script" uid="uid://dppy3empo50ek" path="res://scenes/sampleScene/TextOptionButton/text_option_button.gd" id="3_4y47a"]
+[ext_resource type="Script" uid="uid://dppy3empo50ek" path="res://shared_ui/text_option_button/text_option_button.gd" id="3_4y47a"]
 [ext_resource type="Script" uid="uid://dki8tbeywiev3" path="res://scenes/sampleScene/generated_texture.gd" id="3_8rrtw"]
 [ext_resource type="Script" uid="uid://bhbkuscnnmm6g" path="res://scenes/sampleScene/generate_from_sample.gd" id="3_tpxqk"]
 [ext_resource type="Script" uid="uid://x5i8vrxhfqtp" path="res://scenes/sampleScene/save_sample.gd" id="5_ql6bj"]
