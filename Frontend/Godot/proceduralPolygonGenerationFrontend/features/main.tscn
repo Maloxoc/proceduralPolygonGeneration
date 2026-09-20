@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0k04qcfbjr2w"]
 
-[ext_resource type="PackedScene" uid="uid://r2dbromw6352" path="res://scenes/PolygonView/polygon_view.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://r2dbromw6352" path="res://features/polygon_editor/view/polygon_view.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://dv4pfai4xyaji" path="res://scenes/sampleScene/sampleControler.tscn" id="3_sugp2"]
 
 [node name="Main" type="Node" unique_id=1114299666]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://r2dbromw6352"]
 
-[ext_resource type="Script" uid="uid://qyr12l6sjkf6" path="res://scenes/PolygonView/scripts/polygon_view.gd" id="1_fcli0"]
+[ext_resource type="Script" uid="uid://qyr12l6sjkf6" path="res://features/polygon_editor/view/polygon_view.gd" id="1_fcli0"]
 [ext_resource type="PackedScene" uid="uid://tqwfhs3p0k" path="res://scenes/PolygonView/SidePanel/known_edges.tscn" id="3_js48s"]
 [ext_resource type="PackedScene" uid="uid://8dqw8ww6si5p" path="res://scenes/PolygonView/half_edge_container.tscn" id="3_tg83r"]
 [ext_resource type="PackedScene" uid="uid://dbjmaxtuv4ll1" path="res://scenes/PolygonView/PolygonGeneration/polygon_generation_menu.tscn" id="4_tg83r"]
