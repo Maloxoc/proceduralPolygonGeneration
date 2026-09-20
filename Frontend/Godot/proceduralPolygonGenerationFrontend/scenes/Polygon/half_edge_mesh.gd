@@ -2,16 +2,10 @@
 ## Vertices are indexed because they should only exist 
 ## once and Godot does not allow custom Hash-functions 
 ## like e.g. Java. Similar reason for storing edges separately
-extends Node2D
-
 class_name HalfEdgeMesh
 
 signal new_edge_created(p1: Vector2, p2: Vector2)
-
-const point_scene := preload("res://scenes/Polygon/Helper/ball.tscn")
-const simple_line_scene := preload("res://scenes/Polygon/Helper/simple_line.tscn")
-@export var first_color := Color.WHITE
-@export var second_color := Color.BLACK
+signal new_vertex_created(v: Vector2)
 
 var polygon_representations: Array[HalfEdge] = []		# Facets
 var vertices: Dictionary[int, HalfEdgeVertex] = {}		# All Vertices
@@ -26,8 +20,6 @@ var edge_count := 0
 
 var mouse_at_legal_position := false
 var selected_vertex := -1
-
-var children: Array[Node] = []
 
 # BUG: when using edges, a polygon is sometimes not recognized correctly. Maybe temporarily recalculate every single point if an edge is added?
 func add_edge(p1: Vector2, p2: Vector2) -> void:
@@ -80,7 +72,6 @@ func _insert_edges(p1: Vector2, p2: Vector2) -> Array[HalfEdge]:
 	edge_set[possible_edge] = new_edge
 	edge_set[possible_edge_op] = new_edge_op
 	edge_count += 2
-	_add_lines(p1, p2)
 	
 	return [new_edge, new_edge_op]
 
@@ -95,46 +86,10 @@ func _add_vertex(v: Vector2) -> int:
 	vertex_set[v] = vertex_count
 	vertices[vertex_count] = new_vertex
 	
-	var ball := point_scene.instantiate()
-	ball.position = v - (ball.size / 2) * ball.scale
-	ball.fixed = true
-	ball.index = vertex_count
-	self.add_child(ball)
-	ball.visible = true
-	
-	ball.selection_changed.connect(_handle_selection_changed)
-	
-	children.append(ball)
+	self.new_vertex_created.emit(v)
 	
 	vertex_count += 1
 	return vertex_count - 1
-
-func _add_lines(p1: Vector2, p2: Vector2) -> void:
-	var line1 := simple_line_scene.instantiate()
-	var line2 := simple_line_scene.instantiate()
-	
-	line1.default_color = first_color
-	line2.default_color = second_color
-	
-	var l1 := p2 - p1
-	var perpendicular := Vector2(-l1.y, l1.x)
-	
-	perpendicular /= perpendicular.length()
-	perpendicular *= 2
-	
-	line1.width = 1
-	line2.width = 1
-	
-	line1.add_point(p1 + perpendicular)
-	line1.add_point(p2 + perpendicular)
-	
-	line2.add_point(p2 - perpendicular)
-	line2.add_point(p1 - perpendicular)
-	
-	add_child(line1)
-	add_child(line2)
-	
-	children.append_array([line1, line2])
 
 func _update_next_pointers(edge: HalfEdge, edge_op: HalfEdge) -> void:
 	var start_vertex := vertices[edge.start]
@@ -154,7 +109,7 @@ func _update_polygonal_status(edge: HalfEdge) -> void:
 		return
 		
 	if not loop_info[1]:
-		if not (_is_counter_clockwise(edge) and is_correct_polygon(edge)):
+		if not (_is_counter_clockwise(edge) and _is_correct_polygon(edge)):
 			return
 			
 		edge.represents_polygon = poly_count
@@ -162,7 +117,7 @@ func _update_polygonal_status(edge: HalfEdge) -> void:
 		poly_count += 1
 		print("new loop detected. Current count: ", poly_count)
 	
-	elif not is_correct_polygon(edge):
+	elif not _is_correct_polygon(edge):
 		_demote_polygon(edge)
 
 ## checks if a loop has been closed ([0]) and if it is already marked as a polygon ([1]).
@@ -212,7 +167,7 @@ func _is_counter_clockwise(edge: HalfEdge) -> bool:
 	# However since y-axis is inverted, uses negative y values to mimic correct y behaviour
 	return sum > 0
 
-static func point_in_polygon(polygon: Array[Vector2], point: Vector2) -> bool:
+static func _point_in_polygon(polygon: Array[Vector2], point: Vector2) -> bool:
 	var x := point.x
 	var y := point.y
 	
@@ -247,12 +202,12 @@ func get_best_polygon(v: Vector2) -> Array[Vector2]:
 		for idx in polygon_idxs:
 			polygon.append(vertices[idx].coordinate)
 		
-		if point_in_polygon(polygon, v) and _is_counter_clockwise(e):
+		if _point_in_polygon(polygon, v) and _is_counter_clockwise(e):
 			return polygon
 	
 	return []
 
-func is_correct_polygon(polygonal_repr: HalfEdge) -> bool:
+func _is_correct_polygon(polygonal_repr: HalfEdge) -> bool:
 	var next := polygonal_repr
 	
 	var angle_sum := 0.0
@@ -260,7 +215,7 @@ func is_correct_polygon(polygonal_repr: HalfEdge) -> bool:
 		if next == null:
 			return false
 			
-		var current_angle := get_angle_to_next(next)
+		var current_angle := _get_angle_to_next(next)
 		angle_sum += current_angle
 		next = next.next
 		if next == polygonal_repr:
@@ -270,7 +225,7 @@ func is_correct_polygon(polygonal_repr: HalfEdge) -> bool:
 	# Since float, use a threshold
 	return abs(angle_sum - TAU) < 0.001
 
-func get_angle_to_next(edge: HalfEdge) -> float:
+func _get_angle_to_next(edge: HalfEdge) -> float:
 	var next := edge.next
 	
 	if next == null:
@@ -319,11 +274,6 @@ func reset() -> void:
 	self.vertices.clear()
 	self.vertex_count = 0
 	self.vertex_set.clear()
-	
-	for child in children:
-		remove_child(child)
-	
-	children.clear()
 
 func load_from_dto(dto: DTO.MeshDTO) -> void:
 	reset()
@@ -401,19 +351,13 @@ func load_from_dto_deprecated(dto: DTO.MeshDTO) -> void:
 		@warning_ignore("narrowing_conversion")
 		var edge: HalfEdge = edge_set[Vector2i(v1, v2)]
 		
-		if not self.is_correct_polygon(edge):
+		if not self._is_correct_polygon(edge):
 			edge = edge.opposite
 		
 		edge.represents_polygon = poly_count
 		self.polygon_representations.append(edge)
 		self.poly_count += 1
 
-func fill_visible_polygon() -> void:
-	var mouse_pos := get_local_mouse_position()
-	$Polygon2D.polygon = get_best_polygon(mouse_pos)
-
-func clear_visible_polygon() -> void:
-	$Polygon2D.polygon = []
 
 func _to_string() -> String:
 	var out := ""

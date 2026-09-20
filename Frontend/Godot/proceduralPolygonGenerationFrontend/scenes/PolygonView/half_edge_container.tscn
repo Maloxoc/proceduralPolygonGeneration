@@ -11,7 +11,7 @@ script = ExtResource("1_ovapt")
 
 [node name="PositionAbstraction" type="Node2D" parent="." unique_id=1252717825]
 
-[node name="HalfEdgeMesh" parent="PositionAbstraction" unique_id=76983552 instance=ExtResource("1_40dty")]
+[node name="HalfEdgeMeshController" parent="PositionAbstraction" unique_id=76983552 instance=ExtResource("1_40dty")]
 first_color = Color(1, 0.46666667, 1, 1)
 second_color = Color(0.6156863, 0.9372549, 0.34509805, 1)
 
@@ -60,7 +60,7 @@ size_flags_vertical = 3
 layout_mode = 2
 text = "print mesh"
 
-[connection signal="new_edge_created" from="PositionAbstraction/HalfEdgeMesh" to="." method="_handle_new_edge_created"]
+[connection signal="new_edge_created" from="PositionAbstraction/HalfEdgeMeshController" to="." method="_handle_new_edge_created"]
 [connection signal="new_mesh_received" from="generateNewPolygon" to="." method="_on_new_mesh_received"]
 [connection signal="request_completed" from="generateNewPolygon" to="generateNewPolygon" method="_on_request_completed"]
 [connection signal="new_mesh_received" from="loadMesh" to="." method="_on_new_mesh_received"]

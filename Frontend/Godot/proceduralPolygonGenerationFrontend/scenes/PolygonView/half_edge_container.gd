@@ -2,7 +2,7 @@ extends Node2D
 
 signal new_edge_created(p1: Vector2, p2: Vector2)
 
-var mesh: HalfEdgeMesh
+var mesh_controller: HalfEdgeMeshController
 var drawline: SimpleLine
 var local_position: Node2D
 var generate_new_polygon: HTTPRequest
@@ -15,7 +15,7 @@ var edge: Node = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	mesh = $PositionAbstraction/HalfEdgeMesh
+	mesh_controller = $PositionAbstraction/HalfEdgeMeshController
 	drawline = $PositionAbstraction/DrawLine
 	local_position = $PositionAbstraction
 	generate_new_polygon = $generateNewPolygon
@@ -34,13 +34,13 @@ func _process(_delta: float) -> void:
 	# INFO: Muss überarbeitet werden
 	if edge:
 		edge.move_to_point(local_position.get_local_mouse_position())
-		if mesh.vertex_count > 0:
+		if mesh_controller.get_vertex_count() > 0:
 			var nearest_point := Vector2.INF
 			var snapping_point := Vector2.INF
 			var min_dist := INF
 			
-			var dists1 := mesh.vertex_set.keys()
-			var dists2 := mesh.vertex_set.keys()
+			var dists1 := mesh_controller.get_coordinates()
+			var dists2 := mesh_controller.get_coordinates()
 			dists1.sort_custom(func (a, b): return a.distance_to(edge.point1) < b.distance_to(edge.point1))
 			dists2.sort_custom(func (a, b): return a.distance_to(edge.point2) < b.distance_to(edge.point2))
 			
@@ -60,14 +60,14 @@ func _process(_delta: float) -> void:
 					edge.move_to_point(nearest_point - edge.center)
 	
 	if drawline.size() == 2:
-		if mesh.mouse_at_legal_position:
+		if self.is_mouse_at_legal_point():
 			drawline.set_point_position(1, get_selected_point())
 	
 	if drawline.size() == 0:
-		mesh.fill_visible_polygon()
+		mesh_controller.fill_visible_polygon()
 	
 	else:
-		mesh.clear_visible_polygon()
+		mesh_controller.clear_visible_polygon()
 	
 	if GlobalConsts.DEBUG:
 		set_local_mouse_pos()
@@ -81,10 +81,10 @@ func get_drawline() -> SimpleLine:
 	return drawline
 
 func is_mouse_at_legal_point() -> bool:
-	return mesh.mouse_at_legal_position
+	return mesh_controller.mouse_is_at_legal_position()
 
 func add_edge():
-	mesh.add_edge(drawline.points[0], drawline.points[1])
+	mesh_controller.add_edge(drawline.points[0], drawline.points[1])
 
 func set_edge(e: Node) -> void:
 	if edge:
@@ -94,7 +94,7 @@ func set_edge(e: Node) -> void:
 
 func place_edge() -> void:
 	if edge:
-		mesh.add_edge(edge.point1, edge.point2)
+		mesh_controller.add_edge(edge.point1, edge.point2)
 		edge.disconnect_from_events()
 		local_position.remove_child(edge)
 		edge = null
@@ -113,14 +113,10 @@ func zoom(scale_ratio: float) -> void:
 	local_position.scale = new_scale
 
 func generate_new(sample: DTO.PolygonSample) -> void:
-	generate_new_polygon.generate_new_polygon(self.mesh, sample)
+	generate_new_polygon.generate_new_polygon(self.mesh_controller.get_mesh(), sample)
 
 func get_selected_point() -> Vector2:
-	var selected_idx := self.mesh.selected_vertex
-	if selected_idx == -1:
-		return Vector2.INF
-	
-	return self.mesh.vertices[selected_idx].coordinate
+	return self.mesh_controller.get_selected_coordinates()
 
 func set_local_mouse_pos() -> void:
 	var mouse_pos := local_position.get_local_mouse_position()
@@ -152,8 +148,8 @@ func load_mesh(n: String, i: int) -> void:
 	
 
 func _on_new_mesh_received(new_mesh: DTO.MeshDTO) -> void:
-	mesh.load_from_dto(new_mesh)
+	mesh_controller.load_from_dto(new_mesh)
 
 
 func _on_debug_print_pressed() -> void:
-	print(mesh.to_string())
+	print(mesh_controller.to_string())
