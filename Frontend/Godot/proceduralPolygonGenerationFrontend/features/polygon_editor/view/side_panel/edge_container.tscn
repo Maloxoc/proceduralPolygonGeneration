@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dyyyvs37lttfq"]
 
-[ext_resource type="Script" uid="uid://qpmmtl38ocyd" path="res://scenes/PolygonView/SidePanel/edge_container.gd" id="1_6bolu"]
+[ext_resource type="Script" uid="uid://qpmmtl38ocyd" path="res://features/polygon_editor/view/side_panel/edge_container.gd" id="1_6bolu"]
 
 [node name="EdgeContainer" type="Control" unique_id=1063860569]
 custom_minimum_size = Vector2(150, 150)

@@ -2,7 +2,7 @@ extends PanelContainer
 
 signal edge_selected(p1: Vector2, p2: Vector2)
 
-var edge_container_scene := preload("res://scenes/PolygonView/SidePanel/edge_container.tscn")
+var edge_container_scene := preload("res://features/polygon_editor/view/side_panel/edge_container.tscn")
 var menu_open := false
 
 # Called when the node enters the scene tree for the first time.

@@ -2,7 +2,7 @@ extends Control
 
 signal select(p1: Vector2, p2: Vector2)
 
-static var edge_rep_scene := preload("res://scenes/PolygonView/SidePanel/edge_representation.tscn")
+static var edge_rep_scene := preload("res://features/polygon_editor/view/side_panel/edge_representation.tscn")
 
 var edge : Node
 var point1 : Vector2
