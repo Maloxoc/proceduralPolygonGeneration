@@ -135,7 +135,7 @@ func _on_mouse_exited() -> void:
 
 
 func _on_reset_pressed() -> void:
-	$HalfEdgeContainer/PositionAbstraction/HalfEdgeMesh.reset()
+	$HalfEdgeContainer/PositionAbstraction/HalfEdgeMeshController.reset()
 	self.starting = true
 	$StartInfo.visible = true
 

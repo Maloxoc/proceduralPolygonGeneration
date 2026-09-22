@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://tqwfhs3p0k"]
 
 [ext_resource type="Script" uid="uid://d3hix2eowlxv1" path="res://features/polygon_editor/view/side_panel/known_edges_control.gd" id="1_g0wer"]
-[ext_resource type="Script" uid="uid://clkg7v3tkfktq" path="res://features/polygon_editor/view/side_panel/edge_requester.gd" id="2_su837"]
-[ext_resource type="Script" uid="uid://cshwagt8rndiu" path="res://features/polygon_editor/view/side_panel/edge_registerer.gd" id="3_bh0wx"]
-[ext_resource type="Script" uid="uid://ck3vkbgyki55h" path="res://features/polygon_editor/view/side_panel/edge_deleter.gd" id="4_pwhxf"]
 
 [node name="knownEdgesControler" type="PanelContainer" unique_id=238016980]
 self_modulate = Color(1, 1, 1, 0)
@@ -35,17 +32,4 @@ mouse_force_pass_scroll_events = false
 [node name="EdgeList" type="VBoxContainer" parent="Seperator/AvailableEdges" unique_id=1580293331]
 layout_mode = 2
 
-[node name="EdgeRequester" type="HTTPRequest" parent="." unique_id=1464437315]
-script = ExtResource("2_su837")
-
-[node name="EdgeRegisterer" type="HTTPRequest" parent="." unique_id=1516929413]
-script = ExtResource("3_bh0wx")
-
-[node name="EdgeDeleter" type="HTTPRequest" parent="." unique_id=1087820126]
-script = ExtResource("4_pwhxf")
-
 [connection signal="pressed" from="Seperator/MenuToggle" to="." method="_on_menu_toggle_toggled"]
-[connection signal="request_completed" from="EdgeRequester" to="." method="_on_edge_requester_request_completed"]
-[connection signal="edge_added" from="EdgeRegisterer" to="." method="_on_edge_registerer_edge_added"]
-[connection signal="request_completed" from="EdgeRegisterer" to="EdgeRegisterer" method="_on_request_completed"]
-[connection signal="request_completed" from="EdgeDeleter" to="." method="_on_edge_deleter_request_completed"]

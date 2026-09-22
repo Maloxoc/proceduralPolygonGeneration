@@ -7,15 +7,11 @@ var menu_open := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$EdgeRequester.get_edges()
+	APIClient.request(APIConfig.endpoint.GET_EDGES, self._on_edge_requester_request_completed)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
 
 func create_new_edge(p1: Vector2, p2: Vector2) -> void:
-	$EdgeRegisterer.register_edge(p1, p2)
+	APIClient.request_with(APIConfig.endpoint.ADD_EDGES, DTO.Edge.new().with(p1, p2), func (response): _on_edge_registerer_edge_added(response, p1, p2))
 
 func add_edge(p1: Vector2, p2: Vector2) -> void:
 	var edge := edge_container_scene.instantiate()
@@ -25,7 +21,7 @@ func add_edge(p1: Vector2, p2: Vector2) -> void:
 	$Seperator/AvailableEdges/EdgeList.add_child(edge)
 
 func reset() -> void:
-	$EdgeDeleter.delete_edges()
+	APIClient.request_typed(APIConfig.endpoint.DELETE_EDGES, APIClient.parse_options.RAW, _on_edge_deleter_request_completed)
 
 
 func _handle_selection(p1: Vector2, p2: Vector2):
@@ -43,25 +39,18 @@ func _on_menu_toggle_toggled() -> void:
 		
 
 
-func _on_edge_requester_request_completed(_result: int, _response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
-	var json := JSON.new()
-	var err := json.parse(body.get_string_from_utf8())
-	
-	if err == OK:
-		for elem in json.data:
-			var p1 := Vector2(elem["x1"], elem["y1"])
-			var p2 := Vector2(elem["x2"], elem["y2"])
-			add_edge(p1, p2)
+func _on_edge_requester_request_completed(json_data: Array) -> void:
+	for elem in json_data:
+		var p1 := Vector2(elem["x1"], elem["y1"])
+		var p2 := Vector2(elem["x2"], elem["y2"])
+		add_edge(p1, p2)
 
 
-func _on_edge_registerer_edge_added(body: PackedByteArray, p1: Vector2, p2: Vector2) -> void:
-	var json := JSON.new()
-	var err := json.parse(body.get_string_from_utf8())
-	if err == OK:
-		if json.data:
-			add_edge(p1, p2)
+func _on_edge_registerer_edge_added(json_data: bool, p1: Vector2, p2: Vector2) -> void:
+	if json_data == true:
+		add_edge(p1, p2)
 
-func _on_edge_deleter_request_completed(result: int, response_code: int, _headers: PackedStringArray, _body: PackedByteArray) -> void:
-	if result == OK and response_code == 200:
+func _on_edge_deleter_request_completed(json_data: PackedByteArray) -> void:
+	if json_data.is_empty():
 		for c: Node in $Seperator/AvailableEdges/EdgeList.get_children():
 			$Seperator/AvailableEdges/EdgeList.remove_child(c)
