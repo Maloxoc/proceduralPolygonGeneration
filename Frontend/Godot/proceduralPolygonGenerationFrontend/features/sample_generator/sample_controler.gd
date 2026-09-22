@@ -8,8 +8,8 @@ var known_tilesets := []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	APIClient.request(APIConfig.request.GET_SAMPLES, self._on_load_samples_request_completed)
-	APIClient.request(APIConfig.request.GET_IMAGE_PRESETS, self._on_get_presets_request_completed)
+	APIClient.request(APIConfig.endpoint.GET_SAMPLES, self._on_load_samples_request_completed)
+	APIClient.request(APIConfig.endpoint.GET_IMAGE_PRESETS, self._on_get_presets_request_completed)
 
 
 func select_correct_presets() -> void:
@@ -161,11 +161,11 @@ func _display_image(img: Image) -> void:
 
 
 func _on_generate_pressed() -> void:
-	APIClient.request_with_typed(APIConfig.request.GENERATE_NEW_IMAGE, current_sample.to_json(), APIClient.parse_options.RAW, self._on_generate_from_sample_request_completed)
+	APIClient.request_with_typed(APIConfig.endpoint.GENERATE_NEW_IMAGE, current_sample, APIClient.parse_options.RAW, self._on_generate_from_sample_request_completed)
 
 
 func _on_save_sample_pressed() -> void:
-	APIClient.request_with(APIConfig.request.ADD_SAMPLE, self.current_sample, func (response): _on_save_sample_request_completed(response, current_sample.copy()))
+	APIClient.request_with(APIConfig.endpoint.ADD_SAMPLE, self.current_sample, func (response): _on_save_sample_request_completed(response, current_sample.copy()))
 
 
 func _on_save_sample_request_completed(json_data: bool, sample: DTO.Sample) -> void:
@@ -204,7 +204,7 @@ func _on_delete_sample_request_completed(json_data: bool, deleted: String) -> vo
 
 func _on_delete_sample_pressed() -> void:
 	var to_delete := current_sample.sampleName
-	APIClient.request_with(APIConfig.request.DELETE_SAMPLE, to_delete, func (response): _on_delete_sample_request_completed(response, to_delete))
+	APIClient.request_with(APIConfig.endpoint.DELETE_SAMPLE, to_delete, func (response): _on_delete_sample_request_completed(response, to_delete))
 
 
 func _on_get_presets_request_completed(data: Array) -> void:

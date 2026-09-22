@@ -3,24 +3,24 @@ extends Node
 var base_url := GlobalConsts.BASE_URL
 enum parse_options {RAW, JSON}
 
-func fire_and_forget(api: APIConfig.request):
+func fire_and_forget(api: APIConfig.endpoint):
 	fire_and_forget_with(api, "")
 
-func fire_and_forget_with(api: APIConfig.request, data):
+func fire_and_forget_with(api: APIConfig.endpoint, data):
 	request_with_typed(api, data, parse_options.RAW, func (_x): pass)
 
-func request(api: APIConfig.request, callback: Callable):
+func request(api: APIConfig.endpoint, callback: Callable):
 	request_typed(api, parse_options.JSON, callback)
 
-func request_typed(api: APIConfig.request, return_type: parse_options, callback: Callable):
+func request_typed(api: APIConfig.endpoint, return_type: parse_options, callback: Callable):
 	request_with_typed(api, "", return_type, callback)
 
-func request_with(api: APIConfig.request, data, callback: Callable, ...endpoint_data):
+func request_with(api: APIConfig.endpoint, data, callback: Callable, ...endpoint_data):
 	var args: Array = [api, data, parse_options.JSON, callback]
 	args.append_array(endpoint_data)
 	self.request_with_typed.callv(args)
 
-func request_with_typed(api: APIConfig.request, data, return_type: parse_options, callback: Callable, ...endpoint_data):
+func request_with_typed(api: APIConfig.endpoint, data, return_type: parse_options, callback: Callable, ...endpoint_data):
 	var args: Array[Variant] = [api]
 	args.append_array(endpoint_data)
 	
@@ -32,9 +32,12 @@ func request_with_typed(api: APIConfig.request, data, return_type: parse_options
 	print(config)
 	
 	var url := base_url + "/{0}".format([endpoint])
-	var json_response = await _start_request(url, header, method, data, return_type)
-	
-	callback.call(json_response)
+	var response_data = await _start_request(url, header, method, data, return_type)
+
+	if response_data["err"] == ERR_PARSE_ERROR:
+		push_error("Error while requesting resource '{0}' with method '{1}' and data '{2}'. Used headers:{3}".format([url, method, data, str(header)]))
+	else:
+		callback.call(response_data["result"])
 	
 ## Starts a specified HTTP Request asynchronously. Informs the callback when the response has arrived
 func _start_request(url: String, header: Array[String], method: HTTPClient.Method, data, return_type: parse_options):
@@ -51,11 +54,7 @@ func _start_request(url: String, header: Array[String], method: HTTPClient.Metho
 	http_request.queue_free()
 	
 	response_data = _parse_response(response[0], response[1], response[2], response[3], return_type)
-	
-	if response_data["err"] == ERR_PARSE_ERROR:
-		push_error("Error while requesting resource '{0}' with method '{1}' and data '{2}'. Used headers:{3}".format([url, method, data, str(header)]))
-	
-	return response_data["result"]
+	return response_data
 
 ## parses a generic HTTPRequest response
 static func _parse_response(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray, return_type: parse_options) -> Dictionary:
