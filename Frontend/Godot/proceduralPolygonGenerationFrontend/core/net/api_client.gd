@@ -29,7 +29,8 @@ func request_with_typed(api: APIConfig.endpoint, data, return_type: parse_option
 	var header: Array[String] = config["header"]
 	var method: HTTPClient.Method = config["method"]
 	
-	push_warning(config)
+	if GlobalConsts.DEBUG:
+		print(config)
 	
 	var url := base_url + "/{0}".format([endpoint])
 	var response_data = await _start_request(url, header, method, data, return_type)
