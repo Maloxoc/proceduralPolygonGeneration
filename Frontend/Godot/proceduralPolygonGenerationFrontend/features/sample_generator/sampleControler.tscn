@@ -4,12 +4,7 @@
 [ext_resource type="Script" uid="uid://dsw28gjots617" path="res://features/sample_generator/size_control.gd" id="2_5hh1n"]
 [ext_resource type="Script" uid="uid://dppy3empo50ek" path="res://shared_ui/text_option_button/text_option_button.gd" id="3_4y47a"]
 [ext_resource type="Script" uid="uid://dki8tbeywiev3" path="res://features/sample_generator/generated_texture.gd" id="3_8rrtw"]
-[ext_resource type="Script" uid="uid://bhbkuscnnmm6g" path="res://features/sample_generator/net/generate_from_sample.gd" id="3_tpxqk"]
-[ext_resource type="Script" uid="uid://x5i8vrxhfqtp" path="res://features/sample_generator/net/save_sample.gd" id="5_ql6bj"]
-[ext_resource type="Script" uid="uid://clghxp3iqgp13" path="res://features/sample_generator/net/load_samples.gd" id="6_o0wj1"]
 [ext_resource type="Script" uid="uid://dio0ijxwy0iif" path="res://features/sample_generator/load_samples_button.gd" id="7_7nee5"]
-[ext_resource type="Script" uid="uid://ufrtvcjg53sl" path="res://features/sample_generator/net/delete_sample.gd" id="8_4yytw"]
-[ext_resource type="Script" uid="uid://byop2shs3x4bw" path="res://features/sample_generator/net/get_presets.gd" id="9_xhnpo"]
 
 [node name="SampleControler" type="Control" unique_id=1100163560]
 layout_mode = 3
@@ -251,21 +246,6 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("3_8rrtw")
 
-[node name="GenerateFromSample" type="HTTPRequest" parent="." unique_id=526511394]
-script = ExtResource("3_tpxqk")
-
-[node name="SaveSample" type="HTTPRequest" parent="." unique_id=20035087]
-script = ExtResource("5_ql6bj")
-
-[node name="LoadSamples" type="HTTPRequest" parent="." unique_id=955395057]
-script = ExtResource("6_o0wj1")
-
-[node name="DeleteSample" type="HTTPRequest" parent="." unique_id=1621647738]
-script = ExtResource("8_4yytw")
-
-[node name="GetPresets" type="HTTPRequest" parent="." unique_id=562242620]
-script = ExtResource("9_xhnpo")
-
 [node name="LoadSamplesButton" type="OptionButton" parent="." unique_id=893323484]
 layout_mode = 1
 anchors_preset = 1
@@ -300,10 +280,5 @@ _fixed_options = Array[String](["load samples"])
 [connection signal="pressed" from="SampleControlPanel/ScrollContainer/SampleCreationPanel/Generate" to="." method="_on_generate_pressed"]
 [connection signal="pressed" from="SampleControlPanel/ScrollContainer/SampleCreationPanel/PersistenceContainer/SaveSample" to="." method="_on_save_sample_pressed"]
 [connection signal="pressed" from="SampleControlPanel/ScrollContainer/SampleCreationPanel/PersistenceContainer/DeleteSample" to="." method="_on_delete_sample_pressed"]
-[connection signal="request_completed" from="GenerateFromSample" to="." method="_on_generate_from_sample_request_completed"]
-[connection signal="request_completed" from="SaveSample" to="." method="_on_save_sample_request_completed"]
-[connection signal="request_completed" from="LoadSamples" to="." method="_on_load_samples_request_completed"]
-[connection signal="request_completed" from="DeleteSample" to="." method="_on_delete_sample_request_completed"]
-[connection signal="request_completed" from="GetPresets" to="." method="_on_get_presets_request_completed"]
 [connection signal="item_selected" from="LoadSamplesButton" to="LoadSamplesButton" method="_on_item_selected"]
 [connection signal="load_signal" from="LoadSamplesButton" to="." method="_on_load_samples_load_signal"]

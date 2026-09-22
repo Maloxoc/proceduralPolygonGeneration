@@ -8,16 +8,9 @@ var known_tilesets := []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	load_samples()
-	$GetPresets.get_presets()
+	APIClient.request(APIConfig.request.GET_SAMPLES, self._on_load_samples_request_completed)
+	APIClient.request(APIConfig.request.GET_IMAGE_PRESETS, self._on_get_presets_request_completed)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
-	
-func load_samples():
-	$LoadSamples.load_samples()
 
 func select_correct_presets() -> void:
 	$SampleControlPanel/ScrollContainer/SampleCreationPanel/SampleContainer/SampleName.clear_options()
@@ -149,9 +142,8 @@ func _on_sample_name_item_selected(index: int) -> void:
 	self.current_sample.name = $SampleControlPanel/ScrollContainer/SampleCreationPanel/SampleContainer/SampleName.get_item_text(index)
 
 
-func _on_generate_from_sample_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
-	if result == OK and response_code == 200:
-		_set_image_from_bytes_array(body)
+func _on_generate_from_sample_request_completed(body: PackedByteArray) -> void:
+	_set_image_from_bytes_array(body)
 
 func _set_image_from_bytes_array(bytes: PackedByteArray) -> void:
 	var image := Image.new()
@@ -169,16 +161,15 @@ func _display_image(img: Image) -> void:
 
 
 func _on_generate_pressed() -> void:
-	$GenerateFromSample.generate(current_sample)
+	APIClient.request_with_typed(APIConfig.request.GENERATE_NEW_IMAGE, current_sample.to_json(), APIClient.parse_options.RAW, self._on_generate_from_sample_request_completed)
 
 
 func _on_save_sample_pressed() -> void:
-	$SaveSample.save(current_sample)
+	APIClient.request_with(APIConfig.request.ADD_SAMPLE, self.current_sample, func (response): _on_save_sample_request_completed(response, current_sample.copy()))
 
 
-func _on_save_sample_request_completed(result: int, response_code: int, _headers: PackedStringArray, _body: PackedByteArray) -> void:
-	if result == OK and response_code == 200:
-		var sample : DTO.Sample= $SaveSample.last_saved
+func _on_save_sample_request_completed(json_data: bool, sample: DTO.Sample) -> void:
+	if json_data == true:
 		var sampleName := sample.sampleName
 		$LoadSamplesButton.add_option(sampleName)
 		self.known_samples[sampleName] = sample
@@ -188,52 +179,41 @@ func _on_load_samples_load_signal(sample_name: String) -> void:
 	load_sample(sample_name)
 
 
-func _on_load_samples_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
-	if result == OK and response_code == 200:
-		var samples := []
+func _on_load_samples_request_completed(json_data: Array) -> void:
+	var samples: Array[DTO.Sample] = []
+	for elem in json_data:
+		var sample := DTO.Sample.new().from_json(elem)
+		samples.append(sample)
 		
-		var json := JSON.new()
-		var err := json.parse(body.get_string_from_utf8())
-		if err == OK:
-			for elem in json.data:
-				var sample := DTO.Sample.new().from_json(elem)
-				samples.append(sample)
-		
-		$LoadSamplesButton.clear()
-		$LoadSamplesButton.add_item("load samples")
-		known_samples = {}
-		for sample: DTO.Sample in samples:
-			known_samples[sample.sampleName] = sample
-			$LoadSamplesButton.add_option(sample.sampleName)
+	$LoadSamplesButton.clear()
+	$LoadSamplesButton.add_item("load samples")
+	known_samples = {}
+	for sample: DTO.Sample in samples:
+		known_samples[sample.sampleName] = sample
+		$LoadSamplesButton.add_option(sample.sampleName)
 		
 
 
-func _on_delete_sample_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
-	if result == OK and response_code == 200:
-		var answer := body.get_string_from_utf8()
-		if answer == "true":
-			var deleted: String = $DeleteSample.last_deleted
-			$LoadSamplesButton.remove_option(deleted)
-			known_samples.erase(deleted)
-			check_deletable()
+func _on_delete_sample_request_completed(json_data: bool, deleted: String) -> void:
+	if json_data == true:
+		$LoadSamplesButton.remove_option(deleted)
+		known_samples.erase(deleted)
+		check_deletable()
 		
 
 
 func _on_delete_sample_pressed() -> void:
-	$DeleteSample.delete(current_sample.sampleName)
+	var to_delete := current_sample.sampleName
+	APIClient.request_with(APIConfig.request.DELETE_SAMPLE, to_delete, func (response): _on_delete_sample_request_completed(response, to_delete))
 
 
-func _on_get_presets_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
-	if result == OK and response_code == 200:
-		var json := JSON.new()
-		var err := json.parse(body.get_string_from_utf8())
-		if err == OK:
-			for elem in json.data:
-				var preset := DTO.ImagePreset.new()
-				preset = preset.from_json(elem)
-				if preset.standalone:
-					known_standalones.append(preset.presetName)
-				else:
-					known_tilesets.append(preset.presetName)
+func _on_get_presets_request_completed(data: Array) -> void:
+	for elem in data:
+		var preset := DTO.ImagePreset.new()
+		preset = preset.from_json(elem)
+		if preset.standalone:
+			known_standalones.append(preset.presetName)
+		else:
+			known_tilesets.append(preset.presetName)
 		
-		select_correct_presets()
+	select_correct_presets()
