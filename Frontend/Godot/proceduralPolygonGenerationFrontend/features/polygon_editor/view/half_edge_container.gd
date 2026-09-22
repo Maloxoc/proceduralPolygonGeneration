@@ -5,7 +5,6 @@ signal new_edge_created(p1: Vector2, p2: Vector2)
 var mesh_controller: HalfEdgeMeshController
 var drawline: SimpleLine
 var local_position: Node2D
-var generate_new_polygon: HTTPRequest
 
 var local_mouse_pos: Label
 var global_mouse_pos: Label
@@ -18,7 +17,6 @@ func _ready() -> void:
 	mesh_controller = $PositionAbstraction/HalfEdgeMeshController
 	drawline = $PositionAbstraction/DrawLine
 	local_position = $PositionAbstraction
-	generate_new_polygon = $generateNewPolygon
 	
 	if GlobalConsts.DEBUG:
 		local_mouse_pos = $PanelContainer/VBoxContainer/LocalMousePosition
@@ -113,7 +111,7 @@ func zoom(scale_ratio: float) -> void:
 	local_position.scale = new_scale
 
 func generate_new(sample: DTO.PolygonSample) -> void:
-	generate_new_polygon.generate_new_polygon(self.mesh_controller.get_mesh(), sample)
+	PolygonAPI.generate_new_mesh(self.mesh_controller.get_mesh(), sample, _on_new_mesh_received)
 
 func get_selected_point() -> Vector2:
 	return self.mesh_controller.get_selected_coordinates()
@@ -144,10 +142,17 @@ func _to_coordinate_string(p: Vector2) -> String:
 	return out
 
 func load_mesh(n: String, i: int) -> void:
-	$loadMesh.load_mesh(n, i)
+	var endpoint: APIConfig.endpoint
+	if i >= 0:
+		endpoint = APIConfig.endpoint.GET_MESH
+	else:
+		endpoint = APIConfig.endpoint.GET_LATEST_MESH
+	
+	APIClient.request_with(endpoint, n, _on_new_mesh_received, i)
 	
 
-func _on_new_mesh_received(new_mesh: DTO.MeshDTO) -> void:
+func _on_new_mesh_received(json_data: Dictionary) -> void:
+	var new_mesh := DTO.MeshDTO.new().from_json(json_data)
 	mesh_controller.load_from_dto(new_mesh)
 
 

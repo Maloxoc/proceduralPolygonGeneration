@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://c6wmeraulfdfd" path="res://features/polygon_editor/view/half_edge_container.gd" id="1_hp02p"]
 [ext_resource type="PackedScene" uid="uid://ug2fslqdq7mv" path="res://features/polygon_editor/visuals/half_edge_mesh_controller.tscn" id="2_477lo"]
 [ext_resource type="Script" uid="uid://c8ujeykdtv4vj" path="res://features/polygon_editor/visuals/helper/simple_line.gd" id="3_hhc5v"]
-[ext_resource type="Script" uid="uid://dyhrrni1gljha" path="res://features/polygon_editor/net/generate_new_polygon.gd" id="4_x3khu"]
-[ext_resource type="Script" uid="uid://dfir7edhibkdw" path="res://features/polygon_editor/net/load_mesh.gd" id="5_wqvqp"]
 
 [node name="HalfEdgeContainer" type="Node2D" unique_id=2084968908]
 script = ExtResource("1_hp02p")
@@ -18,12 +16,6 @@ second_color = Color(0.6156863, 0.9372549, 0.34509805, 1)
 [node name="DrawLine" type="Line2D" parent="PositionAbstraction" unique_id=64553516]
 width = 2.0
 script = ExtResource("3_hhc5v")
-
-[node name="generateNewPolygon" type="HTTPRequest" parent="." unique_id=886318081]
-script = ExtResource("4_x3khu")
-
-[node name="loadMesh" type="HTTPRequest" parent="." unique_id=997856180]
-script = ExtResource("5_wqvqp")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1790242395]
 offset_right = 40.0
@@ -60,8 +52,4 @@ layout_mode = 2
 text = "print mesh"
 
 [connection signal="new_edge_created" from="PositionAbstraction/HalfEdgeMeshController" to="." method="_handle_new_edge_created"]
-[connection signal="new_mesh_received" from="generateNewPolygon" to="." method="_on_new_mesh_received"]
-[connection signal="request_completed" from="generateNewPolygon" to="generateNewPolygon" method="_on_request_completed"]
-[connection signal="new_mesh_received" from="loadMesh" to="." method="_on_new_mesh_received"]
-[connection signal="request_completed" from="loadMesh" to="loadMesh" method="_on_request_completed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/debug_print" to="." method="_on_debug_print_pressed"]

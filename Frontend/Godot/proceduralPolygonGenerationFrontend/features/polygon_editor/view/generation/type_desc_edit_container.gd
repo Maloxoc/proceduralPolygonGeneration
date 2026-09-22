@@ -6,7 +6,6 @@ var text := ""
 @onready var _item_selection := $TypeDescEdit/Overlay/ItemSelection
 @onready var _overlay := $TypeDescEdit/Overlay
 @onready var _type_desc_edit := $TypeDescEdit
-@onready var _requester := $RequestNextDescriptors
 @onready var _timer := $TextChangeTimer
 
 func _ready() -> void:
@@ -49,9 +48,13 @@ func _on_type_desc_edit_text_changed(new_text: String, time_sec: float = 0.5) ->
 	_timer.start(time_sec)
 
 func _on_text_change_timer_timeout() -> void:
-	_requester.get_next_descriptors(text.split("."))
+	var data := JSON.stringify(text.split("."))
+	APIClient.request_with(APIConfig.endpoint.GET_POSSIBLE_DESCRIPTORS, data, _on_request_next_descriptors_next_descriptors_available)
 	
-func _on_request_next_descriptors_next_descriptors_available(descriptors: Array[String]) -> void:
+func _on_request_next_descriptors_next_descriptors_available(json_data: Array) -> void:
+	var descriptors: Array[String] = []
+	descriptors.append_array(json_data)	#JSON Data is not an Array[String], conversion neccessary
+	
 	if descriptors.is_empty():
 		_add_empty_description()
 	else:

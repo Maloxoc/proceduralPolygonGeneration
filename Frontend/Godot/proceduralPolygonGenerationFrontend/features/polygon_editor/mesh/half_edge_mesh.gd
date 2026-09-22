@@ -287,77 +287,7 @@ func load_from_dto(dto: DTO.MeshDTO) -> void:
 		var v := Vector2(start.x, start.y)
 		var v_op := Vector2(end.x, end.y)
 		
-		self._update_edges(v, v_op)
-
-## Deprecated Version of load from DTO. Loads a half edge mesh from an DTO.
-## is more efficient but can sometimes lead to incorrect states
-func load_from_dto_deprecated(dto: DTO.MeshDTO) -> void:
-	reset()
-	
-	
-	for vertex: DTO.VertexDTO in dto.vertices:
-		var coord := Vector2(vertex.x, vertex.y)
-		self._add_vertex(coord)
-	
-	var edges_to_entities: Dictionary[int, HalfEdge] = {}
-	var counter := 0
-	for edge: DTO.EdgeDTO in dto.edges:
-		var opposite := dto.edges[edge.oppositeIndex]
-		var v1 := dto.vertices[edge.startingVertex]
-		var v2 := dto.vertices[opposite.startingVertex]
-		
-		var p1 := Vector2(v1.x, v1.y)
-		var p2 := Vector2(v2.x, v2.y)
-		
-		var added_edges := self._insert_edges(p1, p2)
-		if added_edges.size() == 2:
-			edges_to_entities[counter] = added_edges[0]
-			edges_to_entities[counter + 1] = added_edges[1]
-		elif added_edges.size() == 1:
-			printerr("An unexpected state was reached during unpacking of MeshDTO")
-		else:
-			var idx0 := self.vertex_set[p1]
-			var idx1 := self.vertex_set[p2]
-			var v := Vector2i(idx0, idx1)
-			var v_op := Vector2i(idx1, idx0)
-			edges_to_entities[counter] = self.edge_set[v]
-			edges_to_entities[counter + 1] = self.edge_set[v_op]
-			
-		counter += 2
-			
-	
-	#BUG: When generating a new chain, edges can directly go backward, effectively creating dangling edges. This is probably wanted, should be analysed though.
-	counter = 0
-	for vertex: DTO.VertexDTO in dto.vertices:
-		var coord := Vector2(vertex.x, vertex.y)
-		var idx := self._add_vertex(coord)
-		var rep_edge_idx := int(vertex.representationalEdgeIndex)
-		var v := self.vertices[idx]
-		if v.representational_edge == null:
-			v.representational_edge = self.edges[rep_edge_idx]
-	
-	counter = 0
-	for edge: DTO.EdgeDTO in dto.edges:
-		edges_to_entities[counter].next = edges_to_entities.get(int(edge.nextIndex))
-		counter += 1
-	
-	for poly: int in dto.polygons:
-		var edge_dto: DTO.EdgeDTO = dto.edges[poly]
-		var opposite := dto.edges[edge_dto.oppositeIndex]
-		
-		var v1 := edge_dto.startingVertex
-		var v2 := opposite.startingVertex
-		
-		@warning_ignore("narrowing_conversion")
-		var edge: HalfEdge = edge_set[Vector2i(v1, v2)]
-		
-		if not self._is_correct_polygon(edge):
-			edge = edge.opposite
-		
-		edge.represents_polygon = poly_count
-		self.polygon_representations.append(edge)
-		self.poly_count += 1
-
+		self.add_edge(v, v_op)
 
 func _to_string() -> String:
 	var out := ""

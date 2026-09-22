@@ -30,12 +30,8 @@ func reset() -> void:
 	children.clear()
 
 func load_from_dto(dto: DTO.MeshDTO) -> void:
+	self.reset()
 	self.mesh.load_from_dto(dto)
-
-## Deprecated Version of load from DTO. Loads a half edge mesh from an DTO.
-## is more efficient but can sometimes lead to incorrect states
-func load_from_dto_deprecated(dto: DTO.MeshDTO) -> void:
-	self.mesh.load_from_dto_deprecated(dto)
 
 func fill_visible_polygon() -> void:
 	var local_mouse_position := get_local_mouse_position()

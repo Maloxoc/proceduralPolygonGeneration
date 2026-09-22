@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cbuxq1p0a7pwm" path="res://features/polygon_editor/view/generation/polygon_generation_menu.gd" id="1_wdr25"]
 [ext_resource type="Script" uid="uid://dppy3empo50ek" path="res://shared_ui/text_option_button/text_option_button.gd" id="2_dex75"]
-[ext_resource type="Script" uid="uid://c8qunb7w7ms7s" path="res://features/polygon_editor/view/generation/request_next_descriptors.gd" id="3_cdl5b"]
 [ext_resource type="Script" uid="uid://c23v3efckelmc" path="res://features/polygon_editor/view/generation/type_desc_edit_container.gd" id="3_rf0n6"]
 
 [node name="PolygonGenerationMenu" type="PanelContainer" unique_id=1201390685]
@@ -185,9 +184,6 @@ grow_vertical = 0
 auto_width = true
 auto_height = true
 
-[node name="RequestNextDescriptors" type="HTTPRequest" parent="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" unique_id=1499975145]
-script = ExtResource("3_cdl5b")
-
 [node name="TextChangeTimer" type="Timer" parent="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" unique_id=1620963116]
 wait_time = 0.5
 one_shot = true
@@ -207,7 +203,5 @@ text = "Load stored mesh"
 [connection signal="text_changed" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_type_desc_edit_text_changed"]
 [connection signal="item_selected" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit/Overlay/ItemSelection" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_item_selection_item_selected"]
 [connection signal="resized" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit/Overlay/ItemSelection" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_item_selection_resized"]
-[connection signal="next_descriptors_available" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/RequestNextDescriptors" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_request_next_descriptors_next_descriptors_available"]
-[connection signal="request_completed" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/RequestNextDescriptors" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/RequestNextDescriptors" method="_on_request_completed"]
 [connection signal="timeout" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TextChangeTimer" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_text_change_timer_timeout"]
 [connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/LoadGenerated" to="." method="_on_load_generated_pressed"]
