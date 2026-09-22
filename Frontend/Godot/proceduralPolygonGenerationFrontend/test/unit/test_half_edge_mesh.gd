@@ -11,7 +11,6 @@ var mesh: HalfEdgeMesh
 
 func before_each():
 	mesh = HalfEdgeMesh.new()
-	add_child_autofree(mesh)
 
 
 # ---------- basic edge insertion ----------
@@ -95,14 +94,14 @@ func test_get_best_polygon_returns_containing_triangle():
 	mesh.add_edge(Vector2(0, 0), Vector2(10, 0))
 	mesh.add_edge(Vector2(10, 0), Vector2(0, 10))
 	mesh.add_edge(Vector2(0, 10), Vector2(0, 0))
-	var found := mesh._get_best_polygon(Vector2(2, 2))
+	var found := mesh.get_best_polygon(Vector2(2, 2))
 	assert_eq(found.size(), 3, "point (2,2) lies inside the triangle and should resolve to it")
 
 func test_get_best_polygon_returns_empty_outside_any_face():
 	mesh.add_edge(Vector2(0, 0), Vector2(10, 0))
 	mesh.add_edge(Vector2(10, 0), Vector2(0, 10))
 	mesh.add_edge(Vector2(0, 10), Vector2(0, 0))
-	var found := mesh._get_best_polygon(Vector2(100, 100))
+	var found := mesh.get_best_polygon(Vector2(100, 100))
 	assert_eq(found.size(), 0)
 
 
