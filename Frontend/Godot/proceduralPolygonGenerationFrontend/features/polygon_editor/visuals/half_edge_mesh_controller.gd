@@ -31,7 +31,30 @@ func reset() -> void:
 
 func load_from_dto(dto: DTO.MeshDTO) -> void:
 	self.reset()
-	self.mesh.load_from_dto(dto)
+	var vertices := _gather_vertex_positions(dto)
+	self.mesh.load_from_vertices(vertices)
+	
+	for vertex_pair in vertices:
+		var v := Vector2(vertex_pair.x, vertex_pair.y)
+		var v_op := Vector2(vertex_pair.z, vertex_pair.w)
+		_add_lines(v, v_op)
+	
+	
+
+
+func _gather_vertex_positions(dto: DTO.MeshDTO) -> Array[Vector4]:
+	var out: Array[Vector4] = []
+	
+	for edge: DTO.EdgeDTO in dto.edges:
+		var idx := edge.startingVertex
+		var idx_op := dto.edges[edge.oppositeIndex].startingVertex
+
+		var start := dto.vertices[idx]
+		var end := dto.vertices[idx_op]
+		
+		out.append(Vector4(start.x, start.y, end.x, end.y))
+	
+	return out
 
 func fill_visible_polygon() -> void:
 	var local_mouse_position := get_local_mouse_position()

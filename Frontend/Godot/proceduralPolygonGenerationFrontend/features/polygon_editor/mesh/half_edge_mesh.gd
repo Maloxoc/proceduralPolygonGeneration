@@ -275,19 +275,13 @@ func reset() -> void:
 	self.vertex_count = 0
 	self.vertex_set.clear()
 
-func load_from_dto(dto: DTO.MeshDTO) -> void:
+func load_from_vertices(vertex_pairs: Array[Vector4]) -> void:
 	reset()
-	for edge: DTO.EdgeDTO in dto.edges:
-		var idx := edge.startingVertex
-		var idx_op := dto.edges[edge.oppositeIndex].startingVertex
+	for vertex_pair in vertex_pairs:
+		var v := Vector2(vertex_pair.x, vertex_pair.y)
+		var v_op := Vector2(vertex_pair.z, vertex_pair.w)
 		
-		var start := dto.vertices[idx]
-		var end := dto.vertices[idx_op]
-		
-		var v := Vector2(start.x, start.y)
-		var v_op := Vector2(end.x, end.y)
-		
-		self.add_edge(v, v_op)
+		self._update_edges(v, v_op)
 
 func _to_string() -> String:
 	var out := ""
