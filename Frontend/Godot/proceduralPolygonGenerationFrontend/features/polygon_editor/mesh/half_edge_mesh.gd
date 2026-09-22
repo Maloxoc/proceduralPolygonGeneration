@@ -32,10 +32,6 @@ func _update_edges(p1: Vector2, p2: Vector2) -> bool:
 	var new_edges := _insert_edges(p1, p2)
 	if new_edges.size() != 2:
 		return false
-	print("==================")
-	print(p2-p1)
-	print((p2-p1).normalized())
-	print("==================")
 	
 	var new_edge := new_edges[0]
 	var new_edge_op := new_edges[1]
@@ -115,7 +111,8 @@ func _update_polygonal_status(edge: HalfEdge) -> void:
 		edge.represents_polygon = poly_count
 		polygon_representations.append(edge)
 		poly_count += 1
-		print("new loop detected. Current count: ", poly_count)
+		if GlobalConsts.DEBUG:
+			print("new loop detected. Current count: ", poly_count)
 	
 	elif not _is_correct_polygon(edge):
 		_demote_polygon(edge)
@@ -251,7 +248,8 @@ func _demote_polygon(edge: HalfEdge) -> void:
 		
 		next = next.next
 	
-	print("Error occured while trying to demote a polygon")
+	if GlobalConsts.DEBUG:
+		print("Error occured while trying to demote a polygon")
 
 func _remove_polygon(index: int) -> void:
 	for i in range(poly_count - index):
@@ -260,8 +258,10 @@ func _remove_polygon(index: int) -> void:
 	polygon_representations[index].represents_polygon = -1
 	polygon_representations.remove_at(index)
 	poly_count -= 1
-	print("removed polygon at index ", index)
-	print("Current count: ", poly_count)
+	
+	if GlobalConsts.DEBUG:
+		print("removed polygon at index ", index)
+		print("Current count: ", poly_count)
 
 func reset() -> void:
 	self.polygon_representations.clear()
