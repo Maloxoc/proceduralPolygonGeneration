@@ -144,8 +144,8 @@ public class WIPTransformer extends HalfEdgeMeshTransformer<Object> {
             vertices[counter2++] = outMesh.addVertex(vertex);
         }
 
-        for (int i = 0; i < vertices.length; i++){
-            outMesh.addEdge(vertices[i], vertices[(i + 1) % vertices.length]);
+        for (int i = 0; i < vertices.length - 1; i++){
+            outMesh.addEdge(vertices[i], vertices[(i + 1)]);
         }
 
         outMesh.translate(this.getStartingPoint().sub(outMesh.getVector()));

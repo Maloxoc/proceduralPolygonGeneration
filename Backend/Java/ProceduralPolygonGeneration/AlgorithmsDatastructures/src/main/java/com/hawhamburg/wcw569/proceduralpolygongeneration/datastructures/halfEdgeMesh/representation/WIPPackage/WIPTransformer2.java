@@ -174,8 +174,8 @@ public class WIPTransformer2 extends HalfEdgeMeshTransformer<Object> {
 
         System.out.println(vertices[vertices.length - 1].getVector().sub(vertices[0].getVector()));
 
-        for (int i = 0; i < vertices.length; i++) {
-            outMesh.addEdge(vertices[i], vertices[(i + 1) % vertices.length]);
+        for (int i = 0; i < vertices.length - 1; i++) {
+            outMesh.addEdge(vertices[i], vertices[(i + 1)]);
         }
 
         outMesh.translate(this.getStartingPoint().sub(outMesh.getVector()));
