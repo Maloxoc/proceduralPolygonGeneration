@@ -197,8 +197,8 @@ func test_mesh_to_json_round_trip():
 	var original := PolygonDTO.MeshDTO.new()
 
 	original.vertices = [
-		DTO.VertexDTO.new(),
-		DTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
 		]
 
 	original.vertices[0].x = 10.0
@@ -209,7 +209,7 @@ func test_mesh_to_json_round_trip():
 	original.vertices[1].representationalEdgeIndex = 5.0
 
 	original.edges = [
-		DTO.EdgeDTO.new(),
+		PolygonDTO.EdgeDTO.new(),
 		]
 
 	original.edges[0].startingVertex = 0.0
@@ -231,13 +231,13 @@ func test_empty_clears_arrays():
 	var mesh := PolygonDTO.MeshDTO.new()
 
 	mesh.vertices = [
-		DTO.VertexDTO.new(),
-		DTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
 		]
 
 	mesh.edges = [
-		DTO.EdgeDTO.new(),
-		DTO.EdgeDTO.new(),
+		PolygonDTO.EdgeDTO.new(),
+		PolygonDTO.EdgeDTO.new(),
 		]
 
 	mesh.polygons = [1.0, 2.0, 3.0]
@@ -267,8 +267,8 @@ func test_from_json_replaces_existing_array_contents():
 	var mesh := PolygonDTO.MeshDTO.new()
 
 	mesh.vertices = [
-		DTO.VertexDTO.new(),
-		DTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
 		]
 
 	mesh.vertices[0].x = 999.0
@@ -315,8 +315,8 @@ func test_copy_copies_arrays():
 	var original := PolygonDTO.MeshDTO.new()
 
 	original.vertices = [
-		DTO.VertexDTO.new(),
-		DTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
 		]
 
 	original.vertices[0].x = 10.0
@@ -339,14 +339,14 @@ func test_copy_does_not_share_array():
 	var original := PolygonDTO.MeshDTO.new()
 
 	original.vertices = [
-		DTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
 		]
 
 	original.vertices[0].x = 10.0
 
 	var copied := original.copy()
 
-	copied.vertices.append(DTO.VertexDTO.new())
+	copied.vertices.append(PolygonDTO.VertexDTO.new())
 
 	assert_eq(original.vertices.size(), 1)
 	assert_eq(copied.vertices.size(), 2)
@@ -374,7 +374,7 @@ func test_nested_array_is_deeply_collected():
 	var mesh := PolygonDTO.MeshDTO.new()
 
 	mesh.vertices = [
-		DTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
 		]
 
 	mesh.vertices[0].x = 123.0
@@ -469,8 +469,8 @@ func test_mesh_copy_preserves_typed_array():
 	var mesh := PolygonDTO.MeshDTO.new()
 
 	mesh.vertices = [
-		DTO.VertexDTO.new(),
-		DTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
 		]
 
 	mesh.vertices[0].x = 10.0
@@ -490,7 +490,7 @@ func test_mesh_copy_does_not_share_nested_dtos():
 	var mesh := PolygonDTO.MeshDTO.new()
 
 	mesh.vertices = [
-		DTO.VertexDTO.new(),
+		PolygonDTO.VertexDTO.new(),
 		]
 
 	mesh.vertices[0].x = 10.0
