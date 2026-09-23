@@ -1,7 +1,7 @@
 extends  Node
 
 static var _first := true
-enum _available_signals {DRAW_LINE, ZOOM_IN, ZOOM_OUT, PAN, ROTATE, MIRROR_X, MIRROR_Y}
+enum _available_signals {DRAW_LINE, ZOOM_IN, ZOOM_OUT, PAN}
 
 
 
@@ -9,9 +9,6 @@ signal draw_line_changed
 signal zoom_in
 signal zoom_out
 signal pan_changed
-signal rotate
-signal mirror_x
-signal mirror_y
 
 
 var draw_line: set = _set_draw_line
@@ -28,15 +25,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		pan = false
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 	
-	elif event.is_action_pressed("mirror_x"):
-		emit_available_signal(_available_signals.MIRROR_X)
-	
-	elif event.is_action_pressed("mirror_y"):
-		emit_available_signal(_available_signals.MIRROR_Y)
-	
-	elif event.is_action_pressed("rotate"):
-		emit_available_signal(_available_signals.ROTATE)
-	
 	elif event.is_action_pressed("zoom_in"):
 		emit_available_signal(_available_signals.ZOOM_IN)
 	
@@ -44,7 +32,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		emit_available_signal(_available_signals.ZOOM_OUT)
 	
 
-## Checks for events that should be handled continously.
+## Checks for events that should be handled continuously.
 func _process(_delta: float) -> void:
 	pass
 	
@@ -79,9 +67,3 @@ func emit_available_signal(signal_enum: int):
 			zoom_out.emit()
 		_available_signals.PAN:
 			pan_changed.emit()
-		_available_signals.ROTATE:
-			rotate.emit()
-		_available_signals.MIRROR_X:
-			mirror_x.emit()
-		_available_signals.MIRROR_Y:
-			mirror_y.emit()

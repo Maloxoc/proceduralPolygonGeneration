@@ -6,9 +6,19 @@ var point2 := Vector2.ZERO
 var v1 := Vector2.ZERO
 var v2 := Vector2.ZERO
 
+var _active_input := false
+
 func _ready() -> void:
 	pass
-	# set_points(Vector2(500, 500), Vector2(600, 600))
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if (_active_input):
+		if event.is_action_pressed("mirror_x"):
+			mirror_x()
+		if event.is_action_pressed("mirror_y"):
+			mirror_y()
+		if event.is_action_pressed("rotate"):
+			_rotate_45_deg()
 
 func move_to_point(p: Vector2) -> void:
 	position = p - center
@@ -38,15 +48,11 @@ func set_points(p1: Vector2, p2: Vector2) -> Vector2:
 	
 	return (p2 - p1).abs() + ring1.size * ring1.scale
 
-func connect_to_events() -> void:
-	InputControl.rotate.connect(_rotate_45_deg)
-	InputControl.mirror_x.connect(mirror_x)
-	InputControl.mirror_y.connect(mirror_y)
+func activate_inputs():
+	self._active_input = true
 
-func disconnect_from_events() -> void:
-	InputControl.rotate.disconnect(_rotate_45_deg)
-	InputControl.mirror_x.disconnect(mirror_x)
-	InputControl.mirror_y.disconnect(mirror_y)
+func deactivate_inputs():
+	self._active_input = false
 
 func _rotate_45_deg() -> void:
 	rotate(deg_to_rad(45))

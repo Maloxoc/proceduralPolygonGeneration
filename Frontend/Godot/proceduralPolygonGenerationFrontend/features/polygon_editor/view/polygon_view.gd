@@ -120,7 +120,7 @@ func _handle_edge_selected(p1: Vector2, p2:Vector2) -> void:
 	$SideControls/knownEdgesControler._on_menu_toggle_toggled()
 	var edge := edge_representation.instantiate()
 	edge.set_points(p1, p2)
-	edge.connect_to_events()
+	edge.activate_inputs()
 	$HalfEdgeContainer.set_edge(edge)
 	carrying_edge = true
 	

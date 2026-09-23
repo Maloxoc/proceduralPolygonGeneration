@@ -93,8 +93,9 @@ func set_edge(e: Node) -> void:
 func place_edge() -> void:
 	if edge:
 		mesh_controller.add_edge(edge.point1, edge.point2)
-		edge.disconnect_from_events()
 		local_position.remove_child(edge)
+		edge.deactivate_inputs()
+		edge.queue_free()
 		edge = null
 
 func move(vec: Vector2) -> void:
