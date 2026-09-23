@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://ug2fslqdq7mv"]
-
-[ext_resource type="Script" uid="uid://bf6j4oetfbo55" path="res://features/polygon_editor/visuals/half_edge_mesh_controller.gd" id="1_1c0es"]
-
-[node name="HalfEdgeMeshController" type="Node2D" unique_id=1789325091]
-script = ExtResource("1_1c0es")
-
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=822003615]
