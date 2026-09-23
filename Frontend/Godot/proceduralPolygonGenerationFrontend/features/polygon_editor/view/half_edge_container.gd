@@ -108,7 +108,7 @@ func zoom(scale_ratio: float) -> void:
 
 	local_position.scale = new_scale
 
-func generate_new(sample: DTO.PolygonSample) -> void:
+func generate_new(sample: PolygonDTO.PolygonSample) -> void:
 	PolygonAPI.generate_new_mesh(self.mesh_controller.get_mesh(), sample, _on_new_mesh_received)
 
 func get_selected_point() -> Vector2:
@@ -154,7 +154,7 @@ func delete_edge():
 	
 
 func _on_new_mesh_received(json_data: Dictionary) -> void:
-	var new_mesh := DTO.MeshDTO.new().from_json(json_data)
+	var new_mesh := PolygonDTO.MeshDTO.new().from_json(json_data)
 	mesh_controller.load_from_dto(new_mesh)
 
 

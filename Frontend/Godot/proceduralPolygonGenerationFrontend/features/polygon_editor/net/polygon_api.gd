@@ -1,14 +1,14 @@
 ﻿class_name PolygonAPI
 
-static func mesh_to_dto(mesh: HalfEdgeMesh) -> DTO.MeshDTO:
-	var mesh_dto := DTO.MeshDTO.new().empty()
+static func mesh_to_dto(mesh: HalfEdgeMesh) -> PolygonDTO.MeshDTO:
+	var mesh_dto := PolygonDTO.MeshDTO.new().empty()
 
 	var conversion_table: Dictionary[int, int] = {}
 
 	var counter := 0
 	for idx: int in mesh.vertices.keys():
 		var vertex: HalfEdgeMesh.HalfEdgeVertex = mesh.vertices.get(idx)
-		var vertex_dto := DTO.VertexDTO.new()
+		var vertex_dto := PolygonDTO.VertexDTO.new()
 
 		conversion_table[idx] = counter
 
@@ -19,7 +19,7 @@ static func mesh_to_dto(mesh: HalfEdgeMesh) -> DTO.MeshDTO:
 		counter += 1
 
 	for edge: HalfEdgeMesh.HalfEdge in mesh.edges:
-		var edge_dto := DTO.EdgeDTO.new()
+		var edge_dto := PolygonDTO.EdgeDTO.new()
 		edge_dto.startingVertex = conversion_table[edge.get_starting_point()]
 		edge_dto.oppositeIndex = mesh.edges.find(edge.opposite)
 
@@ -35,7 +35,7 @@ static func mesh_to_dto(mesh: HalfEdgeMesh) -> DTO.MeshDTO:
 	
 	return mesh_dto
 
-static func generate_new_mesh(mesh: HalfEdgeMesh, sample: DTO.PolygonSample, callback: Callable) -> void:
+static func generate_new_mesh(mesh: HalfEdgeMesh, sample: PolygonDTO.PolygonSample, callback: Callable) -> void:
 	var dto := mesh_to_dto(mesh)
 	sample.mesh = dto
 	APIClient.request_with(APIConfig.endpoint.GENERATE_MESH, sample, callback)

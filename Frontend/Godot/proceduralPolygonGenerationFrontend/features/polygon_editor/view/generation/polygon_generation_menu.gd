@@ -14,7 +14,7 @@ signal load_generated_pressed(n: String, index: int)
 @onready var type_desc_edit := $Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer
 @onready var index_box := $Seperator/Options/GridContainer/LoadContainer/IndexBox
 
-var current_sample := DTO.PolygonSample.new()
+var current_sample := PolygonDTO.PolygonSample.new()
 
 func _ready() -> void:
 	current_sample.sampleName = name_edit.text
@@ -27,7 +27,7 @@ func _ready() -> void:
 
 var extended := false: set = _set_extended
 
-func get_sample() -> DTO.PolygonSample:
+func get_sample() -> PolygonDTO.PolygonSample:
 	return self.current_sample
 
 func _on_extend_pressed() -> void:

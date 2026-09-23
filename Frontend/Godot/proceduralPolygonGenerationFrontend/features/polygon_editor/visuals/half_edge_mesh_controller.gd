@@ -29,7 +29,7 @@ func reset() -> void:
 	
 	children.clear()
 
-func load_from_dto(dto: DTO.MeshDTO) -> void:
+func load_from_dto(dto: PolygonDTO.MeshDTO) -> void:
 	self.reset()
 	var vertices := _gather_vertex_positions(dto)
 	self.mesh.load_from_vertices(vertices)
@@ -42,10 +42,10 @@ func load_from_dto(dto: DTO.MeshDTO) -> void:
 	
 
 
-func _gather_vertex_positions(dto: DTO.MeshDTO) -> Array[Vector4]:
+func _gather_vertex_positions(dto: PolygonDTO.MeshDTO) -> Array[Vector4]:
 	var out: Array[Vector4] = []
 	
-	for edge: DTO.EdgeDTO in dto.edges:
+	for edge: PolygonDTO.EdgeDTO in dto.edges:
 		var idx := edge.startingVertex
 		var idx_op := dto.edges[edge.oppositeIndex].startingVertex
 

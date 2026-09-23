@@ -70,7 +70,7 @@ func test_image_preset_from_json():
 
 
 func test_vertex_from_json():
-	var vertex := DTO.VertexDTO.new()
+	var vertex := PolygonDTO.VertexDTO.new()
 
 	vertex.from_json({
 		"x": 123.5,
@@ -84,7 +84,7 @@ func test_vertex_from_json():
 
 
 func test_vertex_to_dict():
-	var vertex := DTO.VertexDTO.new()
+	var vertex := PolygonDTO.VertexDTO.new()
 
 	vertex.x = 123.5
 	vertex.y = 456.75
@@ -98,7 +98,7 @@ func test_vertex_to_dict():
 
 
 func test_edge_dto_from_json():
-	var edge := DTO.EdgeDTO.new()
+	var edge := PolygonDTO.EdgeDTO.new()
 
 	edge.from_json({
 		"startingVertex": 10.0,
@@ -112,7 +112,7 @@ func test_edge_dto_from_json():
 
 
 func test_mesh_to_dict_contains_nested_dtos():
-	var mesh := DTO.MeshDTO.new()
+	var mesh := PolygonDTO.MeshDTO.new()
 
 	mesh.vertices[0].x = 10.0
 	mesh.vertices[0].y = 20.0
@@ -145,7 +145,7 @@ func test_mesh_to_dict_contains_nested_dtos():
 
 
 func test_mesh_from_json_creates_nested_dtos():
-	var mesh := DTO.MeshDTO.new()
+	var mesh := PolygonDTO.MeshDTO.new()
 
 	var json_data := {
 		"vertices": [
@@ -176,8 +176,8 @@ func test_mesh_from_json_creates_nested_dtos():
 	assert_eq(mesh.edges.size(), 1)
 	assert_eq(mesh.polygons, [1.0, 2.0, 3.0])
 
-	assert_true(mesh.vertices[0] is DTO.VertexDTO)
-	assert_true(mesh.vertices[1] is DTO.VertexDTO)
+	assert_true(mesh.vertices[0] is PolygonDTO.VertexDTO)
+	assert_true(mesh.vertices[1] is PolygonDTO.VertexDTO)
 
 	assert_eq(mesh.vertices[0].x, 10.0)
 	assert_eq(mesh.vertices[0].y, 20.0)
@@ -187,14 +187,14 @@ func test_mesh_from_json_creates_nested_dtos():
 	assert_eq(mesh.vertices[1].y, 40.0)
 	assert_eq(mesh.vertices[1].representationalEdgeIndex, 5.0)
 
-	assert_true(mesh.edges[0] is DTO.EdgeDTO)
+	assert_true(mesh.edges[0] is PolygonDTO.EdgeDTO)
 	assert_eq(mesh.edges[0].startingVertex, 1.0)
 	assert_eq(mesh.edges[0].oppositeIndex, 2.0)
 	assert_eq(mesh.edges[0].nextIndex, 3.0)
 
 
 func test_mesh_to_json_round_trip():
-	var original := DTO.MeshDTO.new()
+	var original := PolygonDTO.MeshDTO.new()
 
 	original.vertices = [
 		DTO.VertexDTO.new(),
@@ -221,14 +221,14 @@ func test_mesh_to_json_round_trip():
 	var json_string := original.to_json()
 	var json_data = JSON.parse_string(json_string)
 
-	var restored := DTO.MeshDTO.new()
+	var restored := PolygonDTO.MeshDTO.new()
 	restored.from_json(json_data)
 
 	assert_eq(restored.to_dict(), original.to_dict())
 
 
 func test_empty_clears_arrays():
-	var mesh := DTO.MeshDTO.new()
+	var mesh := PolygonDTO.MeshDTO.new()
 
 	mesh.vertices = [
 		DTO.VertexDTO.new(),
@@ -250,7 +250,7 @@ func test_empty_clears_arrays():
 
 
 func test_empty_does_not_change_scalar_properties():
-	var vertex := DTO.VertexDTO.new()
+	var vertex := PolygonDTO.VertexDTO.new()
 
 	vertex.x = 123.0
 	vertex.y = 456.0
@@ -264,7 +264,7 @@ func test_empty_does_not_change_scalar_properties():
 
 
 func test_from_json_replaces_existing_array_contents():
-	var mesh := DTO.MeshDTO.new()
+	var mesh := PolygonDTO.MeshDTO.new()
 
 	mesh.vertices = [
 		DTO.VertexDTO.new(),
@@ -295,7 +295,7 @@ func test_from_json_replaces_existing_array_contents():
 
 
 func test_copy_creates_new_instance():
-	var original := DTO.VertexDTO.new()
+	var original := PolygonDTO.VertexDTO.new()
 
 	original.x = 10.0
 	original.y = 20.0
@@ -304,7 +304,7 @@ func test_copy_creates_new_instance():
 	var copied := original.copy()
 
 	assert_not_same(copied, original)
-	assert_true(copied is DTO.VertexDTO)
+	assert_true(copied is PolygonDTO.VertexDTO)
 
 	assert_eq(copied.x, original.x)
 	assert_eq(copied.y, original.y)
@@ -312,7 +312,7 @@ func test_copy_creates_new_instance():
 
 
 func test_copy_copies_arrays():
-	var original := DTO.MeshDTO.new()
+	var original := PolygonDTO.MeshDTO.new()
 
 	original.vertices = [
 		DTO.VertexDTO.new(),
@@ -336,7 +336,7 @@ func test_copy_copies_arrays():
 
 
 func test_copy_does_not_share_array():
-	var original := DTO.MeshDTO.new()
+	var original := PolygonDTO.MeshDTO.new()
 
 	original.vertices = [
 		DTO.VertexDTO.new(),
@@ -371,7 +371,7 @@ func test_copy_does_not_share_dictionary():
 
 
 func test_nested_array_is_deeply_collected():
-	var mesh := DTO.MeshDTO.new()
+	var mesh := PolygonDTO.MeshDTO.new()
 
 	mesh.vertices = [
 		DTO.VertexDTO.new(),
@@ -388,7 +388,7 @@ func test_nested_array_is_deeply_collected():
 
 
 func test_to_dict_does_not_include_excluded_properties():
-	var vertex := DTO.VertexDTO.new()
+	var vertex := PolygonDTO.VertexDTO.new()
 
 	var result := vertex.to_dict()
 
@@ -399,7 +399,7 @@ func test_to_dict_does_not_include_excluded_properties():
 
 
 func test_from_json_returns_self():
-	var vertex := DTO.VertexDTO.new()
+	var vertex := PolygonDTO.VertexDTO.new()
 
 	var result := vertex.from_json({
 		"x": 1.0,
@@ -443,7 +443,7 @@ func test_edge_with_can_be_chained():
 	assert_eq(edge.y2, 8.0)
 
 func test_from_json_infers_array_dto_type_from_fresh_instance():
-	var mesh := DTO.MeshDTO.new()
+	var mesh := PolygonDTO.MeshDTO.new()
 
 	# Deliberately start with an empty array.
 	mesh.vertices.clear()
@@ -461,12 +461,12 @@ func test_from_json_infers_array_dto_type_from_fresh_instance():
 		})
 
 	assert_eq(mesh.vertices.size(), 1)
-	assert_true(mesh.vertices[0] is DTO.VertexDTO)
+	assert_true(mesh.vertices[0] is PolygonDTO.VertexDTO)
 	assert_eq(mesh.vertices[0].x, 100.0)
 	assert_eq(mesh.vertices[0].y, 200.0)
 
 func test_mesh_copy_preserves_typed_array():
-	var mesh := DTO.MeshDTO.new()
+	var mesh := PolygonDTO.MeshDTO.new()
 
 	mesh.vertices = [
 		DTO.VertexDTO.new(),
@@ -479,15 +479,15 @@ func test_mesh_copy_preserves_typed_array():
 	var copied := mesh.copy()
 
 	assert_eq(copied.vertices.size(), 2)
-	assert_true(copied.vertices[0] is DTO.VertexDTO)
-	assert_true(copied.vertices[1] is DTO.VertexDTO)
+	assert_true(copied.vertices[0] is PolygonDTO.VertexDTO)
+	assert_true(copied.vertices[1] is PolygonDTO.VertexDTO)
 
 	assert_eq(copied.vertices[0].x, mesh.vertices[0].x)
 	assert_eq(copied.vertices[1].x, mesh.vertices[1].x)
 
 
 func test_mesh_copy_does_not_share_nested_dtos():
-	var mesh := DTO.MeshDTO.new()
+	var mesh := PolygonDTO.MeshDTO.new()
 
 	mesh.vertices = [
 		DTO.VertexDTO.new(),
