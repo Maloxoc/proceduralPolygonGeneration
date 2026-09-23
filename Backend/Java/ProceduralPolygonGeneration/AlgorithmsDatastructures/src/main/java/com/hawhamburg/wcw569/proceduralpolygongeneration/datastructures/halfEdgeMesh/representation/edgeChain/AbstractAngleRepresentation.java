@@ -23,7 +23,7 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
 
         this.angleDictionary = new NumberIdDictionary(this.getGenerator());
         this.lengthDictionary = new NumberIdDictionary(this.getGenerator());
-        this.lastVector = new Vector2D(1, 0);       //Start with a vector in x direction (could be any vector)
+        this.lastVector = Vector2D.RIGHT;       //Start with a vector in x direction (could be any vector)
 
         encode(mesh);
     }
@@ -87,6 +87,6 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
             this.updateReferenceVector(vector);
         }
 
-        updateReferenceVector(new Vector2D(1, 0));
+        updateReferenceVector(Vector2D.RIGHT);
     }
 }
