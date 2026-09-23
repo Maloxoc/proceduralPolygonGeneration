@@ -26,7 +26,7 @@ class HalfEdgeMeshTest {
     void addEdgeAddsBothHalfEdges() {
         HalfEdgeMesh mesh = new HalfEdgeMesh();
 
-        HalfEdgeVertex a = mesh.addVertex(ZERO);
+        HalfEdgeVertex a = mesh.addVertex(Vector2D.ZERO);
         HalfEdgeVertex b = mesh.addVertex(new Vector2D(1, 0));
 
         HalfEdge edge = mesh.addEdge(a, b);
@@ -49,7 +49,7 @@ class HalfEdgeMeshTest {
     void addingSameEdgeReturnsOriginalInstance() {
         HalfEdgeMesh mesh = new HalfEdgeMesh();
 
-        HalfEdgeVertex a = mesh.addVertex(ZERO);
+        HalfEdgeVertex a = mesh.addVertex(Vector2D.ZERO);
         HalfEdgeVertex b = mesh.addVertex(new Vector2D(1, 0));
 
         HalfEdge first = mesh.addEdge(a, b);
@@ -63,7 +63,7 @@ class HalfEdgeMeshTest {
     void addEdgeDoesNotReplaceExistingRepresentatives() {
         HalfEdgeMesh mesh = new HalfEdgeMesh();
 
-        HalfEdgeVertex a = mesh.addVertex(ZERO);
+        HalfEdgeVertex a = mesh.addVertex(Vector2D.ZERO);
         HalfEdgeVertex b = mesh.addVertex(new Vector2D(1, 0));
         HalfEdgeVertex c = mesh.addVertex(new Vector2D(2, 0));
 
@@ -89,14 +89,14 @@ class HalfEdgeMeshTest {
     void emptyMeshVectorIsOrigin() {
         HalfEdgeMesh mesh = new HalfEdgeMesh();
 
-        assertVectorEquals(ZERO, mesh.getVector());
+        assertVectorEquals(Vector2D.ZERO, mesh.getVector());
     }
 
     @Test
     void translatingMeshMovesAllVertices() {
         HalfEdgeMesh mesh = new HalfEdgeMesh();
 
-        HalfEdgeVertex a = mesh.addVertex(ZERO);
+        HalfEdgeVertex a = mesh.addVertex(Vector2D.ZERO);
         HalfEdgeVertex b = mesh.addVertex(ONE.mul(5));
         Vector2D translation = new Vector2D(10, 20);
 
@@ -107,7 +107,7 @@ class HalfEdgeMeshTest {
         assertTrue(changed);
         assertEquals(center.add(translation), mesh.getVector());
 
-        HalfEdgeVertex c = mesh.addVertex(ZERO.add(translation));
+        HalfEdgeVertex c = mesh.addVertex(Vector2D.ZERO.add(translation));
         HalfEdgeVertex d = mesh.addVertex(ONE.mul(5).add(translation));
 
         assertSame(a, c);
@@ -121,7 +121,7 @@ class HalfEdgeMeshTest {
         HalfEdgeMesh mesh = new HalfEdgeMesh();
         mesh.addVertex(new Vector2D(1, 2));
 
-        boolean changed = mesh.translate(ZERO);
+        boolean changed = mesh.translate(Vector2D.ZERO);
         assertFalse(changed);
     }
 
@@ -129,7 +129,7 @@ class HalfEdgeMeshTest {
     void explicitPolygonSearchFindsClosedPolygon() {
         HalfEdgeMesh mesh = new HalfEdgeMesh();
 
-        HalfEdgeVertex a = mesh.addVertex(ZERO);
+        HalfEdgeVertex a = mesh.addVertex(Vector2D.ZERO);
         HalfEdgeVertex b = mesh.addVertex(new Vector2D(1, 0));
         HalfEdgeVertex c = mesh.addVertex(new Vector2D(0, 1));
 
@@ -151,7 +151,7 @@ class HalfEdgeMeshTest {
     void explicitPolygonSearchIgnoresOpenChains() {
         HalfEdgeMesh mesh = new HalfEdgeMesh();
 
-        HalfEdgeVertex a = mesh.addVertex(ZERO);
+        HalfEdgeVertex a = mesh.addVertex(Vector2D.ZERO);
         HalfEdgeVertex b = mesh.addVertex(new Vector2D(1, 0));
         HalfEdgeVertex c = mesh.addVertex(new Vector2D(2, 0));
 
@@ -169,7 +169,7 @@ class HalfEdgeMeshTest {
     void explicitPolygonSearchClearsPreviousResults() {
         HalfEdgeMesh mesh = new HalfEdgeMesh();
 
-        HalfEdgeVertex a = mesh.addVertex(ZERO);
+        HalfEdgeVertex a = mesh.addVertex(Vector2D.ZERO);
         HalfEdgeVertex b = mesh.addVertex(new Vector2D(1, 0));
         HalfEdgeVertex c = mesh.addVertex(new Vector2D(0, 1));
 
@@ -195,7 +195,7 @@ class HalfEdgeMeshTest {
     void longestChainIsFound() {
         HalfEdgeMesh mesh = new HalfEdgeMesh();
 
-        HalfEdgeVertex a = mesh.addVertex(ZERO);
+        HalfEdgeVertex a = mesh.addVertex(Vector2D.ZERO);
         HalfEdgeVertex b = mesh.addVertex(new Vector2D(1, 0));
         HalfEdgeVertex c = mesh.addVertex(new Vector2D(2, 0));
         HalfEdgeVertex d = mesh.addVertex(new Vector2D(3, 0));
@@ -228,8 +228,8 @@ class HalfEdgeMeshTest {
         HalfEdgeVertex a1 = mesh1.addVertex(new Vector2D(1, 0));
         HalfEdgeVertex a2 = mesh2.addVertex(new Vector2D(1, 0));
 
-        HalfEdgeVertex b1 = mesh1.addVertex(ZERO);
-        HalfEdgeVertex b2 = mesh2.addVertex(ZERO);
+        HalfEdgeVertex b1 = mesh1.addVertex(Vector2D.ZERO);
+        HalfEdgeVertex b2 = mesh2.addVertex(Vector2D.ZERO);
 
         assertEquals(mesh1, mesh2);
 
