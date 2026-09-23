@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
@@ -13,7 +14,7 @@ class HalfEdgeTest {
 
     @Test
     void createEdgeTest() {
-        HalfEdgeVertex a = new HalfEdgeVertex(ZERO);
+        HalfEdgeVertex a = new HalfEdgeVertex(Vector2D.ZERO);
         HalfEdgeVertex b = new HalfEdgeVertex(ONE);
 
         HalfEdge edge = HalfEdge.createEdge(a, b);
