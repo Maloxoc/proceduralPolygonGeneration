@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bjc7k31xhtu8i" path="res://features/sample_generator/sample_controler.gd" id="1_4dq5p"]
 [ext_resource type="Script" uid="uid://dsw28gjots617" path="res://features/sample_generator/size_control.gd" id="2_5hh1n"]
 [ext_resource type="Script" uid="uid://dppy3empo50ek" path="res://shared_ui/text_option_button/text_option_button.gd" id="3_4y47a"]
-[ext_resource type="Script" uid="uid://dki8tbeywiev3" path="res://features/sample_generator/generated_texture.gd" id="3_8rrtw"]
 [ext_resource type="Script" uid="uid://dio0ijxwy0iif" path="res://features/sample_generator/load_samples_button.gd" id="7_7nee5"]
 
 [node name="SampleControler" type="Control" unique_id=1100163560]
@@ -244,7 +243,6 @@ layout_mode = 2
 size_flags_vertical = 3
 expand_mode = 1
 stretch_mode = 5
-script = ExtResource("3_8rrtw")
 
 [node name="LoadSamplesButton" type="OptionButton" parent="." unique_id=893323484]
 layout_mode = 1
