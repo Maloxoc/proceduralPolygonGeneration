@@ -19,7 +19,7 @@ class HalfEdgeMeshDTOConverterTest {
     void testHalfEdgeMeshDTOConverterRoundtripIsEqual() {
         HalfEdgeMesh mesh = new HalfEdgeMesh();
 
-        HalfEdgeVertex a = mesh.addVertex(new Vector2D(0, 0));
+        HalfEdgeVertex a = mesh.addVertex(Vector2D.ZERO);
         HalfEdgeVertex b = mesh.addVertex(new Vector2D(0, 1));
         HalfEdgeVertex c = mesh.addVertex(new Vector2D(1, 1));
 
@@ -49,7 +49,7 @@ class HalfEdgeMeshDTOConverterTest {
         decoded.translate(translation);
         assertEquals(mesh, decoded);
 
-        HalfEdgeVertex d = mesh.addVertex(new Vector2D(0, 0));
+        HalfEdgeVertex d = mesh.addVertex(Vector2D.ZERO);
         assertNotEquals(mesh, decoded);
 
         decoded.addVertex(d.getVector());

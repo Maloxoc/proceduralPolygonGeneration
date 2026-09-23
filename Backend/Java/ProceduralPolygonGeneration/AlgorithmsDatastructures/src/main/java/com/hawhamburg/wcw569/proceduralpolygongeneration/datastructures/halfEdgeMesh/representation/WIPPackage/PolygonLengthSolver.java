@@ -70,7 +70,7 @@ final class PolygonLengthSolver {
         ExpressionsBasedModel model = new ExpressionsBasedModel();
 
         if (desiredEnd == null) {
-            desiredEnd = new Vector2D(0, 0);
+            desiredEnd = Vector2D.ZERO;
         }
 
         desiredEnd = desiredEnd.mul(1.0 / scaleFactor);

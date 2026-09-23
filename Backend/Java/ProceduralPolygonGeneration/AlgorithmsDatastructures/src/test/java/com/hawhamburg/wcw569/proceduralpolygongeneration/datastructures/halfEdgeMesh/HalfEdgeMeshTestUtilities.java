@@ -13,7 +13,6 @@ class HalfEdgeMeshTestUtilities {
     private static final Random RANDOM = new Random();
     private static final double EPSILON = 1e-9;
 
-    static final Vector2D ZERO = new Vector2D(0, 0);
     static final Vector2D ONE = new Vector2D(1, 1);
     static final Vector2D TEN = new Vector2D(10, 10);
     static final Vector2D NEG_TEN = new Vector2D(-10, -10);

@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
@@ -16,7 +17,7 @@ class HalfEdgeVertexTest {
 
     @Test
     void equalsTest(){
-        HalfEdgeVertex v1 = new HalfEdgeVertex(ZERO);
+        HalfEdgeVertex v1 = new HalfEdgeVertex(Vector2D.ZERO);
         HalfEdgeVertex v2 = new HalfEdgeVertex(0, 0);  // same values, different instances
         HalfEdgeVertex v3 = new HalfEdgeVertex(ONE);
 
@@ -29,7 +30,7 @@ class HalfEdgeVertexTest {
 
     @Test
     void testCanBeReferencedInSet(){
-        HalfEdgeVertex v1 = new HalfEdgeVertex(ZERO);
+        HalfEdgeVertex v1 = new HalfEdgeVertex(Vector2D.ZERO);
         HalfEdgeVertex v2 = new HalfEdgeVertex(ONE);
         Set<HalfEdgeVertex> set = new HashSet<>();
         set.add(v1);
@@ -47,16 +48,16 @@ class HalfEdgeVertexTest {
 
     @Test
     void translateTest(){
-        HalfEdgeVertex v1 = new HalfEdgeVertex(ZERO);
+        HalfEdgeVertex v1 = new HalfEdgeVertex(Vector2D.ZERO);
         assertTrue(v1.translate(ONE));
-        assertFalse(v1.translate(ZERO));
+        assertFalse(v1.translate(Vector2D.ZERO));
 
         assertVectorEquals(ONE, v1.getVector());
     }
 
     @Test
     void getOutgoingEdgesTest(){
-        HalfEdgeVertex a = new HalfEdgeVertex(ZERO);
+        HalfEdgeVertex a = new HalfEdgeVertex(Vector2D.ZERO);
         HalfEdgeVertex b = new HalfEdgeVertex(RANDOM_A);
         HalfEdgeVertex c = new HalfEdgeVertex(RANDOM_B);
 
@@ -90,7 +91,7 @@ class HalfEdgeVertexTest {
 
     @Test
     void setRepresentativeTest(){
-        HalfEdgeVertex v1 = new HalfEdgeVertex(ZERO);
+        HalfEdgeVertex v1 = new HalfEdgeVertex(Vector2D.ZERO);
         HalfEdgeVertex v2 = new HalfEdgeVertex(RANDOM_A);
         HalfEdgeVertex v3 = new HalfEdgeVertex(RANDOM_B);
         HalfEdge a = HalfEdge.createEdge(v1, v2);

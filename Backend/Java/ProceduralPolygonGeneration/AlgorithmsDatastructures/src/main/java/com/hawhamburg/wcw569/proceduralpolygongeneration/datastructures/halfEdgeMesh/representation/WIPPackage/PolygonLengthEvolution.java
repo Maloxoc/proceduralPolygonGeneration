@@ -77,7 +77,7 @@ final class PolygonLengthEvolution {
                 n
         );
 
-        Vector2D translation = this.useTranslation ? new Vector2D(genes[n], genes[n+1]) : new Vector2D(0, 0);
+        Vector2D translation = this.useTranslation ? new Vector2D(genes[n], genes[n+1]) : Vector2D.ZERO;
 
         Vector2D[] vertices = buildVertices(
                 lengths,

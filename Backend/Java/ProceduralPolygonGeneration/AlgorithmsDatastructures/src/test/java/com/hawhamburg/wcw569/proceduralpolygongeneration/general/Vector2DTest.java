@@ -73,7 +73,7 @@ class Vector2DTest {
 
     private static Stream<Arguments> lengthCases() {
         return Stream.of(
-                Arguments.of(new Vector2D(0, 0), 0),
+                Arguments.of(Vector2D.ZERO, 0),
                 Arguments.of(new Vector2D(1, 0), 1),
                 Arguments.of(new Vector2D(0, 1), 1),
                 Arguments.of(new Vector2D(-1, 0), 1),
@@ -92,7 +92,7 @@ class Vector2DTest {
     @Test
     void angleToRejectsZeroVector() {
         Vector2D vector = new Vector2D(1, 0);
-        Vector2D zero = new Vector2D(0, 0);
+        Vector2D zero = Vector2D.ZERO;
 
         assertThrows(ArithmeticException.class, () -> vector.angleTo(zero));
         assertThrows(ArithmeticException.class, () -> zero.angleTo(vector));
@@ -174,7 +174,7 @@ class Vector2DTest {
     void normalizeRejectsZeroVector() {
         assertThrows(
                 ArithmeticException.class,
-                () -> new Vector2D(0, 0).normalize()
+                Vector2D.ZERO::normalize
         );
     }
 
@@ -213,7 +213,7 @@ class Vector2DTest {
 
     private static Stream<Arguments> multiplicationCases() {
         return Stream.of(
-                Arguments.of(new Vector2D(1, 2), 0, new Vector2D(0, 0)),
+                Arguments.of(new Vector2D(1, 2), 0, Vector2D.ZERO),
                 Arguments.of(new Vector2D(1, 2), 1, new Vector2D(1, 2)),
                 Arguments.of(new Vector2D(1, 2), 2, new Vector2D(2, 4)),
                 Arguments.of(new Vector2D(1, 2), -1, new Vector2D(-1, -2)),

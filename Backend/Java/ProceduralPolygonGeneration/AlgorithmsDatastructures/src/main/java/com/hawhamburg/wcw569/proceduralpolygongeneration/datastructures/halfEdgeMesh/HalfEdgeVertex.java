@@ -66,7 +66,7 @@ public class HalfEdgeVertex implements Serializable, Translatable {
 
     @Override
     public boolean translate(Vector2D vector) {
-        if (vector.equals(new Vector2D(0, 0))) return false;
+        if (vector.equals(Vector2D.ZERO)) return false;
         this.position = this.position.add(vector);
         return true;
     }

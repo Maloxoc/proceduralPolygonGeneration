@@ -139,7 +139,7 @@ public class HalfEdgeMesh implements Serializable, Translatable {
      */
     public boolean translate(Vector2D vector){
         vector = this.rounder.round(vector);
-        if (vector.equals(new Vector2D(0, 0))) return false;
+        if (vector.equals(Vector2D.ZERO)) return false;
 
         boolean translated = false;
         for (HalfEdgeVertex vertex : this.getVertices()){

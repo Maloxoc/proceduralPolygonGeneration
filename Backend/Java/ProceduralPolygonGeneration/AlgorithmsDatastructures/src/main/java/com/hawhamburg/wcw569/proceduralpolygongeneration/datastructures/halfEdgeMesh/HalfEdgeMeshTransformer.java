@@ -28,7 +28,7 @@ public abstract class HalfEdgeMeshTransformer <T> {
         this.mesh = mesh;
         this.generator = new IdGenerator();
 
-        this.startingPoint = new Vector2D(0, 0);
+        this.startingPoint = Vector2D.ZERO;
     }
 
     /**

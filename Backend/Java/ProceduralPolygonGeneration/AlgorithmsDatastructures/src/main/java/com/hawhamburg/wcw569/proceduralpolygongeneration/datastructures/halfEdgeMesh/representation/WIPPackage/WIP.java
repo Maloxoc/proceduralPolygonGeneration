@@ -119,8 +119,8 @@ public class WIP {
         long calcTime = System.nanoTime();
         // Erst Genetisch closen und dann über ojAlgo
 
-        Vector2D current = new Vector2D(0, 0);
-        Vector2D currentPre = new Vector2D(0, 0);
+        Vector2D current = Vector2D.ZERO;
+        Vector2D currentPre = Vector2D.ZERO;
         for (double length : solution.lengths()){
             System.out.println("Length: " + length);
         }

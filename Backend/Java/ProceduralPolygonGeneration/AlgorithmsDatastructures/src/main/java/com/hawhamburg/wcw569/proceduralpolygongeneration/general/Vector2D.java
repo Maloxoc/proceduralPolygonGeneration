@@ -14,6 +14,8 @@ import java.io.Serializable;
  */
 @PublicClass
 public record Vector2D(double x, double y) implements Serializable {
+    public static final Vector2D ZERO = new Vector2D(0, 0);
+
     private static final double THRESHOLD = 1.0E-12;
 
     /**

@@ -48,7 +48,7 @@ class Vector2DInvariantsTest {
 
     private static Stream<Vector2D> vectors() {
         return Stream.of(
-                new Vector2D(0, 0),
+                Vector2D.ZERO,
                 new Vector2D(1, 0),
                 new Vector2D(0, 1),
                 new Vector2D(-1, 0),
@@ -101,7 +101,7 @@ class Vector2DInvariantsTest {
     @ParameterizedTest
     @MethodSource("vectorPairs")
     void additionHasZeroAsIdentity(Vector2D vector, Vector2D ignored) {
-        Vector2D zero = new Vector2D(0, 0);
+        Vector2D zero = Vector2D.ZERO;
 
         assertVectorEquals(vector, vector.add(zero));
         assertVectorEquals(vector, zero.add(vector));
@@ -120,7 +120,7 @@ class Vector2DInvariantsTest {
     @MethodSource("vectorPairs")
     void subtractingVectorFromItselfProducesZero(Vector2D a, Vector2D ignored) {
         assertVectorEquals(
-                new Vector2D(0, 0),
+                Vector2D.ZERO,
                 a.sub(a)
         );
     }
@@ -145,7 +145,7 @@ class Vector2DInvariantsTest {
     @MethodSource("vectors")
     void multiplicationByZeroProducesZero(Vector2D vector) {
         assertVectorEquals(
-                new Vector2D(0, 0),
+                Vector2D.ZERO,
                 vector.mul(0)
         );
     }
@@ -515,7 +515,7 @@ class Vector2DInvariantsTest {
     void normalizingZeroVectorThrowsException() {
         assertThrows(
                 ArithmeticException.class,
-                () -> new Vector2D(0, 0).normalize()
+                Vector2D.ZERO::normalize
         );
     }
 
