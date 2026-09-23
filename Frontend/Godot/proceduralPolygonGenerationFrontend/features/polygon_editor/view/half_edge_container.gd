@@ -142,13 +142,7 @@ func _to_coordinate_string(p: Vector2) -> String:
 	return out
 
 func load_mesh(n: String, i: int) -> void:
-	var endpoint: APIConfig.endpoint
-	if i >= 0:
-		endpoint = APIConfig.endpoint.GET_MESH
-	else:
-		endpoint = APIConfig.endpoint.GET_LATEST_MESH
-	
-	APIClient.request_with(endpoint, n, _on_new_mesh_received, i)
+	PolygonAPI.load_mesh(n, i, _on_new_mesh_received)
 	
 
 func _on_new_mesh_received(json_data: Dictionary) -> void:

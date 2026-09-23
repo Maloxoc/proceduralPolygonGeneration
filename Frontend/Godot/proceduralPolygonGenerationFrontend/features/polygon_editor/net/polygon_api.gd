@@ -39,3 +39,12 @@ static func generate_new_mesh(mesh: HalfEdgeMesh, sample: DTO.PolygonSample, cal
 	var dto := mesh_to_dto(mesh)
 	sample.mesh = dto
 	APIClient.request_with(APIConfig.endpoint.GENERATE_MESH, sample, callback)
+	
+static func load_mesh(n: String, i: int, callback: Callable) -> void:
+	var endpoint: APIConfig.endpoint
+	if i >= 0:
+		endpoint = APIConfig.endpoint.GET_MESH
+	else:
+		endpoint = APIConfig.endpoint.GET_LATEST_MESH
+
+	APIClient.request_with(endpoint, n, callback, i)
