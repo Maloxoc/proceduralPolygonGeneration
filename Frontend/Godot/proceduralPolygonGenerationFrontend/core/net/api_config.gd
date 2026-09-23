@@ -15,6 +15,8 @@ enum endpoint {
 	GENERATE_NEW_IMAGE
 }
 
+enum parse_options {RAW, JSON}
+
 const APPLICATION_JSON: Array[String] = ["Content-Type: application/json"]
 const PLAIN_TEXT: Array[String] = ["Content-Type: text/plain"]
 

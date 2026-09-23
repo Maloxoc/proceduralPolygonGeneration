@@ -1,26 +1,25 @@
 extends Node
 
 var base_url := GlobalConsts.BASE_URL
-enum parse_options {RAW, JSON}
 
 func fire_and_forget(api: APIConfig.endpoint):
 	fire_and_forget_with(api, "")
 
 func fire_and_forget_with(api: APIConfig.endpoint, data):
-	request_with_typed(api, data, parse_options.RAW, func (_x): pass)
+	request_with_typed(api, data, APIConfig.parse_options.RAW, func (_x): pass)
 
 func request(api: APIConfig.endpoint, callback: Callable):
-	request_typed(api, parse_options.JSON, callback)
+	request_typed(api, APIConfig.parse_options.JSON, callback)
 
-func request_typed(api: APIConfig.endpoint, return_type: parse_options, callback: Callable):
+func request_typed(api: APIConfig.endpoint, return_type: APIConfig.parse_options, callback: Callable):
 	request_with_typed(api, "", return_type, callback)
 
 func request_with(api: APIConfig.endpoint, data, callback: Callable, ...endpoint_data):
-	var args: Array = [api, data, parse_options.JSON, callback]
+	var args: Array = [api, data, APIConfig.parse_options.JSON, callback]
 	args.append_array(endpoint_data)
 	self.request_with_typed.callv(args)
 
-func request_with_typed(api: APIConfig.endpoint, data, return_type: parse_options, callback: Callable, ...endpoint_data):
+func request_with_typed(api: APIConfig.endpoint, data, return_type: APIConfig.parse_options, callback: Callable, ...endpoint_data):
 	var args: Array[Variant] = [api]
 	args.append_array(endpoint_data)
 	
@@ -41,7 +40,7 @@ func request_with_typed(api: APIConfig.endpoint, data, return_type: parse_option
 		callback.call(response_data["result"])
 	
 ## Starts a specified HTTP Request asynchronously. Informs the callback when the response has arrived
-func _start_request(url: String, header: Array[String], method: HTTPClient.Method, data, return_type: parse_options):
+func _start_request(url: String, header: Array[String], method: HTTPClient.Method, data, return_type: APIConfig.parse_options):
 	var response_data := {}
 	
 	if data is DTO:
@@ -58,11 +57,11 @@ func _start_request(url: String, header: Array[String], method: HTTPClient.Metho
 	return response_data
 
 ## parses a generic HTTPRequest response
-static func _parse_response(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray, return_type: parse_options) -> Dictionary:
+static func _parse_response(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray, return_type: APIConfig.parse_options) -> Dictionary:
 	if result == OK && response_code == 200:
 		match return_type:
-			parse_options.RAW: return {"err": OK, "result": body}
-			parse_options.JSON: return _parse_json(body)
+			APIConfig.parse_options.RAW: return {"err": OK, "result": body}
+			APIConfig.parse_options.JSON: return _parse_json(body)
 	
 	var error_message := "Something went wrong when parsing the response: result: {0}; response code: {1}; headers:\n".format([result, response_code])
 	for h: String in headers:

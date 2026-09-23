@@ -161,7 +161,7 @@ func _display_image(img: Image) -> void:
 
 
 func _on_generate_pressed() -> void:
-	APIClient.request_with_typed(APIConfig.endpoint.GENERATE_NEW_IMAGE, current_sample, APIClient.parse_options.RAW, self._on_generate_from_sample_request_completed)
+	APIClient.request_with_typed(APIConfig.endpoint.GENERATE_NEW_IMAGE, current_sample, APIConfig.parse_options.RAW, self._on_generate_from_sample_request_completed)
 
 
 func _on_save_sample_pressed() -> void:

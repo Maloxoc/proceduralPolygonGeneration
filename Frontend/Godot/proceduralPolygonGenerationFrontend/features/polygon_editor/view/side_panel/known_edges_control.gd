@@ -21,7 +21,7 @@ func add_edge(p1: Vector2, p2: Vector2) -> void:
 	$Seperator/AvailableEdges/EdgeList.add_child(edge)
 
 func reset() -> void:
-	APIClient.request_typed(APIConfig.endpoint.DELETE_EDGES, APIClient.parse_options.RAW, _on_edge_deleter_request_completed)
+	APIClient.request_typed(APIConfig.endpoint.DELETE_EDGES, APIConfig.parse_options.RAW, _on_edge_deleter_request_completed)
 
 
 func _handle_selection(p1: Vector2, p2: Vector2):
