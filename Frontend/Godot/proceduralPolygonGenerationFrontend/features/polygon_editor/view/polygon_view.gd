@@ -119,6 +119,7 @@ func _on_reset_pressed() -> void:
 	$HalfEdgeContainer/PositionAbstraction/HalfEdgeMeshController.reset()
 	$HalfEdgeContainer.delete_edge()
 	_set_state(State.IDLE)
+	_update_start_info_visibility()
 	
 
 func _on_reset_backend_pressed() -> void:
