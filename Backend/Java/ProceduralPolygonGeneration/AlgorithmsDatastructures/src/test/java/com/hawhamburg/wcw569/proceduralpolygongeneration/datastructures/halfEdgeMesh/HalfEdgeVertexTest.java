@@ -74,9 +74,9 @@ class HalfEdgeVertexTest {
         bc.setNext(ca);
         ca.setNext(ab);
 
-        a.setRepresentative(ab);
-        b.setRepresentative(bc);
-        c.setRepresentative(ca);
+        a.informAboutEdge(ab);
+        b.informAboutEdge(bc);
+        c.informAboutEdge(ca);
 
         // may not be wanted, needs investigation
         ab.getOppositeEdge().setNext(ca.getOppositeEdge());
@@ -97,9 +97,9 @@ class HalfEdgeVertexTest {
         HalfEdge a = HalfEdge.createEdge(v1, v2);
         HalfEdge b = HalfEdge.createEdge(v1, v3);
 
-        v1.setRepresentative(a);
+        v1.informAboutEdge(a);
         assertEquals(a, v1.getRepresentative());
-        v1.setRepresentative(b);
+        v1.informAboutEdge(b);
         assertEquals(a, v1.getRepresentative());
     }
 }

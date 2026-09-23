@@ -48,7 +48,7 @@ public class EdgeChainBuilder {
         HalfEdge added = this.mesh.addEdge(start, end);
         HalfEdge opposite = added.getOppositeEdge();
 
-        start.setRepresentative(added);
+        start.informAboutEdge(added);
 
         if (this.lastAdded != null) {
             this.lastAdded.setNext(added);
@@ -64,7 +64,7 @@ public class EdgeChainBuilder {
      * @return the finished mesh
      */
     public HalfEdgeMesh finish(){
-        this.lastVertex.setRepresentative(this.lastAddedOpposite);
+        this.lastVertex.informAboutEdge(this.lastAddedOpposite);
         HalfEdgeMesh out = this.mesh;
         reset();
 

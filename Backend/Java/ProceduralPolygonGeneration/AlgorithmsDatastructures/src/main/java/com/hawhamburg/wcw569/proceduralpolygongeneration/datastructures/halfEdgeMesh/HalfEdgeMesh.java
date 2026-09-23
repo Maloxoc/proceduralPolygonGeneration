@@ -44,8 +44,8 @@ public class HalfEdgeMesh implements Serializable, Translatable {
         HalfEdge edge = HalfEdge.createEdge(start, end);
         if (this.edges.add(edge)) {
             this.edges.add(edge.getOppositeEdge());
-            start.setRepresentative(edge);
-            end.setRepresentative(edge.getOppositeEdge());
+            start.informAboutEdge(edge);
+            end.informAboutEdge(edge.getOppositeEdge());
             return edge;
         }
 

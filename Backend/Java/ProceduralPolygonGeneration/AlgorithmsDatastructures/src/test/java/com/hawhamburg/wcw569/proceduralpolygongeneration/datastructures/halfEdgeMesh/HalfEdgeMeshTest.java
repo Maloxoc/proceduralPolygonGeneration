@@ -133,6 +133,10 @@ class HalfEdgeMeshTest {
         HalfEdgeVertex b = mesh.addVertex(new Vector2D(1, 0));
         HalfEdgeVertex c = mesh.addVertex(new Vector2D(0, 1));
 
+        a.setDynamicUpdates(false);
+        b.setDynamicUpdates(false);
+        c.setDynamicUpdates(false);
+
         HalfEdge ab = mesh.addEdge(a, b);
         HalfEdge bc = mesh.addEdge(b, c);
         HalfEdge ca = mesh.addEdge(c, a);
@@ -155,6 +159,10 @@ class HalfEdgeMeshTest {
         HalfEdgeVertex b = mesh.addVertex(new Vector2D(1, 0));
         HalfEdgeVertex c = mesh.addVertex(new Vector2D(2, 0));
 
+        a.setDynamicUpdates(false);
+        b.setDynamicUpdates(false);
+        c.setDynamicUpdates(false);
+
         HalfEdge ab = mesh.addEdge(a, b);
         HalfEdge bc = mesh.addEdge(b, c);
 
@@ -172,6 +180,10 @@ class HalfEdgeMeshTest {
         HalfEdgeVertex a = mesh.addVertex(Vector2D.ZERO);
         HalfEdgeVertex b = mesh.addVertex(new Vector2D(1, 0));
         HalfEdgeVertex c = mesh.addVertex(new Vector2D(0, 1));
+
+        a.setDynamicUpdates(false);
+        b.setDynamicUpdates(false);
+        c.setDynamicUpdates(false);
 
         HalfEdge ab = mesh.addEdge(a, b);
         HalfEdge bc = mesh.addEdge(b, c);
@@ -199,6 +211,11 @@ class HalfEdgeMeshTest {
         HalfEdgeVertex b = mesh.addVertex(new Vector2D(1, 0));
         HalfEdgeVertex c = mesh.addVertex(new Vector2D(2, 0));
         HalfEdgeVertex d = mesh.addVertex(new Vector2D(3, 0));
+
+        a.setDynamicUpdates(false);
+        b.setDynamicUpdates(false);
+        c.setDynamicUpdates(false);
+        d.setDynamicUpdates(false);
 
         HalfEdge ab = mesh.addEdge(a, b);
         HalfEdge bc = mesh.addEdge(b, c);
@@ -230,6 +247,12 @@ class HalfEdgeMeshTest {
 
         HalfEdgeVertex b1 = mesh1.addVertex(Vector2D.ZERO);
         HalfEdgeVertex b2 = mesh2.addVertex(Vector2D.ZERO);
+
+
+        a1.setDynamicUpdates(false);
+        b1.setDynamicUpdates(false);
+        a2.setDynamicUpdates(false);
+        b2.setDynamicUpdates(false);
 
         assertEquals(mesh1, mesh2);
 
@@ -269,6 +292,11 @@ class HalfEdgeMeshTest {
 
         HalfEdgeVertex b2 = mesh2.addVertex(new Vector2D(1, 0));
         assertEquals(mesh1, mesh2);
+
+        a1.setDynamicUpdates(false);
+        b1.setDynamicUpdates(false);
+        a2.setDynamicUpdates(false);
+        b2.setDynamicUpdates(false);
 
         mesh1.translate(ONE);
         assertNotEquals(mesh1, mesh2);
@@ -337,5 +365,87 @@ class HalfEdgeMeshTest {
 
         mesh2.addVertex(RANDOM_A);
         assertEquals(mesh1, mesh2);
+    }
+
+    @Test
+    void addingEdgesDynamicallyUpdatesNextPointersInAngularOrder() {
+        HalfEdgeMesh mesh = new HalfEdgeMesh();
+
+        HalfEdgeVertex center = mesh.addVertex(Vector2D.ZERO);
+        HalfEdgeVertex right = mesh.addVertex(Vector2D.RIGHT);
+        HalfEdgeVertex up = mesh.addVertex(new Vector2D(0, 1));
+        HalfEdgeVertex left = mesh.addVertex(new Vector2D(-1, 0));
+        HalfEdgeVertex down = mesh.addVertex(new Vector2D(0, -1));
+
+        // Add deliberately out of angular order:
+        HalfEdge rightEdge = mesh.addEdge(center, right);
+        HalfEdge leftEdge = mesh.addEdge(center, left);
+        HalfEdge upEdge = mesh.addEdge(center, up);
+        HalfEdge downEdge = mesh.addEdge(center, down);
+
+        // The outgoing edges around the center are ordered:
+        //
+        // right (0°)
+        // up    (90°)
+        // left  (180°)
+        // down  (270°)
+        //
+        // For each outgoing edge E:
+        // E.opposite.next == the next outgoing edge in CCW order.
+
+        assertSame(upEdge, rightEdge.getOppositeEdge().getNext());
+        assertSame(leftEdge, upEdge.getOppositeEdge().getNext());
+        assertSame(downEdge, leftEdge.getOppositeEdge().getNext());
+        assertSame(rightEdge, downEdge.getOppositeEdge().getNext());
+    }
+
+    @Test
+    void addingAnEdgeUpdatesPreviouslyCreatedEdges() {
+        HalfEdgeMesh mesh = new HalfEdgeMesh();
+
+        HalfEdgeVertex center = mesh.addVertex(Vector2D.ZERO);
+        HalfEdgeVertex right = mesh.addVertex(Vector2D.RIGHT);
+        HalfEdgeVertex up = mesh.addVertex(new Vector2D(0, 1));
+        HalfEdgeVertex left = mesh.addVertex(new Vector2D(-1, 0));
+
+        HalfEdge rightEdge = mesh.addEdge(center, right);
+
+        // With only one outgoing edge, it points to itself.
+        assertSame(rightEdge, rightEdge.getOppositeEdge().getNext());
+
+        HalfEdge leftEdge = mesh.addEdge(center, left);
+
+        // The two edges now form a cycle.
+        assertSame(leftEdge, rightEdge.getOppositeEdge().getNext());
+        assertSame(rightEdge, leftEdge.getOppositeEdge().getNext());
+
+        // Adding an edge between them must update BOTH existing relationships.
+        HalfEdge upEdge = mesh.addEdge(center, up);
+
+        assertSame(upEdge, rightEdge.getOppositeEdge().getNext());
+        assertSame(leftEdge, upEdge.getOppositeEdge().getNext());
+        assertSame(rightEdge, leftEdge.getOppositeEdge().getNext());
+    }
+
+    @Test
+    void dynamicNextPointersAreIndependentOfEdgeInsertionOrder() {
+        HalfEdgeMesh mesh = new HalfEdgeMesh();
+
+        HalfEdgeVertex center = mesh.addVertex(new Vector2D(0, 0));
+        HalfEdgeVertex right = mesh.addVertex(new Vector2D(1, 0));
+        HalfEdgeVertex up = mesh.addVertex(new Vector2D(0, 1));
+        HalfEdgeVertex left = mesh.addVertex(new Vector2D(-1, 0));
+        HalfEdgeVertex down = mesh.addVertex(new Vector2D(0, -1));
+
+        // Completely different insertion order.
+        HalfEdge downEdge = mesh.addEdge(center, down);
+        HalfEdge leftEdge = mesh.addEdge(center, left);
+        HalfEdge rightEdge = mesh.addEdge(center, right);
+        HalfEdge upEdge = mesh.addEdge(center, up);
+
+        assertSame(upEdge, rightEdge.getOppositeEdge().getNext());
+        assertSame(leftEdge, upEdge.getOppositeEdge().getNext());
+        assertSame(downEdge, leftEdge.getOppositeEdge().getNext());
+        assertSame(rightEdge, downEdge.getOppositeEdge().getNext());
     }
 }
