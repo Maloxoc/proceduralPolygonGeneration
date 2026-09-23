@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cl8mp80pa5a32"]
 
 [ext_resource type="Script" uid="uid://c12rlnywam37t" path="res://features/polygon_editor/view/side_panel/edge_representation.gd" id="1_3pe18"]
-[ext_resource type="PackedScene" uid="uid://qvq7wjwv4pw4" path="res://features/polygon_editor/visuals/helper/ring.tscn" id="1_xyq1v"]
+[ext_resource type="PackedScene" uid="uid://qvq7wjwv4pw4" path="res://shared_ui/marker/ring.tscn" id="1_xyq1v"]
 
 [node name="EdgeRepresentation" type="Control" unique_id=1594967244]
 layout_mode = 3

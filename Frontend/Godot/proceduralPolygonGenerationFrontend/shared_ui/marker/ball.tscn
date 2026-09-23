@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dmaefif1h56w6"]
 
-[ext_resource type="Script" uid="uid://cey05ccfx4vpl" path="res://features/polygon_editor/visuals/helper/ball.gd" id="1_wnopa"]
-[ext_resource type="PackedScene" uid="uid://qvq7wjwv4pw4" path="res://features/polygon_editor/visuals/helper/ring.tscn" id="2_uvh7i"]
+[ext_resource type="Script" uid="uid://cey05ccfx4vpl" path="res://shared_ui/marker/ball.gd" id="1_wnopa"]
+[ext_resource type="PackedScene" uid="uid://qvq7wjwv4pw4" path="res://shared_ui/marker/ring.tscn" id="2_uvh7i"]
 
 [sub_resource type="Gradient" id="Gradient_xl42c"]
 interpolation_mode = 2
