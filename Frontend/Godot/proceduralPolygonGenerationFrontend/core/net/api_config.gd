@@ -20,6 +20,8 @@ enum parse_options {RAW, JSON}
 const APPLICATION_JSON: Array[String] = ["Content-Type: application/json"]
 const PLAIN_TEXT: Array[String] = ["Content-Type: text/plain"]
 
+## Single source of truth: URL path, headers, and HTTP method per [enum endpoint]. 
+## To add a new endpoint, add one enum value here and one entry below — nothing else needs to change.
 static var _configs: Dictionary [endpoint, Dictionary]= {
 	endpoint.ADD_EDGES: _create_config("edges", APPLICATION_JSON, HTTPClient.Method.METHOD_POST),
 	endpoint.GET_EDGES: _create_config("edges", APPLICATION_JSON, HTTPClient.Method.METHOD_GET),
