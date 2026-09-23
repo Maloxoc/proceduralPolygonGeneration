@@ -26,7 +26,13 @@ func _process(_delta: float) -> void:
 		State.PANNING: $HalfEdgeContainer.move(current_mouse_pos - last_mouse_pos)
 		_: pass
 	last_mouse_pos = current_mouse_pos
-		
+
+func _gui_input(event: InputEvent) -> void:
+	if (not $HalfEdgeContainer.is_mesh_empty()):
+		if (event.is_action("zoom_in")):
+			_on_zoom_in()
+		elif (event.is_action("zoom_out")):
+			_on_zoom_out()
 
 func _unhandled_input(event: InputEvent) -> void:
 	match self.state:
