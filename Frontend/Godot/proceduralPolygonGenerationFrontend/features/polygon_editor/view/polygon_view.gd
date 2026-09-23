@@ -1,4 +1,3 @@
-#TODO: $StartInfo.visible
 extends Control
 
 @export
