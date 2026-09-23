@@ -1,3 +1,4 @@
+#TODO: $StartInfo.visible
 extends Control
 
 @export
@@ -5,88 +6,94 @@ var zoom_factor := 0.9
 
 static var edge_representation := preload("res://features/polygon_editor/view/side_panel/edge_representation.tscn")
 
-var react := false
-var connected := false
-var is_drawing := false
-var starting := true
-var carrying_edge := false
-
-var panning := false
-var last_mouse_pos : Vector2
+enum State { IDLE, DRAWING, CARRYING_EDGE, PANNING }
+var state: State = State.IDLE
 
 @onready var drawline: SimpleLine = $HalfEdgeContainer.get_drawline()
+var last_mouse_pos : Vector2
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	last_mouse_pos = get_global_mouse_position()
-	if visible:
-		_connect_to_signals()
-		react = true
+	set_process(visible)
+
+func _on_visibility_changed() -> void:
+	set_process(visible)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	var current_mouse_pos := get_global_mouse_position()
-	if is_drawing:
-		drawline.reposition_last_point()
-	elif panning:
-		$HalfEdgeContainer.move(current_mouse_pos - last_mouse_pos)
-	
+	match state:
+		State.DRAWING: drawline.reposition_last_point()
+		State.PANNING: $HalfEdgeContainer.move(current_mouse_pos - last_mouse_pos)
+		_: pass
 	last_mouse_pos = current_mouse_pos
 		
 
-func _on_draw_line_changed():
-	if react and not panning:
-		if carrying_edge:
-			if InputControl.draw_line:
-				$HalfEdgeContainer.place_edge()
-				carrying_edge = false
-				
-				starting = false
-				$StartInfo.visible = false
-			
-			return
-			
-		if starting and InputControl.draw_line:
-			drawline.add_point_at_mouse()
-			drawline.fixate_last_point()
-			
-			drawline.add_point_at_mouse()
-			
-			$StartInfo.visible = false
-			starting = false
-			is_drawing = true
-			return
-		
-		# should start drawing
-		if InputControl.draw_line and $HalfEdgeContainer.is_mouse_at_legal_point():
-			var selected_point: Vector2 = $HalfEdgeContainer.get_selected_point()
-			if selected_point == Vector2.INF:
-				return
-			
-			drawline.add_new_point(selected_point)
-			
-			drawline.add_point_at_mouse()
-			is_drawing = true
-		
-		# should stop drawing
-		elif is_drawing and not InputControl.draw_line:
-			is_drawing = false
-			$HalfEdgeContainer.add_edge()
-			drawline.reset()
+func _unhandled_input(event: InputEvent) -> void:
+	match self.state:
+		State.IDLE:				_handle_idle_input(event)
+		State.DRAWING:			_handle_drawing_input(event)
+		State.CARRYING_EDGE:	_handle_carrying_edge_input(event)
+		State.PANNING:			_handle_panning_input(event)
+	
+func _handle_idle_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pan"):
+		_set_state(State.PANNING)
+	elif event.is_action_pressed("DrawLine"):
+		_start_drawing()
 
-func _on_pan_changed() -> void:
-	if not react:
-		return
-	
-	if is_drawing:
-		return
-	
-	if InputControl.pan:
-		Input.set_default_cursor_shape(Input.CURSOR_MOVE)
-		panning = true
+func _start_drawing() -> void:
+	if $HalfEdgeContainer.is_mesh_empty():
+		drawline.add_point_at_mouse()
+		drawline.fixate_last_point()
+		drawline.add_point_at_mouse()
 	else:
+		if not $HalfEdgeContainer.is_mouse_at_legal_point():
+			return
+		
+		var selected_point: Vector2 = $HalfEdgeContainer.get_selected_point()
+		if selected_point == Vector2.INF:
+			return
+		
+		drawline.add_new_point(selected_point)
+		drawline.add_point_at_mouse()
+	
+	_set_state(State.DRAWING)
+
+func _handle_drawing_input(event: InputEvent) -> void:
+	if event.is_action_released("DrawLine"):
+		$HalfEdgeContainer.add_edge()
+		drawline.reset()
+		_set_state(State.IDLE)
+
+func _handle_carrying_edge_input(event: InputEvent) -> void:
+	if event.is_action_pressed("DrawLine"):
+		$HalfEdgeContainer.place_edge()
+		_set_state(State.IDLE)
+
+func _handle_panning_input(event: InputEvent) -> void:
+	if event.is_action_released("pan"):
+		_set_state(State.IDLE)
+
+func _set_state(new_state: State) -> void:
+	if new_state == state:
+		return
+	
+	_exit_state(state)
+	state = new_state
+	_enter_state(state)
+	_update_start_info_visibility()
+
+func _enter_state(s: State) -> void:
+	if s == State.PANNING:
+		Input.set_default_cursor_shape(Input.CURSOR_MOVE)
+
+func _exit_state(s: State) -> void:
+	if s == State.PANNING:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-		panning = false
+
+func _update_start_info_visibility() -> void:
+	$StartInfo.visible = (state in [State.IDLE, State.CARRYING_EDGE, State.PANNING]) and$HalfEdgeContainer.is_mesh_empty()
 
 func _on_zoom_in() -> void:
 	$HalfEdgeContainer.zoom(1.0 / zoom_factor)
@@ -95,49 +102,19 @@ func _on_zoom_in() -> void:
 func _on_zoom_out() -> void:
 	$HalfEdgeContainer.zoom(zoom_factor)
 
-func _on_visibility_changed() -> void:
-	if visible and not connected:
-		_connect_to_signals()
-	elif connected:
-		_disconnect_from_signals()
-
-func _connect_to_signals() -> void:
-	InputControl.draw_line_changed.connect(_on_draw_line_changed)
-	InputControl.pan_changed.connect(_on_pan_changed)
-	InputControl.zoom_in.connect(_on_zoom_in)
-	InputControl.zoom_out.connect(_on_zoom_out)
-	connected = true
-
-func _disconnect_from_signals() -> void:
-	InputControl.draw_line_changed.disconnect(_on_draw_line_changed)
-	InputControl.pan_changed.disconnect(_on_pan_changed)
-	InputControl.zoom_in.disconnect(_on_zoom_in)
-	InputControl.zoom_out.disconnect(_on_zoom_out)
-	connected = false
-
-
 func _handle_edge_selected(p1: Vector2, p2:Vector2) -> void:
 	$SideControls/knownEdgesControler._on_menu_toggle_toggled()
 	var edge := edge_representation.instantiate()
 	edge.set_points(p1, p2)
 	edge.activate_inputs()
 	$HalfEdgeContainer.set_edge(edge)
-	carrying_edge = true
-	
-	$StartInfo.visible = false
-
-
-func _on_mouse_entered() -> void:
-	react = true
-
-func _on_mouse_exited() -> void:
-	react = false
-
+	_set_state(State.CARRYING_EDGE)
 
 func _on_reset_pressed() -> void:
 	$HalfEdgeContainer/PositionAbstraction/HalfEdgeMeshController.reset()
-	self.starting = true
-	$StartInfo.visible = true
+	$HalfEdgeContainer.delete_edge()
+	_set_state(State.IDLE)
+	
 
 func _on_reset_backend_pressed() -> void:
 	_on_reset_pressed()

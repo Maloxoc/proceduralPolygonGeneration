@@ -93,10 +93,7 @@ func set_edge(e: Node) -> void:
 func place_edge() -> void:
 	if edge:
 		mesh_controller.add_edge(edge.point1, edge.point2)
-		local_position.remove_child(edge)
-		edge.deactivate_inputs()
-		edge.queue_free()
-		edge = null
+		delete_edge()
 
 func move(vec: Vector2) -> void:
 	local_position.position += vec
@@ -144,6 +141,16 @@ func _to_coordinate_string(p: Vector2) -> String:
 
 func load_mesh(n: String, i: int) -> void:
 	PolygonAPI.load_mesh(n, i, _on_new_mesh_received)
+
+func is_mesh_empty() -> bool:
+	return mesh_controller.get_vertex_count() == 0
+
+func delete_edge():
+	if edge:
+		local_position.remove_child(edge)
+		edge.deactivate_inputs()
+		edge.queue_free()
+		edge = null
 	
 
 func _on_new_mesh_received(json_data: Dictionary) -> void:
