@@ -18,7 +18,6 @@
 ## reaches this node. The trade-off is that drawing/panning gestures keep
 ## working even once the mouse leaves the viewport.
 extends Control
-class_name a
 
 @export
 var zoom_factor := 0.9
