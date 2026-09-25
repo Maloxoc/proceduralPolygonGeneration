@@ -4,8 +4,8 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.He
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.SimpleTiledIdModel;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.DirectHalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileManager;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
@@ -25,7 +25,7 @@ import java.util.*;
  */
 @TypeHierarchy("WIP")
 @PublicClass
-public class WIPTransformer extends DirectHalfEdgeMeshGenerator<Object> {
+public class WIPTransformer extends HalfEdgeMeshGenerator {
     private static HalfEdgeMesh outMesh = new HalfEdgeMesh();
 
     private final NumberIdDictionary directionDictionary;
