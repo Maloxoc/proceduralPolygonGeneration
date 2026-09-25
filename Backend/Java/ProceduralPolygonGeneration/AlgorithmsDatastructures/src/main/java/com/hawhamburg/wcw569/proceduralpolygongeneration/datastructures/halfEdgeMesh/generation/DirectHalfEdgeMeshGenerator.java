@@ -1,5 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictionary.IdGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
