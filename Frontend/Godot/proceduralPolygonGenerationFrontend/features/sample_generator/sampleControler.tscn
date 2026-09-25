@@ -199,15 +199,11 @@ text = "Model Type"
 [node name="ModelType" type="OptionButton" parent="SampleControlPanel/ScrollContainer/SampleCreationPanel/ModelTypeControler" unique_id=951158573]
 layout_mode = 2
 selected = 0
-item_count = 4
+item_count = 2
 popup/item_0/text = "overlapping"
 popup/item_0/id = 0
 popup/item_1/text = "simpletiled"
 popup/item_1/id = 1
-popup/item_2/text = "graph"
-popup/item_2/id = 2
-popup/item_3/text = "simpletiled_id"
-popup/item_3/id = 3
 script = ExtResource("3_4y47a")
 metadata/_custom_type_script = "uid://dppy3empo50ek"
 
