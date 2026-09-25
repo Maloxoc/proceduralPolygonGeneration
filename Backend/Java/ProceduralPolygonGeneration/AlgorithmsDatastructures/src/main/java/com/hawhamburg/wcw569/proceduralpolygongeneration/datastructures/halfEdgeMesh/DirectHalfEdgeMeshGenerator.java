@@ -14,16 +14,16 @@ import java.util.List;
  * representation the simpletiled Model can work with.
  * @param <T> How the Mesh will be represented in a List
  */
-@TypeHierarchy("transformer")
+@TypeHierarchy("direct")
 @PublicClass
-public abstract class HalfEdgeMeshTransformer <T> {
+public abstract class DirectHalfEdgeMeshGenerator<T> {
     private final List<T> representation;
     private final HalfEdgeMesh mesh;
     private final IdGenerator generator;
 
     private Vector2D startingPoint;
 
-    protected HalfEdgeMeshTransformer(HalfEdgeMesh mesh) {
+    protected DirectHalfEdgeMeshGenerator(HalfEdgeMesh mesh) {
         this.representation = new ArrayList<>();
         this.mesh = mesh;
         this.generator = new IdGenerator();
