@@ -31,9 +31,11 @@ public class IdTileManager {
      * @param neighbourId the ID of the neighbor
      * @param direction the direction in which the neighbor can be found.
      *                  Normally, directions should be considered to be <br>
-     *                          . 0 .                                   <br>
-     *                          3 C 1                                   <br>
-     *                          . 2 .                                   <br>
+     *                  <code>
+     *                          . 0 . <br>
+     *                          3 C 1 <br>
+     *                          . 2 . <br>
+     *                  </code>
      */
     @PublicMethod
     public void addNeighbourTo(long id, long neighbourId, int direction){
