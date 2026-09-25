@@ -5,13 +5,17 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdge
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.DirectHalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.helper.EdgeChainBuilder;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileExtractor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.conversion.NumberMapConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Base class used to represent Edge chains for use in the simpletiled WFC Model. Transforms a {@link HalfEdgeMesh} into a
@@ -27,6 +31,12 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
         this.longestChain = mesh.getStartOfLongestChain().collectChain();
         HalfEdgeVertex first = this.getLongestChain().getFirst().getStartVertex();
         this.setStartingPoint(first.getVector());
+    }
+
+    @Override
+    protected Set<IdTile> extractRepresentation(){
+        IdTileExtractor extractor = new IdTileExtractor(List.of(this.getDirectRepresentation()), this.representsLoop());
+        return extractor.getIdTiles();
     }
 
     /**
@@ -61,6 +71,12 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
         }
 
         return builder.finish();
+    }
+
+    @Override
+    protected HalfEdgeMesh buildMesh(List<List<Integer>> generatedOutput){
+        List<List<Long>> converted = NumberMapConverter.convertToLong(generatedOutput);
+        return this.decode(converted.getFirst());
     }
 
     /**

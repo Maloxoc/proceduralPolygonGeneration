@@ -2,7 +2,6 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdg
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictionary.IdGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
@@ -17,19 +16,14 @@ import java.util.List;
  */
 @TypeHierarchy("direct")
 @PublicClass
-public abstract class DirectHalfEdgeMeshGenerator<T> {
-    private final List<T> representation;
-    private final HalfEdgeMesh mesh;
-    private final IdGenerator generator;
+public abstract class DirectHalfEdgeMeshGenerator<T> extends HalfEdgeMeshGenerator{
+    private final List<T> directRepresentation;
 
-    private Vector2D startingPoint;
+    private Vector2D startingPoint = Vector2D.ZERO;
 
     protected DirectHalfEdgeMeshGenerator(HalfEdgeMesh mesh) {
-        this.representation = new ArrayList<>();
-        this.mesh = mesh;
-        this.generator = new IdGenerator();
-
-        this.startingPoint = Vector2D.ZERO;
+        super(mesh);
+        this.directRepresentation = new ArrayList<>();
     }
 
     /**
@@ -54,16 +48,8 @@ public abstract class DirectHalfEdgeMeshGenerator<T> {
     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
      */
 
-    public List<T> getRepresentation() {
-        return this.representation;
-    }
-
-    public HalfEdgeMesh getMesh() {
-        return this.mesh;
-    }
-
-    protected IdGenerator getGenerator() {
-        return this.generator;
+    protected List<T> getDirectRepresentation() {
+        return this.directRepresentation;
     }
 
     protected Vector2D getStartingPoint() {

@@ -24,8 +24,6 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
         this.angleDictionary = new NumberIdDictionary(this.getGenerator());
         this.lengthDictionary = new NumberIdDictionary(this.getGenerator());
         this.lastVector = Vector2D.RIGHT;       //Start with a vector in x direction (could be any vector)
-
-        encode(mesh);
     }
 
     @Override
@@ -74,7 +72,7 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
     @Override
     protected void encode(HalfEdgeMesh mesh) {
         List<HalfEdge> longestChain = this.getLongestChain();
-        List<Long> representation = this.getRepresentation();
+        List<Long> representation = this.getDirectRepresentation();
         for (int i = 0; i <= longestChain.size() - 1; i++) {
             HalfEdge edge = longestChain.get(i);
             Vector2D vector = edge.getVector();

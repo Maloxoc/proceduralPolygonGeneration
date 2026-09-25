@@ -22,7 +22,6 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     public DirectEdgeRepresentation(HalfEdgeMesh mesh) {
         super(mesh);
         this.vectorDictionary = new IdDictionary<>(this.getGenerator());
-        encode(mesh);
     }
 
     @Override
@@ -44,7 +43,7 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
 
         for (HalfEdge edge : longestChain){
             Vector2D vector = edge.getVector();
-            this.getRepresentation().add(this.vectorDictionary.getId(vector));
+            this.getDirectRepresentation().add(this.vectorDictionary.getId(vector));
         }
     }
 }

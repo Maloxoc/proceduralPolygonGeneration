@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.polygonal;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
@@ -7,6 +8,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicCl
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
+import java.nio.file.Path;
 import java.util.List;
 
 /**
@@ -20,7 +22,6 @@ public class TestRepresentation extends PolygonRepresentation{
     @PublicConstructor
     public TestRepresentation(HalfEdgeMesh mesh) {
         super(mesh);
-        encode(mesh);
     }
 
     @Override
@@ -41,6 +42,11 @@ public class TestRepresentation extends PolygonRepresentation{
 
     @Override
     public HalfEdgeMesh decode(List<List<Long>> representation) {
+        return this.otherMesh;
+    }
+
+    @Override
+    public HalfEdgeMesh generate(Sample sample, Path path) {
         return this.otherMesh;
     }
 }
