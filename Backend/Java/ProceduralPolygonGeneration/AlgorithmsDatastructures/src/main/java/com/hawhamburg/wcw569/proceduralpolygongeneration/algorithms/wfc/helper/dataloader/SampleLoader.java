@@ -3,7 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.TypeConverter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.conversion.TypeConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import org.w3c.dom.Element;

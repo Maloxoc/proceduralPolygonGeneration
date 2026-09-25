@@ -2,7 +2,7 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.dataloader;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.TypeConverter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.conversion.TypeConverter;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
