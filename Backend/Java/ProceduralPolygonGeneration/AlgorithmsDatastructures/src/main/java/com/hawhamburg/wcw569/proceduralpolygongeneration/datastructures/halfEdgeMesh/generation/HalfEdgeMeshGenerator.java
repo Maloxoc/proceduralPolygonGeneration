@@ -27,6 +27,7 @@ public abstract class HalfEdgeMeshGenerator {
 
     private final HalfEdgeMesh mesh;
     private final IdGenerator generator;
+    private final Random random;
 
     private Vector2D center;
 
@@ -35,6 +36,7 @@ public abstract class HalfEdgeMeshGenerator {
         this.generator = new IdGenerator();
 
         this.center = mesh.getVector();
+        this.random = new Random();
     }
 
     /**
@@ -108,7 +110,7 @@ public abstract class HalfEdgeMeshGenerator {
      * @return the first successful seed or an empty optional, if no solution was found
      */
     private Optional<Integer> multiSeedRun(SimpleTiledIdModel model, Sample sample) {
-        Random random = new Random();
+        Random random = this.getRandom();
         Set<Integer> attemptedSeeds = new HashSet<>();
 
         int seed = random.nextInt(MAX_SEED);
@@ -196,6 +198,10 @@ public abstract class HalfEdgeMeshGenerator {
 
     private Vector2D getCenter() {
         return this.center;
+    }
+
+    protected Random getRandom() {
+        return this.random;
     }
 
     protected void setCenter(Vector2D center) {
