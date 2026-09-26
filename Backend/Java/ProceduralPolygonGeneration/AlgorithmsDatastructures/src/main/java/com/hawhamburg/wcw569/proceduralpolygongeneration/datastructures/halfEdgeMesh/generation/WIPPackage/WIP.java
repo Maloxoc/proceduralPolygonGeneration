@@ -105,7 +105,7 @@ public class WIP {
         long normalize = System.nanoTime();
         PolygonSolution preSolution = null;
         if (preCompute) {
-            PolygonLengthEvolution preSolver = new PolygonLengthEvolution(dirs, lengths, 1e-6, 1_000, 10_000, outerPolygon, true, LengthError.RELATIVE);
+            PolygonLengthEvolution preSolver = new PolygonLengthEvolution(dirs, lengths, 1e-6, 1_000, 10_000, outerPolygon, true);
             preSolution = preSolver.solve(100, 1000);//PolygonLengthSolver.solve(dirs, lengths, 1);
         }
         long preSolutionTime = System.nanoTime();

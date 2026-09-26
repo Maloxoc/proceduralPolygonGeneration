@@ -20,7 +20,6 @@ final class PolygonLengthEvolution {
 
     private final Vector2D[] outerPolygon;
     private final boolean useTranslation;
-    private final LengthError lengthError;
 
     PolygonLengthEvolution(
             Vector2D[] directions,
@@ -29,8 +28,7 @@ final class PolygonLengthEvolution {
             double closureWeight,
             double containmentWeight,
             Vector2D[] outerPolygon,
-            boolean useTranslation,
-            LengthError lengthError
+            boolean useTranslation
     ){
         this.directions = directions.clone();
         this.desiredLengths = desiredLengths.clone();
@@ -39,7 +37,6 @@ final class PolygonLengthEvolution {
         this.containmentWeight = containmentWeight;
         this.outerPolygon = outerPolygon == null ? null : outerPolygon.clone();
         this.useTranslation = useTranslation;
-        this.lengthError = lengthError;
     }
 
     PolygonSolution solve(int populationSize, int generations) {
@@ -140,9 +137,7 @@ final class PolygonLengthEvolution {
             double difference =
                     lengths[i] - desiredLengths[i];
 
-            if (lengthError == LengthError.RELATIVE) {
-                difference /= desiredLengths[i];
-            }
+            difference /= desiredLengths[i];
 
             error += difference * difference;
         }
