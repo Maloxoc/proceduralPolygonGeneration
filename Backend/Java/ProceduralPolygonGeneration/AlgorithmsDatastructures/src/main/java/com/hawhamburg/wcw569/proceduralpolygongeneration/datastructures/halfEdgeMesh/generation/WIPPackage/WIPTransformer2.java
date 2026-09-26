@@ -50,7 +50,7 @@ public class WIPTransformer2 extends HalfEdgeMeshGenerator {
 
     @Override
     protected void encode(HalfEdgeMesh mesh) {
-        outMesh = mesh;
+        outMesh = mesh;     //difference from WIPTransformer!
         Map<Long, Set<Long>> neighbors = new HashMap<>();
 
         for (HalfEdge edge : mesh.getEdges()) {
