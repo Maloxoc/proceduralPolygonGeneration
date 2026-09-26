@@ -12,8 +12,6 @@ public class WIP {
     private static final Set<List<Vector2D>> wrongPolygons;
     private static final Vector2D[][] outerPolygons;
 
-    //TODO: PolygonBuilder bauen
-
     static {
         correctPolygons = new HashSet<>();
 
