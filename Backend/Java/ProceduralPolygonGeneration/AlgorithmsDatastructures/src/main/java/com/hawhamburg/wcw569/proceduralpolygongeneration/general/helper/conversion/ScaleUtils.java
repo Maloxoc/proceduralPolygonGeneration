@@ -40,4 +40,14 @@ public class ScaleUtils {
         if (vectors == null) return null;
         return Arrays.stream(vectors).map(v -> v.mul(value)).toArray(Vector2D[]::new);
     }
+
+    /**
+     * Normalizes each vector in the array
+     * @param vectors the vector array to normalize
+     * @return the normalized Vector array
+     */
+    public static Vector2D[] normalize(Vector2D[] vectors){
+        if (vectors == null) return null;
+        return Arrays.stream(vectors).map(Vector2D::normalize).toArray(Vector2D[]::new);
+    }
 }
