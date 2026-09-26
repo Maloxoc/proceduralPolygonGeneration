@@ -8,6 +8,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap.IdMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictionary.IdGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
 import java.io.IOException;
@@ -48,6 +49,7 @@ public abstract class HalfEdgeMeshGenerator {
      * @param path where to store the generated files
      * @return a newly generated {@link HalfEdgeMesh} locally similar to {@link #mesh}
      */
+    @PublicMethod
     public HalfEdgeMesh generate(Sample sample, Path path) {
         SimpleTiledIdModel model = createModel(sample);
 
@@ -57,7 +59,8 @@ public abstract class HalfEdgeMeshGenerator {
             return new HalfEdgeMesh();
         }
 
-        return loadGeneratedStructure(model, sample, path, successfulSeed.get());
+        HalfEdgeMesh generated = loadGeneratedStructure(model, sample, path, successfulSeed.get());
+        return this.translateMesh(generated);
     }
 
     /**
@@ -136,6 +139,14 @@ public abstract class HalfEdgeMeshGenerator {
         return seed;
     }
 
+    /**
+     * Loads and parses the generated HalfEdgeMesh still stored in the model
+     * @param model The used model that already generated the polygon
+     * @param sample the used sample
+     * @param path the path to the temporary files
+     * @param seed the used seed
+     * @return the generated HalfEdgeMesh
+     */
     private HalfEdgeMesh loadGeneratedStructure(SimpleTiledIdModel model, Sample sample, Path path, int seed) {
         String generationName = "%s-%s".formatted(sample.getSampleName(), seed);
 
@@ -149,6 +160,17 @@ public abstract class HalfEdgeMeshGenerator {
         } catch (IOException e){
             throw new RuntimeException(e);
         }
+    }
+
+    /**
+     * Translates the generated mesh so that the center remains the same (input.center == output.center)
+     * @param generated the generated mesh
+     * @return the translated mesh
+     */
+    private HalfEdgeMesh translateMesh(HalfEdgeMesh generated) {
+        Vector2D generatedCenter = generated.getVector();
+        generated.translate(this.getCenter().sub(generatedCenter));
+        return generated;
     }
 
     /**
@@ -172,7 +194,7 @@ public abstract class HalfEdgeMeshGenerator {
         return this.generator;
     }
 
-    protected Vector2D getCenter() {
+    private Vector2D getCenter() {
         return this.center;
     }
 
