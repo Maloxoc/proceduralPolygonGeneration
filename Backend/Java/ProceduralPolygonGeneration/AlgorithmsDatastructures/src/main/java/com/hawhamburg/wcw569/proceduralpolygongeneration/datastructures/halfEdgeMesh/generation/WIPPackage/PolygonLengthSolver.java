@@ -61,11 +61,11 @@ final class PolygonLengthSolver {
 
         validateSolverInputs(n, desiredLengths);
 
-        double maxDesiredLength = DoubleArrayUtils.max(desiredLengths);
+        double maxDesiredLength = ScaleUtils.max(desiredLengths);
         double scaleFactor = Math.max(maxDesiredLength, 1);     // don't scale if lower than 1
-        desiredLengths = DoubleArrayUtils.scale(desiredLengths, 1.0 / scaleFactor);
+        desiredLengths = ScaleUtils.scale(desiredLengths, 1.0 / scaleFactor);
 
-        Vector2D[] scaledOuterPolygon = DoubleArrayUtils.scale(outerPolygon, 1.0 / scaleFactor);
+        Vector2D[] scaledOuterPolygon = ScaleUtils.scale(outerPolygon, 1.0 / scaleFactor);
 
         ExpressionsBasedModel model = new ExpressionsBasedModel();
 
@@ -99,7 +99,7 @@ final class PolygonLengthSolver {
             lengths[i] = result.doubleValue(i);
         }
 
-        lengths = DoubleArrayUtils.scale(lengths, scaleFactor);
+        lengths = ScaleUtils.scale(lengths, scaleFactor);
 
         double startX = result.doubleValue(n) * scaleFactor;
         double startY = result.doubleValue(n + 1) * scaleFactor;

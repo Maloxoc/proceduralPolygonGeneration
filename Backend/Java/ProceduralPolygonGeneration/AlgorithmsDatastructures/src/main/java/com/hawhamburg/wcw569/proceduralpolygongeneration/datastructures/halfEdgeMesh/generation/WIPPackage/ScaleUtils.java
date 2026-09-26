@@ -5,7 +5,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import java.util.Arrays;
 
 //TODO: rename
-class DoubleArrayUtils {
+class ScaleUtils {
     static double max(double[] numbers){
         if (numbers == null || numbers.length == 0) return 0;
         return Arrays.stream(numbers).max().getAsDouble();
