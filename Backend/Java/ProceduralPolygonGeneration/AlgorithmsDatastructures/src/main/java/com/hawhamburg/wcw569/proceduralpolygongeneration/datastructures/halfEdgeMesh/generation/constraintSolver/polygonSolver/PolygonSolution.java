@@ -9,7 +9,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
  * @param vertices the actual polygon. The first and last Vertex are the same (vertices[0] == vertices[vertices.length - 1])
  * @param objective how far the solution is off from the desired lengths.
  */
-record PolygonSolution(
+public record PolygonSolution(
         double[] lengths,
         Vector2D[] vertices,
         double objective
