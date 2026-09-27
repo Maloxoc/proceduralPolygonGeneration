@@ -22,7 +22,7 @@ import java.util.List;
 @TypeHierarchy("splitter")
 @PublicClass
 public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
-    protected PolygonSplitGenerator(HalfEdgeMesh mesh) {
+    public PolygonSplitGenerator(HalfEdgeMesh mesh) {
         super(mesh);
     }
 

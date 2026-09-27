@@ -14,7 +14,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarch
 @PublicClass
 @TypeHierarchy("generator")
 public class OuterPolygonGenerator extends TwoStepPolygonGenerator{
-    protected OuterPolygonGenerator(HalfEdgeMesh mesh) {
+    public OuterPolygonGenerator(HalfEdgeMesh mesh) {
         super(mesh);
     }
 
