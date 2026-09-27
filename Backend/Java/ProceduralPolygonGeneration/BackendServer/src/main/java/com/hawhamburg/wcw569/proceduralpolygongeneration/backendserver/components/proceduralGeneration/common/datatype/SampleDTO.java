@@ -3,7 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.TypeConverter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.conversion.TypeConverter;
 import lombok.Getter;
 import lombok.Setter;
 
