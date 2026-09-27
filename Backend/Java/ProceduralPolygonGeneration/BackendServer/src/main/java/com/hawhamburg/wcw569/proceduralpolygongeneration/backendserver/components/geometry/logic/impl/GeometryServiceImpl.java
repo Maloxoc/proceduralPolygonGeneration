@@ -13,9 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -34,14 +32,14 @@ public class GeometryServiceImpl implements GeometryService {
 
     private final EntryPoint entryPoint;
 
-    private final Set<Class<EdgeChainRepresentation>> transformers;
+    private final Set<Class<? extends HalfEdgeMeshGenerator>> generator;
 
     @Autowired
-    public GeometryServiceImpl(MeshCacheFacade meshCacheFacade, MeshTransformerScanner meshTransformerScanner, EntryPoint entryPoint) {
+    public GeometryServiceImpl(MeshCacheFacade meshCacheFacade, MeshGeneratorScanner meshGeneratorScanner, EntryPoint entryPoint) {
         this.meshCacheFacade = meshCacheFacade;
         this.entryPoint = entryPoint;
 
-        this.transformers = meshTransformerScanner.getConcreteMeshTransformersForTypeAs(Long.class, EdgeChainRepresentation.class);
+        this.generator = meshGeneratorScanner.getConcreteMeshGenerators();
     }
 
     @Override
@@ -66,11 +64,11 @@ public class GeometryServiceImpl implements GeometryService {
      */
     private List<HalfEdgeMesh> runGenerationForTransformers(HalfEdgeMesh mesh, SampleEntity sample) {
         List<HalfEdgeMesh> results = new ArrayList<>();
-        try (ExecutorService executor = Executors.newFixedThreadPool(this.transformers.size())) {
+        try (ExecutorService executor = Executors.newFixedThreadPool(this.generator.size())) {
             List<Future<HalfEdgeMesh>> futures = new ArrayList<>();
 
-            for (Class<? extends EdgeChainRepresentation> edgeChainRepresentationClass : this.transformers) {
-                Callable<HalfEdgeMesh> task = () -> this.generateNewMesh(edgeChainRepresentationClass, mesh, sample);
+            for (Class<? extends HalfEdgeMeshGenerator> generatorClass : this.generator) {
+                Callable<HalfEdgeMesh> task = () -> this.generateNewMesh(generatorClass, mesh, sample);
                 futures.add(executor.submit(task));
             }
 
@@ -85,11 +83,6 @@ public class GeometryServiceImpl implements GeometryService {
                 }
             }
         }
-
-        //TODO: remove WIPTransformers
-        results.add(new WIPTransformer(mesh).decode(null));
-        results.add(new WIPTransformer2(mesh).decode(null));
-
         return results;
     }
 
@@ -100,36 +93,20 @@ public class GeometryServiceImpl implements GeometryService {
      * @param sample the sample to use
      * @return the newly generated mesh
      */
-    private HalfEdgeMesh generateNewMesh(Class<? extends EdgeChainRepresentation> representationClass, HalfEdgeMesh mesh, SampleEntity sample) {
+    private HalfEdgeMesh generateNewMesh(Class<? extends HalfEdgeMeshGenerator> representationClass, HalfEdgeMesh mesh, SampleEntity sample) {
         try {
-            EdgeChainRepresentation representation = representationClass.getConstructor(HalfEdgeMesh.class).newInstance(mesh);
-
+            HalfEdgeMeshGenerator representation = representationClass.getConstructor(HalfEdgeMesh.class).newInstance(mesh);
             sample = sample.copy();
-
             sample.setSampleName(sample.getSampleName() + representationClass.getSimpleName());
-            sample.setPeriodicInput(representation.representsLoop());
 
-            List<Integer> ids = representation.getRepresentation().stream()
-                    .mapToInt(Long::intValue)
-                    .boxed()
-                    .toList();
+            HalfEdgeMesh generated = representation.generate(sample, this.entryPoint.getOutPath());
 
-            Path generatedOutput = this.entryPoint.getOutPath().resolve(this.entryPoint.runIdModel(sample, List.of(ids)));
+            this.meshCacheFacade.saveMesh(generated, TypePath.of(representationClass));
+            return generated;
 
-            List<List<Integer>> generatedInt = IdMapIO.load(generatedOutput);
-            if (generatedInt.isEmpty()) {
-                return new HalfEdgeMesh();
-            }
-            List<Long> generated = generatedInt.getFirst().stream().map(Integer::longValue).toList();
-
-            HalfEdgeMesh decoded = representation.decode(generated);
-            this.meshCacheFacade.saveMesh(decoded, TypePath.of(representationClass));
-            return decoded;
         } catch (NoSuchMethodException | InvocationTargetException | InstantiationException | IllegalAccessException e) {
-            log.error("Cannot instantiate EdgeChainRepresentation class: ", e);
-            return null;
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+            log.error("Cannot instantiate HalfEdgeMeshGenerator class: ", e);
+            return mesh;
         }
     }
 }

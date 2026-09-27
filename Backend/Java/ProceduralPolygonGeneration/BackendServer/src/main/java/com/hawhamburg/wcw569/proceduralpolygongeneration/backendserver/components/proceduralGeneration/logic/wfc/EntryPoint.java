@@ -213,39 +213,11 @@ public class EntryPoint {
      * @return a set of IdTiles, defining the neighborhoods
      */
     private Set<IdTile> extractTileInformation(List<List<Integer>> ids, boolean periodicInput, boolean setWeights) {
-        IdTileManager manager = new IdTileManager();
-        Set<IdTile> tiles = new HashSet<>();
-
-        int xSize = ids.getFirst().size();
-        int ySize = ids.size();
-
-        for (int y = 0; y < ySize; y++) {
-            for (int x = 0; x < xSize; x++) {
-                long id = ids.get(y).get(x);
-                tiles.add(manager.getOrCreateTile(id));
-
-
-                int leftX = x - 1;
-                int rightX = x + 1;
-                int topY = y - 1;
-                int bottomY = y + 1;
-
-                if (periodicInput) {
-                    if (leftX < 0) leftX = leftX + xSize;
-                    rightX %= xSize;
-
-                    if (topY < 0) topY = topY + ySize;
-                    bottomY %= ySize;
-                }
-
-                if (leftX >= 0) manager.addNeighbourTo(id, ids.get(y).get(leftX), 3);
-                if (rightX < xSize) manager.addNeighbourTo(id, ids.get(y).get(rightX), 1);
-                if (topY >= 0) manager.addNeighbourTo(id, ids.get(topY).get(x), 0);
-                if (bottomY < ySize) manager.addNeighbourTo(id, ids.get(bottomY).get(x), 2);
-            }
-        }
-        if (setWeights) {
-            for (IdTile tile : tiles) {
+        IdTileExtractor extractor = new IdTileExtractor(NumberMapConverter.convertToLong(ids), periodicInput);
+        Set<IdTile> tiles = extractor.getIdTiles();
+        IdTileManager manager = extractor.getManager();
+        if (setWeights){
+            for (IdTile tile : tiles){
                 manager.setWeight(tile.getId(), tile.getId());
             }
         }

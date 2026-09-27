@@ -36,6 +36,7 @@ public class ImageLoaderComponent extends WFCResourceLoader {
      */
     @Override
     public void run(String @NonNull ... args) throws IOException {
+        if (this.verboseLoadingImages) log.info("Loading images");
         for (String path : this.loadOnStartup) {
             loadFrom(path);
         }
