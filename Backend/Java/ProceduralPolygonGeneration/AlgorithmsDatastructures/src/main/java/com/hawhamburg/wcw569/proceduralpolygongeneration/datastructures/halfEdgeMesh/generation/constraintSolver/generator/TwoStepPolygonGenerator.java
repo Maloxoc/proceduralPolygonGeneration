@@ -3,10 +3,8 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdg
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonLengthSolver;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonSolution;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileManager;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
@@ -27,13 +25,13 @@ import java.util.*;
  */
 @TypeHierarchy("stepped")
 @PublicClass
-public class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
+public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
     private final NumberIdDictionary directionDictionary;
 
     //Use a list as storage for possible lengths per direction to account for frequency
     private final Map<Long, List<Double>> possibleLengths;
 
-    protected TwoStepPolygonGenerator(HalfEdgeMesh mesh) {
+    TwoStepPolygonGenerator(HalfEdgeMesh mesh) {
         super(mesh);
 
         this.possibleLengths = new HashMap<>();
@@ -112,16 +110,15 @@ public class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
             desiredLengths[i] = selectableLengths.get(index);
         }
 
-        PolygonSolution solution = PolygonLengthSolver.solve(directions, desiredLengths, 0.1);
-        HalfEdgeVertex[] vertices = new HalfEdgeVertex[solution.vertices().length];
-        int counter = 0;
-        for (Vector2D vertex : solution.vertices()) {
-            vertices[counter++] = outMesh.addVertex(vertex);
-        }
-
-        for (int i = 0; i < vertices.length - 1; i++){
-            outMesh.addEdge(vertices[i], vertices[i + 1]);
-        }
-        return outMesh;
+        return findSolution(directions, desiredLengths, outMesh);
     }
+
+    /**
+     * Finds the solution to the given problem
+     * @param directions the directions of the edges
+     * @param desiredLengths the desired lengths
+     * @param outMesh the mesh to add the generated edges to
+     * @return the modified mesh
+     */
+    abstract HalfEdgeMesh findSolution(Vector2D[] directions, double[] desiredLengths, HalfEdgeMesh outMesh);
 }

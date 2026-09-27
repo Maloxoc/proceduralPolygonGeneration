@@ -25,8 +25,8 @@ import java.util.*;
  */
 @TypeHierarchy("WIP2")
 @PublicClass
-public class WIPTransformer2 extends HalfEdgeMeshGenerator {
-    private static HalfEdgeMesh outMesh = new HalfEdgeMesh();
+public class WIPTransformer2 /*extends HalfEdgeMeshGenerator*/ {
+    /*private static HalfEdgeMesh outMesh = new HalfEdgeMesh();
 
     private final NumberIdDictionary directionDictionary;
 
@@ -61,7 +61,7 @@ public class WIPTransformer2 extends HalfEdgeMeshGenerator {
 
             /*while (currentRad > Math.PI) {
                 currentRad -= Math.PI;
-            }*/
+            }*//*
 
             long currentID = this.directionDictionary.getId(currentRad);
             this.possibleLengths.putIfAbsent(currentID, new ArrayList<>());
@@ -77,7 +77,7 @@ public class WIPTransformer2 extends HalfEdgeMeshGenerator {
 
                 /*while (neighborRad > Math.PI) {
                     neighborRad -= Math.PI;
-                }*/
+                }*//*
 
                 long neighborID = this.directionDictionary.getId(neighborRad);
 
@@ -193,5 +193,5 @@ public class WIPTransformer2 extends HalfEdgeMeshGenerator {
         }
 
         return iterator.next();
-    }
+    }*/
 }
