@@ -47,6 +47,7 @@ public class TestRepresentation extends PolygonRepresentation{
 
     @Override
     public HalfEdgeMesh generate(Sample sample, Path path) {
+        this.encode(this.getMesh());
         return this.otherMesh;
     }
 }

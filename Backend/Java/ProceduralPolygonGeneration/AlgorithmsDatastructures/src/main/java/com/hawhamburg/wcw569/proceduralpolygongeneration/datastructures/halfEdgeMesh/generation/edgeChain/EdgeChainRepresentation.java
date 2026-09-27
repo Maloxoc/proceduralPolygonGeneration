@@ -35,6 +35,7 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
 
     @Override
     protected Set<IdTile> extractRepresentation(){
+        this.encode(this.getMesh());
         IdTileExtractor extractor = new IdTileExtractor(List.of(this.getDirectRepresentation()), this.representsLoop());
         return extractor.getIdTiles();
     }
