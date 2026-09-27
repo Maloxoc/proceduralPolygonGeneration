@@ -248,6 +248,30 @@ public class HalfEdgeMesh implements Serializable, Translatable {
         return super.hashCode();
     }
 
+    /**
+     * Creates a copy of this HalfEdgeMesh instance
+     * @return a new copy of this instance
+     */
+    public HalfEdgeMesh copy(){
+        HalfEdgeMesh mesh = new HalfEdgeMesh();
+        for (HalfEdgeVertex vertex : this.getVertices()){
+            mesh.addVertex(vertex.getVector());
+        }
+
+        for (HalfEdge edge : this.getEdges()){
+            HalfEdgeVertex start, end;
+            start = mesh.getVertices().get(edge.getStartVertex());
+            end = mesh.getVertices().get(edge.getEndVertex());
+            mesh.addEdge(start, end);
+        }
+
+        for (HalfEdge polygon : this.getPolygons()){
+            mesh.getPolygons().add(mesh.getEdges().get(polygon));
+        }
+
+        return mesh;
+    }
+
     /*
     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
     @@@@@@@@@@@@@@@@@@ GETTER @@@@@@@@@@@@@@@@@@@

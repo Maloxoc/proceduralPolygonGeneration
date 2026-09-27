@@ -448,4 +448,33 @@ class HalfEdgeMeshTest {
         assertSame(downEdge, leftEdge.getOppositeEdge().getNext());
         assertSame(rightEdge, downEdge.getOppositeEdge().getNext());
     }
+
+    @Test
+    void copyCreatesEqualButNotSameInstances(){
+        HalfEdgeMesh mesh = new HalfEdgeMesh();
+        HalfEdgeVertex a = mesh.addVertex(new Vector2D(0, 0));
+        HalfEdgeVertex b = mesh.addVertex(new Vector2D(1, 0));
+        HalfEdgeVertex c = mesh.addVertex(new Vector2D(0, 1));
+
+        mesh.addEdge(a, b);
+        mesh.addEdge(b, c);
+        mesh.addEdge(a, c);
+
+        HalfEdgeMesh copy = mesh.copy();
+        assertNotSame(mesh, copy);
+        assertEquals(mesh, copy);
+
+        for (HalfEdgeVertex vertex : mesh.getVertices()) {
+            HalfEdgeVertex equivalentVertex = copy.getVertices().get(vertex);
+            assertNotSame(vertex, equivalentVertex);
+            assertEquals(vertex, equivalentVertex);
+        }
+
+        for (HalfEdge edge : mesh.getEdges()) {
+            HalfEdge equivalentEdge = copy.getEdges().get(edge);
+            assertNotSame(edge, equivalentEdge);
+            assertEquals(edge, equivalentEdge);
+        }
+
+    }
 }
