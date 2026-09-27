@@ -29,10 +29,13 @@ public abstract class HalfEdgeMeshGenerator {
     private final IdGenerator generator;
     private final Random random;
 
-    private Vector2D center;
+    private final Vector2D center;
+    private Sample currentSample = null;
+    private Path currentPath = null;
+    private int triesLeft = 0;
 
     protected HalfEdgeMeshGenerator(HalfEdgeMesh mesh) {
-        this.mesh = mesh;
+        this.mesh = mesh.copy();
         this.generator = new IdGenerator();
 
         this.center = mesh.getVector();
@@ -53,15 +56,33 @@ public abstract class HalfEdgeMeshGenerator {
      */
     @PublicMethod
     public HalfEdgeMesh generate(Sample sample, Path path) {
-        SimpleTiledIdModel model = createModel(sample);
+        if (triesLeft > 0) throw new RuntimeException("No support for concurrent calls");
+        this.currentSample = sample;
+        this.currentPath = path;
+        this.triesLeft = 100;
+        return this.retry();
+    }
 
-        Optional<Integer> successfulSeed = findSuccessfulSeed(model, sample);
+    /**
+     * Retries the generation
+     * @return the newly generated mesh or the initial mesh if no solution could be found
+     */
+    protected HalfEdgeMesh retry() {
+        this.triesLeft--;
+        if (this.triesLeft <= 0) {
+            System.out.println("No feasible solution found, returning initial mesh");
+            return this.getMesh();
+        }
+
+        SimpleTiledIdModel model = createModel(this.getCurrentSample());
+
+        Optional<Integer> successfulSeed = findSuccessfulSeed(model, this.getCurrentSample());
 
         if (successfulSeed.isEmpty()) {
             return new HalfEdgeMesh();
         }
 
-        HalfEdgeMesh generated = loadGeneratedStructure(model, sample, path, successfulSeed.get());
+        HalfEdgeMesh generated = loadGeneratedStructure(model, this.getCurrentSample(), this.getCurrentPath(), successfulSeed.get());
         return this.translateMesh(generated);
     }
 
@@ -204,7 +225,11 @@ public abstract class HalfEdgeMeshGenerator {
         return this.random;
     }
 
-    protected void setCenter(Vector2D center) {
-        this.center = center;
+    private Sample getCurrentSample() {
+        return currentSample;
+    }
+
+    private Path getCurrentPath() {
+        return currentPath;
     }
 }

@@ -28,8 +28,7 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
 
     @Override
     HalfEdgeMesh findSolution(Vector2D[] directions, double[] desiredLengths, HalfEdgeMesh outMesh) {
-        outMesh = outMesh.copy();
-        List<HalfEdge> polygon = getRandomPolygon(outMesh).getPolygon();
+        List<HalfEdge> polygon = getRandomPolygon().getPolygon();
         int opIndex = polygon.size() / 2;
 
         HalfEdgeVertex startVertex = polygon.getFirst().getStartVertex();
@@ -58,7 +57,7 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
                 outMesh.addEdge(vertices[i], vertices[i + 1]);
             }
         } catch (IllegalStateException e){
-            System.out.println("No feasible solution found, returning initial mesh");
+            return this.retry();
         }
 
         return outMesh;
@@ -66,15 +65,14 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
 
     /**
      * Selects a random polygon to split
-     * @param mesh the mesh to select a polygon from
      * @return the selected polygon as a representative edge
      */
-    private HalfEdge getRandomPolygon(HalfEdgeMesh mesh) {
-        int maxIndex = mesh.getPolygons().size();
+    private HalfEdge getRandomPolygon() {
+        int maxIndex = this.getMesh().getPolygons().size();
 
         int index = this.getRandom().nextInt(maxIndex);
 
-        Iterator<HalfEdge> iterator = mesh.getPolygons().iterator();
+        Iterator<HalfEdge> iterator = this.getMesh().getPolygons().iterator();
         while (iterator.hasNext() && index-- > 0) {
             iterator.next();
         }
