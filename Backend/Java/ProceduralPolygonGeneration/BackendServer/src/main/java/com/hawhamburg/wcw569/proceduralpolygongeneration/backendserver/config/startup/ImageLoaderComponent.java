@@ -31,12 +31,10 @@ public class ImageLoaderComponent extends WFCResourceLoader {
 
     /**
      * Loads images from directories specified in application.properties
-     * @param args incoming main method arguments
-     * @throws IOException if an error occurred while loading an image
      */
     @Override
-    public void run(String @NonNull ... args) throws IOException {
-        if (this.verboseLoadingImages) log.info("Loading images");
+    public void afterSingletonsInstantiated() {
+        log.info("Loading images");
         for (String path : this.loadOnStartup) {
             loadFrom(path);
         }
@@ -45,29 +43,52 @@ public class ImageLoaderComponent extends WFCResourceLoader {
     /**
      * Loads all images in the specified location and recursive subdirectories
      * @param location the location to scan for images
-     * @throws IOException if an error occurred while loading an image
      */
-    protected void loadFrom(String location) throws IOException {
+    protected void loadFrom(String location) {
         if (this.verboseLoadingImages) log.info("loading images from: {}", location);
         String root = this.basePath + "/" + location;
         String basePattern = "classpath*:" + root;
 
-        Resource[] resources = this.resolver.getResources(basePattern + "/**/*.png");
-        for (Resource resource : resources) {
-            String fullPath = resource.getURI().getPath();
-            int start = fullPath.indexOf(root) + 1;
-            int end = fullPath.lastIndexOf('.');
-
-            String extension = fullPath.substring(end);
-
-            String fileName = fullPath.substring(start + root.length(), end);
-            String path = "/" + this.basePath + "/" + location + "/" + fileName + extension;
-
-            Image image = new Image();
-            image.setImagePath(path);
-            image.setName(fileName);
-            if (this.verboseLoadingImages) log.info("loading image: {}", image.getName());
-            this.imageRepository.save(image);
+        Resource[] resources;
+        try {
+            resources = this.resolver.getResources(basePattern + "/**/*.png");
+        } catch (IOException e) {
+            log.error("Error while loading images from: {}", location, e);
+            throw new RuntimeException(e);
         }
+
+        for (Resource resource : resources) {
+            try {
+                Image image = getImage(location, resource, root);
+                if (this.verboseLoadingImages) log.info("loading image: {}", image.getName());
+                this.imageRepository.save(image);
+            } catch (IOException e) {
+                log.error("Error while loading image: {}", resource.getFilename(), e);
+            }
+        }
+    }
+
+    /**
+     * Loads a specified image
+     * @param location the location of being searched
+     * @param resource the concrete resource to load
+     * @param root the common root of all resources
+     * @return the loaded image
+     * @throws IOException if an error occurs while loading an image
+     */
+    private @NonNull Image getImage(String location, Resource resource, String root) throws IOException {
+        String fullPath = resource.getURI().getPath();
+        int start = fullPath.indexOf(root) + 1;
+        int end = fullPath.lastIndexOf('.');
+
+        String extension = fullPath.substring(end);
+
+        String fileName = fullPath.substring(start + root.length(), end);
+        String path = "/" + this.basePath + "/" + location + "/" + fileName + extension;
+
+        Image image = new Image();
+        image.setImagePath(path);
+        image.setName(fileName);
+        return image;
     }
 }

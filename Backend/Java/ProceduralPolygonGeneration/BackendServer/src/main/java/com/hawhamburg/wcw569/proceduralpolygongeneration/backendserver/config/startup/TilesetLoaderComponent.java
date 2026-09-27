@@ -8,7 +8,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Tile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.Tuple;
 import lombok.extern.slf4j.Slf4j;
-import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
@@ -44,39 +43,45 @@ public class TilesetLoaderComponent extends WFCResourceLoader {
 
     /**
      * Loads Tilesets from directories specified in application.properties
-     * @param args incoming main method arguments
-     * @throws IOException if an error occurred while loading a Tileset
      */
     @Override
-    public void run(String @NonNull ... args) throws IOException {
+    public void afterSingletonsInstantiated() {
+        log.info("Loading tilesets");
         loadFrom(this.tilesetsPath);
     }
 
     /**
      * Loads all Tilesets in the specified location
      * @param location the location to scan for Tilesets
-     * @throws IOException if an error occurred while loading a Tileset
      */
-    protected void loadFrom(String location) throws IOException {
+    protected void loadFrom(String location) {
         if (this.verboseLoadingTilesets) log.info("loading tilesets from: {}", location);
 
         String basePattern = "classpath*:" + location;
-        Resource[] resources = resolver.getResources(basePattern + "/*.xml");
+        Resource[] resources;
+        try {
+            resources = resolver.getResources(basePattern + "/*.xml");
+        } catch (IOException e) {
+            log.error("Cannot load tilesets from: {}", location, e);
+            throw new RuntimeException(e);
+        }
+
         for (Resource resource : resources) {
-            Path path = Paths.get(resource.getURI());
-            String fileName = resource.getFilename();
-            if (this.verboseLoadingTilesets) log.info("loading tileset: {}", fileName);
-            Map<String, Set<String>> neighbours;
-            List<String> tileNames = new ArrayList<>();
-
-            assert fileName != null;
-            String name = fileName.substring(0, fileName.lastIndexOf('.'));
-
-            Tileset tilesetEntity = new Tileset();
-            tilesetEntity.setName(name);
-
-            boolean isUnique = false;
             try{
+                Path path = Paths.get(resource.getURI());
+                String fileName = resource.getFilename();
+                if (this.verboseLoadingTilesets) log.info("loading tileset: {}", fileName);
+                Map<String, Set<String>> neighbours;
+                List<String> tileNames = new ArrayList<>();
+
+                assert fileName != null;
+                String name = fileName.substring(0, fileName.lastIndexOf('.'));
+
+                Tileset tilesetEntity = new Tileset();
+                tilesetEntity.setName(name);
+
+                boolean isUnique = false;
+
                 Tuple<List<Tile>, Map<String, Set<String>>> tileSetTuple = TilesetLoader.loadTiles(path);
                 for (Tile tile : tileSetTuple.getFirst()){
                     TileEntity entity = new TileEntity();
@@ -93,12 +98,10 @@ public class TilesetLoaderComponent extends WFCResourceLoader {
 
                 neighbours = tileSetTuple.getSecond();
                 tilesetEntity.setUniqueField(isUnique);
+                this.tilesetService.storeTileset(tilesetEntity, tileNames, neighbours);
             } catch (SAXException | IOException e) {
                 log.error("Error parsing tilesets from: {}", resource.getFilename(), e);
-                continue;
             }
-
-            this.tilesetService.storeTileset(tilesetEntity, tileNames, neighbours);
         }
     }
 }
