@@ -5,7 +5,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.SampleService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import lombok.extern.slf4j.Slf4j;
-import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
@@ -39,12 +38,10 @@ public class SampleLoaderComponent extends WFCResourceLoader {
 
     /**
      * Loads Samples from directories specified in application.properties
-     * @param args incoming main method arguments
-     * @throws IOException if an error occurred while loading a resources
      */
     @Override
-    public void run(String @NonNull ... args) throws IOException {
-        if (this.verboseLoadingSamples) log.info("loading samples from: {}", this.basePath);
+    public void afterSingletonsInstantiated() {
+        log.info("loading samples");
         loadFrom(this.samplePath);
         loadFrom(this.sampleCustom);
     }
@@ -52,9 +49,9 @@ public class SampleLoaderComponent extends WFCResourceLoader {
     /**
      * Loads all Samples in the specified location
      * @param location the location to scan for Samples
-     * @throws IOException if an error occurred while loading a Sample
      */
-    protected void loadFrom(String location) throws IOException {
+    protected void loadFrom(String location) {
+        if (this.verboseLoadingSamples) log.info("loading samples from: {}", location);
         Resource resource = this.resolver.getResource("classpath:" + location);
 
         try {
@@ -67,7 +64,7 @@ public class SampleLoaderComponent extends WFCResourceLoader {
                 this.sampleService.addSample(sampleEntity);
             }
 
-        } catch (SAXException e) {
+        } catch (SAXException | IOException e) {
             log.error(e.getMessage());
         }
     }
