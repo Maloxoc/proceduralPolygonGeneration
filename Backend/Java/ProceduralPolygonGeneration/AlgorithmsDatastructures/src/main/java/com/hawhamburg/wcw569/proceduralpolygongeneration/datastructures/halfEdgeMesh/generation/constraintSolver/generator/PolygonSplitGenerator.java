@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator;
 
 //TODO: better documentation
+//TODO: Splitter leaves outer polygon
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
@@ -28,6 +29,7 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
 
     @Override
     HalfEdgeMesh findSolution(Vector2D[] directions, double[] desiredLengths, HalfEdgeMesh outMesh) {
+        addAllEdges(outMesh);
         List<HalfEdge> polygon = getRandomPolygon().getPolygon();
         int opIndex = polygon.size() / 2;
 
@@ -61,6 +63,21 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
         }
 
         return outMesh;
+    }
+
+    /**
+     * Adds all edges from the initial mesh to the specified mesh
+     * @param outMesh the mesh to alter
+     */
+    private void addAllEdges(HalfEdgeMesh outMesh) {
+        HalfEdgeMesh mesh = this.getMesh();
+
+        for (HalfEdge edge : mesh.getEdges()) {
+            HalfEdgeVertex startVertex = outMesh.addVertex(edge.getStartVertex().getVector());
+            HalfEdgeVertex endVertex = outMesh.addVertex(edge.getEndVertex().getVector());
+
+            outMesh.addEdge(startVertex, endVertex);
+        }
     }
 
     /**
