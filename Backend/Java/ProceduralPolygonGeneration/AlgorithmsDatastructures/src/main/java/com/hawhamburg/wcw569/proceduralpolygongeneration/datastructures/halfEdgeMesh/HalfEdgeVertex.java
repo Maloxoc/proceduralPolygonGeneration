@@ -4,6 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdge
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodGetter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethodSetter;
 
 import java.io.Serializable;
 import java.util.*;
@@ -53,7 +54,7 @@ public class HalfEdgeVertex implements Serializable, Translatable {
             this.representative = edge;
         }
 
-        if (this.dynamicUpdates) this.updateEdges(edge);
+        if (this.isDynamicUpdates()) this.updateEdges(edge);
     }
 
     /**
@@ -183,7 +184,12 @@ public class HalfEdgeVertex implements Serializable, Translatable {
         return representative;
     }
 
-    void setDynamicUpdates(boolean dynamicUpdates) {
+    private boolean isDynamicUpdates() {
+        return dynamicUpdates;
+    }
+
+    @PublicMethodSetter
+    public void setDynamicUpdates(boolean dynamicUpdates) {
         this.dynamicUpdates = dynamicUpdates;
     }
 }
