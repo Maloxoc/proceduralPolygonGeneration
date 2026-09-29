@@ -4,6 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdge
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.DirectHalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.helper.EdgeChainBuilder;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileExtractor;
@@ -75,9 +76,9 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
     }
 
     @Override
-    protected HalfEdgeMesh buildMesh(List<List<Integer>> generatedOutput){
+    protected GenerationResult buildMesh(List<List<Integer>> generatedOutput){
         List<List<Long>> converted = NumberMapConverter.convertToLong(generatedOutput);
-        return this.decode(converted.getFirst());
+        return GenerationResult.success(this.decode(converted.getFirst()));
     }
 
     /**

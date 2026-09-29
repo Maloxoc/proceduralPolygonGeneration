@@ -2,6 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdg
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.DirectHalfEdgeMeshGenerator;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileExtractor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.conversion.NumberMapConverter;
@@ -35,8 +36,8 @@ abstract class PolygonRepresentation extends DirectHalfEdgeMeshGenerator<List<Lo
     public abstract HalfEdgeMesh decode(List<List<Long>> representation);
 
     @Override
-    protected HalfEdgeMesh buildMesh(List<List<Integer>> generatedOutput){
+    protected GenerationResult buildMesh(List<List<Integer>> generatedOutput){
         List<List<Long>> converted = NumberMapConverter.convertToLong(generatedOutput);
-        return decode(converted);
+        return GenerationResult.success(decode(converted));
     }
 }

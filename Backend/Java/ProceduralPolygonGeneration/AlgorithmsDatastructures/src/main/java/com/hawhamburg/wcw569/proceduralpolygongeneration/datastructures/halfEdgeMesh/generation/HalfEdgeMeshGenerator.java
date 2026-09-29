@@ -3,6 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdg
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.SimpleTiledIdModel;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap.IdMapIO;
@@ -30,9 +31,6 @@ public abstract class HalfEdgeMeshGenerator {
     private final Random random;
 
     private final Vector2D center;
-    private Sample currentSample = null;
-    private Path currentPath = null;
-    private int triesLeft = 0;
 
     protected HalfEdgeMeshGenerator(HalfEdgeMesh mesh) {
         this.mesh = mesh.copy();
@@ -56,34 +54,34 @@ public abstract class HalfEdgeMeshGenerator {
      */
     @PublicMethod
     public HalfEdgeMesh generate(Sample sample, Path path) {
-        if (triesLeft > 0) throw new RuntimeException("No support for concurrent calls");
-        this.currentSample = sample;
-        this.currentPath = path;
-        this.triesLeft = 100;
-        return this.retry();
+        for (int attempt = 0; attempt < RETRIES; attempt++) {
+            GenerationResult result = tryGenerate(sample, path);
+
+            if (result.isSuccessful()) return this.translateMesh(result.mesh());
+
+            if (!result.shouldRetry()) return result.mesh();
+        }
+
+        System.out.printf("Failed to generate after %d retries%n", RETRIES);
+        return this.getMesh();
     }
 
     /**
      * Retries the generation
+     * @param sample the sample to use when generating the new mesh
+     * @param path where to store the generated files
      * @return the newly generated mesh or the initial mesh if no solution could be found
      */
-    protected HalfEdgeMesh retry() {
-        this.triesLeft--;
-        if (this.triesLeft <= 0) {
-            System.out.println("No feasible solution found, returning initial mesh");
-            return this.getMesh();
-        }
+    private GenerationResult tryGenerate(Sample sample, Path path) {
+        SimpleTiledIdModel model = createModel(sample);
 
-        SimpleTiledIdModel model = createModel(this.getCurrentSample());
-
-        Optional<Integer> successfulSeed = findSuccessfulSeed(model, this.getCurrentSample());
+        Optional<Integer> successfulSeed = findSuccessfulSeed(model, sample);
 
         if (successfulSeed.isEmpty()) {
-            return new HalfEdgeMesh();
+            return GenerationResult.fail(this.getMesh());
         }
 
-        HalfEdgeMesh generated = loadGeneratedStructure(model, this.getCurrentSample(), this.getCurrentPath(), successfulSeed.get());
-        return this.translateMesh(generated);
+        return loadGeneratedStructure(model, sample, path, successfulSeed.get());
     }
 
     /**
@@ -168,9 +166,9 @@ public abstract class HalfEdgeMeshGenerator {
      * @param sample the used sample
      * @param path the path to the temporary files
      * @param seed the used seed
-     * @return the generated HalfEdgeMesh
+     * @return the {@link GenerationResult} containing the generated {@link HalfEdgeMesh}
      */
-    private HalfEdgeMesh loadGeneratedStructure(SimpleTiledIdModel model, Sample sample, Path path, int seed) {
+    private GenerationResult loadGeneratedStructure(SimpleTiledIdModel model, Sample sample, Path path, int seed) {
         String generationName = "%s-%s".formatted(sample.getSampleName(), seed);
 
         Path generatedPath = path.resolve(generationName);
@@ -186,7 +184,7 @@ public abstract class HalfEdgeMeshGenerator {
     }
 
     /**
-     * Translates the generated mesh so that the center remains the same (input.center == output.center)
+     * Translates the generated mesh so that the center remains the same (<code>input.center == output.center</code>)
      * @param generated the generated mesh
      * @return the translated mesh
      */
@@ -201,7 +199,7 @@ public abstract class HalfEdgeMeshGenerator {
      * @param generatedOutput the output of the {@link SimpleTiledIdModel}
      * @return the newly generated mesh
      */
-    protected abstract HalfEdgeMesh buildMesh(List<List<Integer>> generatedOutput);
+    protected abstract GenerationResult buildMesh(List<List<Integer>> generatedOutput);
 
     /*
     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -223,13 +221,5 @@ public abstract class HalfEdgeMeshGenerator {
 
     protected Random getRandom() {
         return this.random;
-    }
-
-    private Sample getCurrentSample() {
-        return currentSample;
-    }
-
-    private Path getCurrentPath() {
-        return currentPath;
     }
 }

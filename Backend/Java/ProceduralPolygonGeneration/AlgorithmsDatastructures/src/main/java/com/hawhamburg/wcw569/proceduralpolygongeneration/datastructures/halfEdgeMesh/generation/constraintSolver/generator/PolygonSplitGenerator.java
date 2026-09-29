@@ -8,6 +8,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdge
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonLengthSolver;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonSolution;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
@@ -28,7 +29,7 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
     }
 
     @Override
-    HalfEdgeMesh findSolution(Vector2D[] directions, double[] desiredLengths, HalfEdgeMesh outMesh) {
+    GenerationResult findSolution(Vector2D[] directions, double[] desiredLengths, HalfEdgeMesh outMesh) {
         addAllEdges(outMesh);
         List<HalfEdge> polygon = getRandomPolygon().getPolygon();
         int opIndex = polygon.size() / 2;
@@ -59,10 +60,10 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
                 outMesh.addEdge(vertices[i], vertices[i + 1]);
             }
         } catch (IllegalStateException e){
-            return this.retry();
+            return GenerationResult.retry();
         }
 
-        return outMesh;
+        return GenerationResult.success(outMesh);
     }
 
     /**

@@ -1,10 +1,12 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator;
 
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonLengthSolver;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileManager;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
@@ -12,6 +14,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictiona
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
+import java.nio.file.Path;
 import java.util.*;
 
 //TODO: rename
@@ -36,6 +39,13 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
 
         this.possibleLengths = new HashMap<>();
         this.directionDictionary = new NumberIdDictionary(this.getGenerator());
+    }
+
+    //TODO: Nachbarn werden zu großzügig ausgewählt
+    @Override
+    public HalfEdgeMesh generate(Sample sample, Path path){
+        sample.setWidth(8);
+        return super.generate(sample, path);
     }
 
     @Override
@@ -93,7 +103,7 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
     }
 
     @Override
-    protected HalfEdgeMesh buildMesh(List<List<Integer>> generatedOutput) {
+    protected GenerationResult buildMesh(List<List<Integer>> generatedOutput) {
         HalfEdgeMesh outMesh = new HalfEdgeMesh();
         if (generatedOutput.size() > 1) System.out.println("WARNING: Multiple lines are not supported");
 
@@ -120,5 +130,5 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
      * @param outMesh the mesh to add the generated edges to
      * @return the modified mesh
      */
-    abstract HalfEdgeMesh findSolution(Vector2D[] directions, double[] desiredLengths, HalfEdgeMesh outMesh);
+    abstract GenerationResult findSolution(Vector2D[] directions, double[] desiredLengths, HalfEdgeMesh outMesh);
 }
