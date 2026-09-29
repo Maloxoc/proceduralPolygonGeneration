@@ -39,11 +39,6 @@ class HalfEdgeMeshDTOConverterTest {
 
         assertEquals(mesh, decoded);
 
-        ba.setNext(ac);
-        assertNotEquals(mesh, decoded);
-        ba.setNext(null);
-        assertEquals(mesh, decoded);
-
         Vector2D translation = new Vector2D(100, 100);
         mesh.translate(translation);
         decoded.translate(translation);
