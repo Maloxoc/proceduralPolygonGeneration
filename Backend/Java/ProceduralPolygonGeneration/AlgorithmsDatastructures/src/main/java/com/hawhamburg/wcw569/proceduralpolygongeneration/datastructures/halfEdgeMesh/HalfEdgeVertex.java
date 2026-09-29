@@ -120,7 +120,6 @@ public class HalfEdgeVertex implements Serializable, Translatable {
      *                 .toList();
      *
      * @return a list of all edges starting in the given vertex
-     * TODO: Not all outgoing edges are detected, what about the mesh   0<-1->2?
      */
     public List<HalfEdge> getOutgoingEdges() {
         List<HalfEdge> outgoingEdges = new ArrayList<>();

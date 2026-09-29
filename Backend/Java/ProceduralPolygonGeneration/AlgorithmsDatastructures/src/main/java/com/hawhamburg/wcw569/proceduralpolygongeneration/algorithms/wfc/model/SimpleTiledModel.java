@@ -30,7 +30,6 @@ public class SimpleTiledModel extends Model{
         this.blackBackground = blackBackground;
 
         tiles = new ArrayList<>();
-        //TODO: List<String> tileNames = new ArrayList<>();
         List<Double> weightList = new ArrayList<>();
 
         List<int[]> action = new ArrayList<>();
@@ -68,12 +67,10 @@ public class SimpleTiledModel extends Model{
             if (tile.isUnique()){
                 for (int t = 0; t < tile.getCardinality(); t++){
                     extractBitmap(resourcePath, name, "%s %d".formatted(tileName, t));
-                    //TODO: tileNames.add(tile.getTileName() + " " + t);
                 }
             }
             else {
                 extractBitmap(resourcePath, name, tileName);
-                //TODO: tileNames.add(tile.getTileName() + 0);
 
                 for (int t = 1; t < tile.getCardinality(); t++){
                     if (t <= 3) {
@@ -82,7 +79,6 @@ public class SimpleTiledModel extends Model{
                     if (t >= 4) {
                         tiles.add(reflect(tiles.get(T + t - 4), tileSize));
                     }
-                    //TODO: tileNames.add(tile.getTileName() + " " + t);
                 }
             }
 

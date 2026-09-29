@@ -17,7 +17,7 @@ import java.util.List;
 @TypeHierarchy("test")
 @PublicClass
 public class TestRepresentation extends PolygonRepresentation{
-    private final HalfEdgeMesh otherMesh = new HalfEdgeMesh();
+    private HalfEdgeMesh otherMesh = new HalfEdgeMesh();
 
     @PublicConstructor
     public TestRepresentation(HalfEdgeMesh mesh) {
@@ -26,18 +26,15 @@ public class TestRepresentation extends PolygonRepresentation{
 
     @Override
     protected void encode(HalfEdgeMesh mesh) {
-        this.otherMesh.getEdges().addAll(mesh.getEdges());
-        this.otherMesh.getPolygons().addAll(mesh.getPolygons());
+        this.otherMesh = mesh.copy();
 
-        this.otherMesh.getVertices().addAll(
-                mesh.getVertices().stream().
-                        map((vertex) -> {
-                            Vector2D pos = vertex.getVector();
-                            HalfEdgeVertex v = otherMesh.addVertex(new Vector2D(pos.y(), pos.x()));
-                            v.informAboutEdge(vertex.getRepresentative());
-                                return v;
-                            }
-                        ).toList());
+        for (HalfEdgeVertex vertex : mesh.getVertices()) {
+            Vector2D pos = vertex.getVector();
+            Vector2D newPos = new Vector2D(pos.y(), pos.x());
+            vertex.translate(newPos.sub(pos));
+        }
+        this.otherMesh.translate(Vector2D.RIGHT);
+        this.otherMesh.translate(new Vector2D(-1, 0));
     }
 
     @Override

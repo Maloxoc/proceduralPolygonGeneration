@@ -37,7 +37,6 @@ public class IdTile {
      * @param direction 0 -> up; 1 -> right; 2 -> down; 3 -> left
      * @param neighbour the Neighbor to add
      */
-    //TODO: public?
     void addNeighbour(int direction, IdTile neighbour){
         Map<IdTile, AtomicInteger> directedNeighbours = getNeighbours(direction);
         directedNeighbours.putIfAbsent(neighbour, new AtomicInteger(0));

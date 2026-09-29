@@ -19,10 +19,6 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.*;
 
-/**
- * TODO:
- *      WARNING, THIS IS STILL WIP AND SHOULD BE REPLACED WITH A REAL IMPLEMENTATION
- */
 @TypeHierarchy("WIP2")
 @PublicClass
 public class WIPTransformer2 /*extends HalfEdgeMeshGenerator*/ {

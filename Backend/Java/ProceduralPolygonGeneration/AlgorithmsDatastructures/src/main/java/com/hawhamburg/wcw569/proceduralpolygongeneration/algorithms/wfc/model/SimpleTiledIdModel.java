@@ -18,20 +18,17 @@ import java.util.*;
  * Implements the simple tiled WFC Model but only for ID maps, not Bitmaps
  */
 
-//TODO: Wrapper für SimpleTiledIdModel, welcher Map<Id, ?> erhält oder so
 @PublicClass
 public class SimpleTiledIdModel extends Model{
     @PublicConstructor
     public SimpleTiledIdModel(int width, int height, boolean periodic, Heuristic heuristic, Set<IdTile> tilesParameter){
         super(width, height, 1, periodic, heuristic);
 
-        //TODO: List<Long> tileIds = new ArrayList<>();
         List<Double> weightList = new ArrayList<>();
         Map<Long, Integer> firstOccurrence = new HashMap<>();
 
         for (IdTile tile : tilesParameter) {
             long tileId = tile.getId();
-            //TODO: tileIds.add(tileId);
             firstOccurrence.put(tileId, T++);
             weightList.add(tile.getWeight());
         }
@@ -98,9 +95,6 @@ public class SimpleTiledIdModel extends Model{
                 }
 
                 int ST = sp.size();
-                /*TODO: if (ST == 0){
-                    //log.warn("{} has no neighbors in direction {}", tileIds.get(t1), d);
-                }*/
                 propagator[d][t1] = new int[ST];
                 for (int st = 0; st < ST; st++){
                     propagator[d][t1][st] = sp.get(st);
