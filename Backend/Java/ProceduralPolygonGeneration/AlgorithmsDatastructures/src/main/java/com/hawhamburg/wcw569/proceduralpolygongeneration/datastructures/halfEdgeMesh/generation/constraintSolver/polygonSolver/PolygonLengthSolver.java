@@ -7,6 +7,9 @@ import org.ojalgo.optimisation.ExpressionsBasedModel;
 import org.ojalgo.optimisation.Optimisation;
 import org.ojalgo.optimisation.Variable;
 
+import static com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.PolygonHelper.isCCW;
+import static com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.PolygonHelper.isConvex;
+
 /**
  * Exposes functionality for solving a polygon given a collection of edge-directions and optionally different constraints.
  * @implNote uses a quadratic constraint solver internally
@@ -282,7 +285,7 @@ public final class PolygonLengthSolver {
         int dirAmount = directions.length;
         int m = outerPolygon.length;
 
-        boolean ccw = signedArea(outerPolygon) > 0.0;   // is ccw, if the signed Area is positive
+        boolean ccw = isCCW(outerPolygon);
         for (int edge = 0; edge < m; edge++) {
             Vector2D a = outerPolygon[edge];
             Vector2D b = outerPolygon[(edge + 1) % m];
@@ -328,63 +331,5 @@ public final class PolygonLengthSolver {
     @SuppressWarnings("unused")
     private static void addConcaveContainmentConstraints(ExpressionsBasedModel model, Variable[] lengths, Variable[] start, Vector2D[] directions, Vector2D[] outerPolygon) {
         throw new IllegalStateException("Is not implemented yet");
-    }
-
-    /**
-     * Checks, if a polygon is convex
-     * @param outerPolygon the polygon as an ordered array of vertices
-     * @return true if the polygon is convex, false otherwise
-     */
-    private static boolean isConvex(Vector2D[] outerPolygon) {
-        int n = outerPolygon.length;
-
-        if (n < 3) return false;
-
-        double sign = 0.0;
-        double epsilon = 1e-12;
-
-        for (int i = 0; i < n; i++) {
-            Vector2D a = outerPolygon[i];
-            Vector2D b = outerPolygon[(i + 1) % n];
-            Vector2D c = outerPolygon[(i + 2) % n];
-
-            double abx = b.x() - a.x();
-            double aby = b.y() - a.y();
-
-            double bcx = c.x() - b.x();
-            double bcy = c.y() - b.y();
-
-            double cross = abx * bcy - aby * bcx;
-
-            if (Math.abs(cross) <= epsilon) {
-                continue;
-            }
-
-            if (sign == 0.0) {
-                sign = Math.signum(cross);
-            } else if (Math.signum(cross) != sign){
-                return false;
-            }
-        }
-
-        return sign != 0.0;
-    }
-
-    /**
-     * Calculates the signed area of a polygon
-     * @param outerPolygon the polygon as an ordered array of vertices
-     * @return the signed area of the specified polygon
-     */
-    private static double signedArea(Vector2D[] outerPolygon) {
-        double area = 0.0;
-
-        for (int i = 0; i < outerPolygon.length; i++) {
-            Vector2D a = outerPolygon[i];
-            Vector2D b = outerPolygon[(i + 1) % outerPolygon.length];
-
-            area += a.x() * b.y() - b.x() * a.y();
-        }
-
-        return area * 0.5;
     }
 }
