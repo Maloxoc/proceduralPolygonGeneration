@@ -86,8 +86,8 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
             this.possibleLengths.putIfAbsent(currentID, new ArrayList<>());
             this.possibleLengths.get(currentID).add(currentVector.length());
 
-            for (HalfEdge neighbour : edge.getStartVertex().getOutgoingEdges()) {
-                if (neighbour == edge) continue;
+            for (HalfEdge neighbour : edge.getEndVertex().getOutgoingEdges()) {
+                if (neighbour == edge.getOppositeEdge()) continue;
 
                 Vector2D neighbourDirection = neighbour.getVector().normalize();
                 double neighbourRad = neighbourDirection.angleTo(referenceVector);
