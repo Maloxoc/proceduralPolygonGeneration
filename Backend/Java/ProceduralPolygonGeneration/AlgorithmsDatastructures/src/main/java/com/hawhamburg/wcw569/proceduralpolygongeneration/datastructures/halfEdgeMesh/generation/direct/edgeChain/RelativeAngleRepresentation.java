@@ -1,7 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.direct.edgeChain;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
@@ -14,11 +13,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarch
 public class RelativeAngleRepresentation extends AbstractAngleRepresentation {
     @PublicConstructor
     public RelativeAngleRepresentation(HalfEdgeMesh mesh) {
-        super(mesh);
-    }
-
-    @Override
-    protected void updateReferenceVector(Vector2D newReferenceVector) {
-        this.lastVector = newReferenceVector.normalize();
+        super(mesh, (_, next) -> next.normalize());
     }
 }

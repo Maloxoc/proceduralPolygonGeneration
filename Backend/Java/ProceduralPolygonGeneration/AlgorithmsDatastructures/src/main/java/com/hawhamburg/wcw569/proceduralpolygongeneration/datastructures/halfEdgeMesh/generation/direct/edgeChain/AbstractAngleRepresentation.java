@@ -8,6 +8,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictiona
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
 import java.util.List;
+import java.util.function.BinaryOperator;
 
 /**
  * Transforms the longest consecutive line in a HalfEdgeMesh into a chain of angles and their lengths and transforms it into an ID List.
@@ -16,14 +17,17 @@ import java.util.List;
 public abstract class AbstractAngleRepresentation extends EdgeChainRepresentation{
     private final IdDictionary<Double> angleDictionary;
     private final IdDictionary<Double> lengthDictionary;
-    Vector2D lastVector;
+    private final BinaryOperator<Vector2D> updateOperation;
 
-    AbstractAngleRepresentation(HalfEdgeMesh mesh) {
+    private Vector2D lastVector;
+
+    AbstractAngleRepresentation(HalfEdgeMesh mesh, BinaryOperator<Vector2D> updateOperation) {
         super(mesh);
 
         this.angleDictionary = new NumberIdDictionary(this.getGenerator());
         this.lengthDictionary = new NumberIdDictionary(this.getGenerator());
         this.lastVector = Vector2D.RIGHT;       //Start with a vector in x direction (could be any vector)
+        this.updateOperation = updateOperation;
     }
 
     @Override
@@ -48,7 +52,9 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
      * Updates the last stored reference vector to a new Vector
      * @param newReferenceVector the new Vector
      */
-    protected abstract void updateReferenceVector(Vector2D newReferenceVector);
+    private void updateReferenceVector(Vector2D newReferenceVector){
+        this.lastVector = this.updateOperation.apply(this.lastVector, newReferenceVector);
+    }
 
     @Override
     protected boolean preBuildCheckup(List<Long> representation) {
