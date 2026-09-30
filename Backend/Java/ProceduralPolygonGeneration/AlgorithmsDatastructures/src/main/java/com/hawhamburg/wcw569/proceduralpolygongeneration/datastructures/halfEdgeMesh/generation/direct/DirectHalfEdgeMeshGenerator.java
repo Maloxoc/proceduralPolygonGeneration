@@ -13,12 +13,11 @@ import java.util.List;
 /**
  * Base class used to transform meshes for use in the simpletiled WFC Model. Transforms a {@link HalfEdgeMesh} into a
  * representation the simpletiled Model can work with.
- * @param <T> How the Mesh will be represented in a List
  */
 @TypeHierarchy("direct")
 @PublicClass
-public abstract class DirectHalfEdgeMeshGenerator<T> extends HalfEdgeMeshGenerator {
-    private final List<T> directRepresentation;
+public abstract class DirectHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator {
+    private final List<Long> directRepresentation;
 
     private Vector2D startingPoint = Vector2D.ZERO;
 
@@ -41,7 +40,7 @@ public abstract class DirectHalfEdgeMeshGenerator<T> extends HalfEdgeMeshGenerat
      * @return the MeshDTO represented by representation
      */
     @PublicMethod
-    public abstract HalfEdgeMesh decode(List<T> representation);
+    public abstract HalfEdgeMesh decode(List<Long> representation);
 
     /*
     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -49,7 +48,7 @@ public abstract class DirectHalfEdgeMeshGenerator<T> extends HalfEdgeMeshGenerat
     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
      */
 
-    protected List<T> getDirectRepresentation() {
+    protected List<Long> getDirectRepresentation() {
         return this.directRepresentation;
     }
 

@@ -24,7 +24,7 @@ import java.util.Set;
  */
 @TypeHierarchy("edgeChain")
 @PublicClass
-public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerator<Long> {
+public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerator {
     private final List<HalfEdge> longestChain;
 
     EdgeChainRepresentation(HalfEdgeMesh mesh) {
