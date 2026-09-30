@@ -27,9 +27,6 @@ class HalfEdgeMeshDTOConverterTest {
         HalfEdge bc = mesh.addEdge(b, c);
         HalfEdge ca = mesh.addEdge(c, a);
 
-        HalfEdge ba = ab.getOppositeEdge();
-        HalfEdge ac = ca.getOppositeEdge();
-
         ab.setNext(bc);
         bc.setNext(ca);
         ca.setNext(ab);
