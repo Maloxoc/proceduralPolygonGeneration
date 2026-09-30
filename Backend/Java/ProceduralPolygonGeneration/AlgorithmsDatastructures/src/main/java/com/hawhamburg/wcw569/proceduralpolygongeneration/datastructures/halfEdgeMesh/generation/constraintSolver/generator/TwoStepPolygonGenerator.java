@@ -34,6 +34,8 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
     //Use a list as storage for possible lengths per direction to account for frequency
     private final Map<Long, List<Double>> possibleLengths;
 
+    static final Vector2D REFERENCE_VECTOR = Vector2D.RIGHT;      // TODO: new Vector2D(0, 1)?
+
     TwoStepPolygonGenerator(HalfEdgeMesh mesh) {
         super(mesh);
 
@@ -49,8 +51,8 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
     }
 
     @Override
-    protected Set<IdTile> extractRepresentation() {
-        Map<Long, Set<Long>> neighbourhood = this.extractNeighbours();
+    protected Set<IdTile> extractRepresentation(Generation generation) {
+        Map<Long, Set<Long>> neighbourhood = this.extractNeighbours(generation);
 
         IdTileManager manager = new IdTileManager();
         Set<IdTile> idTiles = new HashSet<>();
@@ -70,17 +72,15 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
      * Extracts the neighborhood from the initial mesh
      * @return the neighborhood
      */
-    private Map<Long, Set<Long>> extractNeighbours(){
+    private Map<Long, Set<Long>> extractNeighbours(Generation generation) {
         Map<Long, Set<Long>> neighbours = new HashMap<>();
-        HalfEdgeMesh mould = this.getMesh();
-
-        Vector2D referenceVector = Vector2D.RIGHT;      // TODO: new Vector2D(0, 1)?
+        HalfEdgeMesh mould = this.getMould(generation);
 
         for (HalfEdge edge : mould.getEdges()) {
             Vector2D currentVector = edge.getVector();
 
             Vector2D currentDirection = currentVector.normalize();
-            double currentRad = currentDirection.angleTo(referenceVector);
+            double currentRad = REFERENCE_VECTOR.angleTo(currentDirection);
 
             long currentID = this.directionDictionary.getId(currentRad);
             this.possibleLengths.putIfAbsent(currentID, new ArrayList<>());
@@ -90,7 +90,7 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
                 if (neighbour == edge.getOppositeEdge()) continue;
 
                 Vector2D neighbourDirection = neighbour.getVector().normalize();
-                double neighbourRad = neighbourDirection.angleTo(referenceVector);
+                double neighbourRad = REFERENCE_VECTOR.angleTo(neighbourDirection);
 
                 long neighbourID = this.directionDictionary.getId(neighbourRad);
 
@@ -100,6 +100,15 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
         }
 
         return neighbours;
+    }
+
+    /**
+     * Selects a preset to use for a single generation.
+     * @param generation the generation specific parameters
+     * @return the {@link HalfEdgeMesh} used as preset for this generation
+     */
+    HalfEdgeMesh getMould(Generation generation) {
+        return this.getMesh();
     }
 
     @Override
@@ -131,4 +140,14 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
      * @return the modified mesh
      */
     abstract GenerationResult findSolution(Vector2D[] directions, double[] desiredLengths, HalfEdgeMesh outMesh);
+
+    /*
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@@@ GETTER @@@@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     */
+
+    NumberIdDictionary getDirectionDictionary() {
+        return directionDictionary;
+    }
 }

@@ -24,7 +24,7 @@ abstract class PolygonRepresentation extends DirectHalfEdgeMeshGenerator<List<Lo
     }
 
     @Override
-    protected Set<IdTile> extractRepresentation(){
+    protected Set<IdTile> extractRepresentation(Generation generation){
         IdTileExtractor extractor = new IdTileExtractor(this.getDirectRepresentation(), true);
         return extractor.getIdTiles();
     }

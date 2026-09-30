@@ -42,9 +42,10 @@ public abstract class HalfEdgeMeshGenerator {
 
     /**
      * Extracts the specific representation from a {@link #mesh}
+     * @param generation the generation-specific data
      * @return the representations as a set of {@link IdTile}s
      */
-    protected abstract Set<IdTile> extractRepresentation();
+    protected abstract Set<IdTile> extractRepresentation(Generation generation);
 
     /**
      * Generates a new {@link HalfEdgeMesh} on the basis of the initial HalfEdgeMesh
@@ -73,7 +74,8 @@ public abstract class HalfEdgeMeshGenerator {
      * @return the newly generated mesh or the initial mesh if no solution could be found
      */
     private GenerationResult tryGenerate(Sample sample, Path path) {
-        SimpleTiledIdModel model = createModel(sample);
+        Generation generation = createGeneration(sample, path);
+        SimpleTiledIdModel model = createModel(generation);
 
         Optional<Integer> successfulSeed = findSuccessfulSeed(model, sample);
 
@@ -81,17 +83,27 @@ public abstract class HalfEdgeMeshGenerator {
             return GenerationResult.fail(this.getMesh());
         }
 
-        return loadGeneratedStructure(model, sample, path, successfulSeed.get());
+        return loadGeneratedStructure(model, generation, successfulSeed.get());
+    }
+
+    /**
+     * Creates the {@link Generation} instance
+     * @param sample the sample to be used
+     * @return an {@link Generation} instance storing the information needed for a single generation run
+     */
+    protected Generation createGeneration(Sample sample, Path path) {
+        return new Generation(sample, path);
     }
 
     /**
      * Creates the {@link SimpleTiledIdModel}
-     * @param sample the sample to use
+     * @param generation the {@link Generation} to use
      * @return the model
      */
-    private SimpleTiledIdModel createModel(Sample sample) {
-        Set<IdTile> representation = this.extractRepresentation();
+    protected SimpleTiledIdModel createModel(Generation generation) {
+        Set<IdTile> representation = this.extractRepresentation(generation);
 
+        Sample sample = generation.getSample();
         return new SimpleTiledIdModel(sample.getWidth(), 1, sample.isPeriodic(), sample.getHeuristic(), representation);
     }
 
@@ -163,12 +175,14 @@ public abstract class HalfEdgeMeshGenerator {
     /**
      * Loads and parses the generated HalfEdgeMesh still stored in the model
      * @param model The used model that already generated the polygon
-     * @param sample the used sample
-     * @param path the path to the temporary files
+     * @param generation the generation-specific data
      * @param seed the used seed
      * @return the {@link GenerationResult} containing the generated {@link HalfEdgeMesh}
      */
-    private GenerationResult loadGeneratedStructure(SimpleTiledIdModel model, Sample sample, Path path, int seed) {
+    private GenerationResult loadGeneratedStructure(SimpleTiledIdModel model, Generation generation, int seed) {
+        Sample sample = generation.getSample();
+        Path path = generation.getPath();
+
         String generationName = "%s-%s".formatted(sample.getSampleName(), seed);
 
         Path generatedPath = path.resolve(generationName);
@@ -184,7 +198,8 @@ public abstract class HalfEdgeMeshGenerator {
     }
 
     /**
-     * Translates the generated mesh so that the center remains the same (<code>input.center == output.center</code>)
+     * Translates the generated mesh so that the center remains the same
+     * resulting in <code>input.center.equals(output.center)</code>
      * @param generated the generated mesh
      * @return the translated mesh
      */
@@ -221,5 +236,32 @@ public abstract class HalfEdgeMeshGenerator {
 
     protected Random getRandom() {
         return this.random;
+    }
+
+    /*
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@ Sub-classes @@@@@@@@@@@@@@@@@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     */
+
+    /**
+     * Utility class responsible for storing per-generation parameters
+     */
+    protected static class Generation{
+        private final Sample sample;
+        private final Path path;
+
+        protected Generation(Sample sample, Path path) {
+            this.sample = sample;
+            this.path = path;
+        }
+
+        public Sample getSample() {
+            return sample;
+        }
+
+        Path getPath() {
+            return path;
+        }
     }
 }
