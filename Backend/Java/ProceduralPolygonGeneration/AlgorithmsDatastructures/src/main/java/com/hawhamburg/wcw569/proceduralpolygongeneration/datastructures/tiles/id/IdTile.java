@@ -31,13 +31,10 @@ public class IdTile {
 
     /**
      * increments the counter for a neighbor to a specific direction or sets it, if it was not added before
-     *  0
-     * 3#1
-     *  2
-     * @param direction 0 -> up; 1 -> right; 2 -> down; 3 -> left
+     * @param direction the {@link IdTileManager.Direction}
      * @param neighbour the Neighbor to add
      */
-    void addNeighbour(int direction, IdTile neighbour){
+    void addNeighbour(IdTileManager.Direction direction, IdTile neighbour){
         Map<IdTile, AtomicInteger> directedNeighbours = getNeighbours(direction);
         directedNeighbours.putIfAbsent(neighbour, new AtomicInteger(0));
         directedNeighbours.get(neighbour).incrementAndGet();
@@ -45,18 +42,14 @@ public class IdTile {
 
     /**
      * returns the neighbors this tile has in a certain direction
-     *  0
-     * 3#1
-     *  2
-     * @param direction 0 -> up; 1 -> right; 2 -> down; 3 -> left
+     * @param direction the {@link IdTileManager.Direction}
      */
-    public Map<IdTile, AtomicInteger> getNeighbours(int direction){
+    public Map<IdTile, AtomicInteger> getNeighbours(IdTileManager.Direction direction){
         return switch (direction){
-            case 0 -> this.neighboursUp;
-            case 1 -> this.neighboursRight;
-            case 2 -> this.neighboursDown;
-            case 3 -> this.neighboursLeft;
-            default -> throw new IllegalArgumentException("Invalid direction");
+            case UP -> this.neighboursUp;
+            case RIGHT -> this.neighboursRight;
+            case DOWN -> this.neighboursDown;
+            case LEFT -> this.neighboursLeft;
         };
     }
 

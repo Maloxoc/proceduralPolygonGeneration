@@ -45,10 +45,10 @@ public class IdTileExtractor {
                     bottomY %= ySize;
                 }
 
-                if (leftX >= 0) this.getManager().addNeighbourTo(id, ids.get(y).get(leftX), 3);
-                if (rightX < xSize) this.getManager().addNeighbourTo(id, ids.get(y).get(rightX), 1);
-                if (topY >= 0) this.getManager().addNeighbourTo(id, ids.get(topY).get(x), 0);
-                if (bottomY < ySize) this.getManager().addNeighbourTo(id, ids.get(bottomY).get(x), 2);
+                if (leftX >= 0) this.getManager().addNeighbourTo(id, ids.get(y).get(leftX), IdTileManager.Direction.LEFT);
+                if (rightX < xSize) this.getManager().addNeighbourTo(id, ids.get(y).get(rightX), IdTileManager.Direction.RIGHT);
+                if (topY >= 0) this.getManager().addNeighbourTo(id, ids.get(topY).get(x), IdTileManager.Direction.UP);
+                if (bottomY < ySize) this.getManager().addNeighbourTo(id, ids.get(bottomY).get(x), IdTileManager.Direction.DOWN);
             }
         }
     }

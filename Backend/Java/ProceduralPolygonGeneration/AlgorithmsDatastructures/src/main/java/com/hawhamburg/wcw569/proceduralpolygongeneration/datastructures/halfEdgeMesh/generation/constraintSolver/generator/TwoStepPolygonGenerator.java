@@ -60,8 +60,8 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
         for (Long id : neighbourhood.keySet()) {
             idTiles.add(manager.getOrCreateTile(id));
             for (Long neighborID : neighbourhood.get(id)) {
-                manager.addNeighbourTo(id, neighborID, 3);
-                manager.addNeighbourTo(neighborID, id, 1);
+                manager.addNeighbourTo(id, neighborID, IdTileManager.Direction.LEFT);
+                manager.addNeighbourTo(neighborID, id, IdTileManager.Direction.RIGHT);
             }
         }
 

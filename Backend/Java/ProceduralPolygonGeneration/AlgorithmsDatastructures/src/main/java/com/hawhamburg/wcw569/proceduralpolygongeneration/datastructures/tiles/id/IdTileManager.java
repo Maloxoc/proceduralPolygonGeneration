@@ -30,15 +30,9 @@ public class IdTileManager {
      * @param id the ID of the tile to add a neighbor to
      * @param neighbourId the ID of the neighbor
      * @param direction the direction in which the neighbor can be found.
-     *                  Normally, directions should be considered to be <br>
-     *                  <code>
-     *                          . 0 . <br>
-     *                          3 C 1 <br>
-     *                          . 2 . <br>
-     *                  </code>
      */
     @PublicMethod
-    public void addNeighbourTo(long id, long neighbourId, int direction){
+    public void addNeighbourTo(long id, long neighbourId, Direction direction){
         IdTile currentTile = getOrCreateTile(id);
         IdTile neighbour = getOrCreateTile(neighbourId);
         currentTile.addNeighbour(direction, neighbour);
@@ -52,5 +46,22 @@ public class IdTileManager {
     @PublicMethodSetter
     public void setWeight(long id, double weight){
         getOrCreateTile(id).setWeight(weight);
+    }
+
+    /**
+     * The directions each {@link IdTile} can have a neighbor in.
+     * They should be considered to be <br>
+     *                  <code>
+     *                          . 0 . <br>
+     *                          3 C 1 <br>
+     *                          . 2 . <br>
+     *                  </code>
+     * This lines up with the original implementation of {@link com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model}
+     */
+    public enum Direction{
+        UP,
+        RIGHT,
+        DOWN,
+        LEFT
     }
 }

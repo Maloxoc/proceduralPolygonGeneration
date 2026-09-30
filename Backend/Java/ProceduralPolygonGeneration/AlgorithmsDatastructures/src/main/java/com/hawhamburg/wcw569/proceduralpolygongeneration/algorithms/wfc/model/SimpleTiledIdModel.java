@@ -4,6 +4,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Helper;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileManager;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.bitmap.BitmapMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap.IdMapIO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
@@ -52,19 +53,19 @@ public class SimpleTiledIdModel extends Model{
         for (IdTile tile : tilesParameter) {
             int idx = firstOccurrence.get(tile.getId());
 
-            for (IdTile n : tile.getNeighbours(0).keySet()){
+            for (IdTile n : tile.getNeighbours(IdTileManager.Direction.UP).keySet()){
                 densePropagator[1][idx][firstOccurrence.get(n.getId())] = true;
             }
 
-            for (IdTile n : tile.getNeighbours(2).keySet()){
+            for (IdTile n : tile.getNeighbours(IdTileManager.Direction.DOWN).keySet()){
                 densePropagator[1][firstOccurrence.get(n.getId())][idx] = true;
             }
 
-            for (IdTile n : tile.getNeighbours(3).keySet()){
+            for (IdTile n : tile.getNeighbours(IdTileManager.Direction.LEFT).keySet()){
                 densePropagator[0][idx][firstOccurrence.get(n.getId())] = true;
             }
 
-            for (IdTile n : tile.getNeighbours(1).keySet()){
+            for (IdTile n : tile.getNeighbours(IdTileManager.Direction.RIGHT).keySet()){
                 densePropagator[0][firstOccurrence.get(n.getId())][idx] = true;
             }
 
