@@ -12,6 +12,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdge
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
 import java.nio.file.Path;
@@ -26,6 +27,7 @@ import java.util.List;
 @TypeHierarchy("splitter")
 @PublicClass
 public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
+    @PublicConstructor
     public PolygonSplitGenerator(HalfEdgeMesh mesh) {
         super(mesh);
     }

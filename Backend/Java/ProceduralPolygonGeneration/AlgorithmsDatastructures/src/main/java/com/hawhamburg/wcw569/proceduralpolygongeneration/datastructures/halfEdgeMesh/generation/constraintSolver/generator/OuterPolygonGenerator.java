@@ -7,6 +7,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdge
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
 /**
@@ -15,6 +16,8 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarch
 @PublicClass
 @TypeHierarchy("generator")
 public class OuterPolygonGenerator extends TwoStepPolygonGenerator{
+
+    @PublicConstructor
     public OuterPolygonGenerator(HalfEdgeMesh mesh) {
         super(mesh);
     }
