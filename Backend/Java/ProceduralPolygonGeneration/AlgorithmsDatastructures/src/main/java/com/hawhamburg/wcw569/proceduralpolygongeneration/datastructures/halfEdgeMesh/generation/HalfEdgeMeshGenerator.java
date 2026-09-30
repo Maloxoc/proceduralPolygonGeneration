@@ -191,7 +191,7 @@ public abstract class HalfEdgeMeshGenerator {
             model.save(generationName, path);
             List<List<Integer>> generatedOutput = IdMapIO.load(generatedPath);
 
-            return buildMesh(generatedOutput);
+            return buildMesh(generatedOutput, generation);
         } catch (IOException e){
             throw new RuntimeException(e);
         }
@@ -212,9 +212,10 @@ public abstract class HalfEdgeMeshGenerator {
     /**
      * Builds the mesh from the generated output
      * @param generatedOutput the output of the {@link SimpleTiledIdModel}
+     * @param generation the generation-specific data
      * @return the newly generated mesh
      */
-    protected abstract GenerationResult buildMesh(List<List<Integer>> generatedOutput);
+    protected abstract GenerationResult buildMesh(List<List<Integer>> generatedOutput, Generation generation);
 
     /*
     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@

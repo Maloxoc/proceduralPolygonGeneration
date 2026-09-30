@@ -4,8 +4,10 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdg
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonLengthSolver;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonSolution;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileManager;
@@ -34,7 +36,7 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
     //Use a list as storage for possible lengths per direction to account for frequency
     private final Map<Long, List<Double>> possibleLengths;
 
-    static final Vector2D REFERENCE_VECTOR = Vector2D.RIGHT;      // TODO: new Vector2D(0, 1)?
+    private static final Vector2D REFERENCE_VECTOR = Vector2D.RIGHT;      // TODO: new Vector2D(0, 1)?
 
     TwoStepPolygonGenerator(HalfEdgeMesh mesh) {
         super(mesh);
@@ -80,9 +82,8 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
             Vector2D currentVector = edge.getVector();
 
             Vector2D currentDirection = currentVector.normalize();
-            double currentRad = REFERENCE_VECTOR.angleTo(currentDirection);
 
-            long currentID = this.directionDictionary.getId(currentRad);
+            long currentID = this.directionID(currentDirection);
             this.possibleLengths.putIfAbsent(currentID, new ArrayList<>());
             this.possibleLengths.get(currentID).add(currentVector.length());
 
@@ -90,9 +91,8 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
                 if (neighbour == edge.getOppositeEdge()) continue;
 
                 Vector2D neighbourDirection = neighbour.getVector().normalize();
-                double neighbourRad = REFERENCE_VECTOR.angleTo(neighbourDirection);
 
-                long neighbourID = this.directionDictionary.getId(neighbourRad);
+                long neighbourID = this.directionID(neighbourDirection);
 
                 neighbours.putIfAbsent(currentID, new HashSet<>());
                 neighbours.get(currentID).add(neighbourID);
@@ -112,14 +112,14 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
     }
 
     @Override
-    protected GenerationResult buildMesh(List<List<Integer>> generatedOutput) {
+    protected GenerationResult buildMesh(List<List<Integer>> generatedOutput, Generation generation) {
         HalfEdgeMesh outMesh = new HalfEdgeMesh();
         if (generatedOutput.size() > 1) System.out.println("WARNING: Multiple lines are not supported");
 
         List<Integer> generatedLine = generatedOutput.getFirst();
         Vector2D[] directions = generatedLine.stream()
                 .map(this.directionDictionary::getValue)
-                .map(Vector2D.RIGHT::rotate)
+                .map(REFERENCE_VECTOR::rotate)
                 .toArray(Vector2D[]::new);
 
         double[] desiredLengths = new double[directions.length];
@@ -129,7 +129,7 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
             desiredLengths[i] = selectableLengths.get(index);
         }
 
-        return findSolution(directions, desiredLengths, outMesh);
+        return findSolution(directions, desiredLengths, outMesh, generation);
     }
 
     /**
@@ -137,17 +137,65 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
      * @param directions the directions of the edges
      * @param desiredLengths the desired lengths
      * @param outMesh the mesh to add the generated edges to
+     * @param generation the generation-specific data
      * @return the modified mesh
      */
-    abstract GenerationResult findSolution(Vector2D[] directions, double[] desiredLengths, HalfEdgeMesh outMesh);
+    private GenerationResult findSolution(Vector2D[] directions, double[] desiredLengths, HalfEdgeMesh outMesh, Generation generation) {
+        PolygonSolution solution;
+        try {
+            solution = solve(directions, desiredLengths, generation);
+        } catch (IllegalStateException e){
+            return GenerationResult.retry();
+        }
 
-    /*
-    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-    @@@@@@@@@@@@@@@@@@ GETTER @@@@@@@@@@@@@@@@@@@
-    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+        addPolyline(outMesh, solution.vertices(), offset(generation, solution));
+        return GenerationResult.success(outMesh);
+    }
+
+    /**
+     * Adds the calculated Solution to the outgoing {@link HalfEdgeMesh}
+     * @param outMesh the outgoing mesh
+     * @param vertices the ordered list of vertices
+     * @param offset the offset to apply to the calculated vertices
      */
+    void addPolyline(HalfEdgeMesh outMesh, Vector2D[] vertices, Vector2D offset) {
+        int index = 0;
+        HalfEdgeVertex[] halfEdgeVertices = new HalfEdgeVertex[vertices.length];
+        for (Vector2D vertex : vertices) {
+            halfEdgeVertices[index++] = outMesh.addVertex(vertex.add(offset));
+        }
 
-    NumberIdDictionary getDirectionDictionary() {
-        return directionDictionary;
+        for (int i = 0; i < vertices.length - 1; i++) {
+            outMesh.addEdge(halfEdgeVertices[i], halfEdgeVertices[i + 1]);
+        }
+    }
+
+    /**
+     * Calculates the offset each Vertex of the solution should have
+     * @param generation the generation-specific data
+     * @param solution the solution to the polygon
+     * @return the offset needed for each calculated vertex
+     */
+    Vector2D offset(Generation generation, PolygonSolution solution){
+        return Vector2D.ZERO;
+    }
+
+    /**
+     * Tries to find a suitable polygon solution with the given inputs
+     * @param directions the directions of the polygon edges
+     * @param desiredLengths the lengths each edge should reach
+     * @param generation the generation-specific data
+     * @return the solution to the given problem
+     * @throws IllegalStateException if no solution can be found
+     */
+    abstract PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, Generation generation) throws IllegalStateException;
+
+    /**
+     * calculates the ID of a given direction
+     * @param direction the absolute direction
+     * @return the ID of the direction
+     */
+    long directionID(Vector2D direction) {
+        return this.directionDictionary.getId(REFERENCE_VECTOR.angleTo(direction));
     }
 }

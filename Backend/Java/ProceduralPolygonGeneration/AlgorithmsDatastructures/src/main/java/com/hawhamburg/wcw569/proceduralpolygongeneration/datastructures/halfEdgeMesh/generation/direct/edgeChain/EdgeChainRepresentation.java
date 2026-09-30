@@ -76,7 +76,7 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
     }
 
     @Override
-    protected GenerationResult buildMesh(List<List<Integer>> generatedOutput){
+    protected GenerationResult buildMesh(List<List<Integer>> generatedOutput, Generation generation) {
         List<List<Long>> converted = NumberMapConverter.convertToLong(generatedOutput);
         return GenerationResult.success(this.decode(converted.getFirst()));
     }
