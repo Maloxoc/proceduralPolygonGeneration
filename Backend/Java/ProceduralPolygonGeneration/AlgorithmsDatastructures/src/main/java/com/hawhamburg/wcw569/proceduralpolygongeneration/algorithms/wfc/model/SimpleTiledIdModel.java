@@ -20,12 +20,14 @@ import java.util.*;
 
 @PublicClass
 public class SimpleTiledIdModel extends Model{
+    private final Map<Long, Integer> firstOccurrence;
+
     @PublicConstructor
     public SimpleTiledIdModel(int width, int height, boolean periodic, Heuristic heuristic, Set<IdTile> tilesParameter){
         super(width, height, 1, periodic, heuristic);
 
         List<Double> weightList = new ArrayList<>();
-        Map<Long, Integer> firstOccurrence = new HashMap<>();
+        firstOccurrence = new HashMap<>();
 
         for (IdTile tile : tilesParameter) {
             long tileId = tile.getId();
@@ -183,5 +185,23 @@ public class SimpleTiledIdModel extends Model{
         }
 
         return bitmap;
+    }
+
+    /**
+     * Added, not part of original implementation
+     * Observes a specified state on a specified node characterized with x and y coordinates
+     * @param x the x coordinate
+     * @param y the y coordinate
+     * @param id the id of the state to observe
+     */
+    public void observe(int x, int y, long id){
+        int index = firstOccurrence.getOrDefault(id, -1);
+        if (index < 0 || index >= T) return;
+        if (wave == null) init();
+        int node = MX * y + x;
+        boolean[] w = wave[node];
+
+        for (int t = 0; t < T; t++) distribution[t] = w[t] ? weights[t] : 0.0;
+        for (int t = 0; t < T; t++) if (w[t] != (t == index)) ban(node, t);
     }
 }

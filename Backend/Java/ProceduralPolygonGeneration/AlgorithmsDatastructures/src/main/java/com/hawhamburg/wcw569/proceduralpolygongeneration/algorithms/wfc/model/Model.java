@@ -31,7 +31,8 @@ public abstract class Model {
     boolean periodic, ground;
 
     double[] weights;
-    private double[] weightLogWeights, distribution;
+    private double[] weightLogWeights;
+    double[] distribution;
 
     int[] sumsOfOnes;
     private double sumOfWeights, sumOfWeightLogWeights, startingEntropy;
@@ -52,7 +53,7 @@ public abstract class Model {
     /**
      * initializes the Model.
      */
-    private void init(){
+    void init(){
         wave = new boolean[MX * MY][];
         compatible = new int[wave.length][][];
 
@@ -215,7 +216,7 @@ public abstract class Model {
      * @param i the index of the tile in the wave
      * @param t the tile to ban
      */
-    private void ban(int i, int t){
+    void ban(int i, int t){
         wave[i][t] = false;
 
         int[] comp = compatible[i][t];
