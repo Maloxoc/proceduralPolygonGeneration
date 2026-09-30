@@ -53,10 +53,9 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
      * @param representation the representation to check
      * @return false, if no alteration, true otherwise
      */
-    protected abstract boolean preBuildCheckup(List<Long> representation);
-
-    @Override
-    protected abstract void encode(HalfEdgeMesh mesh);
+    protected boolean preBuildCheckup(List<Long> representation) {
+        return false;
+    }
 
     @Override
     public HalfEdgeMesh decode(List<Long> representation){

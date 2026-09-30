@@ -33,11 +33,6 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     }
 
     @Override
-    protected boolean preBuildCheckup(List<Long> representation) {
-        return false;
-    }
-
-    @Override
     protected void encode(HalfEdgeMesh mesh) {
         List<HalfEdge> longestChain = this.getLongestChain();
 
