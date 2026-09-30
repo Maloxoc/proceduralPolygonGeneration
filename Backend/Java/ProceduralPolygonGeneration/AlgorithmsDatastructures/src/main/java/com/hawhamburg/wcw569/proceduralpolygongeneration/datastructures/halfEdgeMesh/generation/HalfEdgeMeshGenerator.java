@@ -60,7 +60,7 @@ public abstract class HalfEdgeMeshGenerator {
 
             if (result.isSuccessful()) return this.translateMesh(result.mesh());
 
-            if (!result.shouldRetry()) return result.mesh();
+            if (!result.shouldRetry()) return this.getMesh();
         }
 
         System.out.printf("Failed to generate after %d retries%n", RETRIES);
@@ -80,7 +80,7 @@ public abstract class HalfEdgeMeshGenerator {
         Optional<Integer> successfulSeed = findSuccessfulSeed(model, sample);
 
         if (successfulSeed.isEmpty()) {
-            return GenerationResult.fail(this.getMesh());
+            return GenerationResult.fail();
         }
 
         return loadGeneratedStructure(model, generation, successfulSeed.get());

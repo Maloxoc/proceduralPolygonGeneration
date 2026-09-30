@@ -17,11 +17,10 @@ public record GenerationResult(GenerationState state, HalfEdgeMesh mesh) {
 
     /**
      * Creates a new instance marked as failure
-     * @param mesh the generated mesh
      * @return the new instance
      */
-    public static GenerationResult fail(HalfEdgeMesh mesh) {
-        return new GenerationResult(GenerationState.FAILURE, mesh);
+    public static GenerationResult fail() {
+        return new GenerationResult(GenerationState.FAILURE, null);
     }
 
     /**
