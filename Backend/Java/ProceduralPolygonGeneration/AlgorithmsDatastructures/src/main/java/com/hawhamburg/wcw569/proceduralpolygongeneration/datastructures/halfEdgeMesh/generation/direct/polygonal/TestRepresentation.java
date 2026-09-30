@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.polygonal;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.direct.polygonal;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
