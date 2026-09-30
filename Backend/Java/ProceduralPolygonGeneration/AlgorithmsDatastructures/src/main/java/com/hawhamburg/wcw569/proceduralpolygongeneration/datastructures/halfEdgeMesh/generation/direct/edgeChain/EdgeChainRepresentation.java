@@ -26,12 +26,13 @@ import java.util.Set;
 @PublicClass
 public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerator {
     private final List<HalfEdge> longestChain;
+    private final Vector2D startingPoint;
 
     EdgeChainRepresentation(HalfEdgeMesh mesh) {
         super(mesh);
         this.longestChain = mesh.getStartOfLongestChain().collectChain();
         HalfEdgeVertex first = this.getLongestChain().getFirst().getStartVertex();
-        this.setStartingPoint(first.getVector());
+        this.startingPoint = first.getVector();
     }
 
     @Override
@@ -97,5 +98,9 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
 
     List<HalfEdge> getLongestChain() {
         return longestChain;
+    }
+
+    private Vector2D getStartingPoint() {
+        return this.startingPoint;
     }
 }

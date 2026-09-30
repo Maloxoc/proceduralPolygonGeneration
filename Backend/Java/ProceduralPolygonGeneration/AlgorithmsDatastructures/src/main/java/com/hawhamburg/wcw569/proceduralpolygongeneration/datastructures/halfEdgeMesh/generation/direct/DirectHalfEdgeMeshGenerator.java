@@ -19,8 +19,6 @@ import java.util.List;
 public abstract class DirectHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator {
     private final List<Long> directRepresentation;
 
-    private Vector2D startingPoint = Vector2D.ZERO;
-
     protected DirectHalfEdgeMeshGenerator(HalfEdgeMesh mesh) {
         super(mesh);
         this.directRepresentation = new ArrayList<>();
@@ -50,13 +48,5 @@ public abstract class DirectHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator 
 
     protected List<Long> getDirectRepresentation() {
         return this.directRepresentation;
-    }
-
-    protected Vector2D getStartingPoint() {
-        return this.startingPoint;
-    }
-
-    protected void setStartingPoint(Vector2D startingPoint) {
-        this.startingPoint = startingPoint;
     }
 }
