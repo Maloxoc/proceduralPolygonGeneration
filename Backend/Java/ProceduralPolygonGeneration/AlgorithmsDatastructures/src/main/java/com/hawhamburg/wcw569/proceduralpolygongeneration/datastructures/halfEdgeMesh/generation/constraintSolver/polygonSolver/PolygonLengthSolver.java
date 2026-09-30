@@ -32,15 +32,7 @@ public final class PolygonLengthSolver {
      * @throws IllegalArgumentException if the inputs are invalid
      */
     public static PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, double lowerBound) {
-        return solve(directions, desiredLengths, null, lowerBound);
-    }
-
-    /**
-     * @see #solve(Vector2D[], double[], double)
-     * @param outerPolygon a polygon that the solution must be contained in
-     */
-    public static PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, Vector2D[] outerPolygon, double lowerBound) {
-        return solve(directions, desiredLengths, outerPolygon, lowerBound, null);
+        return solve(directions, desiredLengths, null, lowerBound, null);
     }
 
     /**
