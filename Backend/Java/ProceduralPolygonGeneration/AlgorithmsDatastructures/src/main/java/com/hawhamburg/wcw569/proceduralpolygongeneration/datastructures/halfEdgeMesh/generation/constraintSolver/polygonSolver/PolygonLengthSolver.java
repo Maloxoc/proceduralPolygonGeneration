@@ -44,7 +44,7 @@ public final class PolygonLengthSolver {
         int dirAmount = directions.length;
         directions = ScaleUtils.normalize(directions);
 
-        validateSolverInputs(dirAmount, desiredLengths);
+        validateSolverInputs(directions, desiredLengths);
 
         double maxDesiredLength = ScaleUtils.max(desiredLengths);
         double scaleFactor = 1.0 / Math.max(maxDesiredLength, 1.0);
@@ -63,23 +63,23 @@ public final class PolygonLengthSolver {
         Variable[] lengths = addLengthVariables(model, dirAmount, lowerBound);
         Variable[] start = addStartPointVariables(model);
 
-        addClosureConstraints(directions, model, dirAmount, lengths, desiredEnd);
-        addLengthError(desiredLengths, model, dirAmount, lengths);
+        addClosureConstraints(directions, model, lengths, desiredEnd);
+        addLengthError(desiredLengths, model, lengths);
         handleOuterPolygon(directions, scaledOuterPolygon, model, lengths, start);
 
-        return getPolygonSolution(directions, model, dirAmount, scaleFactor);
+        return getPolygonSolution(directions, model, scaleFactor);
     }
 
     /**
      * Extracts the calculated solution from the constructed quadratic solver
      * @param directions the list of directions the polygon consists of
      * @param model the quadratic constraint solver
-     * @param dirAmount amount of directions
      * @param scaleFactor the initial scale-factor (used to decrease problem-size)
      * @return the solution to the given problem
      * @throws IllegalStateException if no solution can be found
      */
-    private static PolygonSolution getPolygonSolution(Vector2D[] directions, ExpressionsBasedModel model, int dirAmount, double scaleFactor) {
+    private static PolygonSolution getPolygonSolution(Vector2D[] directions, ExpressionsBasedModel model, double scaleFactor) {
+        int dirAmount = directions.length;
         scaleFactor = 1.0 / scaleFactor;
         Optimisation.Result result = model.minimise();
 
@@ -134,17 +134,18 @@ public final class PolygonLengthSolver {
 
     /**
      * Validates the solver inputs
-     * @param dirAmount the amount of directions
+     * @param directions the directions
      * @param desiredLengths the desired lengths
      * @throws IllegalArgumentException if the inputs are invalid
      */
-    private static void validateSolverInputs(int dirAmount, double[] desiredLengths) {
+    private static void validateSolverInputs(Vector2D[] directions, double[] desiredLengths) {
+        int dirAmount = directions.length;
         if (dirAmount < 3) {
             throw new IllegalArgumentException("A polygon needs at least 3 edges");
         }
 
         if (desiredLengths.length != dirAmount) {
-            throw   new IllegalArgumentException("directions and desiredLengths must have the same length");
+            throw new IllegalArgumentException("directions and desiredLengths must have the same length");
         }
 
         for (double d : desiredLengths){
@@ -190,11 +191,11 @@ public final class PolygonLengthSolver {
      * For start-point == end-point (default case) desiredEnd = (0, 0)
      * @param directions the directions of the polygon
      * @param model the model to use
-     * @param dirAmount the amount of directions
      * @param length the length Variables
      * @param desiredEnd the desired end (usually (0, 0))
      */
-    private static void addClosureConstraints(Vector2D[] directions, ExpressionsBasedModel model, int dirAmount, Variable[] length, Vector2D desiredEnd) {
+    private static void addClosureConstraints(Vector2D[] directions, ExpressionsBasedModel model, Variable[] length, Vector2D desiredEnd) {
+        int dirAmount = directions.length;
         double desiredX, desiredY;
         desiredX = desiredEnd.x();
         desiredY = desiredEnd.y();
@@ -215,10 +216,10 @@ public final class PolygonLengthSolver {
      * Since {@code sum(desired[i]²)} is constant and does not affect the optimum, it is omitted.
      * @param desiredLengths the desired lengths
      * @param model the model to use
-     * @param dirAmount the amount of directions
      * @param lengths the length variables
      */
-    private static void addLengthError(double[] desiredLengths, ExpressionsBasedModel model, int dirAmount, Variable[] lengths) {
+    private static void addLengthError(double[] desiredLengths, ExpressionsBasedModel model, Variable[] lengths) {
+        int dirAmount = desiredLengths.length;
         Expression objective = model.addExpression("lengthError").weight(1.0);
 
         for (int i = 0; i < dirAmount; i++) {
