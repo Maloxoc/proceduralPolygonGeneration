@@ -26,7 +26,7 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     }
 
     @Override
-    protected Vector2D nextDirection(List<Long> representation) {
+    protected Vector2D nextDirection(List<Long> representation, Generation generation) {
         long id = representation.removeFirst();
 
         if(!this.vectorDictionary.contains(id)) throw new IllegalArgumentException("Invalid Edge id " + id);
@@ -34,7 +34,7 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     }
 
     @Override
-    protected List<Long> encode(HalfEdgeMesh mesh) {
+    protected List<Long> encode(HalfEdgeMesh mesh, Generation generation) {
         List<Long> out = new ArrayList<>();
         List<HalfEdge> longestChain = this.getLongestChain();
 

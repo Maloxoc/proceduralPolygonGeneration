@@ -45,9 +45,10 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
     /**
      * Calculates the next direction to take. Has to destructively remove entries from the input
      * @param representation the representation to extract the next direction from
+     * @param generation the generation-specific data
      * @return the next direction
      */
-    protected abstract Vector2D nextDirection(List<Long> representation);
+    protected abstract Vector2D nextDirection(List<Long> representation, Generation generation);
 
     /**
      * Checks and if necessary alters the given input-list
@@ -59,7 +60,7 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
     }
 
     @Override
-    public HalfEdgeMesh decode(List<Long> representation){
+    protected HalfEdgeMesh decode(List<Long> representation, Generation generation) {
         representation = new ArrayList<>(representation);
 
         EdgeChainBuilder builder = new EdgeChainBuilder(this.getStartingPoint());
@@ -68,7 +69,7 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
         }
 
         while (!representation.isEmpty()){
-            Vector2D nextDirection = nextDirection(representation);
+            Vector2D nextDirection = nextDirection(representation, generation);
             builder.addEdge(nextDirection);
         }
 
@@ -78,7 +79,7 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
     @Override
     protected GenerationResult buildMesh(List<List<Integer>> generatedOutput, Generation generation) {
         List<List<Long>> converted = NumberMapConverter.convertToLong(generatedOutput);
-        return GenerationResult.success(this.decode(converted.getFirst()));
+        return GenerationResult.success(this.decode(converted.getFirst(), generation));
     }
 
     /**

@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.direct.edgeChain;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
@@ -7,6 +8,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictiona
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictionary.NumberIdDictionary;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BinaryOperator;
@@ -20,19 +22,17 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
     private final IdDictionary<Double> lengthDictionary;
     private final BinaryOperator<Vector2D> updateOperation;
 
-    private Vector2D lastVector;
-
     AbstractAngleRepresentation(HalfEdgeMesh mesh, BinaryOperator<Vector2D> updateOperation) {
         super(mesh);
 
         this.angleDictionary = new NumberIdDictionary(this.getGenerator());
         this.lengthDictionary = new NumberIdDictionary(this.getGenerator());
-        this.lastVector = Vector2D.RIGHT;       //Start with a vector in x direction (could be any vector)
         this.updateOperation = updateOperation;
     }
 
     @Override
-    protected Vector2D nextDirection(List<Long> representation) {
+    protected Vector2D nextDirection(List<Long> representation, Generation generation) {
+        AngleGeneration angleGeneration = (AngleGeneration) generation;
         Long angleId = representation.removeFirst();
         Long lengthId = representation.removeFirst();
 
@@ -44,17 +44,19 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
 
         // The angle from edge to lastVector is stored, but rotation from lastVector to edge is needed
         // angle from lastVector to edge = 360° - angle from edge to lastVector
-        Vector2D direction = this.lastVector.mul(currentLength).rotate(2 * Math.PI - currentAngle);
-        updateReferenceVector(direction);
+        Vector2D direction = angleGeneration.getLastVector().mul(currentLength).rotate(2 * Math.PI - currentAngle);
+        updateReferenceVector(direction, angleGeneration);
         return direction;
     }
 
     /**
      * Updates the last stored reference vector to a new Vector
+     *
      * @param newReferenceVector the new Vector
+     * @param angleGeneration the generation-specific data
      */
-    private void updateReferenceVector(Vector2D newReferenceVector){
-        this.lastVector = this.updateOperation.apply(this.lastVector, newReferenceVector);
+    private void updateReferenceVector(Vector2D newReferenceVector, AngleGeneration angleGeneration){
+        angleGeneration.setLastVector(this.updateOperation.apply(angleGeneration.getLastVector(), newReferenceVector));
     }
 
     @Override
@@ -77,22 +79,44 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
     }
 
     @Override
-    protected List<Long> encode(HalfEdgeMesh mesh) {
+    protected List<Long> encode(HalfEdgeMesh mesh, Generation generation) {
+        AngleGeneration angleGeneration = (AngleGeneration) generation;
         List<HalfEdge> longestChain = this.getLongestChain();
         List<Long> representation = new ArrayList<>();
         for (int i = 0; i <= longestChain.size() - 1; i++) {
             HalfEdge edge = longestChain.get(i);
             Vector2D vector = edge.getVector();
 
-            double angle = vector.angleTo(this.lastVector);
+            double angle = vector.angleTo(angleGeneration.getLastVector());
             double length = vector.length();
 
             representation.add(this.angleDictionary.getId(angle));
             representation.add(this.lengthDictionary.getId(length));
-            this.updateReferenceVector(vector);
+            this.updateReferenceVector(vector, angleGeneration);
         }
 
-        updateReferenceVector(Vector2D.RIGHT);
+        updateReferenceVector(Vector2D.RIGHT, angleGeneration);
         return representation;
+    }
+
+    protected Generation createGeneration(Sample sample, Path path) {
+        return new AngleGeneration(sample, path);
+    }
+
+    protected class AngleGeneration extends DirectGeneration {
+        private Vector2D lastVector;
+
+        AngleGeneration(Sample sample, Path path) {
+            super(sample, path);
+            this.lastVector = Vector2D.RIGHT;       //Start with a vector in x direction (could be any vector)
+        }
+
+        Vector2D getLastVector() {
+            return lastVector;
+        }
+
+        void setLastVector(Vector2D lastVector) {
+            this.lastVector = lastVector;
+        }
     }
 }
