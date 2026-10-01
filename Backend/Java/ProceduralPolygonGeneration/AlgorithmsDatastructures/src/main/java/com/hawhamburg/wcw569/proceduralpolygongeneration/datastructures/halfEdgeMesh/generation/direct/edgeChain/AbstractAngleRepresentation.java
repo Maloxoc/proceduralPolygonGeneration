@@ -7,6 +7,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictiona
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictionary.NumberIdDictionary;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BinaryOperator;
 
@@ -76,9 +77,9 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
     }
 
     @Override
-    protected void encode(HalfEdgeMesh mesh) {
+    protected List<Long> encode(HalfEdgeMesh mesh) {
         List<HalfEdge> longestChain = this.getLongestChain();
-        List<Long> representation = this.getDirectRepresentation();
+        List<Long> representation = new ArrayList<>();
         for (int i = 0; i <= longestChain.size() - 1; i++) {
             HalfEdge edge = longestChain.get(i);
             Vector2D vector = edge.getVector();
@@ -92,5 +93,6 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
         }
 
         updateReferenceVector(Vector2D.RIGHT);
+        return representation;
     }
 }

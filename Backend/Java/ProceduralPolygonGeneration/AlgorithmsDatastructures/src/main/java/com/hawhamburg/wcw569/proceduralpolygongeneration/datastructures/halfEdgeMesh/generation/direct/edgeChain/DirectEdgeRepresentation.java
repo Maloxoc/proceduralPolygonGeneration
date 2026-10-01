@@ -8,6 +8,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicCl
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -33,12 +34,15 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     }
 
     @Override
-    protected void encode(HalfEdgeMesh mesh) {
+    protected List<Long> encode(HalfEdgeMesh mesh) {
+        List<Long> out = new ArrayList<>();
         List<HalfEdge> longestChain = this.getLongestChain();
 
         for (HalfEdge edge : longestChain){
             Vector2D vector = edge.getVector();
-            this.getDirectRepresentation().add(this.vectorDictionary.getId(vector));
+            out.add(this.vectorDictionary.getId(vector));
         }
+
+        return out;
     }
 }

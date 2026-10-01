@@ -1,12 +1,12 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.direct;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
-import java.util.ArrayList;
+import java.nio.file.Path;
 import java.util.List;
 
 /**
@@ -16,19 +16,17 @@ import java.util.List;
 @TypeHierarchy("direct")
 @PublicClass
 public abstract class DirectHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator {
-    private final List<Long> directRepresentation;
-
     protected DirectHalfEdgeMeshGenerator(HalfEdgeMesh mesh) {
         super(mesh);
-        this.directRepresentation = new ArrayList<>();
     }
 
     /**
      * Initializes the representation
      *
      * @param mesh the Mesh to initialize a representation for
+     * @return the direct representation of the given mesh
      */
-    protected abstract void encode(HalfEdgeMesh mesh);
+    protected abstract List<Long> encode(HalfEdgeMesh mesh);
 
     /**
      * Transforms a representation into a usable MeshDTO
@@ -36,16 +34,23 @@ public abstract class DirectHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator 
      * @param representation the representation to turn into a mesh
      * @return the MeshDTO represented by representation
      */
-    @PublicMethod
     public abstract HalfEdgeMesh decode(List<Long> representation);
 
-    /*
-    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-    @@@@@@@@@@@@@@ GETTER + SETTER @@@@@@@@@@@@@@@
-    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-     */
+    @Override
+    protected Generation createGeneration(Sample sample, Path path){
+        return new DirectGeneration(sample, path);
+    }
 
-    protected List<Long> getDirectRepresentation() {
-        return this.directRepresentation;
+    protected class DirectGeneration extends Generation {
+        private final List<Long> directRepresentation;
+
+        DirectGeneration(Sample sample, Path path) {
+            super(sample, path);
+            this.directRepresentation = encode(getMesh());
+        }
+
+        public List<Long> getDirectRepresentation() {
+            return directRepresentation;
+        }
     }
 }
