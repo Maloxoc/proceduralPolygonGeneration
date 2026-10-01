@@ -33,16 +33,10 @@ import java.util.*;
 @PublicClass
 public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
     private final NumberIdDictionary directionDictionary;
-
-    //Use a list as storage for possible lengths per direction to account for frequency
-    private final Map<Long, List<Double>> possibleLengths;
-
     private static final Vector2D REFERENCE_VECTOR = Vector2D.RIGHT;      // TODO: new Vector2D(0, 1)?
 
     TwoStepPolygonGenerator(HalfEdgeMesh mesh) {
         super(mesh);
-
-        this.possibleLengths = new HashMap<>();
         this.directionDictionary = new NumberIdDictionary(this.getGenerator());
     }
 
@@ -75,7 +69,9 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
      * @return the neighborhood
      */
     private Map<Long, Set<Long>> extractNeighbours(Generation generation) {
+        SteppedGeneration steppedGeneration = (SteppedGeneration) generation;
         Map<Long, Set<Long>> neighbours = new HashMap<>();
+
         HalfEdgeMesh mould = this.getMould(generation);
 
         for (HalfEdge edge : mould.getEdges()) {
@@ -84,8 +80,7 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
             Vector2D currentDirection = currentVector.normalize();
 
             long currentID = this.directionID(currentDirection);
-            this.possibleLengths.putIfAbsent(currentID, new ArrayList<>());
-            this.possibleLengths.get(currentID).add(currentVector.length());
+            steppedGeneration.addPossibleLength(currentID, currentVector.length());
 
             for (HalfEdge neighbour : edge.getEndVertex().getOutgoingEdges()) {
                 if (neighbour == edge.getOppositeEdge()) continue;
@@ -113,6 +108,7 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
 
     @Override
     protected GenerationResult buildMesh(List<List<Integer>> generatedOutput, Generation generation) {
+        SteppedGeneration steppedGeneration = (SteppedGeneration) generation;
         HalfEdgeMesh outMesh = new HalfEdgeMesh();
         if (generatedOutput.size() > 1) System.out.println("WARNING: Multiple lines are not supported");
 
@@ -124,7 +120,7 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
 
         double[] desiredLengths = new double[directions.length];
         for (int i = 0; i < directions.length; i++) {
-            List<Double> selectableLengths = this.possibleLengths.get(generatedLine.get(i).longValue());
+            List<Double> selectableLengths = steppedGeneration.getPossibleLengths(generatedLine.get(i).longValue());
             int index = this.getRandom().nextInt(0, selectableLengths.size());
             desiredLengths[i] = selectableLengths.get(index);
         }
@@ -197,5 +193,28 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
      */
     long directionID(Vector2D direction) {
         return this.directionDictionary.getId(REFERENCE_VECTOR.angleTo(direction));
+    }
+
+    @Override
+    protected Generation createGeneration(Sample sample, Path path){
+        return new SteppedGeneration(sample, path);
+    }
+
+    static class SteppedGeneration extends Generation {
+        //Use a list as storage for possible lengths per direction to account for frequency
+        private final Map<Long, List<Double>> possibleLengths;
+
+        SteppedGeneration(Sample sample, Path path) {
+            super(sample, path);
+            this.possibleLengths = new HashMap<>();
+        }
+
+        void addPossibleLength(long id, double length) {
+            this.possibleLengths.computeIfAbsent(id, _ -> new ArrayList<>()).add(length);
+        }
+
+        List<Double> getPossibleLengths(long id) {
+            return this.possibleLengths.get(id);
+        }
     }
 }

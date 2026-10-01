@@ -116,7 +116,7 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
     }
 
 
-    private static class PartGeneration extends Generation {
+    private static class PartGeneration extends SteppedGeneration {
         private final List<HalfEdge> polygon;
         private final Vector2D startVector;
         private final Vector2D endVector;
