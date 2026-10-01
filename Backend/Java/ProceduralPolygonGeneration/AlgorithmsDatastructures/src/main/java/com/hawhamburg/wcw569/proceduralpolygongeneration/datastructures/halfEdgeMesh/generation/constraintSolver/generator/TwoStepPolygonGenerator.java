@@ -45,7 +45,6 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
         this.directionDictionary = new NumberIdDictionary(this.getGenerator());
     }
 
-    //TODO: Nachbarn werden zu großzügig ausgewählt
     @Override
     public HalfEdgeMesh generate(Sample sample, Path path){
         sample.setWidth(8);
