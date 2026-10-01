@@ -66,7 +66,7 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
 
         EdgeChainBuilder builder = new EdgeChainBuilder(this.getStartingPoint());
         Iterator<Long> representationIterator = representation.iterator();
-        while (!representationIterator.hasNext()){
+        while (representationIterator.hasNext()){
             Vector2D nextDirection = nextDirection(representationIterator, generation);
             builder.addEdge(nextDirection);
         }

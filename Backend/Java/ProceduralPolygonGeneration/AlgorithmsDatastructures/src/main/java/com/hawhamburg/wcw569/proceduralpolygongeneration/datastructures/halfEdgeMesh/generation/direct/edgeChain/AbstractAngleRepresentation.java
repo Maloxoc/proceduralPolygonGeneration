@@ -105,6 +105,7 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
         return representation;
     }
 
+    @Override
     protected Generation createGeneration(Sample sample, Path path) {
         return new AngleGeneration(sample, path);
     }
@@ -113,8 +114,8 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
         private Vector2D lastVector;
 
         AngleGeneration(Sample sample, Path path) {
-            super(sample, path);
             this.lastVector = Vector2D.RIGHT;       //Start with a vector in x direction (could be any vector)
+            super(sample, path);
         }
 
         Vector2D getLastVector() {
