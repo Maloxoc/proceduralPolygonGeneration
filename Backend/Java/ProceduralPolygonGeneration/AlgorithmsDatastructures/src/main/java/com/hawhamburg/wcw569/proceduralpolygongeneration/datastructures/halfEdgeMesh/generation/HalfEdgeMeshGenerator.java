@@ -23,7 +23,8 @@ import java.util.*;
 @TypeHierarchy("transformer")
 @PublicClass
 public abstract class HalfEdgeMeshGenerator {
-    private final static int RETRIES = 100;
+    private final static int RETRIES = 25;
+    private final static int SEED_RETRIES = 100;
     private final static int MAX_SEED = 10000;
 
     private final HalfEdgeMesh mesh;
@@ -114,48 +115,19 @@ public abstract class HalfEdgeMeshGenerator {
      * @return the successful seed, should it be found
      */
     private Optional<Integer> findSuccessfulSeed(SimpleTiledIdModel model, Sample sample) {
-        int seed = sample.getSeed();
+        int fixedSeed = sample.getSeed();
+        boolean useFixed = fixedSeed >= 0;
+        int attempts = useFixed ? 1 : SEED_RETRIES;
+        Set<Integer> tried = new HashSet<>();
 
-        if (seed >= 0) return singleSeedRun(model, sample, seed);
-        else return multiSeedRun(model, sample);
-    }
-
-    /**
-     * Runs a {@link SimpleTiledIdModel} a single time with a fixed seed
-     *
-     * @param model  the model to run
-     * @param sample the sample to use
-     * @param seed   the seed to use
-     * @return the used seed or an empty optional if the run failed
-     */
-    private Optional<Integer> singleSeedRun(SimpleTiledIdModel model, Sample sample, int seed) {
-        if (model.run(seed, sample.getSampleLimit())) return Optional.of(seed);
-        else return Optional.empty();
-    }
-
-    /**
-     * Runs a {@link SimpleTiledIdModel} multiple times with random seeds
-     *
-     * @param model  the model to run
-     * @param sample the sample to use
-     * @return the first successful seed or an empty optional, if no solution was found
-     */
-    private Optional<Integer> multiSeedRun(SimpleTiledIdModel model, Sample sample) {
-        Random random = this.getRandom();
-        Set<Integer> attemptedSeeds = new HashSet<>();
-
-        int seed = random.nextInt(MAX_SEED);
-
-        while (attemptedSeeds.size() < RETRIES) {
-            attemptedSeeds.add(seed);
-
+        for (int i = 0; i < attempts; i++) {
+            int seed = useFixed ? fixedSeed : nextUnseenSeed(getRandom(), tried);
+            tried.add(seed);
             if (model.run(seed, sample.getSampleLimit())) return Optional.of(seed);
-
-            seed = nextUnseenSeed(random, attemptedSeeds);
         }
-
         return Optional.empty();
     }
+
 
     /**
      * Finds a seed that was not attempted yet
