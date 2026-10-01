@@ -61,7 +61,7 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
     }
 
     @Override
-    protected boolean preBuildCheckup(List<Long> representation) {
+    protected List<Long> sanitize(List<Long> representation) {
         boolean altered = false;
         Long firstId = representation.getFirst();
         Long lastId = representation.getLast();
@@ -76,7 +76,12 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
             representation.removeLast();
         }
 
-        return altered;
+
+        if (altered){
+            System.out.println("Sanitation adjusted input");
+        }
+
+        return representation;
     }
 
     @Override

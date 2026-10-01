@@ -52,23 +52,19 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
     protected abstract Vector2D nextDirection(Iterator<Long> representationIterator, Generation generation);
 
     /**
-     * Checks and if necessary alters the given input-list
-     * @param representation the representation to check
-     * @return false, if no alteration, true otherwise
+     * Sanitizes the input
+     * @param representation the representation to sanitize
+     * @return the sanitized input
      */
-    protected boolean preBuildCheckup(List<Long> representation) {
-        return false;
+    protected List<Long> sanitize(List<Long> representation) {
+        return representation;
     }
 
     @Override
     protected HalfEdgeMesh decode(List<Long> representation, Generation generation) {
-        representation = new ArrayList<>(representation);
+        representation = this.sanitize(new ArrayList<>(representation));
 
         EdgeChainBuilder builder = new EdgeChainBuilder(this.getStartingPoint());
-        if (this.preBuildCheckup(representation)){
-            System.out.println("Pre build checkup failed, trying to adjust input");
-        }
-
         Iterator<Long> representationIterator = representation.iterator();
         while (!representationIterator.hasNext()){
             Vector2D nextDirection = nextDirection(representationIterator, generation);
