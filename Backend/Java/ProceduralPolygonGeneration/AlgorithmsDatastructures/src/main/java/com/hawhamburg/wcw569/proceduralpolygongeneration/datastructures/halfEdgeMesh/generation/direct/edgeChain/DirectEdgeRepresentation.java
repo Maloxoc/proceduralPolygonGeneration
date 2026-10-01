@@ -9,6 +9,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicCo
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -26,8 +27,8 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     }
 
     @Override
-    protected Vector2D nextDirection(List<Long> representation, Generation generation) {
-        long id = representation.removeFirst();
+    protected Vector2D nextDirection(Iterator<Long> representationIterator, Generation generation) {
+        long id = representationIterator.next();
 
         if(!this.vectorDictionary.contains(id)) throw new IllegalArgumentException("Invalid Edge id " + id);
         return this.vectorDictionary.getValue(id);

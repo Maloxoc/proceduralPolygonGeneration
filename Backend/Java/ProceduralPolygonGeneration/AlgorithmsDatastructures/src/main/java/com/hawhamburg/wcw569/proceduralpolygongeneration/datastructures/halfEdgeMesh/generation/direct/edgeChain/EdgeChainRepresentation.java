@@ -15,6 +15,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMe
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
@@ -44,11 +45,11 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
 
     /**
      * Calculates the next direction to take. Has to destructively remove entries from the input
-     * @param representation the representation to extract the next direction from
+     * @param representationIterator an iterator of the representation to extract the next direction from
      * @param generation the generation-specific data
      * @return the next direction
      */
-    protected abstract Vector2D nextDirection(List<Long> representation, Generation generation);
+    protected abstract Vector2D nextDirection(Iterator<Long> representationIterator, Generation generation);
 
     /**
      * Checks and if necessary alters the given input-list
@@ -68,8 +69,9 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
             System.out.println("Pre build checkup failed, trying to adjust input");
         }
 
-        while (!representation.isEmpty()){
-            Vector2D nextDirection = nextDirection(representation, generation);
+        Iterator<Long> representationIterator = representation.iterator();
+        while (!representationIterator.hasNext()){
+            Vector2D nextDirection = nextDirection(representationIterator, generation);
             builder.addEdge(nextDirection);
         }
 

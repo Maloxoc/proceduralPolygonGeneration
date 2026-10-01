@@ -10,6 +10,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarch
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.function.BinaryOperator;
 
@@ -31,10 +32,10 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
     }
 
     @Override
-    protected Vector2D nextDirection(List<Long> representation, Generation generation) {
+    protected Vector2D nextDirection(Iterator<Long> representationIterator, Generation generation) {
         AngleGeneration angleGeneration = (AngleGeneration) generation;
-        Long angleId = representation.removeFirst();
-        Long lengthId = representation.removeFirst();
+        Long angleId = representationIterator.next();
+        Long lengthId = representationIterator.next();
 
         if (!this.angleDictionary.contains(angleId)) throw new IllegalArgumentException("invalid id encountered for angles: " + angleId);
         if (!this.lengthDictionary.contains(lengthId)) throw new IllegalArgumentException("invalid id encountered for lengths: " + lengthId);
