@@ -11,6 +11,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdge
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileManager;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.NoFeasibleSolutionException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.dictionary.NumberIdDictionary;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
@@ -143,7 +144,7 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
         PolygonSolution solution;
         try {
             solution = solve(directions, desiredLengths, generation);
-        } catch (IllegalStateException e){
+        } catch (NoFeasibleSolutionException e){
             return GenerationResult.retry();
         }
 

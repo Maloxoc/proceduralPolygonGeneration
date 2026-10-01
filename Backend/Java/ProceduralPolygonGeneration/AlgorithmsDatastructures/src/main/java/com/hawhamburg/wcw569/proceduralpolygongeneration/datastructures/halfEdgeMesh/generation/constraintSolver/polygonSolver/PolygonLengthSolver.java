@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.NoFeasibleSolutionException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.conversion.ScaleUtils;
 import org.ojalgo.optimisation.Expression;
@@ -28,7 +29,7 @@ public final class PolygonLengthSolver {
      * @param desiredLengths a list of lengths each edge should have (not a guaranteed property)
      * @param lowerBound the minimum length of an edge
      * @return a solution to the given problem
-     * @throws IllegalStateException if no solution can be found
+     * @throws NoFeasibleSolutionException if no solution can be found
      * @throws IllegalArgumentException if the inputs are invalid
      */
     public static PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, double lowerBound) {
@@ -76,15 +77,15 @@ public final class PolygonLengthSolver {
      * @param model the quadratic constraint solver
      * @param scaleFactor the initial scale-factor (used to decrease problem-size)
      * @return the solution to the given problem
-     * @throws IllegalStateException if no solution can be found
+     * @throws NoFeasibleSolutionException if no solution can be found
      */
-    private static PolygonSolution getPolygonSolution(Vector2D[] directions, ExpressionsBasedModel model, double scaleFactor) {
+    private static PolygonSolution getPolygonSolution(Vector2D[] directions, ExpressionsBasedModel model, double scaleFactor) throws NoFeasibleSolutionException {
         int dirAmount = directions.length;
         scaleFactor = 1.0 / scaleFactor;
         Optimisation.Result result = model.minimise();
 
         if (!result.getState().isFeasible()) {
-            throw new IllegalStateException(
+            throw new NoFeasibleSolutionException(
                     "No feasible polygon exists for the supplied directions");
         }
 
@@ -319,10 +320,10 @@ public final class PolygonLengthSolver {
      * @param start the starting point variables
      * @param directions the directions of the polygon
      * @param outerPolygon the containing polygon
-     * @throws IllegalStateException everytime
+     * @throws UnsupportedOperationException everytime
      */
     @SuppressWarnings("unused")
     private static void addConcaveContainmentConstraints(ExpressionsBasedModel model, Variable[] lengths, Variable[] start, Vector2D[] directions, Vector2D[] outerPolygon) {
-        throw new IllegalStateException("Is not implemented yet");
+        throw new UnsupportedOperationException("Is not implemented yet");
     }
 }
