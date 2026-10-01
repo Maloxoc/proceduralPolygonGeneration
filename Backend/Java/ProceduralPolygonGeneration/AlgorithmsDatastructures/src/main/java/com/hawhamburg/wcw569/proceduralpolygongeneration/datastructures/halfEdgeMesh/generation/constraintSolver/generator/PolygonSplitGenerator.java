@@ -53,6 +53,10 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
                 .map(HalfEdgeVertex::getVector)
                 .toArray(Vector2D[]::new);
 
+        //remove the edges last and first edge to preserve local neighborhood
+        directions = java.util.Arrays.copyOfRange(directions, 1, directions.length - 1);
+        desiredLengths = java.util.Arrays.copyOfRange(desiredLengths, 1, desiredLengths.length - 1);
+
         return PolygonLengthSolver.solve(directions, desiredLengths, polyArray, 0.1, vector);
     }
 
