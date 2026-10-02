@@ -14,6 +14,7 @@ public class PolygonSampleDTO {
 
     private int seed;
     private double sizeChange;
+    private String requestedDescriptor;
 
     private HalfEdgeMeshDTO mesh;
 }

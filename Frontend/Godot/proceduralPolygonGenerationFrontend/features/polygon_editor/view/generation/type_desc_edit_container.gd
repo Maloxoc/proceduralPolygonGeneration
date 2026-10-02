@@ -1,6 +1,8 @@
 extends VBoxContainer
 # BUG: When Overlay reaches Seperator, Seperator can be moved through Overlay
 
+signal text_changed(new_val: String)
+
 var text := ""
 
 @onready var _item_selection := $TypeDescEdit/Overlay/ItemSelection
@@ -44,7 +46,7 @@ func _check_item_selection_position():
 	
 
 func _on_type_desc_edit_text_changed(new_text: String, time_sec: float = 0.5) -> void:
-	self.text = new_text
+	self._set_text(new_text)
 	_timer.start(time_sec)
 
 func _on_text_change_timer_timeout() -> void:
@@ -70,7 +72,7 @@ func _on_item_selection_item_selected(index: int) -> void:
 	else:
 		_type_desc_edit.text += txt
 		
-	self.text = _type_desc_edit.text
+	self._set_text(_type_desc_edit.text)
 	
 	_type_desc_edit.grab_focus()
 	_type_desc_edit.caret_column = self.text.length()
@@ -90,3 +92,7 @@ func _on_seperator_drag_ended() -> void:
 func _on_item_selection_resized() -> void:
 	if _item_selection != null:
 		_check_item_selection_position()
+
+func _set_text(new_val: String):
+	self.text = new_val
+	self.text_changed.emit(new_val)

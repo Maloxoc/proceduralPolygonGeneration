@@ -5,7 +5,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.api.MeshCacheFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshCacheService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -25,16 +24,6 @@ class MeshCacheFacadeImpl implements MeshCacheFacade {
     @Autowired
     public MeshCacheFacadeImpl(MeshCacheService meshCacheService) {
         this.meshCacheService = meshCacheService;
-    }
-
-    @Override
-    public void saveMesh(HalfEdgeMesh mesh, TypePath descriptor) {
-        this.saveMesh(mesh, descriptor.toString());
-    }
-
-    @Override
-    public void saveMesh(HalfEdgeMesh mesh, String descriptor) {
-        this.meshCacheService.saveMesh(mesh, descriptor);
     }
 
     @Override
@@ -59,14 +48,6 @@ class MeshCacheFacadeImpl implements MeshCacheFacade {
     @GetMapping(path = "descriptors/next")
     public List<String> getDescriptorsNext(@RequestBody String... subDescriptor) {
         return this.meshCacheService.getNextDescriptors(collectDescriptors(subDescriptor));
-    }
-
-    // must be called/ requested manually, is not supported by the
-    // frontend yet as it is reserved for testing only
-    @Override
-    @DeleteMapping
-    public void clearMeshCache() {
-        this.meshCacheService.clearCache();
     }
 
     /**

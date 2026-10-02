@@ -199,6 +199,7 @@ text = "Load stored mesh"
 [connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/WidthContainer/Size" to="." method="_on_size_value_changed"]
 [connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/SeedContainer/Seed" to="." method="_on_seed_value_changed"]
 [connection signal="item_selected" from="Seperator/Options/GridContainer/HBoxContainer/HeuristicContainer/Heuristic" to="." method="_on_heuristic_item_selected"]
+[connection signal="text_changed" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" to="." method="_on_type_desc_text_changed"]
 [connection signal="editing_toggled" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_type_desc_edit_editing_toggled"]
 [connection signal="text_changed" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_type_desc_edit_text_changed"]
 [connection signal="item_selected" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit/Overlay/ItemSelection" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_item_selection_item_selected"]

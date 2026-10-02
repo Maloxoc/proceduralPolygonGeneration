@@ -1,8 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.api;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.HalfEdgeMeshDTO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
 
 import java.util.List;
 
@@ -10,19 +8,6 @@ import java.util.List;
  * API for exposed Mesh-Caching related tasks
  */
 public interface MeshCacheFacade {
-    /**
-     * Stores a mesh in the cache under a descriptor category
-     * @param mesh the mesh to store
-     * @param descriptor the descriptor
-     */
-    void saveMesh(HalfEdgeMesh mesh, TypePath descriptor);
-
-    /**
-     * Stores a mesh in the cache under a descriptor category
-     * @param mesh the mesh to store
-     * @param descriptor the descriptor
-     */
-    void saveMesh(HalfEdgeMesh mesh, String descriptor);
 
     /**
      * Searches for the latest mesh with a descriptor
@@ -48,10 +33,4 @@ public interface MeshCacheFacade {
      */
     @SuppressWarnings("unused")     //is exposed
     List<String> getDescriptorsNext(String... subDescriptor);
-
-    /**
-     * Completely clears the mesh cache
-     */
-    @SuppressWarnings("unused")     //is exposed
-    void clearMeshCache();
 }

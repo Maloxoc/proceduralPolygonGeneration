@@ -34,8 +34,6 @@ class GeometryFacadeImpl implements GeometryFacade {
     @Override
     @PostMapping("mesh")
     public HalfEdgeMeshDTO generateNewMesh(@RequestBody PolygonSampleDTO polygonSampleDTO) {
-        log.info("generating new mesh");
-
         HalfEdgeMesh inMesh = HalfEdgeMeshDTOConverter.meshFromDTO(polygonSampleDTO.getMesh());
 
         SampleEntity sample = new SampleEntity();
@@ -57,7 +55,7 @@ class GeometryFacadeImpl implements GeometryFacade {
         sample.setPeriodicInput(false);
         sample.setPeriodic(false);
 
-        HalfEdgeMesh outMesh = this.geometryService.generateNewMesh(inMesh, sample);
+        HalfEdgeMesh outMesh = this.geometryService.generateNewMesh(inMesh, sample, polygonSampleDTO.getRequestedDescriptor());
 
         return HalfEdgeMeshDTOConverter.dtoFromMesh(outMesh);
     }

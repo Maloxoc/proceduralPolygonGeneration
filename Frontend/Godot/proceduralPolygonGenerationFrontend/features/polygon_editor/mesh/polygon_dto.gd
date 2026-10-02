@@ -8,6 +8,7 @@ class PolygonSample extends DTO:
 	var seed := -1
 	var sizeChange := 1.0
 	var heuristic := "entropy"
+	var requestedDescriptor := ""
 
 	var mesh := MeshDTO.new().empty()
 
