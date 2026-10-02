@@ -49,6 +49,7 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
     @Override
     PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, Generation generation) throws NoFeasibleSolutionException {
         PartGeneration partGeneration = (PartGeneration) generation;
+        Vector2D start = partGeneration.getStartPoint();
         Vector2D vector = partGeneration.getVector();
 
         Vector2D[] polyArray = partGeneration.getPolygon().stream()
@@ -60,7 +61,7 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
         directions = copyOfRange(directions, 1, directions.length - 1);
         desiredLengths = copyOfRange(desiredLengths, 1, desiredLengths.length - 1);
 
-        return PolygonLengthSolver.solve(directions, desiredLengths, polyArray, 0.1, vector);
+        return PolygonLengthSolver.solve(directions, desiredLengths, polyArray, 0.1, start, vector);
     }
 
     @Override
@@ -69,16 +70,9 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
     }
 
     @Override
-    void addPolyline(HalfEdgeMesh outMesh, Vector2D[] vertices, Vector2D offset){
+    void addPolyline(HalfEdgeMesh outMesh, Vector2D[] vertices){
         this.addAllEdges(outMesh);
-        super.addPolyline(outMesh, vertices, offset);
-    }
-
-    @Override
-    Vector2D offset(Generation generation, PolygonSolution solution) {
-        PartGeneration partGeneration = (PartGeneration) generation;
-        Vector2D startPoint = partGeneration.getStartPoint();
-        return startPoint.sub(solution.vertices()[0]);
+        super.addPolyline(outMesh, vertices);
     }
 
     /**

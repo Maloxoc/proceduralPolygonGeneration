@@ -144,7 +144,7 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
             return GenerationResult.retry();
         }
 
-        addPolyline(outMesh, solution.vertices(), offset(generation, solution));
+        addPolyline(outMesh, solution.vertices());
         return GenerationResult.success(outMesh);
     }
 
@@ -152,28 +152,17 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
      * Adds the calculated Solution to the outgoing {@link HalfEdgeMesh}
      * @param outMesh the outgoing mesh
      * @param vertices the ordered list of vertices
-     * @param offset the offset to apply to the calculated vertices
      */
-    void addPolyline(HalfEdgeMesh outMesh, Vector2D[] vertices, Vector2D offset) {
+    void addPolyline(HalfEdgeMesh outMesh, Vector2D[] vertices) {
         int index = 0;
         HalfEdgeVertex[] halfEdgeVertices = new HalfEdgeVertex[vertices.length];
         for (Vector2D vertex : vertices) {
-            halfEdgeVertices[index++] = outMesh.addVertex(vertex.add(offset));
+            halfEdgeVertices[index++] = outMesh.addVertex(vertex);
         }
 
         for (int i = 0; i < vertices.length - 1; i++) {
             outMesh.addEdge(halfEdgeVertices[i], halfEdgeVertices[i + 1]);
         }
-    }
-
-    /**
-     * Calculates the offset each Vertex of the solution should have
-     * @param generation the generation-specific data
-     * @param solution the solution to the polygon
-     * @return the offset needed for each calculated vertex
-     */
-    Vector2D offset(Generation generation, PolygonSolution solution){
-        return Vector2D.ZERO;
     }
 
     /**
