@@ -182,9 +182,9 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
      * @param desiredLengths the lengths each edge should reach
      * @param generation the generation-specific data
      * @return the solution to the given problem
-     * @throws IllegalStateException if no solution can be found
+     * @throws NoFeasibleSolutionException if no solution can be found
      */
-    abstract PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, Generation generation) throws IllegalStateException;
+    abstract PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, Generation generation) throws NoFeasibleSolutionException;
 
     /**
      * calculates the ID of a given direction

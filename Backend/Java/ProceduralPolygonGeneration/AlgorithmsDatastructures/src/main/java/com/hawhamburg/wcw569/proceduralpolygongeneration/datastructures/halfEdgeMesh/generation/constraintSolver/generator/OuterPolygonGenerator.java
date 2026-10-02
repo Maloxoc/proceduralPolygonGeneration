@@ -3,6 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdg
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonLengthSolver;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonSolution;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.NoFeasibleSolutionException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
@@ -22,7 +23,7 @@ public class OuterPolygonGenerator extends TwoStepPolygonGenerator{
     }
 
     @Override
-    PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, Generation generation) throws IllegalStateException{
+    PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, Generation generation) throws NoFeasibleSolutionException {
         return PolygonLengthSolver.solve(directions, desiredLengths, 0.1);
     }
 }
