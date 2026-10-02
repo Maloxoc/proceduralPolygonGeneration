@@ -33,15 +33,16 @@ public final class PolygonLengthSolver {
      * @throws IllegalArgumentException if the inputs are invalid
      */
     public static PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, double lowerBound) {
-        return solve(directions, desiredLengths, null, lowerBound, null);
+        return solve(directions, desiredLengths, null, lowerBound, null, null);
     }
 
     /**
      * TODO: Sometimes, Generation is only outside of polygon
-     * @see #solve(Vector2D[], double[], Vector2D[], double, Vector2D)
+     * @see #solve(Vector2D[], double[], double) 
+     * @param desiredStart a fixed starting point. If null, is not considered.
      * @param desiredEnd an alternative endpoint different from the start-point (relative coordinates, not absolute)
      */
-    public static PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, Vector2D[] outerPolygon, double lowerBound, Vector2D desiredEnd){
+    public static PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, Vector2D[] outerPolygon, double lowerBound, Vector2D desiredStart, Vector2D desiredEnd){
         int dirAmount = directions.length;
         directions = ScaleUtils.normalize(directions);
 
@@ -55,6 +56,10 @@ public final class PolygonLengthSolver {
 
         ExpressionsBasedModel model = new ExpressionsBasedModel();
 
+        if (desiredStart != null) {
+            desiredStart = desiredStart.mul(scaleFactor);
+        }
+
         if (desiredEnd == null) {
             desiredEnd = Vector2D.ZERO;
         }
@@ -62,7 +67,7 @@ public final class PolygonLengthSolver {
         desiredEnd = desiredEnd.mul(scaleFactor);
 
         Variable[] lengths = addLengthVariables(model, dirAmount, lowerBound * scaleFactor);
-        Variable[] start = addStartPointVariables(model);
+        Variable[] start = addStartPointVariables(model, desiredStart);
 
         addClosureConstraints(directions, model, lengths, desiredEnd);
         addLengthError(desiredLengths, model, lengths);
@@ -176,12 +181,18 @@ public final class PolygonLengthSolver {
 
     /**
      * Adds the starting point to the model
-     * @param model the model to use
+     *
+     * @param model        the model to use
+     * @param desiredStart where the solution should start. May be null
      * @return the 2 (x and y) variables encoding the starting point
      */
-    private static Variable[] addStartPointVariables(ExpressionsBasedModel model) {
+    private static Variable[] addStartPointVariables(ExpressionsBasedModel model, Vector2D desiredStart) {
         Variable startX = model.newVariable("startX");
         Variable startY = model.newVariable("startY");
+        if (desiredStart != null) {
+            startX.level(desiredStart.x());
+            startY.level(desiredStart.y());
+        }
         return new Variable[]{startX, startY};
     }
 
