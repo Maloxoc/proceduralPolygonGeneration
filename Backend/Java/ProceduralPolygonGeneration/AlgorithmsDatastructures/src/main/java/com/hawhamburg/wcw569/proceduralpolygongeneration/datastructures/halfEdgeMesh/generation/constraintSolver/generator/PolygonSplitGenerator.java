@@ -74,8 +74,8 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
     @Override
     Vector2D offset(Generation generation, PolygonSolution solution) {
         PartGeneration partGeneration = (PartGeneration) generation;
-        Vector2D startVector = partGeneration.getStartVector();
-        return startVector.sub(solution.vertices()[0]);
+        Vector2D startPoint = partGeneration.getStartPoint();
+        return startPoint.sub(solution.vertices()[0]);
     }
 
     /**
@@ -121,16 +121,23 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
         private final Vector2D startVector;
         private final Vector2D endVector;
         private final Vector2D vector;
+        private final Vector2D startPoint;
 
         PartGeneration(Sample sample, Path path, HalfEdge polygon) {
             super(sample, path);
             this.polygon = polygon.getPolygon();
 
             int opIndex = this.polygon.size() / 2;
-            this.startVector = this.polygon.getFirst().getStartVertex().getVector();
-            this.endVector = this.polygon.get(opIndex).getEndVertex().getVector();
 
-            this.vector = this.endVector.sub(this.startVector);
+            HalfEdge startEdge = this.polygon.getFirst();
+            HalfEdge endEdge = this.polygon.get(opIndex);
+            this.startVector = startEdge.getVector();
+            this.endVector = endEdge.getVector();
+
+            this.startPoint = startEdge.getStartVertex().getVector();
+            Vector2D endPoint = endEdge.getEndVertex().getVector();
+
+            this.vector = endPoint.sub(this.startPoint);
         }
 
         List<HalfEdge> getPolygon() {
@@ -143,6 +150,10 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
 
         Vector2D getEndVector() {
             return endVector;
+        }
+
+        Vector2D getStartPoint() {
+            return startPoint;
         }
 
         Vector2D getVector() {
