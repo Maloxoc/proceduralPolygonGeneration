@@ -24,3 +24,4 @@ TODO:
     Schwierigkeiten, die bereits bei der Einhaltung der lokalen Eigenschaften in einem 2-Dimensionalen Polygon aufgetreten sind,
     wurde dieses Ziel verworfen. Diese Anwendung könnte Gegenstand einer weiteren Untersuchung dieses Ansatzes sein, müsste aber der
     Stabilisierung des Grundansatzes angeschlossen werden."
+TODO: Laden und Requesten von Cache-Einträgen splitten
