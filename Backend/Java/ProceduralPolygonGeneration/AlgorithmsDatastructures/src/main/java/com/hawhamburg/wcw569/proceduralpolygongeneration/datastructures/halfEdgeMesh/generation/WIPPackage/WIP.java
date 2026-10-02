@@ -114,7 +114,7 @@ public class WIP {
 
         if (! preCompute) preSolution = new PolygonSolution(lengths, dirs, 0.0);
 
-        PolygonSolution solution = PolygonLengthSolver.solve(dirs, preSolution.lengths(), outerPolygon, 0.001, new Vector2D(0, 1));
+        PolygonSolution solution = PolygonLengthSolver.solve(dirs, preSolution.lengths(), outerPolygon, 0.001, null, new Vector2D(0, 1));
         long postSolutionTime = System.nanoTime();
         long calcTime = System.nanoTime();
         // Erst Genetisch closen und dann über ojAlgo
@@ -126,13 +126,25 @@ public class WIP {
         }
 
 
+        double minX, minY, maxX, maxY;
+        minX = Double.MAX_VALUE;
+        minY = Double.MAX_VALUE;
+        maxX = Double.MIN_VALUE;
+        maxY = Double.MIN_VALUE;
         for (int i = 0; i < dirs.length; i++){
             Vector2D direction = dirs[i];
             current = current.add(direction.mul(solution.lengths()[i]));
             currentPre = currentPre.add(direction.mul(preSolution.lengths()[i]));
             //System.out.println("dir: " + direction);
             //System.out.println(current);
+            minX = Math.min(minX, current.x());
+            minY = Math.min(minY, current.y());
+            maxX = Math.max(maxX, current.x());
+            maxY = Math.max(maxY, current.y());
         }
+
+        System.out.printf("Min: (%f, %f)%n", minX, minY);
+        System.out.printf("Max: (%f, %f)%n", maxX, maxY);
 
         System.out.println(current);
         System.out.println(currentPre);
