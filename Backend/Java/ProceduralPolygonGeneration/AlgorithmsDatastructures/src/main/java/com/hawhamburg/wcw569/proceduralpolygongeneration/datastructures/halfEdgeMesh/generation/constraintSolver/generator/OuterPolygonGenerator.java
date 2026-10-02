@@ -11,7 +11,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarch
 
 /**
  * Generates a single polygon
- * TODO: sometimes seems to generate infinite edges
  */
 @PublicClass
 @TypeHierarchy("generator")
