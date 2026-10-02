@@ -35,7 +35,7 @@ public class DirectEdgeRepresentation extends EdgeChainRepresentation{
     }
 
     @Override
-    protected List<Long> encode(HalfEdgeMesh mesh, Generation generation) {
+    protected List<Long> encode(HalfEdgeMesh mesh) {
         List<Long> out = new ArrayList<>();
         List<HalfEdge> longestChain = this.getLongestChain();
 

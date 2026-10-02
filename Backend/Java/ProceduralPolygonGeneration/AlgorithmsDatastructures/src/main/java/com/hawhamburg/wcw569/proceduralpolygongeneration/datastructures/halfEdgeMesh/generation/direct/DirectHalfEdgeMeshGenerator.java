@@ -24,10 +24,9 @@ public abstract class DirectHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator 
      * Initializes the representation
      *
      * @param mesh the Mesh to initialize a representation for
-     * @param generation the generation-specific data
      * @return the direct representation of the given mesh
      */
-    protected abstract List<Long> encode(HalfEdgeMesh mesh, Generation generation);
+    protected abstract List<Long> encode(HalfEdgeMesh mesh);
 
     /**
      * Transforms a representation into a usable MeshDTO
@@ -48,7 +47,7 @@ public abstract class DirectHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator 
 
         protected DirectGeneration(Sample sample, Path path) {
             super(sample, path);
-            this.directRepresentation = encode(getMesh(), this);
+            this.directRepresentation = encode(getMesh());
         }
 
         public List<Long> getDirectRepresentation() {

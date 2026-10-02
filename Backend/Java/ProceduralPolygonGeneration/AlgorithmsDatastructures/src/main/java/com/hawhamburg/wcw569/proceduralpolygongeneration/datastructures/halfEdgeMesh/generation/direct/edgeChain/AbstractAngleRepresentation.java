@@ -19,6 +19,7 @@ import java.util.function.BinaryOperator;
  */
 @TypeHierarchy("angle")
 public abstract class AbstractAngleRepresentation extends EdgeChainRepresentation{
+    private static final Vector2D REFERENCE_VECTOR = Vector2D.RIGHT;
     private final IdDictionary<Double> angleDictionary;
     private final IdDictionary<Double> lengthDictionary;
     private final BinaryOperator<Vector2D> updateOperation;
@@ -46,18 +47,8 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
         // The angle from edge to lastVector is stored, but rotation from lastVector to edge is needed
         // angle from lastVector to edge = 360° - angle from edge to lastVector
         Vector2D direction = angleGeneration.getLastVector().mul(currentLength).rotate(2 * Math.PI - currentAngle);
-        updateReferenceVector(direction, angleGeneration);
+        angleGeneration.setLastVector(this.updateOperation.apply(direction, angleGeneration.getLastVector()));
         return direction;
-    }
-
-    /**
-     * Updates the last stored reference vector to a new Vector
-     *
-     * @param newReferenceVector the new Vector
-     * @param angleGeneration the generation-specific data
-     */
-    private void updateReferenceVector(Vector2D newReferenceVector, AngleGeneration angleGeneration){
-        angleGeneration.setLastVector(this.updateOperation.apply(angleGeneration.getLastVector(), newReferenceVector));
     }
 
     @Override
@@ -85,23 +76,21 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
     }
 
     @Override
-    protected List<Long> encode(HalfEdgeMesh mesh, Generation generation) {
-        AngleGeneration angleGeneration = (AngleGeneration) generation;
+    protected List<Long> encode(HalfEdgeMesh mesh) {
         List<HalfEdge> longestChain = this.getLongestChain();
         List<Long> representation = new ArrayList<>();
+        Vector2D lastVector = REFERENCE_VECTOR;
         for (int i = 0; i <= longestChain.size() - 1; i++) {
             HalfEdge edge = longestChain.get(i);
             Vector2D vector = edge.getVector();
 
-            double angle = vector.angleTo(angleGeneration.getLastVector());
+            double angle = vector.angleTo(lastVector);
             double length = vector.length();
 
             representation.add(this.angleDictionary.getId(angle));
             representation.add(this.lengthDictionary.getId(length));
-            this.updateReferenceVector(vector, angleGeneration);
+            lastVector = this.updateOperation.apply(vector, lastVector);
         }
-
-        updateReferenceVector(Vector2D.RIGHT, angleGeneration);
         return representation;
     }
 
@@ -114,8 +103,8 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
         private Vector2D lastVector;
 
         AngleGeneration(Sample sample, Path path) {
-            this.lastVector = Vector2D.RIGHT;       //Start with a vector in x direction (could be any vector)
             super(sample, path);
+            this.lastVector = REFERENCE_VECTOR;       //Start with a vector in x direction (could be any vector)
         }
 
         Vector2D getLastVector() {
