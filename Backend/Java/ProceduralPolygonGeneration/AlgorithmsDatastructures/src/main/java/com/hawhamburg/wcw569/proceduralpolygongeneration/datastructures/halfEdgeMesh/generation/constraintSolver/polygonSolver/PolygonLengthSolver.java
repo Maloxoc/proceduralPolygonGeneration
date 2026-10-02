@@ -61,7 +61,7 @@ public final class PolygonLengthSolver {
 
         desiredEnd = desiredEnd.mul(scaleFactor);
 
-        Variable[] lengths = addLengthVariables(model, dirAmount, lowerBound);
+        Variable[] lengths = addLengthVariables(model, dirAmount, lowerBound * scaleFactor);
         Variable[] start = addStartPointVariables(model);
 
         addClosureConstraints(directions, model, lengths, desiredEnd);
