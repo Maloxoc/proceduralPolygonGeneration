@@ -31,7 +31,8 @@ public class GeometryServiceImpl implements GeometryService {
 
     //Introduces state to the service. Is not used for critical steps but rather user-friendliness.
     //State is therefore acceptable here
-    private String requestedGeneratorDescriptor = null;
+    @Value("${default.generator}")
+    private String requestedGeneratorDescriptor;
 
     @Autowired
     public GeometryServiceImpl(MeshCacheService meshCacheService, MeshGeneratorScanner meshGeneratorScanner, EntryPoint entryPoint) {
