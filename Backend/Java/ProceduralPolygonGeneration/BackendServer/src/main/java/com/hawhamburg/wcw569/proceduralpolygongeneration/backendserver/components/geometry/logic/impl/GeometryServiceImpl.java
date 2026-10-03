@@ -27,12 +27,13 @@ import java.util.concurrent.*;
 public class GeometryServiceImpl implements GeometryService {
     @Value("${typedescription.default}")
     private String defaultTypeDescriptor;
-
     private final MeshCacheService meshCacheService;
-
     private final EntryPoint entryPoint;
-
     private final Set<Class<? extends HalfEdgeMeshGenerator>> generator;
+
+    //Introduces state to the service. Is not used for critical steps but rather user-friendliness.
+    //State is therefore acceptable here
+    private String requestedGeneratorDescriptor = null;
 
     @Autowired
     public GeometryServiceImpl(MeshCacheService meshCacheService, MeshGeneratorScanner meshGeneratorScanner, EntryPoint entryPoint) {
@@ -43,15 +44,14 @@ public class GeometryServiceImpl implements GeometryService {
     }
 
     @Override
-    public HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, SampleEntity sample, String requestedDescriptor) {
+    public HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, SampleEntity sample) {
         log.info("Generating new Half Edge Meshes");
-        this.meshCacheService.clearCache();
 
         this.meshCacheService.saveMesh(mesh, this.defaultTypeDescriptor);
         List<HalfEdgeMesh> generatedMeshes = runGenerationForTransformers(mesh, sample);
 
-        if (!requestedDescriptor.isEmpty()) {
-            List<HalfEdgeMesh> meshes = this.meshCacheService.getMeshesOfType(requestedDescriptor);
+        if (!this.requestedGeneratorDescriptor.isEmpty()) {
+            List<HalfEdgeMesh> meshes = this.meshCacheService.getMeshesOfType(this.requestedGeneratorDescriptor);
             if (!meshes.isEmpty()) return meshes.getLast();
         }
 
@@ -60,6 +60,11 @@ public class GeometryServiceImpl implements GeometryService {
         }
 
         return generatedMeshes.getLast();
+    }
+
+    @Override
+    public void setRequestedGenerator(String generatorDescriptor) {
+        this.requestedGeneratorDescriptor = generatorDescriptor;
     }
 
     /**

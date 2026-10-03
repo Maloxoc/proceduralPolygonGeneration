@@ -61,5 +61,5 @@ func _on_load_generated_pressed() -> void:
 	load_generated_pressed.emit(type_desc_edit.text, int(index_box.value))
 
 
-func _on_type_desc_text_changed(new_val: String) -> void:
-	self.current_sample.requestedDescriptor = new_val
+func _on_request_generator_pressed() -> void:
+	APIClient.fire_and_forget_with(APIConfig.endpoint.REQUEST_GENERATOR, type_desc_edit.text)

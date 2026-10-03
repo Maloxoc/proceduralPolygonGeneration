@@ -55,8 +55,14 @@ class GeometryFacadeImpl implements GeometryFacade {
         sample.setPeriodicInput(false);
         sample.setPeriodic(false);
 
-        HalfEdgeMesh outMesh = this.geometryService.generateNewMesh(inMesh, sample, polygonSampleDTO.getRequestedDescriptor());
+        HalfEdgeMesh outMesh = this.geometryService.generateNewMesh(inMesh, sample);
 
         return HalfEdgeMeshDTOConverter.dtoFromMesh(outMesh);
+    }
+
+    @Override
+    @PostMapping("request/generator")
+    public void setRequestedGenerator(String generatorDescriptor) {
+        this.geometryService.setRequestedGenerator(generatorDescriptor);
     }
 }

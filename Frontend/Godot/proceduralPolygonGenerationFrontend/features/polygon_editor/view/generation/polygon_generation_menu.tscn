@@ -162,6 +162,7 @@ script = ExtResource("3_rf0n6")
 [node name="TypeDescEdit" type="LineEdit" parent="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" unique_id=448298490]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 10
 placeholder_text = "Name"
 
 [node name="Overlay" type="Control" parent="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit" unique_id=396824832]
@@ -188,10 +189,20 @@ auto_height = true
 wait_time = 0.5
 one_shot = true
 
-[node name="LoadGenerated" type="Button" parent="Seperator/Options/GridContainer/LoadContainer" unique_id=1271500265]
+[node name="VBoxContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/LoadContainer" unique_id=1297000103]
 layout_mode = 2
 size_flags_horizontal = 10
+
+[node name="LoadGenerated" type="Button" parent="Seperator/Options/GridContainer/LoadContainer/VBoxContainer" unique_id=1271500265]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 text = "Load stored mesh"
+
+[node name="RequestGenerator" type="Button" parent="Seperator/Options/GridContainer/LoadContainer/VBoxContainer" unique_id=24446655]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Request Generator"
 
 [connection signal="drag_ended" from="Seperator" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_seperator_drag_ended"]
 [connection signal="pressed" from="Seperator/Extend" to="." method="_on_extend_pressed"]
@@ -199,10 +210,10 @@ text = "Load stored mesh"
 [connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/WidthContainer/Size" to="." method="_on_size_value_changed"]
 [connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/SeedContainer/Seed" to="." method="_on_seed_value_changed"]
 [connection signal="item_selected" from="Seperator/Options/GridContainer/HBoxContainer/HeuristicContainer/Heuristic" to="." method="_on_heuristic_item_selected"]
-[connection signal="text_changed" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" to="." method="_on_type_desc_text_changed"]
 [connection signal="editing_toggled" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_type_desc_edit_editing_toggled"]
 [connection signal="text_changed" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_type_desc_edit_text_changed"]
 [connection signal="item_selected" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit/Overlay/ItemSelection" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_item_selection_item_selected"]
 [connection signal="resized" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit/Overlay/ItemSelection" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_item_selection_resized"]
 [connection signal="timeout" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TextChangeTimer" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_text_change_timer_timeout"]
-[connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/LoadGenerated" to="." method="_on_load_generated_pressed"]
+[connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/VBoxContainer/LoadGenerated" to="." method="_on_load_generated_pressed"]
+[connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/VBoxContainer/RequestGenerator" to="." method="_on_request_generator_pressed"]
