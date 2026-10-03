@@ -28,7 +28,7 @@ static var _configs: Dictionary [endpoint, Dictionary]= {
 	endpoint.GET_EDGES: _create_config("edges", APPLICATION_JSON, HTTPClient.Method.METHOD_GET),
 	endpoint.DELETE_EDGES: _create_config("edges", [], HTTPClient.Method.METHOD_DELETE),
 	endpoint.GENERATE_MESH: _create_config("geometry/mesh", APPLICATION_JSON, HTTPClient.Method.METHOD_POST),
-	endpoint.REQUEST_GENERATOR: _create_config("geometry/request/generator", APPLICATION_JSON, HTTPClient.Method.METHOD_POST),
+	endpoint.REQUEST_GENERATOR: _create_config("geometry/request/generator", PLAIN_TEXT, HTTPClient.Method.METHOD_POST),
 	endpoint.GET_LATEST_MESH: _create_config("cache/mesh", PLAIN_TEXT, HTTPClient.Method.METHOD_GET),
 	endpoint.GET_MESH: _create_config("cache/mesh/{0}", PLAIN_TEXT, HTTPClient.Method.METHOD_GET),
 	endpoint.GET_POSSIBLE_DESCRIPTORS: _create_config("cache/mesh/descriptors/next", APPLICATION_JSON, HTTPClient.Method.METHOD_GET),
