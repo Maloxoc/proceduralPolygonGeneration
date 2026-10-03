@@ -46,7 +46,7 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
 
         // The angle from edge to lastVector is stored, but rotation from lastVector to edge is needed
         // angle from lastVector to edge = 360° - angle from edge to lastVector
-        Vector2D direction = angleGeneration.getLastVector().mul(currentLength).rotate(2 * Math.PI - currentAngle);
+        Vector2D direction = angleGeneration.getLastVector().normalize().mul(currentLength).rotate(2 * Math.PI - currentAngle);
         angleGeneration.setLastVector(this.updateOperation.apply(direction, angleGeneration.getLastVector()));
         return direction;
     }
