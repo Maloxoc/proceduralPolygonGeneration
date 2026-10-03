@@ -14,9 +14,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.*;
 
 /**
@@ -29,7 +27,7 @@ public class GeometryServiceImpl implements GeometryService {
     private String defaultTypeDescriptor;
     private final MeshCacheService meshCacheService;
     private final EntryPoint entryPoint;
-    private final Set<Class<? extends HalfEdgeMeshGenerator>> generator;
+    private final Set<Class<? extends HalfEdgeMeshGenerator>> availableGenerators;
 
     //Introduces state to the service. Is not used for critical steps but rather user-friendliness.
     //State is therefore acceptable here
@@ -40,7 +38,7 @@ public class GeometryServiceImpl implements GeometryService {
         this.meshCacheService = meshCacheService;
         this.entryPoint = entryPoint;
 
-        this.generator = meshGeneratorScanner.getConcreteMeshGenerators();
+        this.availableGenerators = meshGeneratorScanner.getConcreteMeshGenerators();
     }
 
     @Override
@@ -48,18 +46,22 @@ public class GeometryServiceImpl implements GeometryService {
         log.info("Generating new Half Edge Meshes");
 
         this.meshCacheService.saveMesh(mesh, this.defaultTypeDescriptor);
-        List<HalfEdgeMesh> generatedMeshes = runGenerationForTransformers(mesh, sample);
-
-        if (!this.requestedGeneratorDescriptor.isEmpty()) {
-            List<HalfEdgeMesh> meshes = this.meshCacheService.getMeshesOfType(this.requestedGeneratorDescriptor);
-            if (!meshes.isEmpty()) return meshes.getLast();
-        }
+        Map<String, HalfEdgeMesh> generatedMeshes = runGenerationForTransformers(mesh, sample);
 
         if (generatedMeshes.isEmpty()) {
             return mesh;
         }
 
-        return generatedMeshes.getLast();
+        HalfEdgeMesh requestedMesh = generatedMeshes.get(this.requestedGeneratorDescriptor);
+        if (requestedMesh != null) return requestedMesh;
+
+        List<HalfEdgeMesh> possibleMeshes = this.meshCacheService.getMeshesOfType(this.requestedGeneratorDescriptor);
+
+        if (possibleMeshes.isEmpty()) {
+            return mesh;
+        }
+
+        return possibleMeshes.getLast();
     }
 
     @Override
@@ -73,28 +75,29 @@ public class GeometryServiceImpl implements GeometryService {
      * @param sample the sample to adhere to
      * @return the last mesh that has finished generation
      */
-    private List<HalfEdgeMesh> runGenerationForTransformers(HalfEdgeMesh mesh, SampleEntity sample) {
-        List<HalfEdgeMesh> results = new ArrayList<>();
-        try (ExecutorService executor = Executors.newFixedThreadPool(this.generator.size())) {
-            List<Future<HalfEdgeMesh>> futures = new ArrayList<>();
+    private Map<String, HalfEdgeMesh> runGenerationForTransformers(HalfEdgeMesh mesh, SampleEntity sample) {
+        Map<String, HalfEdgeMesh> generatedMeshes = new HashMap<>();
+        try (ExecutorService executor = Executors.newFixedThreadPool(this.availableGenerators.size())) {
+            Map<String, Future<HalfEdgeMesh>> futures = new HashMap<>();
 
-            for (Class<? extends HalfEdgeMeshGenerator> generatorClass : this.generator) {
+            for (Class<? extends HalfEdgeMeshGenerator> generatorClass : this.availableGenerators) {
                 Callable<HalfEdgeMesh> task = () -> this.generateNewMesh(generatorClass, mesh, sample);
-                futures.add(executor.submit(task));
+                futures.put(TypePath.of(generatorClass).toString(), executor.submit(task));
             }
 
-            for (Future<HalfEdgeMesh> future : futures) {
+            for (String key : futures.keySet()) {
+                Future<HalfEdgeMesh> future = futures.get(key);
                 try {
                     HalfEdgeMesh result = future.get();
                     if (result != null) {
-                        results.add(result);
+                        generatedMeshes.put(key, result);
                     }
                 } catch (InterruptedException | ExecutionException e) {
                     log.error("Error while executing Half Edge Mesh transformation", e);
                 }
             }
         }
-        return results;
+        return generatedMeshes;
     }
 
     /**
