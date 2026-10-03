@@ -62,7 +62,7 @@ class GeometryFacadeImpl implements GeometryFacade {
 
     @Override
     @PostMapping("request/generator")
-    public void setRequestedGenerator(String generatorDescriptor) {
+    public void setRequestedGenerator(@RequestBody String generatorDescriptor) {
         this.geometryService.setRequestedGenerator(generatorDescriptor);
     }
 }
