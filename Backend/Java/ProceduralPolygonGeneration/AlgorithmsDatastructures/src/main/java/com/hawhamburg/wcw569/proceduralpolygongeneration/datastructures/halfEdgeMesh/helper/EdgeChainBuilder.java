@@ -47,8 +47,6 @@ public class EdgeChainBuilder {
         HalfEdge added = this.mesh.addEdge(start, end);
         HalfEdge opposite = added.getOppositeEdge();
 
-        start.informAboutEdge(added);
-
         if (this.lastAdded != null) {
             this.lastAdded.setNext(added);
             opposite.setNext(this.lastAddedOpposite);
