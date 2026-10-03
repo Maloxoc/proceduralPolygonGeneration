@@ -61,7 +61,7 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
         directions = copyOfRange(directions, 1, directions.length - 1);
         desiredLengths = copyOfRange(desiredLengths, 1, desiredLengths.length - 1);
 
-        return PolygonLengthSolver.solve(directions, desiredLengths, polyArray, 0.1, start, vector);
+        return PolygonLengthSolver.solve(directions, desiredLengths, polyArray, 1, start, vector);
     }
 
     @Override
