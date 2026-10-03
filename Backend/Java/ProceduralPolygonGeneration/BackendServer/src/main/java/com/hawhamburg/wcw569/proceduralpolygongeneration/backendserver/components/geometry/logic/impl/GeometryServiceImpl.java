@@ -94,7 +94,7 @@ public class GeometryServiceImpl implements GeometryService {
                         generatedMeshes.put(key, result);
                     }
                 } catch (InterruptedException | ExecutionException e) {
-                    log.error("Error while executing Half Edge Mesh transformation", e);
+                    log.error("Error while executing Half Edge Mesh transformation while using generator %s".formatted(key), e);
                 }
             }
         }
