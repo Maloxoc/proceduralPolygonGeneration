@@ -46,7 +46,7 @@ public class EntryPoint {
     private String samplePath;
 
     //TODO: src/main/resources/ automatisch erfassen lassen
-    private final static Path resourceDir = Paths.get("src/main/resources/");
+    private final static Path resourceDir = getResourcePath();
 
     private int generationCounter = 0;
     private final TilesetService tilesetService;
@@ -77,17 +77,6 @@ public class EntryPoint {
      */
     public String run(SampleEntity sample) throws IOException {
         return runModel(getModel(sample), sample);
-    }
-
-    /**
-     * Runs WFC for a specified Sample. Emphasizes custom datastructures
-     * @param sample the sample to process
-     * @param ids the ID-Map to generate for
-     * @return the name of the generated files
-     * @throws IOException if an error occurred while saving the image
-     */
-    public String runIdModel(SampleEntity sample, List<List<Integer>> ids) throws IOException {
-        return runModel(createSimpleIdModel(sample, ids, false), sample);
     }
 
     /**
@@ -149,12 +138,11 @@ public class EntryPoint {
     private Model getModel(SampleEntity sample) throws IOException {
         return switch (sample.getModelType()) {
             case SIMPLE -> createSimpleModel(sample);
-            case SIMPLEID -> createSimpleIdModel(sample, loadExampleInput(sample.getSampleName().length() % 2), true);
+            case SIMPLEID -> createSimpleIdModel(sample, loadExampleInput(sample.getSampleName().length() % 2), sample.getSampleName().length() % 3 == 0);
             case OVERLAPPING -> createOverlappingModel(sample);
         };
     }
 
-    //TODO: createModel functions in Model implementations themselves?
     /**
      * Creates a simpleTiledModel WFC-Model with specified parameters
      * @param sample the specified parameters
@@ -300,5 +288,13 @@ public class EntryPoint {
             }
         }
         return newDir.toFile();
+    }
+
+    /**
+     * returns the path to the resource-directory
+     * @return the path to the Resources
+     */
+    private static Path getResourcePath() {
+        return Paths.get("src/main/resources/");
     }
 }
