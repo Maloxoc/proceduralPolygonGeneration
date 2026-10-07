@@ -11,6 +11,5 @@ public interface TilesetFacade {
      * queries all known tilesets
      * @return a list of all known tilesets
      */
-    @SuppressWarnings("unused")     //used despite suppression
     List<TilesetDTO> getTilesets();
 }

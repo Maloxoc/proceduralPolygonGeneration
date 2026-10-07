@@ -6,7 +6,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 /**
  * API for exposed WFC-related tasks
  */
-@SuppressWarnings("unused")     //used despite suppression
 public interface WFCFacade {
 
     /**

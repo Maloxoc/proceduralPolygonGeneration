@@ -14,7 +14,6 @@ public interface MeshCacheFacade {
      * @param descriptor the descriptor
      * @return the latest Mesh stored under the descriptor or null, if none are available
      */
-    @SuppressWarnings("unused")     //is exposed
     HalfEdgeMeshDTO getLatestMesh(String descriptor);
 
     /**
@@ -23,7 +22,6 @@ public interface MeshCacheFacade {
      * @param index the index of the mesh
      * @return the Mesh stored under the descriptor at the index.
      */
-    @SuppressWarnings("unused")     //is exposed
     HalfEdgeMeshDTO getMesh(int index, String descriptor);
 
     /**
@@ -31,7 +29,6 @@ public interface MeshCacheFacade {
      * @param subDescriptor the start of the descriptors to query
      * @return the possible following descriptors
      */
-    @SuppressWarnings("unused")     //is exposed
     List<String> getDescriptorsNext(String... subDescriptor);
 
     /**

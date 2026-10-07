@@ -13,7 +13,6 @@ public interface EdgeFacade {
      * returns all known edge.
      * @return a list of all known edges as DTOs
      */
-    @SuppressWarnings("unused")     //Is being used despite Suppression
     List<EdgeDTO> getAllEdges();
 
     /**
@@ -21,12 +20,10 @@ public interface EdgeFacade {
      * @param edgeDTO the Edge to register
      * @return true, if the edge was registered successfully
      */
-    @SuppressWarnings("unused")     //Is being used despite Suppression
     boolean registerEdge(EdgeDTO edgeDTO);
 
     /**
      * Deletes all Edge entries.
      */
-    @SuppressWarnings("unused")     //Is being used despite Suppression
     void reset();
 }

@@ -13,14 +13,12 @@ public interface GeometryFacade {
      * @param polygonSampleDTO the sample to generate for
      * @return a newly generated mesh
      */
-    @SuppressWarnings("unused")
     HalfEdgeMeshDTO generateNewMesh(PolygonSampleDTO polygonSampleDTO);
 
     /**
      * Registers a generator whose output should be returned in the future by calling {@link #generateNewMesh(PolygonSampleDTO)}
      * @param generatorDescriptor the descriptor of the generator to use in the future
      */
-    @SuppressWarnings("unused")
     void setRequestedGenerator(String generatorDescriptor);
 
 }

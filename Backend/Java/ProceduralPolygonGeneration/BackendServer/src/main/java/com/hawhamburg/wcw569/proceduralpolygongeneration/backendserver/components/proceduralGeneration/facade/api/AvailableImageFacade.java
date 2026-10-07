@@ -11,6 +11,5 @@ public interface AvailableImageFacade {
      * queries all standalone images
      * @return a list of all image-names
      */
-    @SuppressWarnings("unused")     //used despite suppression
     List<String> getStandaloneImageNames();
 }

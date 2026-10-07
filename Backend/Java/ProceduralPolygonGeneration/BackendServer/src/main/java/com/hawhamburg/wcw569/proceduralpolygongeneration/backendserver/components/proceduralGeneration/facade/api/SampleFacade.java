@@ -10,7 +10,6 @@ import java.util.List;
 /**
  * API for exposed sample-related tasks
  */
-@SuppressWarnings("unused")                     //used despite suppression
 public interface SampleFacade {
     /**
      * queries all available samples
