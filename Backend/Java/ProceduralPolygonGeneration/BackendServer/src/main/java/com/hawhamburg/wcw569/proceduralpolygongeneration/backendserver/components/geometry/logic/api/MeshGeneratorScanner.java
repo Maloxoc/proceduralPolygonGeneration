@@ -2,7 +2,6 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 
-import java.lang.reflect.Type;
 import java.util.Set;
 
 /**

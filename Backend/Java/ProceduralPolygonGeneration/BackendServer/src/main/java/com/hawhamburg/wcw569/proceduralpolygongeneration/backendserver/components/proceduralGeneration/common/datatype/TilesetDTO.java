@@ -16,7 +16,4 @@ public class TilesetDTO {
         this.tilesetName = name;
         this.unique = unique;
     }
-
-    public TilesetDTO() {
-    }
 }

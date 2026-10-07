@@ -33,25 +33,6 @@ public class SampleDTO {
     private String modelType;
     private String heuristic;
 
-    public SampleDTO() {
-        this.name = "";
-        this.sampleName = "";
-        this.n = 0;
-        this.size = 0;
-        this.width = 0;
-        this.height = 0;
-        this.symmetry = 0;
-        this.seed = -1;
-        this.limit = 0;
-        this.periodic = false;
-        this.periodicInput = false;
-        this.ground = false;
-        this.blackBackground = false;
-        this.deletable = false;
-        this.modelType = "";
-        this.heuristic = "";
-    }
-
     public SampleDTO(SampleEntity sample) {
         this.name = sample.getName();
         this.sampleName = sample.getSampleName();

@@ -15,7 +15,7 @@ public abstract class WFCResourceLoader implements SmartInitializingSingleton {
     protected String basePath;
     final ResourcePatternResolver resolver;
 
-    public WFCResourceLoader(){
+    WFCResourceLoader(){
         this.resolver = new PathMatchingResourcePatternResolver();
     }
 

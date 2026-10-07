@@ -5,18 +5,8 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.ImageStoreService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Service;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.BufferedOutputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 
 /**
@@ -25,53 +15,11 @@ import java.util.List;
 @Slf4j
 @Service
 class ImageStoreServiceImpl implements ImageStoreService {
-
-    @Value("${image.storage}")
-    private Path storageDir;
-
-    @Value("${verbose.storing.images}")
-    private boolean verboseStoringImages;
-
-    @Value("${verbose.loading.images}")
-    private boolean verboseLoadingImages;
-
-    private static final String FORMAT = "png";
-
-    private final ResourceLoader resourceLoader;
     private final ImageRepository imageRepository;
 
     @Autowired
-    public ImageStoreServiceImpl(ImageRepository imageRepository, ResourceLoader resourceLoader) {
+    public ImageStoreServiceImpl(ImageRepository imageRepository) {
         this.imageRepository = imageRepository;
-        this.resourceLoader = resourceLoader;
-    }
-
-    @Override
-    public BufferedImage loadImage(String imageName) throws IOException {
-        if (this.verboseLoadingImages) log.info("Loading image from {}", imageName);
-        Image img = this.imageRepository.findByName(imageName);
-        if  (img == null) {
-            log.warn("Image {} not found", imageName);
-            throw new IOException("Image not found");
-        }
-        Resource resource = this.resourceLoader.getResource("classpath:" + img.getImagePath());
-        return ImageIO.read(resource.getInputStream());
-    }
-
-    @Override
-    public void storeImage(BufferedImage image, String imageName, String path) throws IOException {
-        Path fullPath = this.storageDir.resolve(imageName);
-        if (this.verboseStoringImages) log.info("Saving image to {}", fullPath);
-
-        Files.createDirectories(fullPath.getParent());
-        try (BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(fullPath.toFile()))) {
-            ImageIO.write(image, FORMAT, out);
-        }
-    }
-
-    @Override
-    public List<Image> getImages() {
-        return this.imageRepository.findAll();
     }
 
     @Override
