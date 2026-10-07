@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -48,6 +49,17 @@ class MeshCacheFacadeImpl implements MeshCacheFacade {
     @GetMapping(path = "descriptors/next")
     public List<String> getDescriptorsNext(@RequestBody String... subDescriptor) {
         return this.meshCacheService.getNextDescriptors(collectDescriptors(subDescriptor));
+    }
+
+    @Override
+    public void dump() {
+        try {
+            this.meshCacheService.dumpCache();
+            this.meshCacheService.clearCache();
+        } catch (IOException e) {
+            log.error("Could not dump Cache: {}", e.getMessage());
+            log.warn("Cache may only be partially dumped, it will not be cleared.");
+        }
     }
 
     /**

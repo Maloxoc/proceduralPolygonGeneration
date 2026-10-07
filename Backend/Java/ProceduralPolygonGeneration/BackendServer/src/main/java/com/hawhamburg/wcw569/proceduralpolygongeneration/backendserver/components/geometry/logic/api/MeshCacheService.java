@@ -2,6 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -40,4 +41,9 @@ public interface MeshCacheService {
      * @return a list of all possible following descriptors
      */
     List<String> getNextDescriptors(String typeDescriptor);
+
+    /**
+     * Dumps the all stored meshes onto the disk.
+     */
+    void dumpCache() throws IOException;
 }

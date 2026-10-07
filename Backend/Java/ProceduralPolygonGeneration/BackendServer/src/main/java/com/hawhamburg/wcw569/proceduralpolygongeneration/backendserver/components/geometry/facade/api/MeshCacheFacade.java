@@ -33,4 +33,9 @@ public interface MeshCacheFacade {
      */
     @SuppressWarnings("unused")     //is exposed
     List<String> getDescriptorsNext(String... subDescriptor);
+
+    /**
+     * Dumps the all stored meshes onto the disk. This operation clears the cache
+     */
+    void dump();
 }
