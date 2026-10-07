@@ -17,7 +17,6 @@ func _ready() -> void:
 	self.mesh.new_vertex_created.connect(self._handle_new_vertex_created)
 	self.mesh.new_edge_created.connect(self._handle_new_edge_created)
 
-# BUG: when using edges, a polygon is sometimes not recognized correctly. Maybe temporarily recalculate every single point if an edge is added?
 func add_edge(p1: Vector2, p2: Vector2) -> void:
 	self.mesh.add_edge(p1, p2)
 

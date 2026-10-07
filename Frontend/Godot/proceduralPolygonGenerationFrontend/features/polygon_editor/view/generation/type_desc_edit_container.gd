@@ -1,5 +1,4 @@
 extends VBoxContainer
-# BUG: When Overlay reaches Seperator, Seperator can be moved through Overlay
 
 var text := ""
 

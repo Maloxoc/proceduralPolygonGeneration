@@ -36,7 +36,6 @@ var edge_count := 0
 var mouse_at_legal_position := false
 var selected_vertex := -1
 
-# BUG: when using edges, a polygon is sometimes not recognized correctly. Maybe temporarily recalculate every single point if an edge is added?
 ## Adds an edge between [param p1] and [param p2] (creating either point's
 ## vertex if it doesn't exist yet), relinks the affected vertices' half-edge
 ## ordering, and checks whether either new half-edge closes/breaks a polygon
