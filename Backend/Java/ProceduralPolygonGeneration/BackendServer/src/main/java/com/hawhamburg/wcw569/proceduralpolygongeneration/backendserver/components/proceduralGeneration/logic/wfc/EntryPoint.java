@@ -2,17 +2,15 @@
 
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.*;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.OverlappingModel;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.SimpleTiledModel;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Tileset;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.TilesetService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.TileInformation;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileExtractor;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileManager;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.datamap.idmap.IdMapIO;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.conversion.NumberMapConverter;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,7 +43,6 @@ public class EntryPoint {
     @Value("${path.samples.images}")
     private String samplePath;
 
-    //TODO: src/main/resources/ automatisch erfassen lassen
     private final static Path resourceDir = getResourcePath();
 
     private int generationCounter = 0;
@@ -138,8 +135,11 @@ public class EntryPoint {
     private Model getModel(SampleEntity sample) throws IOException {
         return switch (sample.getModelType()) {
             case SIMPLE -> createSimpleModel(sample);
-            case SIMPLEID -> createSimpleIdModel(sample, loadExampleInput(sample.getSampleName().length() % 2), sample.getSampleName().length() % 3 == 0);
             case OVERLAPPING -> createOverlappingModel(sample);
+            default -> {
+                log.warn("unsupported model type: {}", sample.getModelType());
+                throw new IllegalArgumentException("unsupported model type");
+            }
         };
     }
 
@@ -179,38 +179,6 @@ public class EntryPoint {
         boolean periodicInput = sample.isPeriodicInput();
 
         return new OverlappingModel(this.getSamplePath(), name, sample.getN(), width, height, periodicInput, periodic, sample.getSymmetry(), sample.isGround(), heuristic);
-    }
-
-    /**
-     * creates a simpleTiledIdModel WFC-Model with specified parameters.
-     * @param sample the specified parameters
-     * @param ids a 2D map of ids defining neighborhoods.
-     * @param setWeights should the weights be set to their IDs?
-     * @return the SimpleTiledModel
-     */
-    private SimpleTiledIdModel createSimpleIdModel(SampleEntity sample, List<List<Integer>> ids, boolean setWeights) {
-        Set<IdTile> tiles = extractTileInformation(ids, sample.isPeriodicInput(), setWeights);
-        return new SimpleTiledIdModel(sample.getWidth(), sample.getHeight(), sample.isPeriodic(), sample.getHeuristic(), tiles);
-    }
-
-    /**
-     * Extracts the neighborhood information from an 2D Map of IDs
-     * @param ids a 2D map of ids defining neighborhoods.
-     * @param periodicInput is the input periodic?
-     * @param setWeights should the weights be set to their IDs?
-     * @return a set of IdTiles, defining the neighborhoods
-     */
-    private Set<IdTile> extractTileInformation(List<List<Integer>> ids, boolean periodicInput, boolean setWeights) {
-        IdTileExtractor extractor = new IdTileExtractor(NumberMapConverter.convertToLong(ids), periodicInput);
-        Set<IdTile> tiles = extractor.getIdTiles();
-        IdTileManager manager = extractor.getManager();
-        if (setWeights){
-            for (IdTile tile : tiles){
-                manager.setWeight(tile.getId(), tile.getId());
-            }
-        }
-
-        return tiles;
     }
 
     /**
@@ -254,22 +222,6 @@ public class EntryPoint {
      */
     private Path getSamplePath(){
         return EntryPoint.resourceDir.resolve(this.samplePath);
-    }
-
-    /**
-     * loads an idSet from idsets. Should not be used, is hardcoded to load from a custom directory. Should be deleted
-     * @param nr the idSet to use
-     * @return the 2D Map stored in the set
-     */
-    private List<List<Integer>> loadExampleInput(int nr){
-        String name = "test%d".formatted(nr);
-        String path = "wfc/idsets/";
-
-        try {
-            return IdMapIO.load(EntryPoint.resourceDir.resolve(path), name);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     /**
