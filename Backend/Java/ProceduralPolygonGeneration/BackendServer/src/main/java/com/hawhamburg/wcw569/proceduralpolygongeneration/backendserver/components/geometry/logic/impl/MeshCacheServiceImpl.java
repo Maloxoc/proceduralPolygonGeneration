@@ -132,14 +132,9 @@ class MeshCacheServiceImpl implements MeshCacheService {
 
         Path combinedPath = tempDir.resolve(descriptorPath);
         Files.createDirectories(combinedPath);
-        File file = combinedPath.resolve(descriptorPath + "%d.mesh".formatted(currentIndex)).toFile();
+        File file = combinedPath.resolve("%d.mesh".formatted(currentIndex)).toFile();
         try (FileOutputStream fos = new FileOutputStream(file)){
             fos.write(serializedMesh);
         }
     }
-
-        /*
-    TODO:
-        Testen, ob das überhaupt funktioniert (dumping + compression)
- */
 }
