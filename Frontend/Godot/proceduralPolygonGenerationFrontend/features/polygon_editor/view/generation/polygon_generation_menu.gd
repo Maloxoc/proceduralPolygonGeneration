@@ -63,3 +63,7 @@ func _on_load_generated_pressed() -> void:
 
 func _on_request_generator_pressed() -> void:
 	APIClient.fire_and_forget_with(APIConfig.endpoint.REQUEST_GENERATOR, type_desc_edit.text)
+
+
+func _on_dump_cache_pressed() -> void:
+	APIClient.fire_and_forget(APIConfig.endpoint.DUMP_CACHE)

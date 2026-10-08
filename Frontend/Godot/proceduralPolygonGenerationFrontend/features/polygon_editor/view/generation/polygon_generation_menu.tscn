@@ -150,6 +150,7 @@ mouse_filter = 0
 [node name="IndexBox" type="SpinBox" parent="Seperator/Options/GridContainer/LoadContainer" unique_id=119415550]
 layout_mode = 2
 size_flags_horizontal = 2
+size_flags_vertical = 8
 min_value = -1.0
 value = -1.0
 
@@ -204,6 +205,11 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "Request Generator"
 
+[node name="DumpCache" type="Button" parent="Seperator/Options/GridContainer/LoadContainer/VBoxContainer" unique_id=879952583]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Dump Cache"
+
 [connection signal="drag_ended" from="Seperator" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_seperator_drag_ended"]
 [connection signal="pressed" from="Seperator/Extend" to="." method="_on_extend_pressed"]
 [connection signal="text_changed" from="Seperator/Options/GridContainer/HBoxContainer/NameContainer/Name" to="." method="_on_name_text_changed"]
@@ -217,3 +223,4 @@ text = "Request Generator"
 [connection signal="timeout" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TextChangeTimer" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_text_change_timer_timeout"]
 [connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/VBoxContainer/LoadGenerated" to="." method="_on_load_generated_pressed"]
 [connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/VBoxContainer/RequestGenerator" to="." method="_on_request_generator_pressed"]
+[connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/VBoxContainer/DumpCache" to="." method="_on_dump_cache_pressed"]

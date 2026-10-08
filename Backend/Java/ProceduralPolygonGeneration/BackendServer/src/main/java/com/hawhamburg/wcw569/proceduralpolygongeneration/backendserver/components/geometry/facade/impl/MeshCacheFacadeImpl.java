@@ -52,7 +52,9 @@ class MeshCacheFacadeImpl implements MeshCacheFacade {
     }
 
     @Override
+    @PatchMapping(path = "dump")
     public void dump() {
+        log.info("Dumping meshes");
         try {
             this.meshCacheService.dumpCache();
             this.meshCacheService.clearCache();
