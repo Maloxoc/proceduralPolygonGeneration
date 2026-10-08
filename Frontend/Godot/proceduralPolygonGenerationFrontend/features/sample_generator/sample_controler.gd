@@ -15,7 +15,7 @@ func _ready() -> void:
 func select_correct_presets() -> void:
 	$SampleControlPanel/ScrollContainer/SampleCreationPanel/SampleContainer/SampleName.clear_options()
 	var selected_elems: Array
-	if current_sample.modelType == "simpletiled" or current_sample.modelType == "graph":
+	if current_sample.modelType == "simpletiled":
 		selected_elems = known_tilesets
 	else:
 		selected_elems = known_standalones
@@ -209,11 +209,11 @@ func _on_delete_sample_pressed() -> void:
 
 func _on_get_presets_request_completed(data: Array) -> void:
 	for elem in data:
-		var preset := DTO.ImagePreset.new()
+		var preset := DTO.Selectable.new()
 		preset = preset.from_json(elem)
-		if preset.standalone:
-			known_standalones.append(preset.presetName)
+		if preset.tileset:
+			known_tilesets.append(preset.selectableName)
 		else:
-			known_tilesets.append(preset.presetName)
+			known_standalones.append(preset.selectableName)
 		
 	select_correct_presets()

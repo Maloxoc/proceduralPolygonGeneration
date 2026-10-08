@@ -8,7 +8,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class ImagePresetDTO {
-    private String presetName;
-    private boolean standalone;
+public class SelectableDTO {
+    private String selectableName;
+    private boolean tileset;
 }

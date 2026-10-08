@@ -44,29 +44,29 @@ func test_edge_to_json():
 
 
 func test_image_preset_to_dict():
-	var preset := DTO.ImagePreset.new()
-	preset.presetName = "test-preset"
-	preset.standalone = true
+	var preset := DTO.Selectable.new()
+	preset.selectableName = "test-preset"
+	preset.tileset = true
 
 	assert_eq(preset.to_dict(), {
-		"presetName": preset.presetName,
-		"standalone": preset.standalone,
+		"selectableName": preset.selectableName,
+		"tileset": preset.tileset,
 		})
 
 
 func test_image_preset_from_json():
-	var preset := DTO.ImagePreset.new()
+	var preset := DTO.Selectable.new()
 
 	var json_data := {
-		"presetName": "test-preset",
-		"standalone": true,
+		"selectableName": "test-preset",
+		"tileset": true,
 		}
 
 	var result := preset.from_json(json_data)
 
 	assert_same(result, preset)
-	assert_eq(preset.presetName, "test-preset")
-	assert_true(preset.standalone)
+	assert_eq(preset.selectableName, "test-preset")
+	assert_true(preset.tileset)
 
 
 func test_vertex_from_json():

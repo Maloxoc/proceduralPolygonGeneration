@@ -1,7 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.startup;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Image;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.repo.ImageRepository;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.ImagePreset;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.repo.ImagePresetRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,16 +17,16 @@ import java.io.IOException;
 @Component
 public class ImageLoaderComponent extends WFCResourceLoader {
 
-    private final ImageRepository imageRepository;
+    private final ImagePresetRepository imagePresetRepository;
 
-    @Value("${image.base.load}")
+    @Value("${image.preset.load}")
     private String[] loadOnStartup;
 
     @Value("${verbose.loading.images}")
     private boolean verboseLoadingImages;
 
-    public ImageLoaderComponent(ImageRepository imageRepository) {
-        this.imageRepository = imageRepository;
+    public ImageLoaderComponent(ImagePresetRepository imagePresetRepository) {
+        this.imagePresetRepository = imagePresetRepository;
     }
 
     /**
@@ -59,9 +59,9 @@ public class ImageLoaderComponent extends WFCResourceLoader {
 
         for (Resource resource : resources) {
             try {
-                Image image = getImage(location, resource, root);
-                if (this.verboseLoadingImages) log.info("loading image: {}", image.getName());
-                this.imageRepository.save(image);
+                ImagePreset imagePreset = getImage(resource, root);
+                if (this.verboseLoadingImages) log.info("loading image: {}", imagePreset.getName());
+                this.imagePresetRepository.save(imagePreset);
             } catch (IOException e) {
                 log.error("Error while loading image: {}", resource.getFilename(), e);
             }
@@ -70,25 +70,20 @@ public class ImageLoaderComponent extends WFCResourceLoader {
 
     /**
      * Loads a specified image
-     * @param location the location of being searched
      * @param resource the concrete resource to load
      * @param root the common root of all resources
      * @return the loaded image
      * @throws IOException if an error occurs while loading an image
      */
-    private @NonNull Image getImage(String location, Resource resource, String root) throws IOException {
+    private @NonNull ImagePreset getImage(Resource resource, String root) throws IOException {
         String fullPath = resource.getURI().getPath();
         int start = fullPath.indexOf(root) + 1;
         int end = fullPath.lastIndexOf('.');
 
-        String extension = fullPath.substring(end);
-
         String fileName = fullPath.substring(start + root.length(), end);
-        String path = "/" + this.basePath + "/" + location + "/" + fileName + extension;
 
-        Image image = new Image();
-        image.setImagePath(path);
-        image.setName(fileName);
-        return image;
+        ImagePreset imagePreset = new ImagePreset();
+        imagePreset.setName(fileName);
+        return imagePreset;
     }
 }

@@ -219,7 +219,7 @@ class Sample extends DTO:
 	var modelType := "overlapping"
 	var heuristic := "entropy"
 	
-class ImagePreset extends DTO:
-	var presetName := ""
-	var standalone := false
+class Selectable extends DTO:
+	var selectableName := ""
+	var tileset := false
 	

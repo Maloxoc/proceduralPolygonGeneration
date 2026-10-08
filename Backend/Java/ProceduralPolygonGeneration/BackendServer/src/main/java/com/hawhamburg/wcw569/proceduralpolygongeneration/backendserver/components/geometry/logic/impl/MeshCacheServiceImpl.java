@@ -137,4 +137,13 @@ class MeshCacheServiceImpl implements MeshCacheService {
             fos.write(serializedMesh);
         }
     }
+
+        /*
+    TODO:
+        Testen, ob das überhaupt funktioniert (dumping + compression)
+        Entanglement:
+            Output-directories überall auf Dokumente oder so etwas verweisen lassen
+            Referenzen auf resources/wfc möglichst entfernen
+        Wird AvailableImagesFacade und Datenbank noch benötigt?
+ */
 }

@@ -8,15 +8,13 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.Objects;
-
 /**
- * Image Entity
+ * Image-Preset Entity
  */
 @Entity
 @Getter
 @Setter
-public class Image {
+public class ImagePreset {
     @Id
     @Setter(AccessLevel.NONE)
     @GeneratedValue
@@ -24,16 +22,15 @@ public class Image {
 
     @Column(unique = true)
     private String name;
-    private String imagePath;
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Image image)) return false;
-        return Objects.equals(getName(), image.getName());
+        if (!(o instanceof ImagePreset imagePreset)) return false;
+        return getName().equals(imagePreset.getName());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(getName());
+        return getName().hashCode();
     }
 }
