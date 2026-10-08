@@ -58,20 +58,8 @@ func load_sample(n: String):
 	select_correct_presets()
 	$SampleControlPanel/ScrollContainer/SampleCreationPanel/SampleContainer/SampleName.select_by_name(new_sample.name)
 
-	check_deletable()
-
-func check_deletable() -> void:
-	var new_val : bool
-	if self.current_sample.sampleName in known_samples:
-		new_val = not known_samples[current_sample.sampleName].deletable
-	else:
-		new_val = true
-	
-	$SampleControlPanel/ScrollContainer/SampleCreationPanel/PersistenceContainer/DeleteSample.disabled = new_val
-
 func _on_name_text_changed() -> void:
 	self.current_sample.sampleName = $SampleControlPanel/ScrollContainer/SampleCreationPanel/Name.text
-	check_deletable()
 
 func _on_n_value_changed(value: float) -> void:
 	self.current_sample.n = int(value)
@@ -194,7 +182,6 @@ func _on_delete_sample_request_completed(json_data: bool, deleted: String) -> vo
 	if json_data == true:
 		$LoadSamplesButton.remove_option(deleted)
 		known_samples.erase(deleted)
-		check_deletable()
 		
 
 
