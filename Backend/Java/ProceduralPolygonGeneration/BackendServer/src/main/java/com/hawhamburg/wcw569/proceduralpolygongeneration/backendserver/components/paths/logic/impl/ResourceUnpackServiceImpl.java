@@ -69,9 +69,11 @@ public class ResourceUnpackServiceImpl implements ResourceUnpackService {
         return root.resolve(uri.substring(idx + marker.length())).toString();
     }
 
-    @Override
+    /**
+     * Clears the previously unpacked files
+     */
     @PreDestroy
-    public void cleanup() throws IOException {
+    private void cleanup() throws IOException {
         for (Path path : this.paths) {
             FileSystemUtils.deleteRecursively(path);
         }

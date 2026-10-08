@@ -1,6 +1,5 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api;
 
-import java.io.IOException;
 import java.nio.file.Path;
 
 /**
@@ -13,9 +12,4 @@ public interface ResourceUnpackService {
      * @param unpackedPath the path to unpack in
      */
     void unpack(Path basePath, Path unpackedPath);
-
-    /**
-     * Clears the previously unpacked files
-     */
-    void cleanup() throws IOException;
 }
