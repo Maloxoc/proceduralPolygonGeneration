@@ -19,7 +19,7 @@ public class ImageLoaderComponent extends WFCResourceLoader {
 
     private final ImagePresetRepository imagePresetRepository;
 
-    @Value("${image.preset.load}")
+    @Value("${image.load.preset}")
     private String[] loadOnStartup;
 
     @Value("${verbose.loading.images}")

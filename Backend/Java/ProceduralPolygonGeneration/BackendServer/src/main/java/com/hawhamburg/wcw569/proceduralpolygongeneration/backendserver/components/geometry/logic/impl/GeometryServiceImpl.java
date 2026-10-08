@@ -23,7 +23,7 @@ import java.util.concurrent.*;
 @Service
 @Slf4j
 public class GeometryServiceImpl implements GeometryService {
-    @Value("${typedescription.default}")
+    @Value("${default.typedescriptor}")
     private String defaultTypeDescriptor;
     private final MeshCacheService meshCacheService;
     private final EntryPoint entryPoint;

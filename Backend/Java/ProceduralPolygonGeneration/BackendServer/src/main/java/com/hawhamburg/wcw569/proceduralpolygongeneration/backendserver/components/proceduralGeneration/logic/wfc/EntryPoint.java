@@ -34,13 +34,13 @@ import java.util.stream.Collectors;
 @Component
 public class EntryPoint {
 
-    @Value("${default.out.path}")
+    @Value("${path.out}")
     private String defaultOutPath;
 
     @Value("${path.tilesets}")
     private String tilesetPath;
 
-    @Value("${path.samples.images}")
+    @Value("${path.samples}")
     private String samplePath;
 
     private final static Path resourceDir = getResourcePath();
