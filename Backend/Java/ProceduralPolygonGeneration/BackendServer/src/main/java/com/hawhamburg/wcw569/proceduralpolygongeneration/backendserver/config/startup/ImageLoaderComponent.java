@@ -46,8 +46,7 @@ public class ImageLoaderComponent extends WFCResourceLoader {
      */
     protected void loadFrom(String location) {
         if (this.verboseLoadingImages) log.info("loading images from: {}", location);
-        String root = this.basePath + "/" + location;
-        String basePattern = "classpath*:" + root;
+        String basePattern = "classpath*:" + location;
 
         Resource[] resources;
         try {
@@ -59,7 +58,7 @@ public class ImageLoaderComponent extends WFCResourceLoader {
 
         for (Resource resource : resources) {
             try {
-                ImagePreset imagePreset = getImage(resource, root);
+                ImagePreset imagePreset = getImage(resource, location);
                 if (this.verboseLoadingImages) log.info("loading image: {}", imagePreset.getName());
                 this.imagePresetRepository.save(imagePreset);
             } catch (IOException e) {
