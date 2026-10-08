@@ -194,21 +194,21 @@ one_shot = true
 layout_mode = 2
 size_flags_horizontal = 10
 
-[node name="LoadGenerated" type="Button" parent="Seperator/Options/GridContainer/LoadContainer/VBoxContainer" unique_id=1271500265]
+[node name="DumpCache" type="Button" parent="Seperator/Options/GridContainer/LoadContainer/VBoxContainer" unique_id=879952583]
 layout_mode = 2
-size_flags_horizontal = 3
 size_flags_vertical = 3
-text = "Load stored mesh"
+text = "Dump Cache"
 
 [node name="RequestGenerator" type="Button" parent="Seperator/Options/GridContainer/LoadContainer/VBoxContainer" unique_id=24446655]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Request Generator"
 
-[node name="DumpCache" type="Button" parent="Seperator/Options/GridContainer/LoadContainer/VBoxContainer" unique_id=879952583]
+[node name="LoadGenerated" type="Button" parent="Seperator/Options/GridContainer/LoadContainer/VBoxContainer" unique_id=1271500265]
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
-text = "Dump Cache"
+text = "Load stored mesh"
 
 [connection signal="drag_ended" from="Seperator" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_seperator_drag_ended"]
 [connection signal="pressed" from="Seperator/Extend" to="." method="_on_extend_pressed"]
@@ -221,6 +221,6 @@ text = "Dump Cache"
 [connection signal="item_selected" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit/Overlay/ItemSelection" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_item_selection_item_selected"]
 [connection signal="resized" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit/Overlay/ItemSelection" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_item_selection_resized"]
 [connection signal="timeout" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TextChangeTimer" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_text_change_timer_timeout"]
-[connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/VBoxContainer/LoadGenerated" to="." method="_on_load_generated_pressed"]
-[connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/VBoxContainer/RequestGenerator" to="." method="_on_request_generator_pressed"]
 [connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/VBoxContainer/DumpCache" to="." method="_on_dump_cache_pressed"]
+[connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/VBoxContainer/RequestGenerator" to="." method="_on_request_generator_pressed"]
+[connection signal="pressed" from="Seperator/Options/GridContainer/LoadContainer/VBoxContainer/LoadGenerated" to="." method="_on_load_generated_pressed"]
