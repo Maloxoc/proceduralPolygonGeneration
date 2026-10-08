@@ -1,7 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.startup;
 
 import org.springframework.beans.factory.SmartInitializingSingleton;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
 
@@ -11,8 +10,6 @@ import java.io.IOException;
  * Loads resources on startup
  */
 public abstract class WFCResourceLoader implements SmartInitializingSingleton {
-    @Value("${image.base.path}")
-    protected String basePath;
     final ResourcePatternResolver resolver;
 
     WFCResourceLoader(){
