@@ -5,6 +5,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Mo
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.conversion.TypeConverter;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
@@ -12,6 +13,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
+@NoArgsConstructor      //needed for Spring
 public class SampleDTO {
     private String name;
     private String sampleName;
