@@ -4,6 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.dataaccess.entity.MeshCache;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.dataaccess.repo.MeshCacheRepository;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshCacheService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,13 +27,12 @@ class MeshCacheServiceImpl implements MeshCacheService {
     private final static String DUMP_PREFIX = "MeshCacheDump";
 
     private final MeshCacheRepository meshCacheRepository;
-
-    //TODO: delete this
-    private final Path DELETE_THIS = Path.of("src/main/resources/wfc/out/");
+    private final PathService pathService;
 
     @Autowired
-    public MeshCacheServiceImpl(MeshCacheRepository meshCacheRepository) {
+    public MeshCacheServiceImpl(MeshCacheRepository meshCacheRepository, PathService pathService) {
         this.meshCacheRepository = meshCacheRepository;
+        this.pathService = pathService;
     }
 
     @Override
@@ -93,7 +93,7 @@ class MeshCacheServiceImpl implements MeshCacheService {
 
         Path tempDir = createTempDir();
         dumpEntries(entries, tempDir);
-        Compressor.compress(tempDir, DELETE_THIS, DUMP_PREFIX);
+        Compressor.compress(tempDir, this.pathService.getZIPOutDirectory(), DUMP_PREFIX);
     }
 
     /**
@@ -141,9 +141,5 @@ class MeshCacheServiceImpl implements MeshCacheService {
         /*
     TODO:
         Testen, ob das überhaupt funktioniert (dumping + compression)
-        Entanglement:
-            Output-directories überall auf Dokumente oder so etwas verweisen lassen
-            Referenzen auf resources/wfc möglichst entfernen
-        Wird AvailableImagesFacade und Datenbank noch benötigt?
  */
 }

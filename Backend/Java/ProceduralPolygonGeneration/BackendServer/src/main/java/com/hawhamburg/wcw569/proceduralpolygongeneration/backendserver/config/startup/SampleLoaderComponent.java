@@ -23,7 +23,7 @@ public class SampleLoaderComponent extends WFCResourceLoader {
 
     private final SampleService sampleService;
 
-    @Value("${sample.load.preset}")
+    @Value("${load.sample.preset}")
     private String samplePath;
 
     @Value("${verbose.loading.samples}")
@@ -48,7 +48,7 @@ public class SampleLoaderComponent extends WFCResourceLoader {
      */
     protected void loadFrom(String location) {
         if (this.verboseLoadingSamples) log.info("loading samples from: {}", location);
-        Resource resource = this.resolver.getResource("classpath:" + location);
+        Resource resource = this.resolver.getResource("classpath:" + this.basePath + "/" + location);
 
         try {
             Path xmlFile = resource.getFilePath();

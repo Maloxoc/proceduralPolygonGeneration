@@ -1,12 +1,12 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.impl;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.exception.ImageNotAvailableException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.WFCService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.EntryPoint;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.imageio.ImageIO;
@@ -22,15 +22,14 @@ import java.io.IOException;
 @Slf4j
 public class WFCServiceImpl implements WFCService {
     private final EntryPoint entryPoint;
-
-    @Value("${image.storage}")
-    private String imageStorage;
+    private final PathService pathService;
 
     private static final String IMAGE_FORMAT = "png";
 
     @Autowired
-    public WFCServiceImpl(EntryPoint entryPoint) {
+    public WFCServiceImpl(EntryPoint entryPoint, PathService pathService) {
         this.entryPoint = entryPoint;
+        this.pathService = pathService;
     }
 
     @Override
@@ -39,7 +38,8 @@ public class WFCServiceImpl implements WFCService {
             String storedIn = this.entryPoint.run(sample) + "." + IMAGE_FORMAT;
 
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-            BufferedImage img = ImageIO.read(new File(this.imageStorage + "/" + storedIn));
+            File imageFile = this.pathService.getImageOutDirectory().resolve(storedIn).toFile();
+            BufferedImage img = ImageIO.read(imageFile);
             ImageIO.write(img, IMAGE_FORMAT, outputStream);
 
             return outputStream.toByteArray();

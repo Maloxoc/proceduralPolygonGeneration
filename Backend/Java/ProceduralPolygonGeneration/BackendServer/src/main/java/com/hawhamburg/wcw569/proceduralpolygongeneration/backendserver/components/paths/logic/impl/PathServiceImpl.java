@@ -1,0 +1,104 @@
+package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.impl;
+
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.ResourceUnpackService;
+import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import javax.swing.filechooser.FileSystemView;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+@Service
+class PathServiceImpl implements PathService {
+    @Value("${path.base.extracted}")
+    private String extractedBasePath;
+
+    @Value("${path.base.generated}")
+    private String generatedBasePath;
+
+    @Value("${path.samples}")
+    private String sampleImagePath;
+
+    @Value("${path.tilesets}")
+    private String tilesetsPath;
+
+    @Value("${path.data}")
+    private String dataPath;
+
+    @Value("${path.out.images}")
+    private String imageOutPath;
+
+    @Value("${path.out.zip}")
+    private String zipOutPath;
+
+    @Value("${path.unpacked}")
+    private String unpackedPath;
+    
+    private Path absoluteGeneratedPath;
+    private Path absoluteExtractedPath;
+    private Path absoluteImagePath;
+    private Path absoluteZIPPath;
+    private final ResourceUnpackService resourceUnpackService;
+
+    @Autowired
+    public PathServiceImpl(ResourceUnpackService resourceUnpackService) {
+        this.resourceUnpackService = resourceUnpackService;
+    }
+
+    @Override
+    public Path getSampleImagePath() {
+        return this.absoluteExtractedPath.resolve(this.sampleImagePath);
+    }
+
+    @Override
+    public Path getTilesetPath() {
+        return this.absoluteExtractedPath.resolve(this.tilesetsPath);
+    }
+
+    @Override
+    public Path getImageOutDirectory() {
+        return this.absoluteImagePath;
+    }
+
+    @Override
+    public Path getZIPOutDirectory() {
+        return this.absoluteZIPPath;
+    }
+
+    @PostConstruct
+    void init() throws IOException {
+        if (absoluteGeneratedPath == null) {
+            this.absoluteGeneratedPath = switch (this.dataPath){
+                case "documents" -> FileSystemView.getFileSystemView().getDefaultDirectory().toPath().resolve(this.generatedBasePath);
+                case "home" -> FileSystemView.getFileSystemView().getHomeDirectory().toPath().resolve(this.generatedBasePath);
+                default -> throw new IllegalStateException("Unexpected value: " + this.dataPath);
+            };
+        }
+        this.absoluteGeneratedPath = this.absoluteGeneratedPath.toAbsolutePath();
+        this.absoluteExtractedPath = this.absoluteGeneratedPath.resolve(this.unpackedPath).resolve(this.extractedBasePath);
+        this.absoluteImagePath = this.absoluteGeneratedPath.resolve(this.imageOutPath);
+        this.absoluteZIPPath = this.absoluteGeneratedPath.resolve(this.zipOutPath);
+
+        createDirectories();
+
+        this.resourceUnpackService.unpack(Path.of(this.extractedBasePath), this.absoluteExtractedPath.getParent());
+    }
+
+    /**
+     * creates all necessary directories
+     */
+    private void createDirectories() throws IOException {
+        this.createDirectory(this.absoluteGeneratedPath);
+        this.createDirectory(this.absoluteExtractedPath);
+        this.createDirectory(this.absoluteImagePath);
+        this.createDirectory(this.absoluteZIPPath);
+    }
+
+    private void createDirectory(Path path) throws IOException {
+        if (!Files.exists(path) && !path.toFile().mkdirs()) throw new IOException("Directory " + path + " does not exist and cannot be created.");
+    }
+}

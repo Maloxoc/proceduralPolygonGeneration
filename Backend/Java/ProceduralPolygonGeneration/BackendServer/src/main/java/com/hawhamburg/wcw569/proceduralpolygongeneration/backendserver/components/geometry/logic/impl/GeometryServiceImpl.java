@@ -3,8 +3,8 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.GeometryService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshCacheService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshGeneratorScanner;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.wfc.EntryPoint;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
@@ -14,7 +14,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.lang.reflect.InvocationTargetException;
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.*;
 
 /**
@@ -26,8 +29,9 @@ public class GeometryServiceImpl implements GeometryService {
     @Value("${default.typedescriptor}")
     private String defaultTypeDescriptor;
     private final MeshCacheService meshCacheService;
-    private final EntryPoint entryPoint;
     private final Set<Class<? extends HalfEdgeMeshGenerator>> availableGenerators;
+
+    private final PathService pathService;
 
     //Introduces state to the service. Is not used for critical steps but rather user-friendliness.
     //State is therefore acceptable here
@@ -35,9 +39,9 @@ public class GeometryServiceImpl implements GeometryService {
     private String requestedGeneratorDescriptor;
 
     @Autowired
-    public GeometryServiceImpl(MeshCacheService meshCacheService, MeshGeneratorScanner meshGeneratorScanner, EntryPoint entryPoint) {
+    public GeometryServiceImpl(MeshCacheService meshCacheService, MeshGeneratorScanner meshGeneratorScanner, PathService pathService) {
         this.meshCacheService = meshCacheService;
-        this.entryPoint = entryPoint;
+        this.pathService = pathService;
 
         this.availableGenerators = meshGeneratorScanner.getConcreteMeshGenerators();
     }
@@ -114,7 +118,7 @@ public class GeometryServiceImpl implements GeometryService {
             sample = sample.copy();
             sample.setSampleName(sample.getSampleName() + representationClass.getSimpleName());
 
-            HalfEdgeMesh generated = representation.generate(sample, this.entryPoint.getOutPath());
+            HalfEdgeMesh generated = representation.generate(sample, this.pathService.getImageOutDirectory());
 
             this.meshCacheService.saveMesh(generated, TypePath.of(representationClass).toString());
             return generated;

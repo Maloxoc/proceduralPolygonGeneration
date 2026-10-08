@@ -5,11 +5,7 @@ import java.nio.file.Path;
 /**
  * API for resolving internal and external paths
  */
-public interface ResolverService {
-    /**
-     * @return the path to the sample presets
-     */
-    Path getSamplePresetPath();
+public interface PathService {
 
     /**
      * @return the path to the sample images
@@ -22,9 +18,12 @@ public interface ResolverService {
     Path getTilesetPath();
 
     /**
-     * Resolves a path externally
-     * @param path the path to resolve
-     * @return the resolved path
+     * @return the common output directory
      */
-    Path resolveOut(Path path);
+    Path getImageOutDirectory();
+
+    /**
+     * @return the zip output directory
+     */
+    Path getZIPOutDirectory();
 }

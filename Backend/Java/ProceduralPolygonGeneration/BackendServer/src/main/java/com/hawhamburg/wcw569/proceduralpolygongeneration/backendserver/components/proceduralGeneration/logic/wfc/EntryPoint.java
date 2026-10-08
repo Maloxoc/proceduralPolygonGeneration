@@ -6,6 +6,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.He
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.OverlappingModel;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.SimpleTiledModel;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.NeighbourEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Tileset;
@@ -14,15 +15,11 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.TileInformati
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StopWatch;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -33,33 +30,22 @@ import java.util.stream.Collectors;
 @Slf4j
 @Component
 public class EntryPoint {
-
-    @Value("${path.out}")
-    private String defaultOutPath;
-
-    @Value("${path.tilesets}")
-    private String tilesetPath;
-
-    @Value("${path.samples}")
-    private String samplePath;
-
-    private final static Path resourceDir = getResourcePath();
-
     private int generationCounter = 0;
     private final TilesetService tilesetService;
+    private final PathService pathService;
 
     @Autowired
-    public EntryPoint(TilesetService tilesetService) {
+    public EntryPoint(TilesetService tilesetService, PathService pathService) {
         this.tilesetService = tilesetService;
+        this.pathService = pathService;
     }
 
     @PostConstruct
     private void setUpDirectories(){
-        File directory = createIfNotExists();
-
+        File imageDirectory = this.pathService.getImageOutDirectory().toFile();
 
         log.info("Deleting previous outputs");
-        for (File file : Objects.requireNonNull(directory.listFiles())){
+        for (File file : Objects.requireNonNull(imageDirectory.listFiles())){
             log.info("deleting file: {}", file.getAbsolutePath());
             boolean deleted = file.delete();
             if (!deleted) log.info("failed to delete file: {}", file.getAbsolutePath());
@@ -108,7 +94,7 @@ public class EntryPoint {
             if (success) {
                 out = "%s-%s".formatted(sample.getSampleName(), seed);
                 try {
-                    model.save(out, getOutPath());
+                    model.save(out, this.pathService.getImageOutDirectory());
                     log.info("Procedural generation completed successfully");
                     break;
                 } catch (IOException e) {
@@ -161,7 +147,7 @@ public class EntryPoint {
 
         Map<String, Set<String>> neighbourMap = convertMap(neighbours);
 
-        return new SimpleTiledModel(this.getTilesetPath(), name, width, height, periodic, false, heuristic, tiles, neighbourMap);
+        return new SimpleTiledModel(this.pathService.getTilesetPath(), name, width, height, periodic, false, heuristic, tiles, neighbourMap);
     }
 
     /**
@@ -178,7 +164,7 @@ public class EntryPoint {
         Heuristic heuristic = sample.getHeuristic();
         boolean periodicInput = sample.isPeriodicInput();
 
-        return new OverlappingModel(this.getSamplePath(), name, sample.getN(), width, height, periodicInput, periodic, sample.getSymmetry(), sample.isGround(), heuristic);
+        return new OverlappingModel(this.pathService.getSampleImagePath(), name, sample.getN(), width, height, periodicInput, periodic, sample.getSymmetry(), sample.isGround(), heuristic);
     }
 
     /**
@@ -198,55 +184,5 @@ public class EntryPoint {
             }
         }
         return map;
-    }
-
-    /**
-     * Returns the used output path
-     * @return the output path as Path
-     */
-    public Path getOutPath(){
-        return EntryPoint.resourceDir.resolve(this.defaultOutPath);
-    }
-
-    /**
-     * Returns the used tileset path
-     * @return the tileset-path as Path
-     */
-    private Path getTilesetPath(){
-        return EntryPoint.resourceDir.resolve(this.tilesetPath);
-    }
-
-    /**
-     * Returns the used sample path
-     * @return the sample-path as Path
-     */
-    private Path getSamplePath(){
-        return EntryPoint.resourceDir.resolve(this.samplePath);
-    }
-
-    /**
-     * Creates the output directory if it does not exist and returns it
-     * @return the output directory
-     */
-    private  File createIfNotExists(){
-        Path newDir = getOutPath();
-
-        if (!Files.exists(newDir)){
-            try {
-                Files.createDirectories(newDir);
-                log.info("New directory created: {}", newDir);
-            } catch (IOException e){
-                log.error("Error creating directory: {}", newDir, e);
-            }
-        }
-        return newDir.toFile();
-    }
-
-    /**
-     * returns the path to the resource-directory
-     * @return the path to the Resources
-     */
-    private static Path getResourcePath() {
-        return Paths.get("src/main/resources/");
     }
 }

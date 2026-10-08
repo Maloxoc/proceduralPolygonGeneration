@@ -19,7 +19,7 @@ public class ImageLoaderComponent extends WFCResourceLoader {
 
     private final ImagePresetRepository imagePresetRepository;
 
-    @Value("${image.load.preset}")
+    @Value("${load.image.preset}")
     private String[] loadOnStartup;
 
     @Value("${verbose.loading.images}")
@@ -46,7 +46,7 @@ public class ImageLoaderComponent extends WFCResourceLoader {
      */
     protected void loadFrom(String location) {
         if (this.verboseLoadingImages) log.info("loading images from: {}", location);
-        String basePattern = "classpath*:" + location;
+        String basePattern = "classpath*:" + this.basePath + "/" + location;
 
         Resource[] resources;
         try {
