@@ -211,20 +211,6 @@ metadata/_custom_type_script = "uid://dppy3empo50ek"
 layout_mode = 2
 text = "Generate Sample"
 
-[node name="PersistenceContainer" type="HBoxContainer" parent="SampleControlPanel/ScrollContainer/SampleCreationPanel" unique_id=973498368]
-layout_mode = 2
-
-[node name="SaveSample" type="Button" parent="SampleControlPanel/ScrollContainer/SampleCreationPanel/PersistenceContainer" unique_id=1761336514]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Save Sample"
-
-[node name="DeleteSample" type="Button" parent="SampleControlPanel/ScrollContainer/SampleCreationPanel/PersistenceContainer" unique_id=472571805]
-layout_mode = 2
-size_flags_horizontal = 3
-disabled = true
-text = "Delete Sample"
-
 [node name="SampleViewPanel" type="VBoxContainer" parent="SampleControlPanel" unique_id=1782361600]
 layout_mode = 2
 
@@ -272,7 +258,5 @@ _fixed_options = Array[String](["load samples"])
 [connection signal="item_selected" from="SampleControlPanel/ScrollContainer/SampleCreationPanel/HeuristicContainer/Heuristic" to="." method="_on_heuristic_item_selected"]
 [connection signal="item_selected" from="SampleControlPanel/ScrollContainer/SampleCreationPanel/ModelTypeControler/ModelType" to="." method="_on_model_type_item_selected"]
 [connection signal="pressed" from="SampleControlPanel/ScrollContainer/SampleCreationPanel/Generate" to="." method="_on_generate_pressed"]
-[connection signal="pressed" from="SampleControlPanel/ScrollContainer/SampleCreationPanel/PersistenceContainer/SaveSample" to="." method="_on_save_sample_pressed"]
-[connection signal="pressed" from="SampleControlPanel/ScrollContainer/SampleCreationPanel/PersistenceContainer/DeleteSample" to="." method="_on_delete_sample_pressed"]
 [connection signal="item_selected" from="LoadSamplesButton" to="LoadSamplesButton" method="_on_item_selected"]
 [connection signal="load_signal" from="LoadSamplesButton" to="." method="_on_load_samples_load_signal"]

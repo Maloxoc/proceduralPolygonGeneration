@@ -29,9 +29,6 @@ class ResolverServiceImpl implements ResolverService {
     @Value("${sample.load.preset}")
     private String samplePresetPath;
 
-    @Value("${sample.load.custom}")
-    private String customSamplePresetPath;
-
     @Value("${path.data}")
     private String dataPath;
 
@@ -54,11 +51,6 @@ class ResolverServiceImpl implements ResolverService {
     @Override
     public Path getSamplePresetPath() {
         return this.absoluteInternalPath.resolve(this.samplePresetPath);
-    }
-
-    @Override
-    public Path getSampleCustomPath() {
-        return this.absoluteExternalPath.resolve(this.customSamplePresetPath);
     }
 
     @Override
@@ -90,9 +82,6 @@ class ResolverServiceImpl implements ResolverService {
         this.absoluteOutPath = this.absoluteExternalPath.resolve(this.outPath);
 
         createDirectories();
-
-        Path sampleCustomPath = this.getSampleCustomPath();
-        if (!Files.exists(sampleCustomPath)) Files.createFile(sampleCustomPath);
 
         this.resourceUnpackService.unpack(Path.of(this.internalBasePath), this.absoluteInternalPath);
     }

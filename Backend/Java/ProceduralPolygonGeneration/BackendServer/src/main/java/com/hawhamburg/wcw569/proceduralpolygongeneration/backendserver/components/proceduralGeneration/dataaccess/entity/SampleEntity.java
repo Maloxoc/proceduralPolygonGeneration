@@ -28,8 +28,6 @@ public class SampleEntity extends Sample {
     @GeneratedValue
     private Long id;
 
-    private boolean deletable;
-
     /*
         ==========================================
         ====== Fields redefined from Sample ======

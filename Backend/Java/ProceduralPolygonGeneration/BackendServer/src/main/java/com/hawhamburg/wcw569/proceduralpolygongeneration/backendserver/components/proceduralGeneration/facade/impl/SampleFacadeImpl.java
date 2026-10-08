@@ -1,17 +1,19 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.facade.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype.SelectableDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype.SampleDTO;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype.SelectableDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype.TilesetDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.exception.SampleWithNameAlreadyExistsException;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.repo.ImagePresetRepository;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.facade.api.SampleFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.facade.api.TilesetFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.SampleService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,24 +41,6 @@ class SampleFacadeImpl implements SampleFacade {
     @GetMapping
     public List<SampleDTO> getSamples() {
         return this.sampleService.getSamples().stream().map(SampleDTO::new).toList();
-    }
-
-    @Override
-    @PostMapping(path = "/add")
-    public boolean storeSample(@RequestBody SampleDTO sample) throws SampleWithNameAlreadyExistsException {
-        log.info("Storing sample {}", sample.getSampleName());
-        if (this.sampleService.existsSample(sample.getSampleName())) throw new SampleWithNameAlreadyExistsException(sample.getSampleName());
-        SampleEntity sampleEntity = sample.toSampleEntity();
-        sampleEntity.setDeletable(true);
-        this.sampleService.addSample(sampleEntity);
-        this.sampleService.storeSample(sampleEntity);
-        return true;
-    }
-
-    @Override
-    @DeleteMapping(path = "delete")
-    public boolean deleteSample(@RequestBody String sampleName) {
-        return this.sampleService.deleteSample(sampleName);
     }
 
     @Override

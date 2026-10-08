@@ -214,7 +214,6 @@ class Sample extends DTO:
 	var periodicInput := true
 	var ground := false
 	var blackBackground := false
-	var deletable := false
 	
 	var modelType := "overlapping"
 	var heuristic := "entropy"

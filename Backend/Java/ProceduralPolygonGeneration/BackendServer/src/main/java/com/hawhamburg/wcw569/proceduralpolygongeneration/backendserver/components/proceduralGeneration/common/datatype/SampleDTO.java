@@ -1,9 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.common.datatype;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.conversion.TypeConverter;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -30,7 +27,6 @@ public class SampleDTO {
     private boolean periodicInput;
     private boolean ground;
     private boolean blackBackground;
-    private boolean deletable;
 
     private String modelType;
     private String heuristic;
@@ -49,31 +45,8 @@ public class SampleDTO {
         this.periodicInput = sample.isPeriodicInput();
         this.ground = sample.isGround();
         this.blackBackground = sample.isBlackBackground();
-        this.deletable = sample.isDeletable();
 
         this.modelType = sample.getModelType().tagName().toLowerCase();
         this.heuristic = sample.getHeuristic().name().toLowerCase();
-    }
-
-    public SampleEntity toSampleEntity() {
-        SampleEntity sampleEntity = new SampleEntity();
-        sampleEntity.setName(this.getName());
-        sampleEntity.setSampleName(this.getSampleName());
-        sampleEntity.setN(this.getN());
-        sampleEntity.setSize(this.getSize());
-        sampleEntity.setHeight(this.getHeight());
-        sampleEntity.setWidth(this.getWidth());
-        sampleEntity.setSymmetry(this.getSymmetry());
-        sampleEntity.setSeed(this.getSeed());
-        sampleEntity.setSampleLimit(this.getLimit());
-        sampleEntity.setPeriodic(this.isPeriodic());
-        sampleEntity.setPeriodicInput(this.isPeriodicInput());
-        sampleEntity.setGround(this.isGround());
-        sampleEntity.setBlackBackground(this.isBlackBackground());
-        sampleEntity.setDeletable(this.isDeletable());
-        sampleEntity.setModelType(TypeConverter.convert(this.getModelType(), Model.Available.SIMPLE));
-        sampleEntity.setHeuristic(TypeConverter.convert(this.getHeuristic(), Heuristic.ENTROPY));
-
-        return sampleEntity;
     }
 }

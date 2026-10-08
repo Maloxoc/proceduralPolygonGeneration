@@ -10,8 +10,6 @@ enum endpoint {
 	GET_MESH,
 	GET_POSSIBLE_DESCRIPTORS,
 	GET_SAMPLES,
-	ADD_SAMPLE,
-	DELETE_SAMPLE,
 	GET_IMAGE_PRESETS,
 	GENERATE_NEW_IMAGE
 }
@@ -33,8 +31,6 @@ static var _configs: Dictionary [endpoint, Dictionary]= {
 	endpoint.GET_MESH: _create_config("cache/mesh/{0}", PLAIN_TEXT, HTTPClient.Method.METHOD_GET),
 	endpoint.GET_POSSIBLE_DESCRIPTORS: _create_config("cache/mesh/descriptors/next", APPLICATION_JSON, HTTPClient.Method.METHOD_GET),
 	endpoint.GET_SAMPLES: _create_config("samples", APPLICATION_JSON, HTTPClient.Method.METHOD_GET),
-	endpoint.ADD_SAMPLE: _create_config("samples/add", APPLICATION_JSON, HTTPClient.Method.METHOD_POST),
-	endpoint.DELETE_SAMPLE: _create_config("samples/delete", PLAIN_TEXT, HTTPClient.Method.METHOD_DELETE),
 	endpoint.GET_IMAGE_PRESETS: _create_config("samples/presets", [], HTTPClient.Method.METHOD_GET),
 	endpoint.GENERATE_NEW_IMAGE: _create_config("wfc/generate/fromSample", APPLICATION_JSON, HTTPClient.Method.METHOD_POST)
 }

@@ -27,17 +27,4 @@ public interface SampleService {
      * @param sample the sample to add
      */
     void addSample(SampleEntity sample);
-
-    /**
-     * stores a sample in the custom sample file
-     * @param sample the sample to store
-     */
-    void storeSample(SampleEntity sample);
-
-    /**
-     * deletes a sample from the DB and the storage
-     * @param sampleName the sample to delete
-     * @return true if successful, false otherwise
-     */
-    boolean deleteSample(String sampleName);
 }

@@ -12,11 +12,6 @@ public interface ResolverService {
     Path getSamplePresetPath();
 
     /**
-     * @return the path to the custom sample file
-     */
-    Path getSampleCustomPath();
-
-    /**
      * @return the path to the sample images
      */
     Path getSampleImagePath();

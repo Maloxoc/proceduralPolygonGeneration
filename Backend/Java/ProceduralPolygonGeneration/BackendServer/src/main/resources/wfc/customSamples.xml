@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><samples>
-<overlapping N="3" blackBackground="false" deletable="true" ground="true" height="48" heuristic="Entropy" limit="-1" name="test" periodic="false" periodicInput="true" sampleName="Test" seed="-1" size="48" symmetry="8" width="48"/></samples>

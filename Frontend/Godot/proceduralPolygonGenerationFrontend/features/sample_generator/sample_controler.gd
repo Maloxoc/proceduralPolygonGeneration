@@ -164,10 +164,6 @@ func _on_generate_pressed() -> void:
 	APIClient.request_with_typed(APIConfig.endpoint.GENERATE_NEW_IMAGE, current_sample, APIConfig.parse_options.RAW, self._on_generate_from_sample_request_completed)
 
 
-func _on_save_sample_pressed() -> void:
-	APIClient.request_with(APIConfig.endpoint.ADD_SAMPLE, self.current_sample, func (response): _on_save_sample_request_completed(response, current_sample.copy()))
-
-
 func _on_save_sample_request_completed(json_data: bool, sample: DTO.Sample) -> void:
 	if json_data == true:
 		var sampleName := sample.sampleName
@@ -200,11 +196,6 @@ func _on_delete_sample_request_completed(json_data: bool, deleted: String) -> vo
 		known_samples.erase(deleted)
 		check_deletable()
 		
-
-
-func _on_delete_sample_pressed() -> void:
-	var to_delete := current_sample.sampleName
-	APIClient.request_with(APIConfig.endpoint.DELETE_SAMPLE, to_delete, func (response): _on_delete_sample_request_completed(response, to_delete))
 
 
 func _on_get_presets_request_completed(data: Array) -> void:
