@@ -15,14 +15,14 @@ import java.util.regex.Pattern;
 /**
  * Reads and writes id maps
  */
-final class IdFileHandler extends FileHandler<List<List<long[]>>> {
+final class IdFileHandler extends FileHandler<List<List<List<Long>>>> {
     private static final String CELL_SEPARATOR = ",";
     private static final String ID_SEPARATOR = "|";
     private static final String ID_SEPARATOR_PATTERN = Pattern.quote(ID_SEPARATOR);
 
     @Override
-    public List<List<long[]>> load(Path file) throws IOException {
-        List<List<long[]>> map = new ArrayList<>();
+    public List<List<List<Long>>> load(Path file) throws IOException {
+        List<List<List<Long>>> map = new ArrayList<>();
         try (BufferedReader reader = Files.newBufferedReader(file)) {
             String line;
 
@@ -31,15 +31,14 @@ final class IdFileHandler extends FileHandler<List<List<long[]>>> {
                     continue;
                 }
 
-                List<long[]> row = new ArrayList<>();
+                List<List<Long>> row = new ArrayList<>();
 
                 for (String cell : line.split(CELL_SEPARATOR, -1)) {
                     String[] values = cell.trim().split(ID_SEPARATOR_PATTERN);
 
-                    long[] ids = new long[values.length];
-
-                    for (int i = 0; i < values.length; i++) {
-                        ids[i] = Long.parseLong(values[i].trim());
+                    List<Long> ids = new ArrayList<>(values.length);
+                    for (String value : values) {
+                        ids.add(Long.parseLong(value.trim()));
                     }
 
                     row.add(ids);
@@ -56,23 +55,23 @@ final class IdFileHandler extends FileHandler<List<List<long[]>>> {
     }
 
     @Override
-    public void save(List<List<long[]>> data, File file) throws IOException {
+    public void save(List<List<List<Long>>> data, File file) throws IOException {
         try (BufferedWriter writer = Files.newBufferedWriter(file.toPath())) {
             for (int i = 0; i < data.size(); i++) {
-                List<long[]> datum = data.get(i);
+                List<List<Long>> datum = data.get(i);
                 for (int x = 0; x < datum.size(); x++) {
                     if (x > 0) {
                         writer.write(CELL_SEPARATOR);
                     }
 
-                    long[] ids = datum.get(x);
+                    List<Long> ids = datum.get(x);
 
-                    for (int j = 0; j < ids.length; j++) {
+                    for (int j = 0; j < ids.size(); j++) {
                         if (j > 0) {
                             writer.write(ID_SEPARATOR);
                         }
 
-                        writer.write(Long.toString(ids[j]));
+                        writer.write(Long.toString(ids.get(j)));
                     }
                 }
 

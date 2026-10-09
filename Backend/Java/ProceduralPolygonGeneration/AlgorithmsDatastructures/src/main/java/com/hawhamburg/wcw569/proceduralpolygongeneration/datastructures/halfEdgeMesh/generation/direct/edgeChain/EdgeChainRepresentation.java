@@ -2,14 +2,13 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdg
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.direct.DirectHalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.direct.DirectHalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.helper.EdgeChainBuilder;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTileExtractor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.conversion.NumberMapConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
@@ -75,9 +74,8 @@ public abstract class EdgeChainRepresentation extends DirectHalfEdgeMeshGenerato
     }
 
     @Override
-    protected GenerationResult buildMesh(List<List<Integer>> generatedOutput, Generation generation) {
-        List<List<Long>> converted = NumberMapConverter.convertToLong(generatedOutput);
-        return GenerationResult.success(this.decode(converted.getFirst(), generation));
+    protected GenerationResult buildMesh(List<List<Long>> generatedOutput, Generation generation) {
+        return GenerationResult.success(this.decode(generatedOutput.getFirst(), generation));
     }
 
     /**

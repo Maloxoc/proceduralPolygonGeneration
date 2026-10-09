@@ -7,7 +7,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMe
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -40,9 +39,9 @@ public final class IdMapIO {
      * @throws IOException if the file cannot be read or contains invalid data
      */
     @PublicMethod
-    public static List<List<Integer>> load(Path filePath) throws IOException {
+    public static List<List<Long>> load(Path filePath) throws IOException {
         if (!filePath.toString().endsWith(EXTENSION)) filePath =Path.of(filePath + EXTENSION);
-        List<List<long[]>> loaded = FILE_HANDLER.load(filePath);
+        List<List<List<Long>>> loaded = FILE_HANDLER.load(filePath);
         return shaveOff(loaded);
     }
 
@@ -50,7 +49,7 @@ public final class IdMapIO {
      * See {@link IdMapIO#load(Path)}
      */
     @PublicMethod
-    public static List<List<Integer>> load(Path directory, String name) throws IOException {
+    public static List<List<Long>> load(Path directory, String name) throws IOException {
         Path file = DataMapIO.resolve(directory, name, EXTENSION);
         return load(file);
     }
@@ -78,13 +77,19 @@ public final class IdMapIO {
      * @param data the array to convert
      * @return a compatible 3d map
      */
-    private static List<List<long[]>> convert(long[][][] data) {
-        List<List<long[]>> list = new ArrayList<>();
+    private static List<List<List<Long>>> convert(long[][][] data) {
+        List<List<List<Long>>> list = new ArrayList<>();
 
         for (long[][] row : data) {
-            List<long[]> rowList = new ArrayList<>();
+            List<List<Long>> rowList = new ArrayList<>();
             list.add(rowList);
-            rowList.addAll(Arrays.asList(row));
+            for (long[] col : row) {
+                List<Long> colList = new ArrayList<>();
+                rowList.add(colList);
+                for (long v : col) {
+                    colList.add(v);
+                }
+            }
         }
 
         return list;
@@ -95,13 +100,13 @@ public final class IdMapIO {
      * @param data the data to shave off
      * @return a converted list
      */
-    private static List<List<Integer>> shaveOff(List<List<long[]>> data) {
-        List<List<Integer>> list = new ArrayList<>();
-        for (List<long[]> row : data) {
-            List<Integer> rowList = new ArrayList<>();
+    private static List<List<Long>> shaveOff(List<List<List<Long>>> data) {
+        List<List<Long>> list = new ArrayList<>();
+        for (List<List<Long>> row : data) {
+            List<Long> rowList = new ArrayList<>();
             list.add(rowList);
-            for (long[] longs : row) {
-                rowList.add((int) longs[0]);
+            for (List<Long> longs : row) {
+                rowList.add(longs.getFirst());
             }
         }
 

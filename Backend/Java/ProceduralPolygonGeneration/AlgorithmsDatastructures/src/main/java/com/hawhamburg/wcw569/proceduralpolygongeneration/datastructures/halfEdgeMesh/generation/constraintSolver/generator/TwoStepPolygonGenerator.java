@@ -103,12 +103,12 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
     }
 
     @Override
-    protected GenerationResult buildMesh(List<List<Integer>> generatedOutput, Generation generation) {
+    protected GenerationResult buildMesh(List<List<Long>> generatedOutput, Generation generation) {
         SteppedGeneration steppedGeneration = (SteppedGeneration) generation;
         HalfEdgeMesh outMesh = new HalfEdgeMesh();
         if (generatedOutput.size() > 1) System.out.println("WARNING: Multiple lines are not supported");
 
-        List<Integer> generatedLine = generatedOutput.getFirst();
+        List<Long> generatedLine = generatedOutput.getFirst();
         Vector2D[] directions = generatedLine.stream()
                 .map(this.directionDictionary::getValue)
                 .map(REFERENCE_VECTOR::rotate)
@@ -116,7 +116,7 @@ public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
 
         double[] desiredLengths = new double[directions.length];
         for (int i = 0; i < directions.length; i++) {
-            List<Double> selectableLengths = steppedGeneration.getPossibleLengths(generatedLine.get(i).longValue());
+            List<Double> selectableLengths = steppedGeneration.getPossibleLengths(generatedLine.get(i));
             int index = this.getRandom().nextInt(0, selectableLengths.size());
             desiredLengths[i] = selectableLengths.get(index);
         }
