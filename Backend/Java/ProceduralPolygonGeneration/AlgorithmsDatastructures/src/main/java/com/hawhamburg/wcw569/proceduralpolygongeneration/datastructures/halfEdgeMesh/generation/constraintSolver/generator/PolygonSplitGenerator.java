@@ -1,7 +1,5 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator;
 
-//TODO: better documentation
-
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.SimpleTiledIdModel;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
@@ -22,9 +20,8 @@ import java.util.List;
 import static java.util.Arrays.copyOfRange;
 
 /**
- * Generates new polygons in 2 steps.
- * 1. Generate Edge-directions
- * 2. Solve the polygon using {@link PolygonLengthSolver}
+ * Splits a random Polygon in the mesh that was used to instantiate this generator by inserting a locally similar
+ * edge chain. Local similarity can break on polygon/ edge-chain border
  */
 @TypeHierarchy("splitter")
 @PublicClass
