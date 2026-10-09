@@ -37,7 +37,6 @@ public final class PolygonLengthSolver {
     }
 
     /**
-     * TODO: Sometimes, Generation is only outside of polygon
      * @see #solve(Vector2D[], double[], double) 
      * @param desiredStart a fixed starting point. If null, is not considered.
      * @param desiredEnd an alternative endpoint different from the start-point (relative coordinates, not absolute)

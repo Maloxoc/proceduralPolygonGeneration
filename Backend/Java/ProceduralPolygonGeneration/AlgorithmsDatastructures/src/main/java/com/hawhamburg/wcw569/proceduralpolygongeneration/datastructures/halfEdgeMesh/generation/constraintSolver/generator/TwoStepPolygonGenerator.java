@@ -20,10 +20,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarch
 import java.nio.file.Path;
 import java.util.*;
 
-//TODO: rename
-// better documentation
-// better typeHierarchy
-// Implement MeshBuilder for this kind of generation
 /**
  * Generates new polygons in 2 steps.
  * 1. Generate Edge-directions
@@ -33,7 +29,7 @@ import java.util.*;
 @PublicClass
 public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
     private final NumberIdDictionary directionDictionary;
-    private static final Vector2D REFERENCE_VECTOR = Vector2D.RIGHT;      // TODO: new Vector2D(0, 1)?
+    private static final Vector2D REFERENCE_VECTOR = Vector2D.RIGHT;
 
     TwoStepPolygonGenerator(HalfEdgeMesh mesh) {
         super(mesh);
