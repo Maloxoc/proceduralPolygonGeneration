@@ -75,7 +75,7 @@ public class ImageLoaderComponent extends WFCResourceLoader {
      * @throws IOException if an error occurs while loading an image
      */
     private @NonNull ImagePreset getImage(Resource resource, String root) throws IOException {
-        String fullPath = resource.getURI().getPath();
+        String fullPath = resource.getURL().getPath();
         int start = fullPath.indexOf(root) + 1;
         int end = fullPath.lastIndexOf('.');
 

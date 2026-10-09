@@ -1,8 +1,12 @@
 # Starting the Project
-1. .\mvnw.cmd package
-2. java -jar .\target\BackendServer-0.0.1-SNAPSHOT.jar
+1. `.\mvnw.cmd package`
+2. `java -jar .\target\BackendServer-0.0.1-SNAPSHOT.jar`
 
-# TODO: DEPLOYMENT AUSPROBIEREN!
+### Starting in Debug Mode:
+1. `.\mvnw.cmd package`
+2. `java -agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:5005 -jar .\target\BackendServer-0.0.1-SNAPSHOT.jar`
+
+A Java Debugger can then hook itself locally into the program via Port 5050
 
 ## other useful tasks:
 - test (runs the tests)
@@ -20,6 +24,3 @@ Third-Party-Libraries used in this project:
 - H2 Database: LICENSES/H2_LICENSE
 - ProjectLombok: LICENSES/ProjectLombok_LICENSE
 - Jenetics: LICENSES/Jenetics_LICENSE
-
-TODO: GODOT Lizenz hinzufügen, aber vermutlich besser im Frontend als hier
-TODO: Eigene Lizenz hinzufügen
