@@ -69,7 +69,7 @@ class IdMapIOTests {
         Path outPath =  this.testIOUtility.getPathInGenerated(inPath);
 
         String name = txtFile.getName();
-        List<List<Integer>> map = IdMapIO.load(inPath, name);
+        List<List<Long>> map = IdMapIO.load(inPath, name);
         IdMapIO.save(convertMap(map), outPath, name);
 
         compareFiles(txtFile.toPath(), outPath.resolve(name));
@@ -136,7 +136,7 @@ class IdMapIOTests {
      * @param map the map to convert
      * @return the converted array
      */
-    private static long[][][] convertMap(List<List<Integer>> map) {
+    private static long[][][] convertMap(List<List<Long>> map) {
         int height = map.size();
         if (height == 0) return new long[0][][];
 
