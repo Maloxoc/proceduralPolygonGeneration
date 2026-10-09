@@ -34,14 +34,13 @@ public class MeshGeneratorScannerImpl implements MeshGeneratorScanner {
     }
 
     /**
-     * Scans the class-path for subclasses of HalfEdgeMeshTransformer. All found concrete classes will be added to a set with the same representation.
-     * Logs, if all subclasses of HalfEdgeMeshTransformer are annotated with {@link TypeHierarchy}
+     * Scans the class-path for subclasses of {@link HalfEdgeMeshGenerator}. All found concrete classes will be added to a set.
+     * Checks, if all subclasses are annotated with {@link TypeHierarchy}
      */
     @PostConstruct
     private void scanClassPath() {
         ClassPathScanningCandidateComponentProvider scanner = new ClassPathScanningCandidateComponentProvider(false);
 
-        //TODO: modify classpath filter
         scanner.addIncludeFilter(new AssignableTypeFilter(CLASS_TO_SCAN_FOR));
         Set<BeanDefinition> candidates = scanner.findCandidateComponents(CLASS_TO_SCAN_FOR.getPackageName());
         for (BeanDefinition candidate : candidates) {
