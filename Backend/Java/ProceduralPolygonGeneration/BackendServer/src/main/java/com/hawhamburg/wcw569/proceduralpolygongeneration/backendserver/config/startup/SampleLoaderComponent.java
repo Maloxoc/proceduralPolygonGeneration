@@ -24,7 +24,7 @@ public class SampleLoaderComponent extends WFCResourceLoader {
     private final SampleService sampleService;
 
     @Value("${load.sample.preset}")
-    private String samplePath;
+    private String[] samplePaths;
 
     @Value("${verbose.loading.samples}")
     private boolean verboseLoadingSamples;
@@ -39,7 +39,9 @@ public class SampleLoaderComponent extends WFCResourceLoader {
     @Override
     public void afterSingletonsInstantiated() {
         log.info("loading samples");
-        loadFrom(this.samplePath);
+        for (String samplePath : samplePaths) {
+            loadFrom(samplePath);
+        }
     }
 
     /**

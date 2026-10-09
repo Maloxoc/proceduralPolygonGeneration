@@ -31,7 +31,7 @@ public class TilesetLoaderComponent extends WFCResourceLoader {
     private final TileService tileService;
 
     @Value("${load.tilesets.preset}")
-    private String tilesetsPath;
+    private String[] tilesetsPaths;
 
     @Value("${verbose.loading.tilesets}")
     private boolean verboseLoadingTilesets;
@@ -47,7 +47,9 @@ public class TilesetLoaderComponent extends WFCResourceLoader {
     @Override
     public void afterSingletonsInstantiated() {
         log.info("Loading tilesets");
-        loadFrom(this.tilesetsPath);
+        for (String tilesetPath : tilesetsPaths) {
+            loadFrom(tilesetPath);
+        }
     }
 
     /**
