@@ -95,12 +95,7 @@ public class WIP {
             Vector2D dir = polygon.get(i).normalize();
             dirs[i] = dir;
             lengths[i] = 100;//0.1;//i % 3 + 1;//440.626419067382812;
-            //TODO: Rotation? Eigentlich nicht, es werden absolute Winkel eingegeben und absolute Polygone erwartet
         }
-
-        //TODO: Je größer die Zahlen, desto schneller?
-        //TODO: Bei kleinen Außenpolygonen: Kanten, die 180° Winkel besitzen, bringen Modell manchmal in Unlösbaren Zustand, obwohl Modell mit gleichem Polygon ohne 180° Kante lösbar wäre
-        //TODO: Douglas-Peucker-Algorithmus?
 
         Vector2D[] outerPolygon = outerPolygons[1];
 
