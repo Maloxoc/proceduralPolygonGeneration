@@ -7,10 +7,12 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Service;
 import org.springframework.util.FileSystemUtils;
+import org.springframework.web.util.UriUtils;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -63,10 +65,23 @@ public class ResourceUnpackServiceImpl implements ResourceUnpackService {
      */
     private String relativePathOf(Resource resource, Path root) throws IOException {
         String uri = resource.getURI().toString();
-        String marker = "/" + root.toString() + "/";
+        String marker = "/" + decodeURI(root.toString()) + "/";
         int idx = uri.lastIndexOf(marker);
         if (idx == -1) throw new IllegalStateException("Resource " + resource + " has no marker " + marker);
-        return root.resolve(uri.substring(idx + marker.length())).toString();
+
+        String encoded = uri.substring(idx + marker.length());
+        String decoded = decodeURI(encoded);
+
+        return root.resolve(decoded).toString();
+    }
+
+    /**
+     * Decodes a URI-String using the UTF8 Charset
+     * @param uri the uri to decode
+     * @return the decoded URI as String
+     */
+    private String decodeURI(String uri) {
+        return UriUtils.decode(uri, StandardCharsets.UTF_8);
     }
 
     /**
