@@ -9,6 +9,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.util.Objects;
 
 /**
  * Loads PNG-images on startup
@@ -58,7 +59,7 @@ public class ImageLoaderComponent extends WFCResourceLoader {
 
         for (Resource resource : resources) {
             try {
-                ImagePreset imagePreset = getImage(resource, location);
+                ImagePreset imagePreset = getImage(resource);
                 if (this.verboseLoadingImages) log.info("loading image: {}", imagePreset.getName());
                 this.imagePresetRepository.save(imagePreset);
             } catch (IOException e) {
@@ -70,19 +71,14 @@ public class ImageLoaderComponent extends WFCResourceLoader {
     /**
      * Loads a specified image
      * @param resource the concrete resource to load
-     * @param root the common root of all resources
      * @return the loaded image
      * @throws IOException if an error occurs while loading an image
      */
-    private @NonNull ImagePreset getImage(Resource resource, String root) throws IOException {
-        String fullPath = resource.getURL().getPath();
-        int start = fullPath.indexOf(root) + 1;
-        int end = fullPath.lastIndexOf('.');
-
-        String fileName = fullPath.substring(start + root.length(), end);
+    private @NonNull ImagePreset getImage(Resource resource) throws IOException {
+        String name = Objects.requireNonNull(resource.getFilename()).split("\\.")[0];
 
         ImagePreset imagePreset = new ImagePreset();
-        imagePreset.setName(fileName);
+        imagePreset.setName(name);
         return imagePreset;
     }
 }

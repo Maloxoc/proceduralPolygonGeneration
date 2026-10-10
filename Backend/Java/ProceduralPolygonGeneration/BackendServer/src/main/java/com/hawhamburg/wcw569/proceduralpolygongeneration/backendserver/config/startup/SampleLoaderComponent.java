@@ -1,8 +1,10 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.startup;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.dataloader.SampleLoader;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.SampleService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.helper.Relativizer;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -20,8 +22,8 @@ import java.util.List;
 @Slf4j
 @Component
 public class SampleLoaderComponent extends WFCResourceLoader {
-
     private final SampleService sampleService;
+    private final PathService pathService;
 
     @Value("${load.sample.preset}")
     private String[] samplePaths;
@@ -29,8 +31,9 @@ public class SampleLoaderComponent extends WFCResourceLoader {
     @Value("${verbose.loading.samples}")
     private boolean verboseLoadingSamples;
 
-    public SampleLoaderComponent(SampleService sampleService) {
+    public SampleLoaderComponent(SampleService sampleService, PathService pathService) {
         this.sampleService = sampleService;
+        this.pathService = pathService;
     }
 
     /**
@@ -53,7 +56,7 @@ public class SampleLoaderComponent extends WFCResourceLoader {
         Resource resource = this.resolver.getResource("classpath:" + this.basePath + "/" + location);
 
         try {
-            Path xmlFile = resource.getFilePath();
+            Path xmlFile = this.pathService.resolveUnpackedPath(Relativizer.relativePath(resource, this.basePath));
             List<Sample> samples = SampleLoader.loadSamples(xmlFile);
 
             for (Sample sample : samples) {

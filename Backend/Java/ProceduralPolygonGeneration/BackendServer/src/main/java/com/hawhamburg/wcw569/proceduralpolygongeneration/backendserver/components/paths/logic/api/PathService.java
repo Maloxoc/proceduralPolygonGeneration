@@ -26,4 +26,13 @@ public interface PathService {
      * @return the zip output directory
      */
     Path getZIPOutDirectory();
+
+    /**
+     * resolves a relative internal (resource) path to the equivalent path of unpacked files
+     * @param path the path to resolve
+     * @return the path to the unpacked resource
+     */
+    Path resolveUnpackedPath(Path path);
+
+
 }

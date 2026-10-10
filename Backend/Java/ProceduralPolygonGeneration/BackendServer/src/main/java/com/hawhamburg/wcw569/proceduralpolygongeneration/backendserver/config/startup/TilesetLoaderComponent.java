@@ -1,10 +1,12 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.startup;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.dataloader.TilesetLoader;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.TileEntity;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.Tileset;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.TileService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.TilesetService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.helper.Relativizer;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Tile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.Tuple;
 import lombok.extern.slf4j.Slf4j;
@@ -15,7 +17,6 @@ import org.xml.sax.SAXException;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -29,6 +30,7 @@ import java.util.Set;
 public class TilesetLoaderComponent extends WFCResourceLoader {
     private final TilesetService tilesetService;
     private final TileService tileService;
+    private final PathService pathService;
 
     @Value("${load.tilesets.preset}")
     private String[] tilesetsPaths;
@@ -36,9 +38,10 @@ public class TilesetLoaderComponent extends WFCResourceLoader {
     @Value("${verbose.loading.tilesets}")
     private boolean verboseLoadingTilesets;
 
-    public TilesetLoaderComponent(TilesetService tilesetService, TileService tileService) {
+    public TilesetLoaderComponent(TilesetService tilesetService, TileService tileService, PathService pathService) {
         this.tilesetService = tilesetService;
         this.tileService = tileService;
+        this.pathService = pathService;
     }
 
     /**
@@ -59,10 +62,11 @@ public class TilesetLoaderComponent extends WFCResourceLoader {
     protected void loadFrom(String location) {
         if (this.verboseLoadingTilesets) log.info("loading tilesets from: {}", location);
 
-        String basePattern = "classpath*:" + this.basePath + "/" + location;
+        String basePattern = this.basePath + "/" + location;
+        String pattern = "classpath*:" + basePattern;
         Resource[] resources;
         try {
-            resources = resolver.getResources(basePattern + "/*.xml");
+            resources = resolver.getResources(pattern + "/*.xml");
         } catch (IOException e) {
             log.error("Cannot load tilesets from: {}", location, e);
             throw new RuntimeException(e);
@@ -70,7 +74,6 @@ public class TilesetLoaderComponent extends WFCResourceLoader {
 
         for (Resource resource : resources) {
             try{
-                Path path = Paths.get(resource.getURI());
                 String fileName = resource.getFilename();
                 if (this.verboseLoadingTilesets) log.info("loading tileset: {}", fileName);
                 Map<String, Set<String>> neighbours;
@@ -84,7 +87,8 @@ public class TilesetLoaderComponent extends WFCResourceLoader {
 
                 boolean isUnique = false;
 
-                Tuple<List<Tile>, Map<String, Set<String>>> tileSetTuple = TilesetLoader.loadTiles(path);
+                Path absolutePath = this.pathService.resolveUnpackedPath(Relativizer.relativePath(resource, this.basePath));
+                Tuple<List<Tile>, Map<String, Set<String>>> tileSetTuple = TilesetLoader.loadTiles(absolutePath);
                 for (Tile tile : tileSetTuple.getFirst()){
                     TileEntity entity = new TileEntity();
                     entity.setParentName(tile.getParentName());

@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.startup;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshCacheService;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.helper.Relativizer;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -61,7 +62,7 @@ public class MeshLoaderComponent extends WFCResourceLoader {
 
         for (Resource resource : resources) {
             try {
-                String relativePath = getRelativePath(root, resource);
+                String relativePath = String.valueOf(Relativizer.relativePath(resource, root)).replace('\\', '/');
                 String descriptor = relativePath.substring(0, relativePath.lastIndexOf('/')).replace('/', '.');
 
                 ObjectInputStream ois = new ObjectInputStream(resource.getInputStream());
@@ -77,24 +78,5 @@ public class MeshLoaderComponent extends WFCResourceLoader {
                 System.exit(-1);
             }
         }
-    }
-
-    /**
-     * Extracts the relative path as a String from a resource
-     * @param root the root under which the resource lies
-     * @param resource the resource to extract the relative path from
-     * @return the relative path from root to the resource
-     */
-    private String getRelativePath(String root, Resource resource) throws IOException {
-        String resourceUrl = resource.getURL().toExternalForm();
-
-        String marker = "/" + root + "/";
-        int index = resourceUrl.lastIndexOf(marker);
-
-        if (index < 0) {
-            throw new IOException("Could not determine relative path for resource: " + resourceUrl);
-        }
-
-        return resourceUrl.substring(index + marker.length());
     }
 }

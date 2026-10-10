@@ -37,7 +37,8 @@ class PathServiceImpl implements PathService {
 
     @Value("${path.unpacked}")
     private String unpackedPath;
-    
+
+    private Path relativeBasePath;
     private Path absoluteGeneratedPath;
     private Path absoluteExtractedPath;
     private Path absoluteImagePath;
@@ -69,6 +70,12 @@ class PathServiceImpl implements PathService {
         return this.absoluteZIPPath;
     }
 
+    @Override
+    public Path resolveUnpackedPath(Path path) {
+        if (startsWithAnyOfBasePath(path)) path = this.relativeBasePath.relativize(path);
+        return this.absoluteExtractedPath.resolve(path);
+    }
+
     @PostConstruct
     void init() throws IOException {
         if (absoluteGeneratedPath == null) {
@@ -78,6 +85,8 @@ class PathServiceImpl implements PathService {
                 default -> throw new IllegalStateException("Unexpected value: " + this.dataPath);
             };
         }
+
+        this.relativeBasePath = Path.of(this.extractedBasePath);
         this.absoluteGeneratedPath = this.absoluteGeneratedPath.toAbsolutePath();
         this.absoluteExtractedPath = this.absoluteGeneratedPath.resolve(this.unpackedPath).resolve(this.extractedBasePath);
         this.absoluteImagePath = this.absoluteGeneratedPath.resolve(this.imageOutPath);
@@ -98,7 +107,29 @@ class PathServiceImpl implements PathService {
         this.createDirectory(this.absoluteZIPPath);
     }
 
+    /**
+     * Creates a single directory at a specified location, if it does not exist
+     * @param path the path to the directory
+     * @throws IOException if the directory can not be created and does not exist
+     */
     private void createDirectory(Path path) throws IOException {
         if (!Files.exists(path) && !path.toFile().mkdirs()) throw new IOException("Directory " + path + " does not exist and cannot be created.");
+    }
+
+    /**
+     * Checks a path, if it starts with any part of the relative base pattern
+     * @param path the path to check
+     * @return true, if the path uses part of the base path
+     */
+    private boolean startsWithAnyOfBasePath(Path path) {
+        if (path.startsWith(this.relativeBasePath)) return true;
+
+        Path toCheck = this.relativeBasePath;
+        int bound = toCheck.getNameCount();
+        while (bound > 1) {
+            toCheck = toCheck.subpath(1, bound--);
+            if (path.startsWith(toCheck)) return true;
+        }
+        return false;
     }
 }
