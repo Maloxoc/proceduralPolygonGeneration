@@ -37,7 +37,7 @@ public class MeshLoaderComponent extends WFCResourceLoader {
      */
     @Override
     public void afterSingletonsInstantiated() {
-        log.info("loading samples");
+        log.info("loading meshes");
         for (String samplePath : meshPaths) {
             loadFrom(samplePath);
         }
