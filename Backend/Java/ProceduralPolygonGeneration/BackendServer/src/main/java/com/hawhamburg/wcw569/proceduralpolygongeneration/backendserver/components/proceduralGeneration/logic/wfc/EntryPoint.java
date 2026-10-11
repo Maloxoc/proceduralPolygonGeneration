@@ -16,6 +16,7 @@ import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.util.FileSystemUtils;
 import org.springframework.util.StopWatch;
 
 import java.io.File;
@@ -46,9 +47,9 @@ public class EntryPoint {
 
         log.info("Deleting previous outputs");
         for (File file : Objects.requireNonNull(imageDirectory.listFiles())){
-            log.info("deleting file: {}", file.getAbsolutePath());
-            boolean deleted = file.delete();
-            if (!deleted) log.info("failed to delete file: {}", file.getAbsolutePath());
+            log.info("deleting: {}", file.getAbsolutePath());
+            boolean deleted = FileSystemUtils.deleteRecursively(file);
+            if (!deleted) log.warn("failed to delete file: {}", file.getAbsolutePath());
         }
     }
 
