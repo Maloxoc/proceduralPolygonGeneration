@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="increase lower-bound to keep vertices from being rounded into each other">
+    <list default="true" id="37306188-c2f8-4f0e-9ca8-6e4f1540891d" name="Changes" comment="change loader API (requires File now)">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/logic/impl/MeshCacheServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackendServer/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/backendserver/components/geometry/logic/impl/MeshCacheServiceImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,10 +17,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="AnnotationType" />
-        <option value="Interface" />
-        <option value="Enum" />
-        <option value="Record" />
         <option value="Exception" />
+        <option value="Interface" />
         <option value="Class" />
       </list>
     </option>
@@ -48,70 +46,67 @@
     <setting file="file://$PROJECT_DIR$/src/test/resources/test/availableResources/samples/06broken.xml" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/test/resources/test/availableResources/tilesets/08broken.xml" root0="SKIP_HIGHLIGHTING" />
   </component>
-  <component name="MavenRunner">
-    <option name="skipTests" value="true" />
-  </component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0335128399468712" />
-      <entry key="MS500" value="1.6771959209677718" />
-      <entry key="S2" value="4.148299234086176" />
-      <entry key="S5" value="7.163672821344258" />
-      <entry key="S10" value="9.558751575724866" />
-      <entry key="S30" value="13.481246144679387" />
-      <entry key="S60" value="15.66940859484056" />
-      <entry key="M2" value="18.23432878294711" />
-      <entry key="M5" value="22.28324832582619" />
-      <entry key="M10" value="26.850116174318917" />
-      <entry key="M15" value="30.99816841939999" />
-      <entry key="M30" value="41.75733307136742" />
-      <entry key="H1" value="60.38102447656002" />
-      <entry key="H2" value="101.44459269784424" />
-      <entry key="H4" value="216.51381001741998" />
-      <entry key="D1" value="1772.3166315558858" />
-      <entry key="W1" value="5055.922533342829" />
+      <entry key="MS100" value="1.000000034603976" />
+      <entry key="MS500" value="1.0560293014838678" />
+      <entry key="S2" value="2.5399313389052187" />
+      <entry key="S5" value="6.157290323815278" />
+      <entry key="S10" value="10.5410679990211" />
+      <entry key="S30" value="17.907075338829745" />
+      <entry key="S60" value="21.30547069526067" />
+      <entry key="M2" value="23.45255208921394" />
+      <entry key="M5" value="24.92806429765091" />
+      <entry key="M10" value="25.64609157758691" />
+      <entry key="M15" value="26.81158874426948" />
+      <entry key="M30" value="37.39979646492225" />
+      <entry key="H1" value="80.30498767195317" />
+      <entry key="H2" value="167.09565834130672" />
+      <entry key="H4" value="321.00212175848407" />
+      <entry key="D1" value="1841.293700178987" />
+      <entry key="W1" value="3703.737088860692" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="8.99558788794457E-143" />
-      <entry key="S5" value="1.519189046408313E-57" />
-      <entry key="S10" value="3.8976775731303233E-29" />
-      <entry key="S30" value="3.390539944130579E-10" />
-      <entry key="S60" value="1.845551461988139E-5" />
-      <entry key="M2" value="0.005098777732480441" />
-      <entry key="M5" value="0.4725299931602974" />
-      <entry key="M10" value="3.275021488732152" />
-      <entry key="M15" value="6.611358586899006" />
-      <entry key="M30" value="14.804403458534606" />
-      <entry key="H1" value="26.580696946956888" />
-      <entry key="H2" value="51.960266468635794" />
-      <entry key="H4" value="129.6818228286211" />
-      <entry key="D1" value="1257.6239460992583" />
-      <entry key="W1" value="3469.5771259082208" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="4.648475447429423E-258" />
+      <entry key="S10" value="2.2354292093837176E-129" />
+      <entry key="S30" value="2.180689164804086E-43" />
+      <entry key="S60" value="9.94027049950567E-22" />
+      <entry key="M2" value="7.753778116999574E-11" />
+      <entry key="M5" value="2.8447781902222644E-4" />
+      <entry key="M10" value="0.04519598780394364" />
+      <entry key="M15" value="0.26496617107964654" />
+      <entry key="M30" value="2.5424147485785644" />
+      <entry key="H1" value="14.279957713457769" />
+      <entry key="H2" value="46.108629892363" />
+      <entry key="H4" value="129.70005442560145" />
+      <entry key="D1" value="1108.5502134627402" />
+      <entry key="W1" value="2262.71531728986" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0052515113273213" />
-      <entry key="MS500" value="1.6680702854468883" />
-      <entry key="S2" value="4.142511890248697" />
-      <entry key="S5" value="7.159504539965997" />
-      <entry key="S10" value="9.555899424348665" />
-      <entry key="S30" value="13.479853575714587" />
-      <entry key="S60" value="15.668602246688398" />
-      <entry key="M2" value="18.23886671054011" />
-      <entry key="M5" value="22.751504180154033" />
-      <entry key="M10" value="30.110079970365728" />
-      <entry key="M15" value="37.589438954343315" />
-      <entry key="M30" value="56.54034614472623" />
-      <entry key="H1" value="86.94407689418875" />
-      <entry key="H2" value="153.38972920701826" />
-      <entry key="H4" value="346.17877644198086" />
-      <entry key="D1" value="3029.912555263268" />
-      <entry key="W1" value="8525.4877468203" />
+      <entry key="MS100" value="0.959264152740252" />
+      <entry key="MS500" value="1.0473285144017053" />
+      <entry key="S2" value="2.5344586868220453" />
+      <entry key="S5" value="6.151425890039988" />
+      <entry key="S10" value="10.536011506642778" />
+      <entry key="S30" value="17.904293209897496" />
+      <entry key="S60" value="21.303837191036145" />
+      <entry key="M2" value="23.451659558800472" />
+      <entry key="M5" value="24.927968570176006" />
+      <entry key="M10" value="25.69089264336709" />
+      <entry key="M15" value="27.07556934318014" />
+      <entry key="M30" value="39.93748640684155" />
+      <entry key="H1" value="94.57270062557029" />
+      <entry key="H2" value="213.18666761898479" />
+      <entry key="H4" value="450.6803989407915" />
+      <entry key="D1" value="2949.8143908973834" />
+      <entry key="W1" value="5966.443714149885" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -127,13 +122,8 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
-    &quot;Application.AbstractAngleRepresentation.executor&quot;: &quot;Run&quot;,
     &quot;Application.App.executor&quot;: &quot;Run&quot;,
     &quot;Application.DatamapTestHelper.executor&quot;: &quot;Run&quot;,
-    &quot;Application.DirectHalfEdgeMeshGenerator.executor&quot;: &quot;Run&quot;,
-    &quot;Application.HalfEdgeMesh.executor&quot;: &quot;Run&quot;,
-    &quot;Application.HalfEdgeVertex.executor&quot;: &quot;Run&quot;,
-    &quot;Application.PolygonLengthSolver.executor&quot;: &quot;Run&quot;,
     &quot;Application.QSet.executor&quot;: &quot;Run&quot;,
     &quot;Application.WIP.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.AppTest.executor&quot;: &quot;Run&quot;,
@@ -149,7 +139,6 @@
     &quot;JUnit.NumberIdDictionaryTest.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.NumberParserTest.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.OverlappingModelTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PolygonHelperTest.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.QSetConcurrencyTest.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.QSetTest.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.RounderTest.executor&quot;: &quot;Run&quot;,
@@ -174,7 +163,7 @@
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/Dateien/Studium/BA/Arbeit/Impl/Backend/Java/ProceduralPolygonGeneration/AlgorithmsDatastructures&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Dateien/Studium/BA/Arbeit/Implementierung/Backend/Java/ProceduralPolygonGeneration/AlgorithmsDatastructures/src/test/resources/test/wfcOutput/simpletiled&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -186,7 +175,7 @@
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
     &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.folding&quot;
+    &quot;settings.editor.selected.configurable&quot;: &quot;Errors&quot;
   }
 }</component>
   <component name="RecentsManager">
@@ -208,17 +197,16 @@
       <recent name="D:\Dateien\Studium\BA\Arbeit\Implementierung\Backend\Java\ProceduralPolygonGeneration\AlgorithmsDatastructures\src\main\java\com\hawhamburg\wcw569\proceduralpolygongeneration\algorithms\wfc" />
     </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
-      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration" />
-      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.conversion" />
       <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model" />
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration" />
       <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator" />
-      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver" />
       <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh" />
       <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker" />
       <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model" />
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper" />
+      <recent name="com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper" />
     </key>
   </component>
   <component name="RunAnythingCache">
@@ -244,7 +232,7 @@
       <module name="AlgorithmsDatastructures" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh" />
+          <option name="PATTERN" value="com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -344,418 +332,404 @@
       <workItem from="1789728144966" duration="14860000" />
       <workItem from="1789817466555" duration="5160000" />
       <workItem from="1789907116750" duration="10000" />
-      <workItem from="1790168904258" duration="9305000" />
-      <workItem from="1790335373377" duration="13587000" />
-      <workItem from="1790426446952" duration="13866000" />
-      <workItem from="1790502588705" duration="5021000" />
-      <workItem from="1790507865077" duration="6345000" />
-      <workItem from="1790527003635" duration="219000" />
-      <workItem from="1790677403274" duration="18087000" />
-      <workItem from="1790766147520" duration="20326000" />
-      <workItem from="1790794528821" duration="3050000" />
-      <workItem from="1790797649218" duration="783000" />
-      <workItem from="1790856163808" duration="13444000" />
-      <workItem from="1790870299082" duration="116000" />
-      <workItem from="1790938803234" duration="8561000" />
-      <workItem from="1791044456674" duration="26000" />
-      <workItem from="1791046724116" duration="6922000" />
-      <workItem from="1791054797724" duration="65000" />
-      <workItem from="1791371936860" duration="911000" />
-      <workItem from="1791451300959" duration="79000" />
+      <workItem from="1791549238856" duration="5110000" />
+      <workItem from="1791628828514" duration="60000" />
+      <workItem from="1791629228182" duration="3304000" />
+      <workItem from="1791720227374" duration="2009000" />
     </task>
-    <task id="LOCAL-00118" summary="fix no encoding">
+    <task id="LOCAL-00041" summary="add more settings">
       <option name="closed" value="true" />
-      <created>1790525757681</created>
-      <option name="number" value="00118" />
-      <option name="presentableId" value="LOCAL-00118" />
+      <created>1789231869099</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
       <option name="project" value="LOCAL" />
-      <updated>1790525757683</updated>
+      <updated>1789231869099</updated>
     </task>
-    <task id="LOCAL-00119" summary="fix polygon splitter does not contain initial polygon">
+    <task id="LOCAL-00042" summary="add QSet concurrency tests">
       <option name="closed" value="true" />
-      <created>1790526414459</created>
-      <option name="number" value="00119" />
-      <option name="presentableId" value="LOCAL-00119" />
+      <created>1789232741254</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
       <option name="project" value="LOCAL" />
-      <updated>1790526414459</updated>
+      <updated>1789232741254</updated>
     </task>
-    <task id="LOCAL-00120" summary="implement improved retry mechanism">
+    <task id="LOCAL-00043" summary="move tests to own package">
       <option name="closed" value="true" />
-      <created>1790683264846</created>
-      <option name="number" value="00120" />
-      <option name="presentableId" value="LOCAL-00120" />
+      <created>1789301156275</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
       <option name="project" value="LOCAL" />
-      <updated>1790683264846</updated>
+      <updated>1789301156275</updated>
     </task>
-    <task id="LOCAL-00121" summary="remove TODOs">
+    <task id="LOCAL-00044" summary="Implement QSetTest">
       <option name="closed" value="true" />
-      <created>1790683958719</created>
-      <option name="number" value="00121" />
-      <option name="presentableId" value="LOCAL-00121" />
+      <created>1789306669468</created>
+      <option name="number" value="00044" />
+      <option name="presentableId" value="LOCAL-00044" />
       <option name="project" value="LOCAL" />
-      <updated>1790683958719</updated>
+      <updated>1789306669468</updated>
     </task>
-    <task id="LOCAL-00122" summary="fix generator using wrong neighbors">
+    <task id="LOCAL-00045" summary="improve QSet tests">
       <option name="closed" value="true" />
-      <created>1790686561962</created>
-      <option name="number" value="00122" />
-      <option name="presentableId" value="LOCAL-00122" />
+      <created>1789328019566</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
       <option name="project" value="LOCAL" />
-      <updated>1790686561962</updated>
+      <updated>1789328019566</updated>
     </task>
-    <task id="LOCAL-00123" summary="implement PolygonHelper to help with common polygon related tasks">
+    <task id="LOCAL-00046" summary="improve QSet">
       <option name="closed" value="true" />
-      <created>1790699143918</created>
-      <option name="number" value="00123" />
-      <option name="presentableId" value="LOCAL-00123" />
+      <created>1789330276803</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
       <option name="project" value="LOCAL" />
-      <updated>1790699143918</updated>
+      <updated>1789330276803</updated>
     </task>
-    <task id="LOCAL-00124" summary="add getter">
+    <task id="LOCAL-00047" summary="implement IdDictionaryTest">
       <option name="closed" value="true" />
-      <created>1790699937030</created>
-      <option name="number" value="00124" />
-      <option name="presentableId" value="LOCAL-00124" />
+      <created>1789334431465</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
       <option name="project" value="LOCAL" />
-      <updated>1790699937030</updated>
+      <updated>1789334431465</updated>
     </task>
-    <task id="LOCAL-00125" summary="fix test">
+    <task id="LOCAL-00048" summary="add TODO">
       <option name="closed" value="true" />
-      <created>1790699943956</created>
-      <option name="number" value="00125" />
-      <option name="presentableId" value="LOCAL-00125" />
+      <created>1789374348078</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
       <option name="project" value="LOCAL" />
-      <updated>1790699943956</updated>
+      <updated>1789374348078</updated>
     </task>
-    <task id="LOCAL-00126" summary="add manual observation for SimpleTiledIdModel">
+    <task id="LOCAL-00049" summary="add Sample and Tileset Loaders">
       <option name="closed" value="true" />
-      <created>1790776601270</created>
-      <option name="number" value="00126" />
-      <option name="presentableId" value="LOCAL-00126" />
+      <created>1789382038530</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
       <option name="project" value="LOCAL" />
-      <updated>1790776601270</updated>
+      <updated>1789382038530</updated>
     </task>
-    <task id="LOCAL-00127" summary="fix warnings">
+    <task id="LOCAL-00050" summary="use temporary directory instead of clearing predefined directory">
       <option name="closed" value="true" />
-      <created>1790776615966</created>
-      <option name="number" value="00127" />
-      <option name="presentableId" value="LOCAL-00127" />
+      <created>1789384855757</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
       <option name="project" value="LOCAL" />
-      <updated>1790776615966</updated>
+      <updated>1789384855758</updated>
     </task>
-    <task id="LOCAL-00128" summary="add per-generation Metadata">
+    <task id="LOCAL-00051" summary="rename class">
       <option name="closed" value="true" />
-      <created>1790776651424</created>
-      <option name="number" value="00128" />
-      <option name="presentableId" value="LOCAL-00128" />
+      <created>1789384985096</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
       <option name="project" value="LOCAL" />
-      <updated>1790776651424</updated>
+      <updated>1789384985096</updated>
     </task>
-    <task id="LOCAL-00129" summary="move DirectHalfEdgeMeshGenerator to new Package">
+    <task id="LOCAL-00052" summary="move class">
       <option name="closed" value="true" />
-      <created>1790776690085</created>
-      <option name="number" value="00129" />
-      <option name="presentableId" value="LOCAL-00129" />
+      <created>1789385011815</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
       <option name="project" value="LOCAL" />
-      <updated>1790776690085</updated>
+      <updated>1789385011815</updated>
     </task>
-    <task id="LOCAL-00130" summary="remove TestRepresentation">
+    <task id="LOCAL-00053" summary="rename class">
       <option name="closed" value="true" />
-      <created>1790779894255</created>
-      <option name="number" value="00130" />
-      <option name="presentableId" value="LOCAL-00130" />
+      <created>1789385057056</created>
+      <option name="number" value="00053" />
+      <option name="presentableId" value="LOCAL-00053" />
       <option name="project" value="LOCAL" />
-      <updated>1790779894255</updated>
+      <updated>1789385057056</updated>
     </task>
-    <task id="LOCAL-00131" summary="name directions">
+    <task id="LOCAL-00054" summary="implement SampleLoaderTest">
       <option name="closed" value="true" />
-      <created>1790780467599</created>
-      <option name="number" value="00131" />
-      <option name="presentableId" value="LOCAL-00131" />
+      <created>1789387030350</created>
+      <option name="number" value="00054" />
+      <option name="presentableId" value="LOCAL-00054" />
       <option name="project" value="LOCAL" />
-      <updated>1790780467599</updated>
+      <updated>1789387030350</updated>
     </task>
-    <task id="LOCAL-00132" summary="add @PublicConstructor interfaces">
+    <task id="LOCAL-00055" summary="fix bug">
       <option name="closed" value="true" />
-      <created>1790780602867</created>
-      <option name="number" value="00132" />
-      <option name="presentableId" value="LOCAL-00132" />
+      <created>1789387036713</created>
+      <option name="number" value="00055" />
+      <option name="presentableId" value="LOCAL-00055" />
       <option name="project" value="LOCAL" />
-      <updated>1790780602867</updated>
+      <updated>1789387036713</updated>
     </task>
-    <task id="LOCAL-00133" summary="use default implementation for preBuildCheckup">
+    <task id="LOCAL-00056" summary="make TestIOUtility.getFiles static">
       <option name="closed" value="true" />
-      <created>1790781033457</created>
-      <option name="number" value="00133" />
-      <option name="presentableId" value="LOCAL-00133" />
+      <created>1789387358983</created>
+      <option name="number" value="00056" />
+      <option name="presentableId" value="LOCAL-00056" />
       <option name="project" value="LOCAL" />
-      <updated>1790781033457</updated>
+      <updated>1789387358983</updated>
     </task>
-    <task id="LOCAL-00134" summary="move starting point down the abstraction line">
+    <task id="LOCAL-00057" summary="implement TilesetLoaderTest">
       <option name="closed" value="true" />
-      <created>1790781494151</created>
-      <option name="number" value="00134" />
-      <option name="presentableId" value="LOCAL-00134" />
+      <created>1789388759740</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
       <option name="project" value="LOCAL" />
-      <updated>1790781494151</updated>
+      <updated>1789388759740</updated>
     </task>
-    <task id="LOCAL-00135" summary="update imports">
+    <task id="LOCAL-00058" summary="remove broken -&gt; throws test">
       <option name="closed" value="true" />
-      <created>1790781509918</created>
-      <option name="number" value="00135" />
-      <option name="presentableId" value="LOCAL-00135" />
+      <created>1789389007274</created>
+      <option name="number" value="00058" />
+      <option name="presentableId" value="LOCAL-00058" />
       <option name="project" value="LOCAL" />
-      <updated>1790781509918</updated>
+      <updated>1789389007274</updated>
     </task>
-    <task id="LOCAL-00136" summary="lower access-modifiers">
+    <task id="LOCAL-00059" summary="extract bitmap conversion as good as possible">
       <option name="closed" value="true" />
-      <created>1790781927217</created>
-      <option name="number" value="00136" />
-      <option name="presentableId" value="LOCAL-00136" />
+      <created>1789560414147</created>
+      <option name="number" value="00059" />
+      <option name="presentableId" value="LOCAL-00059" />
       <option name="project" value="LOCAL" />
-      <updated>1790781927217</updated>
+      <updated>1789560414147</updated>
     </task>
-    <task id="LOCAL-00137" summary="failed Generation results do not accept a mesh anymore">
+    <task id="LOCAL-00060" summary="remove unnecessary middle package">
       <option name="closed" value="true" />
-      <created>1790782596954</created>
-      <option name="number" value="00137" />
-      <option name="presentableId" value="LOCAL-00137" />
+      <created>1789562517939</created>
+      <option name="number" value="00060" />
+      <option name="presentableId" value="LOCAL-00060" />
       <option name="project" value="LOCAL" />
-      <updated>1790782596954</updated>
+      <updated>1789562517939</updated>
     </task>
-    <task id="LOCAL-00138" summary="remove unused overload">
+    <task id="LOCAL-00061" summary="remove AppTest.java">
       <option name="closed" value="true" />
-      <created>1790782610196</created>
-      <option name="number" value="00138" />
-      <option name="presentableId" value="LOCAL-00138" />
+      <created>1789570881514</created>
+      <option name="number" value="00061" />
+      <option name="presentableId" value="LOCAL-00061" />
       <option name="project" value="LOCAL" />
-      <updated>1790782610196</updated>
+      <updated>1789570881514</updated>
     </task>
-    <task id="LOCAL-00139" summary="remove unnecessary parameters">
+    <task id="LOCAL-00062" summary="implement manual WFC tests">
       <option name="closed" value="true" />
-      <created>1790783990482</created>
-      <option name="number" value="00139" />
-      <option name="presentableId" value="LOCAL-00139" />
+      <created>1789570921905</created>
+      <option name="number" value="00062" />
+      <option name="presentableId" value="LOCAL-00062" />
       <option name="project" value="LOCAL" />
-      <updated>1790783990482</updated>
+      <updated>1789570921905</updated>
     </task>
-    <task id="LOCAL-00140" summary="extract common functionality + inject generation into build-phase">
+    <task id="LOCAL-00063" summary="refactor ModelTests into superclass">
       <option name="closed" value="true" />
-      <created>1790797310790</created>
-      <option name="number" value="00140" />
-      <option name="presentableId" value="LOCAL-00140" />
+      <created>1789573481301</created>
+      <option name="number" value="00063" />
+      <option name="presentableId" value="LOCAL-00063" />
       <option name="project" value="LOCAL" />
-      <updated>1790797310790</updated>
+      <updated>1789573481301</updated>
     </task>
-    <task id="LOCAL-00141" summary="move generation-specific property into Generation instance">
+    <task id="LOCAL-00064" summary="add @PublicConstructor interface">
       <option name="closed" value="true" />
-      <created>1790857956669</created>
-      <option name="number" value="00141" />
-      <option name="presentableId" value="LOCAL-00141" />
+      <created>1789573783059</created>
+      <option name="number" value="00064" />
+      <option name="presentableId" value="LOCAL-00064" />
       <option name="project" value="LOCAL" />
-      <updated>1790857956669</updated>
+      <updated>1789573783059</updated>
     </task>
-    <task id="LOCAL-00142" summary="move generation-specific property (last angle) into Generation instance">
+    <task id="LOCAL-00065" summary="change Settings profile">
       <option name="closed" value="true" />
-      <created>1790859260285</created>
-      <option name="number" value="00142" />
-      <option name="presentableId" value="LOCAL-00142" />
+      <created>1789573802220</created>
+      <option name="number" value="00065" />
+      <option name="presentableId" value="LOCAL-00065" />
       <option name="project" value="LOCAL" />
-      <updated>1790859260285</updated>
+      <updated>1789573802220</updated>
     </task>
-    <task id="LOCAL-00143" summary="add TODO">
+    <task id="LOCAL-00066" summary="Magical IDE changes I do not understand">
       <option name="closed" value="true" />
-      <created>1790859267486</created>
-      <option name="number" value="00143" />
-      <option name="presentableId" value="LOCAL-00143" />
+      <created>1789575182607</created>
+      <option name="number" value="00066" />
+      <option name="presentableId" value="LOCAL-00066" />
       <option name="project" value="LOCAL" />
-      <updated>1790859267486</updated>
+      <updated>1789575182607</updated>
     </task>
-    <task id="LOCAL-00144" summary="remove TODO">
+    <task id="LOCAL-00067" summary="set heavy to be excluded by default, but includable">
       <option name="closed" value="true" />
-      <created>1790860116762</created>
-      <option name="number" value="00144" />
-      <option name="presentableId" value="LOCAL-00144" />
+      <created>1789575217397</created>
+      <option name="number" value="00067" />
+      <option name="presentableId" value="LOCAL-00067" />
       <option name="project" value="LOCAL" />
-      <updated>1790860116762</updated>
+      <updated>1789575217397</updated>
     </task>
-    <task id="LOCAL-00145" summary="use Iterator instead of modifying list">
+    <task id="LOCAL-00068" summary="remove unnecessary @Public* annotations">
       <option name="closed" value="true" />
-      <created>1790860169852</created>
-      <option name="number" value="00145" />
-      <option name="presentableId" value="LOCAL-00145" />
+      <created>1789644885982</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
       <option name="project" value="LOCAL" />
-      <updated>1790860169852</updated>
+      <updated>1789644885982</updated>
     </task>
-    <task id="LOCAL-00146" summary="sanitizing input">
+    <task id="LOCAL-00069" summary="add common interfaces">
       <option name="closed" value="true" />
-      <created>1790860690653</created>
-      <option name="number" value="00146" />
-      <option name="presentableId" value="LOCAL-00146" />
+      <created>1789644950197</created>
+      <option name="number" value="00069" />
+      <option name="presentableId" value="LOCAL-00069" />
       <option name="project" value="LOCAL" />
-      <updated>1790860690653</updated>
+      <updated>1789644950197</updated>
     </task>
-    <task id="LOCAL-00147" summary="fix not able to generate bugs">
+    <task id="LOCAL-00070" summary="implement HalfEdge related Tests">
       <option name="closed" value="true" />
-      <created>1790865977173</created>
-      <option name="number" value="00147" />
-      <option name="presentableId" value="LOCAL-00147" />
+      <created>1789653910020</created>
+      <option name="number" value="00070" />
+      <option name="presentableId" value="LOCAL-00070" />
       <option name="project" value="LOCAL" />
-      <updated>1790865977173</updated>
+      <updated>1789653910020</updated>
     </task>
-    <task id="LOCAL-00148" summary="add NoFeasibleSolutionException">
+    <task id="LOCAL-00071" summary="fix some bugs">
       <option name="closed" value="true" />
-      <created>1790867993552</created>
-      <option name="number" value="00148" />
-      <option name="presentableId" value="LOCAL-00148" />
+      <created>1789660937242</created>
+      <option name="number" value="00071" />
+      <option name="presentableId" value="LOCAL-00071" />
       <option name="project" value="LOCAL" />
-      <updated>1790867993552</updated>
+      <updated>1789660937242</updated>
     </task>
-    <task id="LOCAL-00149" summary="remove previously pre-observed edges">
+    <task id="LOCAL-00072" summary="use equals">
       <option name="closed" value="true" />
-      <created>1790868039734</created>
-      <option name="number" value="00149" />
-      <option name="presentableId" value="LOCAL-00149" />
+      <created>1789660944994</created>
+      <option name="number" value="00072" />
+      <option name="presentableId" value="LOCAL-00072" />
       <option name="project" value="LOCAL" />
-      <updated>1790868039734</updated>
+      <updated>1789660944994</updated>
     </task>
-    <task id="LOCAL-00150" summary="add TODO">
+    <task id="LOCAL-00073" summary="fix hashing bug">
       <option name="closed" value="true" />
-      <created>1790869503614</created>
-      <option name="number" value="00150" />
-      <option name="presentableId" value="LOCAL-00150" />
+      <created>1789664981761</created>
+      <option name="number" value="00073" />
+      <option name="presentableId" value="LOCAL-00073" />
       <option name="project" value="LOCAL" />
-      <updated>1790869503614</updated>
+      <updated>1789664981761</updated>
     </task>
-    <task id="LOCAL-00151" summary="lower retry load">
+    <task id="LOCAL-00074" summary="try to implement equals, introduced a bug">
       <option name="closed" value="true" />
-      <created>1790869530451</created>
-      <option name="number" value="00151" />
-      <option name="presentableId" value="LOCAL-00151" />
+      <created>1789669291345</created>
+      <option name="number" value="00074" />
+      <option name="presentableId" value="LOCAL-00074" />
       <option name="project" value="LOCAL" />
-      <updated>1790869530451</updated>
+      <updated>1789669291345</updated>
     </task>
-    <task id="LOCAL-00152" summary="move possible lengths into Generation instance">
+    <task id="LOCAL-00075" summary="add more documentation">
       <option name="closed" value="true" />
-      <created>1790869578724</created>
-      <option name="number" value="00152" />
-      <option name="presentableId" value="LOCAL-00152" />
+      <created>1789675216797</created>
+      <option name="number" value="00075" />
+      <option name="presentableId" value="LOCAL-00075" />
       <option name="project" value="LOCAL" />
-      <updated>1790869578724</updated>
+      <updated>1789675216797</updated>
     </task>
-    <task id="LOCAL-00153" summary="Fix point/ Vector Mixup">
+    <task id="LOCAL-00076" summary="improve documentation">
       <option name="closed" value="true" />
-      <created>1790939904949</created>
-      <option name="number" value="00153" />
-      <option name="presentableId" value="LOCAL-00153" />
+      <created>1789744050929</created>
+      <option name="number" value="00076" />
+      <option name="presentableId" value="LOCAL-00076" />
       <option name="project" value="LOCAL" />
-      <updated>1790939904949</updated>
+      <updated>1789744050929</updated>
     </task>
-    <task id="LOCAL-00154" summary="scale lowerBounds">
+    <task id="LOCAL-00077" summary="change to getVector">
       <option name="closed" value="true" />
-      <created>1790939940190</created>
-      <option name="number" value="00154" />
-      <option name="presentableId" value="LOCAL-00154" />
+      <created>1789744085878</created>
+      <option name="number" value="00077" />
+      <option name="presentableId" value="LOCAL-00077" />
       <option name="project" value="LOCAL" />
-      <updated>1790939940190</updated>
+      <updated>1789744085878</updated>
     </task>
-    <task id="LOCAL-00155" summary="encode does not require Generation instance anymore">
+    <task id="LOCAL-00078" summary="normalize marker usage">
       <option name="closed" value="true" />
-      <created>1790940245105</created>
-      <option name="number" value="00155" />
-      <option name="presentableId" value="LOCAL-00155" />
+      <created>1789744106711</created>
+      <option name="number" value="00078" />
+      <option name="presentableId" value="LOCAL-00078" />
       <option name="project" value="LOCAL" />
-      <updated>1790940245105</updated>
+      <updated>1789744106711</updated>
     </task>
-    <task id="LOCAL-00156" summary="update exceptions">
+    <task id="LOCAL-00079" summary="optimize imports">
       <option name="closed" value="true" />
-      <created>1790953998024</created>
-      <option name="number" value="00156" />
-      <option name="presentableId" value="LOCAL-00156" />
+      <created>1789745022426</created>
+      <option name="number" value="00079" />
+      <option name="presentableId" value="LOCAL-00079" />
       <option name="project" value="LOCAL" />
-      <updated>1790953998024</updated>
+      <updated>1789745022426</updated>
     </task>
-    <task id="LOCAL-00157" summary="import java.util.Arrays.copyOfRange">
+    <task id="LOCAL-00080" summary="change QSet implementation">
       <option name="closed" value="true" />
-      <created>1790954027726</created>
-      <option name="number" value="00157" />
-      <option name="presentableId" value="LOCAL-00157" />
+      <created>1789748413657</created>
+      <option name="number" value="00080" />
+      <option name="presentableId" value="LOCAL-00080" />
       <option name="project" value="LOCAL" />
-      <updated>1790954027726</updated>
+      <updated>1789748413657</updated>
     </task>
-    <task id="LOCAL-00158" summary="remove TODO">
+    <task id="LOCAL-00081" summary="implement rehash">
       <option name="closed" value="true" />
-      <created>1790954040920</created>
-      <option name="number" value="00158" />
-      <option name="presentableId" value="LOCAL-00158" />
+      <created>1789750437627</created>
+      <option name="number" value="00081" />
+      <option name="presentableId" value="LOCAL-00081" />
       <option name="project" value="LOCAL" />
-      <updated>1790954040920</updated>
+      <updated>1789750437627</updated>
     </task>
-    <task id="LOCAL-00159" summary="add some text suggestions">
+    <task id="LOCAL-00082" summary="remove offset implementation">
       <option name="closed" value="true" />
-      <created>1790954136708</created>
-      <option name="number" value="00159" />
-      <option name="presentableId" value="LOCAL-00159" />
+      <created>1789750447687</created>
+      <option name="number" value="00082" />
+      <option name="presentableId" value="LOCAL-00082" />
       <option name="project" value="LOCAL" />
-      <updated>1790954136708</updated>
+      <updated>1789750447687</updated>
     </task>
-    <task id="LOCAL-00160" summary="add some WIP Tests">
+    <task id="LOCAL-00083" summary="update TODOs">
       <option name="closed" value="true" />
-      <created>1790955600908</created>
-      <option name="number" value="00160" />
-      <option name="presentableId" value="LOCAL-00160" />
+      <created>1789751191836</created>
+      <option name="number" value="00083" />
+      <option name="presentableId" value="LOCAL-00083" />
       <option name="project" value="LOCAL" />
-      <updated>1790955600908</updated>
+      <updated>1789751191836</updated>
     </task>
-    <task id="LOCAL-00161" summary="Update API">
+    <task id="LOCAL-00084" summary="remove TODOs">
       <option name="closed" value="true" />
-      <created>1790955692478</created>
-      <option name="number" value="00161" />
-      <option name="presentableId" value="LOCAL-00161" />
+      <created>1791549375719</created>
+      <option name="number" value="00084" />
+      <option name="presentableId" value="LOCAL-00084" />
       <option name="project" value="LOCAL" />
-      <updated>1790955692478</updated>
+      <updated>1791549375719</updated>
     </task>
-    <task id="LOCAL-00162" summary="update solver usage">
+    <task id="LOCAL-00085" summary="better JavaDoc">
       <option name="closed" value="true" />
-      <created>1790955725244</created>
-      <option name="number" value="00162" />
-      <option name="presentableId" value="LOCAL-00162" />
+      <created>1791549624418</created>
+      <option name="number" value="00085" />
+      <option name="presentableId" value="LOCAL-00085" />
       <option name="project" value="LOCAL" />
-      <updated>1790955725244</updated>
+      <updated>1791549624418</updated>
     </task>
-    <task id="LOCAL-00163" summary="add TODO">
+    <task id="LOCAL-00086" summary="remove WIPTransformer classes">
       <option name="closed" value="true" />
-      <created>1790959166047</created>
-      <option name="number" value="00163" />
-      <option name="presentableId" value="LOCAL-00163" />
+      <created>1791549851049</created>
+      <option name="number" value="00086" />
+      <option name="presentableId" value="LOCAL-00086" />
       <option name="project" value="LOCAL" />
-      <updated>1790959166047</updated>
+      <updated>1791549851049</updated>
     </task>
-    <task id="LOCAL-00164" summary="remove unnecessary inform">
+    <task id="LOCAL-00087" summary="update TODO list">
       <option name="closed" value="true" />
-      <created>1791053381743</created>
-      <option name="number" value="00164" />
-      <option name="presentableId" value="LOCAL-00164" />
+      <created>1791549861204</created>
+      <option name="number" value="00087" />
+      <option name="presentableId" value="LOCAL-00087" />
       <option name="project" value="LOCAL" />
-      <updated>1791053381743</updated>
+      <updated>1791549861204</updated>
     </task>
-    <task id="LOCAL-00165" summary="fix infinity bug (9223372036854776000,000000)">
+    <task id="LOCAL-00088" summary="improved generalization of int and long usage">
       <option name="closed" value="true" />
-      <created>1791053410545</created>
-      <option name="number" value="00165" />
-      <option name="presentableId" value="LOCAL-00165" />
+      <created>1791552026602</created>
+      <option name="number" value="00088" />
+      <option name="presentableId" value="LOCAL-00088" />
       <option name="project" value="LOCAL" />
-      <updated>1791053410545</updated>
+      <updated>1791552026603</updated>
     </task>
-    <task id="LOCAL-00166" summary="increase lower-bound to keep vertices from being rounded into each other">
+    <task id="LOCAL-00089" summary="fix test">
       <option name="closed" value="true" />
-      <created>1791053675665</created>
-      <option name="number" value="00166" />
-      <option name="presentableId" value="LOCAL-00166" />
+      <created>1791552220382</created>
+      <option name="number" value="00089" />
+      <option name="presentableId" value="LOCAL-00089" />
       <option name="project" value="LOCAL" />
-      <updated>1791053675665</updated>
+      <updated>1791552220382</updated>
     </task>
-    <option name="localTasksCounter" value="167" />
+    <option name="localTasksCounter" value="90" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -773,85 +747,67 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="remove unnecessary parameters" />
-    <MESSAGE value="extract common functionality + inject generation into build-phase" />
-    <MESSAGE value="move generation-specific property into Generation instance" />
-    <MESSAGE value="move generation-specific property (last angle) into Generation instance" />
-    <MESSAGE value="use Iterator instead of modifying list" />
-    <MESSAGE value="sanitizing input" />
-    <MESSAGE value="fix not able to generate bugs" />
-    <MESSAGE value="add NoFeasibleSolutionException" />
-    <MESSAGE value="remove previously pre-observed edges" />
-    <MESSAGE value="lower retry load" />
-    <MESSAGE value="move possible lengths into Generation instance" />
-    <MESSAGE value="Fix point/ Vector Mixup" />
-    <MESSAGE value="scale lowerBounds" />
-    <MESSAGE value="encode does not require Generation instance anymore" />
-    <MESSAGE value="update exceptions" />
-    <MESSAGE value="import java.util.Arrays.copyOfRange" />
-    <MESSAGE value="remove TODO" />
-    <MESSAGE value="add some text suggestions" />
-    <MESSAGE value="add some WIP Tests" />
-    <MESSAGE value="Update API" />
-    <MESSAGE value="update solver usage" />
-    <MESSAGE value="add TODO" />
-    <MESSAGE value="remove unnecessary inform" />
-    <MESSAGE value="fix infinity bug (9223372036854776000,000000)" />
-    <MESSAGE value="increase lower-bound to keep vertices from being rounded into each other" />
-    <option name="LAST_COMMIT_MESSAGE" value="increase lower-bound to keep vertices from being rounded into each other" />
+    <MESSAGE value="change Settings profile" />
+    <MESSAGE value="Magical IDE changes I do not understand" />
+    <MESSAGE value="set heavy to be excluded by default, but includable" />
+    <MESSAGE value="remove unnecessary @Public* annotations" />
+    <MESSAGE value="add common interfaces" />
+    <MESSAGE value="implement HalfEdge related Tests" />
+    <MESSAGE value="fix some bugs" />
+    <MESSAGE value="use equals" />
+    <MESSAGE value="fix hashing bug" />
+    <MESSAGE value="try to implement equals, introduced a bug" />
+    <MESSAGE value="add more documentation" />
+    <MESSAGE value="improve documentation" />
+    <MESSAGE value="change to getVector" />
+    <MESSAGE value="normalize marker usage" />
+    <MESSAGE value="optimize imports" />
+    <MESSAGE value="change QSet implementation" />
+    <MESSAGE value="implement rehash" />
+    <MESSAGE value="remove offset implementation" />
+    <MESSAGE value="update TODOs" />
+    <MESSAGE value="remove TODOs" />
+    <MESSAGE value="better JavaDoc" />
+    <MESSAGE value="remove WIPTransformer classes" />
+    <MESSAGE value="update TODO list" />
+    <MESSAGE value="improved generalization of int and long usage" />
+    <MESSAGE value="fix test" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix test" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/test/java/proceduralpolygongeneration/general/marker/hierarchicalNaming/TypeHierarchyTests.java</url>
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/marker/hierarchicalNaming/TypeHierarchyTests.java</url>
           <line>173</line>
           <option name="timeStamp" value="4" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <condition expression="MAX_CONTAINED_VALUES &gt; set.size()" language="JAVA" />
-          <url>file://$PROJECT_DIR$/src/test/java/proceduralpolygongeneration/general/helper/qsetTests/QSetTest.java</url>
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/helper/qsetTests/QSetTest.java</url>
           <line>79</line>
           <option name="timeStamp" value="6" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/test/java/proceduralpolygongeneration/general/datamap/idmap/IdMapIOTests.java</url>
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/datamap/idmap/IdMapIOTests.java</url>
           <line>44</line>
           <option name="timeStamp" value="7" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/test/java/proceduralpolygongeneration/algorithms/wfc/helper/dataloader/SampleLoaderTest.java</url>
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/helper/dataloader/SampleLoaderTest.java</url>
           <line>32</line>
           <option name="timeStamp" value="8" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/test/java/proceduralpolygongeneration/algorithms/wfc/model/SimpletiledModelTest.java</url>
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/algorithms/wfc/model/SimpletiledModelTest.java</url>
           <line>58</line>
           <option name="timeStamp" value="15" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/test/java/proceduralpolygongeneration/general/helper/qsetTests/QSetTestBase.java</url>
+          <url>file://$PROJECT_DIR$/src/test/java/com/hawhamburg/wcw569/proceduralpolygongeneration/general/helper/qsetTests/QSetTestBase.java</url>
           <line>62</line>
           <option name="timeStamp" value="22" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/test/java/proceduralpolygongeneration/datastructures/halfEdgeMesh/HalfEdgeMeshTest.java</url>
-          <line>139</line>
-          <option name="timeStamp" value="25" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/com/hawhamburg/wcw569/proceduralpolygongeneration/datastructures/halfEdgeMesh/generation/direct/edgeChain/EdgeChainRepresentation.java</url>
-          <line>70</line>
-          <option name="timeStamp" value="29" />
-        </line-breakpoint>
-        <breakpoint type="java-exception">
-          <properties class="java.lang.IllegalArgumentException" package="java.lang" />
-          <option name="timeStamp" value="27" />
-        </breakpoint>
-        <breakpoint enabled="true" type="java-exception">
-          <properties class="java.lang.ArithmeticException" package="java.lang" />
-          <option name="timeStamp" value="28" />
-        </breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
