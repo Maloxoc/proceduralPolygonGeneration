@@ -110,7 +110,7 @@ class MeshCacheServiceImpl implements MeshCacheService {
      * @param entries the previously collected entries
      * @param tempDir the temporary directory to dump the entries into
      */
-    private static void dumpEntries(List<MeshCache> entries, Path tempDir) throws IOException {
+    private void dumpEntries(List<MeshCache> entries, Path tempDir) throws IOException {
         Map<String, Integer> descriptorToAmount = new HashMap<>();
         for (MeshCache entry : entries) {
             String descriptorPath = entry.getTypeDescriptor();
@@ -127,8 +127,10 @@ class MeshCacheServiceImpl implements MeshCacheService {
      * @param currentIndex how the file should be called
      * @param serializedMesh the byte-data of the mesh
      */
-    private static void dumpEntry(Path tempDir, String descriptorPath, int currentIndex, byte[] serializedMesh) throws IOException {
+    private void dumpEntry(Path tempDir, String descriptorPath, int currentIndex, byte[] serializedMesh) throws IOException {
         descriptorPath = descriptorPath.replace('.', File.separatorChar);
+
+        if (!this.pathService.isSafe(Path.of(descriptorPath))) throw new IOException("Invalid descriptor: " + descriptorPath);
 
         Path combinedPath = tempDir.resolve(descriptorPath);
         Files.createDirectories(combinedPath);

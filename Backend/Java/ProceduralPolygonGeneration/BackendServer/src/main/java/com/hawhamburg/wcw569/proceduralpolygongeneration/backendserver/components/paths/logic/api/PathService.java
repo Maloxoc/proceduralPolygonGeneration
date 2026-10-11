@@ -1,5 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api;
 
+import org.jspecify.annotations.NonNull;
+
 import java.nio.file.Path;
 
 /**
@@ -34,5 +36,17 @@ public interface PathService {
      */
     Path resolveUnpackedPath(Path path);
 
+    /**
+     * Checks, if the resulting path of a String could potentially reference any directory outside the image directory.
+     * @param toCheck the String representation of a Path
+     * @return true, if the given String is safe (the path is not absolute and not leaving the designated location), false otherwise
+     */
+    boolean safeImagePath(@NonNull String toCheck);
 
+    /**
+     * Checks, if a given path could potentially reference any directory outside the image directory.
+     * @param toCheck the path to check
+     * @return true, if the given String is safe (the path is not absolute and not leaving the designated location), false otherwise
+     */
+    boolean isSafe(@NonNull Path toCheck);
 }

@@ -50,6 +50,11 @@ public class GeometryServiceImpl implements GeometryService {
     public HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, SampleEntity sample) {
         log.info("Generating new Half Edge Meshes");
 
+        if (!this.pathService.safeImagePath(sample.getSampleName())){
+            log.warn("Sample uses an potentially hazardous name, stopping generation");
+            return mesh;
+        }
+
         this.meshCacheService.saveMesh(mesh, this.defaultTypeDescriptor);
         Map<String, HalfEdgeMesh> generatedMeshes = runGenerationForTransformers(mesh, sample);
 

@@ -35,6 +35,7 @@ public class WFCServiceImpl implements WFCService {
     @Override
     public byte[] generationFromSample(SampleEntity sample) throws ImageNotAvailableException {
         try {
+            if (!this.pathService.safeImagePath(sample.getSampleName())) throw new ImageNotAvailableException("Image containing illegal references");
             String storedIn = this.entryPoint.run(sample) + "." + IMAGE_FORMAT;
 
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();

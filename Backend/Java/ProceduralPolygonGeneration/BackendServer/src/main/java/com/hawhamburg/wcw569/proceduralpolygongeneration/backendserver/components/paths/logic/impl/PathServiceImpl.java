@@ -3,6 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.ResourceUnpackService;
 import jakarta.annotation.PostConstruct;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -76,6 +77,36 @@ class PathServiceImpl implements PathService {
         return this.absoluteExtractedPath.resolve(path);
     }
 
+    /**
+     * Checks a path, if it starts with any part of the relative base pattern
+     * @param path the path to check
+     * @return true, if the path uses part of the base path
+     */
+    private boolean startsWithAnyOfBasePath(Path path) {
+        if (path.startsWith(this.relativeBasePath)) return true;
+
+        Path toCheck = this.relativeBasePath;
+        int bound = toCheck.getNameCount();
+        while (bound > 1) {
+            toCheck = toCheck.subpath(1, bound--);
+            if (path.startsWith(toCheck)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean safeImagePath(@NonNull String toCheck) {
+        return this.isSafe(Path.of(this.imageOutPath, toCheck));
+    }
+
+    @Override
+    public boolean isSafe(@NonNull Path toCheck) {
+        Path normalized = toCheck.normalize();
+        if (normalized.isAbsolute()) return false;
+
+        return !normalized.startsWith(Path.of(".."));
+    }
+
     @PostConstruct
     void init() throws IOException {
         if (absoluteGeneratedPath == null) {
@@ -114,22 +145,5 @@ class PathServiceImpl implements PathService {
      */
     private void createDirectory(Path path) throws IOException {
         if (!Files.exists(path) && !path.toFile().mkdirs()) throw new IOException("Directory " + path + " does not exist and cannot be created.");
-    }
-
-    /**
-     * Checks a path, if it starts with any part of the relative base pattern
-     * @param path the path to check
-     * @return true, if the path uses part of the base path
-     */
-    private boolean startsWithAnyOfBasePath(Path path) {
-        if (path.startsWith(this.relativeBasePath)) return true;
-
-        Path toCheck = this.relativeBasePath;
-        int bound = toCheck.getNameCount();
-        while (bound > 1) {
-            toCheck = toCheck.subpath(1, bound--);
-            if (path.startsWith(toCheck)) return true;
-        }
-        return false;
     }
 }
