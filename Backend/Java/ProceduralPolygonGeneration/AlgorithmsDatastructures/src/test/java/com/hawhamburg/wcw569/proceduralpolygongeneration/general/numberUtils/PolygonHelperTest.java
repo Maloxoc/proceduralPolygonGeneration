@@ -372,11 +372,86 @@ class PolygonHelperTest {
         assertTrue(PolygonHelper.isCCW(square));
     }
 
+    @Test
+    void testSimpleTriangle() {
+        Vector2D[] polygon = {
+                new Vector2D(0, 0),
+                new Vector2D(4, 0),
+                new Vector2D(0, 3)
+        };
+
+        assertTrue(PolygonHelper.isSimplePolygon(polygon));
+    }
+
+    @Test
+    void testSimpleSquare() {
+        Vector2D[] polygon = {
+                new Vector2D(0, 0),
+                new Vector2D(0, 2),
+                new Vector2D(2, 2),
+                new Vector2D(2, 0)
+        };
+
+        assertTrue(PolygonHelper.isSimplePolygon(polygon));
+    }
+
+    @Test
+    void testSelfIntersectingComplexPolygon() {
+        Vector2D[] polygon = {
+                new Vector2D(0, 0),
+                new Vector2D(2, 2),
+                new Vector2D(2, 0),
+                new Vector2D(0, 2)
+        };
+
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+
+        assertFalse(PolygonHelper.isSimplePolygon(polygon));
+    }
+
+    @Test
+    void testTooFewVertices() {
+        Vector2D[] twoPoints = {
+                new Vector2D(0, 0),
+                new Vector2D(1, 1)
+        };
+
+        assertFalse(PolygonHelper.isSimplePolygon(twoPoints));
+    }
+
+
     /*
      * Test helpers
-     *
-     * Replace the Vector2D constructor below with whatever constructor
-     * your Vector2D implementation provides.
      */
 
     private static Vector2D v(double x, double y) {

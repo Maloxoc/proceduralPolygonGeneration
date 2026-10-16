@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey.ShamosHoey;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 
 /**
@@ -100,7 +101,7 @@ public class PolygonHelper {
      * @throws IllegalArgumentException if any coordinate is {@code NaN}
      *         or infinite
      */
-    public static boolean isConcave(Vector2D[] polygon) {
+    static boolean isConcave(Vector2D[] polygon) {
         if (!isValidPolygon(polygon)) return false;
         return !_isConvex(polygon);
     }
@@ -263,7 +264,7 @@ public class PolygonHelper {
     /**
      * Returns the cross product of AB and AC.
      */
-    private static double cross(Vector2D a, Vector2D b, Vector2D c) {
+    public static double cross(Vector2D a, Vector2D b, Vector2D c) {
         Vector2D ab = b.sub(a);
         Vector2D ac = c.sub(a);
         return ab.cross(ac);
@@ -279,5 +280,25 @@ public class PolygonHelper {
         double minY = Math.min(a.y(), b.y()) - EPSILON;
         double maxY = Math.max(a.y(), b.y()) + EPSILON;
         return point.x() >= minX && point.x() <= maxX && point.y() >= minY && point.y() <= maxY;
+    }
+
+    /**
+     * Checks, if the given Polygon is a simple polygon by checking, if any lines are intersecting each other
+     * @param polygon the polygon to check
+     * @return true, if the polygon is simple, false otherwise
+     */
+    static boolean isSimplePolygon(Vector2D[] polygon) {
+        int length = polygon.length;
+        if (!isValidPolygon(polygon)) return false;
+
+        Vector2D[][] lineSegments = new Vector2D[length][2];
+        for (int i = 0; i < length; i++) {
+            Vector2D a = polygon[i];
+            Vector2D b = polygon[(i + 1) % length];
+            lineSegments[i][0] = a;
+            lineSegments[i][1] = b;
+        }
+
+        return !ShamosHoey.apply(lineSegments);
     }
 }
