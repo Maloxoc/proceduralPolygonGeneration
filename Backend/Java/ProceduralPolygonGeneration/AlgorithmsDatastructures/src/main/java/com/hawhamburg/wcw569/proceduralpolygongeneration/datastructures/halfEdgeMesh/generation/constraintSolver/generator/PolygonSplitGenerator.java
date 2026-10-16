@@ -1,12 +1,14 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.SimpleTiledIdModel;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.WIPModel;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonLengthSolver;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonSolution;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.NoFeasibleSolutionException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
@@ -16,6 +18,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarch
 import java.nio.file.Path;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 
 import static java.util.Arrays.copyOfRange;
 
@@ -34,10 +37,14 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
     @Override
     protected SimpleTiledIdModel createModel(Generation generation) {
         PartGeneration partGeneration = (PartGeneration) generation;
-        SimpleTiledIdModel model = super.createModel(partGeneration);
+
+        Set<IdTile> representation = this.extractRepresentation(generation);
+        Sample sample = generation.getSample();
+
+        WIPModel model = new WIPModel(sample.getWidth(), sample.isPeriodic(), sample.getHeuristic(), representation, this.directionDictionary);
 
         long firstID = directionID(partGeneration.getStartVector());
-        long lastID = directionID(partGeneration.getEndVector());
+        long lastID = directionID(partGeneration.getStartVector());
         model.observe(0, 0, firstID);
         model.observe(generation.getSample().getWidth() - 1, 0, lastID);
         return model;
@@ -59,6 +66,12 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
         desiredLengths = copyOfRange(desiredLengths, 1, desiredLengths.length - 1);
 
         return PolygonLengthSolver.solve(directions, desiredLengths, polyArray, 1, start, vector);
+    }
+
+    @Override
+    public HalfEdgeMesh generate(Sample sample, Path path){
+        sample.setWidth(8);
+        return super.generate(sample, path);
     }
 
     @Override
@@ -113,7 +126,6 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
     private static class PartGeneration extends SteppedGeneration {
         private final List<HalfEdge> polygon;
         private final Vector2D startVector;
-        private final Vector2D endVector;
         private final Vector2D vector;
         private final Vector2D startPoint;
 
@@ -126,7 +138,6 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
             HalfEdge startEdge = this.polygon.getFirst();
             HalfEdge endEdge = this.polygon.get(opIndex);
             this.startVector = startEdge.getVector();
-            this.endVector = endEdge.getVector();
 
             this.startPoint = startEdge.getStartVertex().getVector();
             Vector2D endPoint = endEdge.getEndVertex().getVector();
@@ -140,10 +151,6 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
 
         Vector2D getStartVector() {
             return startVector;
-        }
-
-        Vector2D getEndVector() {
-            return endVector;
         }
 
         Vector2D getStartPoint() {

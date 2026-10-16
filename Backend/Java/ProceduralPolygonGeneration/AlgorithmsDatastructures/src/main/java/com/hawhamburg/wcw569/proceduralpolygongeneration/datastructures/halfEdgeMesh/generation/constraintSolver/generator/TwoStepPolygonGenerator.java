@@ -28,18 +28,12 @@ import java.util.*;
 @TypeHierarchy("stepped")
 @PublicClass
 public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
-    private final NumberIdDictionary directionDictionary;
+    final NumberIdDictionary directionDictionary;
     private static final Vector2D REFERENCE_VECTOR = Vector2D.RIGHT;
 
     TwoStepPolygonGenerator(HalfEdgeMesh mesh) {
         super(mesh);
         this.directionDictionary = new NumberIdDictionary(this.getGenerator());
-    }
-
-    @Override
-    public HalfEdgeMesh generate(Sample sample, Path path){
-        sample.setWidth(8);
-        return super.generate(sample, path);
     }
 
     @Override

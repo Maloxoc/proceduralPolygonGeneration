@@ -25,7 +25,7 @@ public abstract class Model {
     int[] observed;
 
     private Stack<Tuple<Integer, Integer>> stack;
-    private int stackSize, observedSoFar;
+    private int observedSoFar;
 
     int MX, MY, T, N;
     boolean periodic, ground;
@@ -83,7 +83,6 @@ public abstract class Model {
         entropies = new double[MX * MY];
 
         stack = new Stack<>();
-        stackSize = 0;
     }
 
     /**
@@ -163,7 +162,7 @@ public abstract class Model {
      * @param node the node to observe
      * @param random an RNG for collapsing the superposition
      */
-    private void observe(int node, Random random){
+    void observe(int node, Random random){
         boolean[] w = wave[node];
         for (int t = 0; t < T; t++) distribution[t] = w[t] ? weights[t] : 0.0;
 
@@ -176,9 +175,8 @@ public abstract class Model {
      * @return true if no contradiction was detected, false otherwise
      */
     private boolean propagate(){
-        while (stackSize > 0){
+        while (!stack.isEmpty()){
             Tuple<Integer, Integer> pair = stack.pop();
-            stackSize--;
 
             int x1 = pair._1() % MX;
             int y1 = pair._1() / MX;
@@ -222,7 +220,6 @@ public abstract class Model {
         int[] comp = compatible[i][t];
         for (int d = 0; d < 4; d++) comp[d] = 0;
         stack.add(new Tuple<>(i, t));
-        stackSize++;
 
         sumsOfOnes[i] -= 1;
         sumsOfWeights[i] -= weights[t];
@@ -277,7 +274,7 @@ public abstract class Model {
             }
         }
 
-        if (stackSize > 0) propagate();
+        if (!stack.isEmpty()) propagate();
     }
 
     /**
