@@ -1,7 +1,11 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
+import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
+
+import java.util.Arrays;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -372,7 +376,7 @@ class PolygonHelperTest {
         assertTrue(PolygonHelper.isCCW(square));
     }
 
-    @Test
+    @RepeatedTest(5)
     void testSimpleTriangle() {
         Vector2D[] polygon = {
                 new Vector2D(0, 0),
@@ -383,7 +387,7 @@ class PolygonHelperTest {
         assertTrue(PolygonHelper.isSimplePolygon(polygon));
     }
 
-    @Test
+    @RepeatedTest(5)
     void testSimpleSquare() {
         Vector2D[] polygon = {
                 new Vector2D(0, 0),
@@ -395,7 +399,7 @@ class PolygonHelperTest {
         assertTrue(PolygonHelper.isSimplePolygon(polygon));
     }
 
-    @Test
+    @RepeatedTest(5)
     void testSelfIntersectingComplexPolygon() {
         Vector2D[] polygon = {
                 new Vector2D(0, 0),
@@ -404,42 +408,23 @@ class PolygonHelperTest {
                 new Vector2D(0, 2)
         };
 
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
-        System.out.println(PolygonHelper.isSimplePolygon(polygon));
+        assertFalse(PolygonHelper.isSimplePolygon(polygon));
+    }
+
+    @RepeatedTest(5)
+    void testEdgeTouchingInterior() {
+        Vector2D[] polygon = {
+                new Vector2D(0, 0),
+                new Vector2D(4, 0),
+                new Vector2D(4, 4),
+                new Vector2D(2, 2),
+                new Vector2D(2, 0)
+        };
 
         assertFalse(PolygonHelper.isSimplePolygon(polygon));
     }
 
-    @Test
+    @RepeatedTest(5)
     void testTooFewVertices() {
         Vector2D[] twoPoints = {
                 new Vector2D(0, 0),
@@ -447,6 +432,106 @@ class PolygonHelperTest {
         };
 
         assertFalse(PolygonHelper.isSimplePolygon(twoPoints));
+    }
+
+    @RepeatedTest(5)
+    void testPolygonWithVerticalCrossing() {
+        Vector2D[] polygon = {
+                new Vector2D(0, 0),
+                new Vector2D(4, 4),
+                new Vector2D(4, 0),
+                new Vector2D(0, 3),
+                new Vector2D(3, 3),
+                new Vector2D(3, 1)
+        };
+
+        assertFalse(PolygonHelper.isSimplePolygon(polygon));
+    }
+
+    @RepeatedTest(5)
+    void testComplexSelfIntersectingPolygon() {
+        Vector2D[] polygon = {
+                new Vector2D(0, 0),
+                new Vector2D(6, 6),
+                new Vector2D(6, 0),
+                new Vector2D(0, 5),
+                new Vector2D(5, 5),
+                new Vector2D(5, 1)
+        };
+
+        assertFalse(PolygonHelper.isSimplePolygon(polygon));
+    }
+
+    @RepeatedTest(5)
+    void testSimpleOrthogonalPolygon() {
+        Vector2D[] polygon = {
+                new Vector2D(0, 0),
+                new Vector2D(4, 0),
+                new Vector2D(4, 4),
+                new Vector2D(3, 4),
+                new Vector2D(3, 1),
+                new Vector2D(1, 1),
+                new Vector2D(1, 4),
+                new Vector2D(0, 4)
+        };
+
+        assertTrue(PolygonHelper.isSimplePolygon(polygon));
+    }
+
+    @RepeatedTest(5)
+    void testBowTieUnderRotationsAndReversal() {
+        Vector2D[][] variants = {
+                {
+                        new Vector2D(0, 0),
+                        new Vector2D(2, 2),
+                        new Vector2D(2, 0),
+                        new Vector2D(0, 2)
+                },
+                {
+                        new Vector2D(2, 2),
+                        new Vector2D(2, 0),
+                        new Vector2D(0, 2),
+                        new Vector2D(0, 0)
+                },
+                {
+                        new Vector2D(0, 2),
+                        new Vector2D(2, 0),
+                        new Vector2D(2, 2),
+                        new Vector2D(0, 0)
+                },
+        };
+
+        for (Vector2D[] polygon : variants) {
+            assertFalse(
+                    PolygonHelper.isSimplePolygon(polygon),
+                    "Failed for polygon: " + Arrays.toString(polygon)
+            );
+        }
+    }
+    @RepeatedTest(10000)
+    void compareAgainstBruteForce() {
+        Random random = new Random();
+
+        int n = random.nextInt(3, 31);
+
+        Vector2D[] polygon =
+                PolygonHelperTestUtils.randomPolygon(
+                        random, n, -10, 10);
+
+        boolean expected =
+                PolygonHelperTestUtils.bruteForceIsSimple(polygon);
+
+        boolean actual =
+                PolygonHelper.isSimplePolygon(polygon);
+
+        assertEquals(
+                expected,
+                actual,
+                () -> "\nPolygon: "
+                        + Arrays.toString(polygon)
+                        + "\nBrute force says simple: " + expected
+                        + "\nShamos-Hoey says simple: " + actual
+        );
     }
 
 
