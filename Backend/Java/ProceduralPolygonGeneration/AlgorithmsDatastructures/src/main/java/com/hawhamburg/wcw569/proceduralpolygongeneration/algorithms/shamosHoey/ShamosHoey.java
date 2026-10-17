@@ -95,9 +95,9 @@ public class ShamosHoey {
         boolean isNeighbour = areNeighbours(line1, line2, numSegments);
         if (ccw1 == 0 && ccw2 == 0 && ccw3 == 0 && ccw4 == 0) return checkCollinearLines(line1, line2, isNeighbour);
 
-        if (isNeighbour) return ((ccw1 * ccw2 <= 0) && (ccw3 * ccw4 <= 0));
+        if (isNeighbour) return ((ccw1 * ccw2 < 0) && (ccw3 * ccw4 < 0));
 
-        return ((ccw1 * ccw2 < 0) && (ccw3 * ccw4 < 0));
+        return ((ccw1 * ccw2 <= 0) && (ccw3 * ccw4 <= 0));
     }
 
     /**
