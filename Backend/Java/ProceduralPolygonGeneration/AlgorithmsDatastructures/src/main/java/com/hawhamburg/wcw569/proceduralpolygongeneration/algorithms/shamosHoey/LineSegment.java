@@ -13,14 +13,13 @@ class LineSegment {
     LineSegment(Vector2D a, Vector2D b, int id) {
         this.id = id;
 
-        // sort points lexicographically
-        if (a.x() != b.x() && a.y() > b.y()){
-            this.a = b;
-            this.b = a;
-        }
-        else{
+        if (a.x() < b.x() || (a.x() == b.x() && a.y() < b.y())) {
             this.a = a;
             this.b = b;
+        }
+        else{
+            this.a = b;
+            this.b = a;
         }
     }
 
