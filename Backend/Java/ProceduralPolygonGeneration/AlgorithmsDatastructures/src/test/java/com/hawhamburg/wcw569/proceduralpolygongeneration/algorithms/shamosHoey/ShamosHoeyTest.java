@@ -67,6 +67,96 @@ class ShamosHoeyTest {
     }
 
     @Test
+    void testVerticalSegmentsSameXSharePoint() {
+        Vector2D[][] segments = {
+                { new Vector2D(0, 0), new Vector2D(0, 2) },
+                { new Vector2D(0, 2), new Vector2D(0, 4) }
+        };
+
+        assertFalse(ShamosHoey.apply(segments),
+                "Sharing a common point does not count as intersection in this implementation");
+    }
+
+    @Test
+    void testVerticalSegmentsSameXIntersection() {
+        Vector2D[][] segments = {
+                { new Vector2D(0, 0), new Vector2D(0, 4) },
+                { new Vector2D(0, 2), new Vector2D(0, 6) }
+        };
+
+        assertTrue(ShamosHoey.apply(segments),
+                "Overlapping lines on the same sweep line must be detected");
+    }
+
+    @Test
+    void testHorizontalSegmentsSameYNoIntersection() {
+        Vector2D[][] segments = {
+                { new Vector2D(-1, 0), new Vector2D(1, 0) },
+                { new Vector2D(2, 0), new Vector2D(4, 0) }
+        };
+
+        assertFalse(ShamosHoey.apply(segments),
+                "Horizontal lines on different sweep lines must not be detected");
+    }
+
+    @Test
+    void testHorizontalSegmentsSameYSharePoint() {
+        Vector2D[][] segments = {
+                { new Vector2D(-1, 0), new Vector2D(1, 0) },
+                { new Vector2D(1, 0), new Vector2D(3, 0) }
+        };
+
+        assertFalse(ShamosHoey.apply(segments),
+                "Sharing a common point does not count as intersection in this implementation");
+    }
+
+    @Test
+    void testHorizontalSegmentsSameYIntersection() {
+        Vector2D[][] segments = {
+                { new Vector2D(-1, 0), new Vector2D(2, 0) },
+                { new Vector2D(1, 0), new Vector2D(3, 0) }
+        };
+
+        assertTrue(ShamosHoey.apply(segments),
+                "Segments are intersecting from (1,0) to (2,0)");
+    }
+
+
+
+    @Test
+    void testDiagonalCollinearSegmentsNoIntersection() {
+        Vector2D[][] segments = {
+                { new Vector2D(0, 0), new Vector2D(1, 1) },
+                { new Vector2D(2, 2), new Vector2D(3, 3) }
+        };
+
+        assertFalse(ShamosHoey.apply(segments),
+                "Diagonal collinear lines that are not intersecting must not be detected");
+    }
+
+    @Test
+    void testDiagonalCollinearSegmentsSharePoint() {
+        Vector2D[][] segments = {
+                { new Vector2D(0, 0), new Vector2D(1, 1) },
+                { new Vector2D(2, 2), new Vector2D(3, 3) }
+        };
+
+        assertFalse(ShamosHoey.apply(segments),
+                "Diagonal collinear lines that share a point must not be detected in this implementation");
+    }
+
+    @Test
+    void testDiagonalCollinearSegmentsIntersection() {
+        Vector2D[][] segments = {
+                { new Vector2D(0, 0), new Vector2D(2, 2) },
+                { new Vector2D(1, 1), new Vector2D(3, 3) }
+        };
+
+        assertTrue(ShamosHoey.apply(segments),
+                "Diagonal collinear lines that are intersecting must be detected");
+    }
+
+    @Test
     void testEmptyAndSingleSegment() {
         assertFalse(ShamosHoey.apply(new Vector2D[0][0]),
                 "An empty set may not be detected");

@@ -8,8 +8,11 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 class LineSegment {
     private final Vector2D a;
     private final Vector2D b;
+    private final int id;
 
-    LineSegment(Vector2D a, Vector2D b) {
+    LineSegment(Vector2D a, Vector2D b, int id) {
+        this.id = id;
+
         // sort points lexicographically
         if (a.x() != b.x() && a.y() > b.y()){
             this.a = b;
@@ -52,5 +55,9 @@ class LineSegment {
 
     public Vector2D getB() {
         return b;
+    }
+
+    public int getId() {
+        return id;
     }
 }

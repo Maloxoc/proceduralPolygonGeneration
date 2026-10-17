@@ -28,9 +28,11 @@ public class ShamosHoey {
         //sort step
         List<Event> events = new ArrayList<>();
 
+        int numSegments = 0;
+
         for (Vector2D[] lineSegment : lineSegments) {
             if (lineSegment.length != 2) throw new IllegalStateException("Line segments must have exactly 2 elements");
-            LineSegment segment = new LineSegment(lineSegment[0],  lineSegment[1]);
+            LineSegment segment = new LineSegment(lineSegment[0],  lineSegment[1], numSegments++);
             events.add(new Event(segment.getLeftMostX(), Event.EventType.LEFT, segment));
             events.add(new Event(segment.getRightMostX(), Event.EventType.RIGHT, segment));
         }
@@ -38,7 +40,7 @@ public class ShamosHoey {
         Collections.sort(events);
 
         // create datastructure T
-        //Lambdas require effectively final variables
+        // Lambdas require effectively final variables
         AtomicReference<Double> sweepX = new AtomicReference<>(0.0);
 
         TreeSet<LineSegment> treeSpace = new TreeSet<>((s1, s2) -> {
@@ -60,9 +62,9 @@ public class ShamosHoey {
             LineSegment b = treeSpace.lower(segment);
             if (event.getType() == Event.EventType.LEFT) {
                 treeSpace.add(segment);
-                if (intersects(segment, a) || intersects(segment, b)) return true;
+                if (intersects(segment, a, numSegments) || intersects(segment, b, numSegments)) return true;
             } else {
-                if (intersects(a, b)) return true;
+                if (intersects(a, b, numSegments)) return true;
                 treeSpace.remove(segment);
             }
         }
@@ -74,9 +76,10 @@ public class ShamosHoey {
      * Helper method that checks, if 2 lines intersect
      * @param line1 the first line
      * @param line2 the second line
+     * @param numSegments the amount of vertices to consider
      * @return true, if the lines intersect
      */
-    private static boolean intersects(LineSegment line1, LineSegment line2) {
+    private static boolean intersects(LineSegment line1, LineSegment line2, int numSegments) {
         if (line1 == null || line2 == null) return false;
 
         Vector2D a = line1.getA();
@@ -89,6 +92,64 @@ public class ShamosHoey {
         double ccw3 = cross(c, d, a);
         double ccw4 = cross(c, d, b);
 
+        boolean isNeighbour = areNeighbours(line1, line2, numSegments);
+        if (ccw1 == 0 && ccw2 == 0 && ccw3 == 0 && ccw4 == 0) return checkCollinearLines(line1, line2, isNeighbour);
+
+        if (isNeighbour) return ((ccw1 * ccw2 <= 0) && (ccw3 * ccw4 <= 0));
+
         return ((ccw1 * ccw2 < 0) && (ccw3 * ccw4 < 0));
+    }
+
+    /**
+     * Checks, if two collinear lines on the same straight line are intersecting each other
+     * @param line1 the first line
+     * @param line2 the second line
+     * @param isNeighbour are the 2 lines neighbors?
+     * @return true, if the lines intersect each other, false otherwise
+     */
+    private static boolean checkCollinearLines(LineSegment line1, LineSegment line2, boolean isNeighbour) {
+        Vector2D a = line1.getA();
+        Vector2D b = line1.getB();
+        Vector2D c = line2.getA();
+        Vector2D d = line2.getB();
+
+        double minX1 = Math.min(a.x(), b.x());
+        double minY1 = Math.min(a.y(), b.y());
+        double maxX1 = Math.max(a.x(), b.x());
+        double maxY1 = Math.max(a.y(), b.y());
+
+        double minX2 = Math.min(c.x(), d.x());
+        double minY2 = Math.min(c.y(), d.y());
+        double maxX2 = Math.max(c.x(), d.x());
+        double maxY2 = Math.max(c.y(), d.y());
+
+        boolean overlapX = maxX1 >= minX2 && maxX2 >= minX1;
+        boolean overlapY = maxY1 >= minY2 && maxY2 >= minY1;
+
+        if (overlapX && overlapY) {
+            if (isNeighbour) {
+                boolean lenientOverlapX = maxX1 > minX2 && maxX2 > minX1;
+                boolean lenientOverlapY = maxY1 > minY2 && maxY2 > minY1;
+                return lenientOverlapX || lenientOverlapY;
+            }
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * Checks, if 2 line segments are neighbors
+     * @param line1 the first line
+     * @param line2 the second line
+     * @param numSegments the amount of vertices to consider
+     * @return true, if both lines are neighbors, false otherwise
+     */
+    private static boolean areNeighbours(LineSegment line1, LineSegment line2, int numSegments) {
+        int id1 = line1.getId();
+        int id2 = line2.getId();
+
+        return (Math.abs(id1 - id2) == 1) ||
+               (Math.abs(id1 - id2) == numSegments - 1);    //special case, first and last segment are also neighbors
     }
 }
