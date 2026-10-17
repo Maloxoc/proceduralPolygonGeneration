@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
+import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -11,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class ShamosHoeyTest {
 
-    @Test
+    @RepeatedTest(5)
     void testVerticalAndHorizontalIntersection() {
         Vector2D[][] segments = {
                 { new Vector2D(-1, 0), new Vector2D(1, 0) },
@@ -20,6 +21,17 @@ class ShamosHoeyTest {
 
         assertTrue(ShamosHoey.apply(segments),
                 "two intersecting vertical and horizontal lines must be detected");
+    }
+
+    @RepeatedTest(5)
+    void testDiagonalIntersection() {
+        Vector2D[][] segments = {
+                { new Vector2D(-1, -1), new Vector2D(1, 1) },
+                { new Vector2D(1, -1), new Vector2D(-1, 1) }
+        };
+
+        assertTrue(ShamosHoey.apply(segments),
+                "intersecting diagonal lines must be detected");
     }
 
     @Test
