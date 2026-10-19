@@ -14,7 +14,7 @@ import java.util.List;
  * their right end-points, so a TreeSet could fail to find an element again when deleting it.
  * Instead, the order is stored explicitly in a sorted list: the insert position is found via binary
  * search at the current sweepX, and deletion / neighbor lookup of an already contained segment is done
- * by identity. As long as no intersection has been found, the stored order stays valid.</p>
+ * by identity. As long as no intersection has been found, the stored order stays valid.
  */
 public class SweepLineStatus {
     private static final double EQUAL_THRESHOLD = 1e-12;
