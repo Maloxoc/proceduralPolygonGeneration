@@ -385,6 +385,7 @@ class PolygonHelperTest {
         };
 
         assertTrue(PolygonHelper.isSimplePolygon(polygon));
+        assertTrue(PolygonHelperTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -397,6 +398,7 @@ class PolygonHelperTest {
         };
 
         assertTrue(PolygonHelper.isSimplePolygon(polygon));
+        assertTrue(PolygonHelperTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -409,6 +411,7 @@ class PolygonHelperTest {
         };
 
         assertFalse(PolygonHelper.isSimplePolygon(polygon));
+        assertFalse(PolygonHelperTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -422,6 +425,7 @@ class PolygonHelperTest {
         };
 
         assertFalse(PolygonHelper.isSimplePolygon(polygon));
+        assertFalse(PolygonHelperTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -432,6 +436,7 @@ class PolygonHelperTest {
         };
 
         assertFalse(PolygonHelper.isSimplePolygon(twoPoints));
+        assertFalse(PolygonHelperTestUtils.bruteForceIsSimple(twoPoints));
     }
 
     @RepeatedTest(5)
@@ -446,6 +451,7 @@ class PolygonHelperTest {
         };
 
         assertFalse(PolygonHelper.isSimplePolygon(polygon));
+        assertFalse(PolygonHelperTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -460,6 +466,7 @@ class PolygonHelperTest {
         };
 
         assertFalse(PolygonHelper.isSimplePolygon(polygon));
+        assertFalse(PolygonHelperTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -476,6 +483,7 @@ class PolygonHelperTest {
         };
 
         assertTrue(PolygonHelper.isSimplePolygon(polygon));
+        assertTrue(PolygonHelperTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -506,8 +514,12 @@ class PolygonHelperTest {
                     PolygonHelper.isSimplePolygon(polygon),
                     "Failed for polygon: " + Arrays.toString(polygon)
             );
+            assertFalse(
+                    PolygonHelperTestUtils.bruteForceIsSimple(polygon),
+                    "Failed for polygon: " + Arrays.toString(polygon));
         }
     }
+
     @RepeatedTest(10000)
     void compareAgainstBruteForce() {
         Random random = new Random();
@@ -516,7 +528,7 @@ class PolygonHelperTest {
 
         Vector2D[] polygon =
                 PolygonHelperTestUtils.randomPolygon(
-                        random, n, -10, 10);
+                        random, n);
 
         boolean expected =
                 PolygonHelperTestUtils.bruteForceIsSimple(polygon);
