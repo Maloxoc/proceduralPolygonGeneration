@@ -141,9 +141,7 @@ final class PolygonHelperTestUtils {
      * polygons. The polygon is closed implicitly by connecting the
      * last vertex to the first.
      */
-    static Vector2D[] randomPolygon(
-            Random random, int numVertices) {
-
+    static Vector2D[] randomPolygon(int bound, Random random, int numVertices) {
         if (numVertices < 3) {
             throw new IllegalArgumentException(
                     "A polygon needs at least 3 vertices");
@@ -153,8 +151,8 @@ final class PolygonHelperTestUtils {
         List<Long> used = new ArrayList<>();
 
         while (points.size() < numVertices) {
-            int x = random.nextInt(-100, 100 + 1);
-            int y = random.nextInt(-100, 100 + 1);
+            int x = random.nextInt(-bound, bound + 1);
+            int y = random.nextInt(-bound, bound + 1);
 
             long key = (((long) x) << 32) ^ (y & 0xffffffffL);
 

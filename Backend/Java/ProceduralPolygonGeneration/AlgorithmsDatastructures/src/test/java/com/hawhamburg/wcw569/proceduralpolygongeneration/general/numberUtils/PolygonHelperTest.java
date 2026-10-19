@@ -519,16 +519,23 @@ class PolygonHelperTest {
                     "Failed for polygon: " + Arrays.toString(polygon));
         }
     }
-
     @RepeatedTest(1000)
-    void compareAgainstBruteForce() {
+    void testCompareAgainstBruteForceIsSimple(){
+        compareAgainstBruteForce(3);
+        compareAgainstBruteForce(5);
+        compareAgainstBruteForce(10);
+        compareAgainstBruteForce(50);
+        compareAgainstBruteForce(100);
+    }
+
+    void compareAgainstBruteForce(int bound) {
         Random random = new Random();
 
         int n = random.nextInt(3, 31);
 
+
         Vector2D[] polygon =
-                PolygonHelperTestUtils.randomPolygon(
-                        random, n);
+                PolygonHelperTestUtils.randomPolygon(bound, random, n);
 
         boolean expected =
                 PolygonHelperTestUtils.bruteForceIsSimple(polygon);
