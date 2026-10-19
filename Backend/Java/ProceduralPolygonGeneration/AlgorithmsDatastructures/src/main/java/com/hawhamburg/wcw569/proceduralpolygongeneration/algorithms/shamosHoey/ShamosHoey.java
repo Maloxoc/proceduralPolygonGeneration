@@ -1,19 +1,21 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey.datastructures.LineSegment;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey.datastructures.SweepLineStatus;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.TreeSet;
-import java.util.concurrent.atomic.AtomicReference;
 
 import static com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.PolygonHelper.cross;
 
 /**
  * Implementation of the <a href=https://euro.ecom.cmu.edu/people/faculty/mshamos/1976GeometricIntersection.pdf>Shamos-Hoey-Algorithm</a>
  * used to determine if an intersection exists within a given set of line-segments.
- * @apiNote this implementation does not detect intersections, if 2 lines merely share an end-point. This is useful for simplicity checks of polygons
+ * @apiNote this implementation does not detect intersections, if 2 lines merely share an end-point. This is useful for simplicity checks of polygons.
+ * @implNote can not use {@link TreeSet} because ordering would not be preserved correctly.
  */
 public class ShamosHoey {
 
@@ -22,7 +24,7 @@ public class ShamosHoey {
      * @param lineSegments the line segments to check for intersections
      * @return true, if any intersections are detected, false otherwise
      *
-     * @implNote Uses {@link TreeSet} as the datastructure T mentioned in the paper
+     * @implNote Uses {@link SweepLineStatus} as the datastructure T mentioned in the paper
      */
     public static boolean apply(Vector2D[][] lineSegments) {
         //sort step
@@ -40,32 +42,22 @@ public class ShamosHoey {
         Collections.sort(events);
 
         // create datastructure T
-        // Lambdas require effectively final variables
-        AtomicReference<Double> sweepX = new AtomicReference<>(0.0);
-
-        TreeSet<LineSegment> treeSpace = new TreeSet<>((s1, s2) -> {
-            double y1 = s1.getYAt(sweepX.get());
-            double y2 = s2.getYAt(sweepX.get());
-
-            if (y1 != y2) return Double.compare(y1, y2);
-
-            //Identity fallback, Tree-sets compare elements by compare == 0. If 0, the tree thinks the element already exists.
-            return Integer.compare(s1.hashCode(), s2.hashCode());
-        });
+        SweepLineStatus sweepStatus = new SweepLineStatus();
 
         // Implementation of for loop
         for (Event event : events) {
-            sweepX.set(event.getX());
+            sweepStatus.setSweepX(event.getX());
             LineSegment segment = event.getSegment();
 
-            LineSegment a = treeSpace.higher(segment);
-            LineSegment b = treeSpace.lower(segment);
+            LineSegment above = sweepStatus.above(segment);
+            LineSegment below = sweepStatus.below(segment);
             if (event.getType() == Event.EventType.LEFT) {
-                treeSpace.add(segment);
-                if (intersects(segment, a, numSegments) || intersects(segment, b, numSegments)) return true;
+                sweepStatus.insert(segment);
+                if (intersects(segment, above, numSegments) || intersects(segment, below, numSegments)) return true;
             } else {
-                if (intersects(a, b, numSegments)) return true;
-                treeSpace.remove(segment);
+
+                if (intersects(above, below, numSegments)) return true;
+                sweepStatus.delete(segment);
             }
         }
 

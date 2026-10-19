@@ -1,16 +1,17 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey.datastructures;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey.ShamosHoey;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 
 /**
  * Represents a line segment used by the {@link ShamosHoey}-Algorithm
  */
-class LineSegment {
+public class LineSegment {
     private final Vector2D a;
     private final Vector2D b;
     private final int id;
 
-    LineSegment(Vector2D a, Vector2D b, int id) {
+    public LineSegment(Vector2D a, Vector2D b, int id) {
         this.id = id;
 
         if (a.x() < b.x() || (a.x() == b.x() && a.y() < b.y())) {
@@ -40,11 +41,11 @@ class LineSegment {
     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
      */
 
-    double getLeftMostX(){
+    public double getLeftMostX(){
         return a.x();
     }
 
-    double getRightMostX(){
+    public double getRightMostX(){
         return b.x();
     }
 

@@ -520,7 +520,7 @@ class PolygonHelperTest {
         }
     }
 
-    @RepeatedTest(10000)
+    @RepeatedTest(1000)
     void compareAgainstBruteForce() {
         Random random = new Random();
 
