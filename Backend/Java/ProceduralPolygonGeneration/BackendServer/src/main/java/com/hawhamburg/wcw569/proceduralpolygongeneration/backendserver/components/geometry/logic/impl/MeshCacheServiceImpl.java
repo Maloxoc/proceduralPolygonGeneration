@@ -93,7 +93,7 @@ class MeshCacheServiceImpl implements MeshCacheService {
 
         Path tempDir = createTempDir();
         dumpEntries(entries, tempDir);
-        Compressor.compress(tempDir, this.pathService.getZIPOutDirectory(), DUMP_PREFIX);
+        Compressor.compress(tempDir, this.pathService.getZIPOutDirectory(), DUMP_PREFIX + this.pathService.getUniqueName());
     }
 
     /**

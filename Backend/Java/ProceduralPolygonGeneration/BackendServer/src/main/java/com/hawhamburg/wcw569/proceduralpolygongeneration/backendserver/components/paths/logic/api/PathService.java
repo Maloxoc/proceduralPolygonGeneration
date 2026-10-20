@@ -49,4 +49,11 @@ public interface PathService {
      * @return true, if the given String is safe (the path is not absolute and not leaving the designated location), false otherwise
      */
     boolean isSafe(@NonNull Path toCheck);
+
+
+    /**
+     * Returns a unique name
+     * @return a unique name
+     */
+    String getUniqueName();
 }

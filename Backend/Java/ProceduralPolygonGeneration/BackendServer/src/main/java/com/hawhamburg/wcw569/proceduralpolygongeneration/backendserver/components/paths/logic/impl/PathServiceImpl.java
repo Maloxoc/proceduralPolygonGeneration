@@ -12,6 +12,8 @@ import javax.swing.filechooser.FileSystemView;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 @Service
 class PathServiceImpl implements PathService {
@@ -105,6 +107,16 @@ class PathServiceImpl implements PathService {
         if (normalized.isAbsolute()) return false;
 
         return !normalized.startsWith(Path.of(".."));
+    }
+
+    /**
+     * Converts <code>LocalDateTime.now()</code> into a String that can be used in files
+     * @return the converted datetime-string
+     */
+    @Override
+    public String getUniqueName() {
+        LocalDateTime now = LocalDateTime.now();
+        return now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss.SSS"));
     }
 
     @PostConstruct

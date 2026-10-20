@@ -1,9 +1,10 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.nio.file.Path;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -19,10 +20,10 @@ public class Compressor {
      *
      * @param dirToZip   the directory to compress
      * @param outputDir  the directory to store the created file in
-     * @param namePrefix the prefix the file should have
+     * @param fileName the prefix the file should have
      */
-    public static void compress(Path dirToZip, Path outputDir, String namePrefix) throws IOException {
-        String fileName = namePrefix + getTimeString() + ".zip";
+    public static void compress(Path dirToZip, Path outputDir, String fileName) throws IOException {
+        if (!fileName.endsWith(".zip")) fileName += ".zip";
 
         Path outputFile = outputDir.resolve(fileName);
         try (FileOutputStream fos = new FileOutputStream(outputFile.toFile()); ZipOutputStream zos = new ZipOutputStream(fos)) {
@@ -63,15 +64,5 @@ public class Compressor {
                 zos.write(data, 0, len);
             }
         }
-    }
-
-
-    /**
-     * Converts <code>LocalDateTime.now()</code> into a String that can be used in files
-     * @return the converted datetime-string
-     */
-    private static String getTimeString() {
-        LocalDateTime now = LocalDateTime.now();
-        return now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss.SSS"));
     }
 }
