@@ -22,7 +22,6 @@ public class WIPModel extends SimpleTiledIdModel {
 
 
     public WIPModel(int width, boolean completePolygon, Heuristic heuristic, Set<IdTile> tilesParameter, NumberIdDictionary directions){
-        System.out.println("WIPModel constructor");
         super(width, 1, completePolygon, heuristic, tilesParameter);
         this.directions = directions;
     }
