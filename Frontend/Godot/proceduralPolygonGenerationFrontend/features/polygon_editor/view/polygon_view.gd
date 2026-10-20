@@ -159,3 +159,7 @@ func _on_generate_pressed() -> void:
 
 func _on_polygon_generation_menu_load_generated_pressed(n: String, index: int) -> void:
 	$HalfEdgeContainer.load_mesh(n, index)
+
+
+func _on_half_edge_container_new_mesh_received() -> void:
+	self._update_start_info_visibility()

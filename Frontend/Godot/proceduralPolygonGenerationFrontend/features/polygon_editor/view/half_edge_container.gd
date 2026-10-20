@@ -1,6 +1,7 @@
 extends Node2D
 
 signal new_edge_created(p1: Vector2, p2: Vector2)
+signal new_mesh_received
 
 var mesh_controller: HalfEdgeMeshController
 var drawline: SimpleLine
@@ -156,6 +157,7 @@ func delete_edge():
 func _on_new_mesh_received(json_data: Dictionary) -> void:
 	var new_mesh := PolygonDTO.MeshDTO.new().from_json(json_data)
 	mesh_controller.load_from_dto(new_mesh)
+	self.new_mesh_received.emit()
 
 
 func _on_debug_print_pressed() -> void:

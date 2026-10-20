@@ -88,3 +88,4 @@ layout_mode = 1
 [connection signal="pressed" from="SideControls/Generate" to="." method="_on_generate_pressed"]
 [connection signal="load_generated_pressed" from="PolygonGenerationMenu" to="." method="_on_polygon_generation_menu_load_generated_pressed"]
 [connection signal="new_edge_created" from="HalfEdgeContainer" to="." method="_on_new_edge_created"]
+[connection signal="new_mesh_received" from="HalfEdgeContainer" to="." method="_on_half_edge_container_new_mesh_received"]
