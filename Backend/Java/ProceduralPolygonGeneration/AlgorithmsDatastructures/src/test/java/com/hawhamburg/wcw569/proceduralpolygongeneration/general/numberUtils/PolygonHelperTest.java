@@ -528,7 +528,7 @@ class PolygonHelperTest {
         compareAgainstBruteForce(100);
     }
 
-    void compareAgainstBruteForce(int bound) {
+    private void compareAgainstBruteForce(int bound) {
         Random random = new Random();
 
         int n = random.nextInt(3, 31);
