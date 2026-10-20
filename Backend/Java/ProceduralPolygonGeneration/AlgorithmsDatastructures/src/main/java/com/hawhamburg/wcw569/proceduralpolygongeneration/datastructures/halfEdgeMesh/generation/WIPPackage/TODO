@@ -2,7 +2,8 @@ TODO:
     DELETE THIS PACKAGE (OF COURSE, YOU MUST USE THE INFORMATION
     GATHERED HERE, BUT STILL, IT MUST NOT BE IN THE "PUBLIC" VERSION)
     
-TODO: Weiterentwicklung (globaler Constraint)
+TODO: rename PolygonHelper
+TODO: change ShamosHoey to allow arbitrary endpoint touching
 TODO: Concave Constraints
 TODO:
     In den Text mit aufnehmen so etwas wie "Wenn im Code die Rede von
