@@ -5,19 +5,24 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshGeneratorScanner;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator.OuterPolygonGenerator;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator.TwoStepPolygonGenerator;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.PolygonHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StopWatch;
 
 import java.lang.reflect.InvocationTargetException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.text.DecimalFormat;
+import java.util.*;
 import java.util.concurrent.*;
 
 /**
@@ -46,9 +51,69 @@ public class GeometryServiceImpl implements GeometryService {
         this.availableGenerators = meshGeneratorScanner.getConcreteMeshGenerators();
     }
 
+    //TODO: hard coded to OuterPolygonGenerator
+    //TODO: Für Online Generation nicht geeignet, offline vielleicht schon
+    //TODO: Analysieren, was mit und ohne Globalem Constraint passiert
+    //TODO: Unendlichkeitslinien
+    //TODO: Vector2D.lenght == 0?
+    private HalfEdgeMesh measureCurrentlySelectedPerformance(HalfEdgeMesh mesh, SampleEntity sample){
+        sample.setSampleName((this.pathService.getUniqueName() + "/" + sample.getSampleName()));
+
+        int max = 10000;
+        int iterationCounter = 0;
+        int simpleCount = 0;
+        int unchangedCount = 0;
+        StopWatch stopWatch = new StopWatch();
+        stopWatch.start();
+        HalfEdgeMesh lastGeneratedMesh = null;
+        HalfEdgeMesh lastGeneratedChangedSimpleMesh = null;
+        for(int i = 0; i < max; i++) {
+            TwoStepPolygonGenerator generator = new OuterPolygonGenerator(mesh);
+
+            try {
+                lastGeneratedMesh = generator.generate(sample, this.pathService.getImageOutDirectory());
+            } catch (ArithmeticException e) {
+                log.error("Error while generating Half Edge Meshes", e);
+                continue;
+            }
+
+            iterationCounter++;
+            boolean simple = true;
+
+            Set<HalfEdge> halfEdges = new HashSet<>();
+            for (HalfEdge polygon : lastGeneratedMesh.getEdges()){
+                if (halfEdges.contains(polygon)) continue;
+
+                List<HalfEdge> polygonList = polygon.getPolygon();
+                halfEdges.addAll(polygonList);
+                Vector2D[] vertices = polygonList.stream().map(HalfEdge::getStartVertex).map(HalfEdgeVertex::getVector).toArray(Vector2D[]::new);
+                if (!PolygonHelper.isSimplePolygon(vertices)) {
+                    simple = false;
+                    break;
+                }
+            }
+
+            if (simple){
+                simpleCount++;
+
+                if (lastGeneratedMesh.equals(mesh)) unchangedCount++;
+                else lastGeneratedChangedSimpleMesh = lastGeneratedMesh;
+            }
+        }
+        stopWatch.stop();
+
+        DecimalFormat df = new DecimalFormat("#.##");
+        log.info("stopped generation after {} ms", stopWatch.getTotalTimeMillis());
+        log.info("{} of {} generated meshes are completely simple ({}%)", simpleCount, iterationCounter, df.format((double) simpleCount / iterationCounter * 100.0));
+        log.info("{} of {} simple meshes remain unchanged ({}%)", unchangedCount, simpleCount, df.format((double) unchangedCount / simpleCount * 100.0));
+        return lastGeneratedChangedSimpleMesh != null ? lastGeneratedChangedSimpleMesh : lastGeneratedMesh;
+    }
+
     @Override
     public HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, SampleEntity sample) {
         log.info("Generating new Half Edge Meshes");
+
+        if (sample.getSampleName().equals("analyse")) return measureCurrentlySelectedPerformance(mesh, sample);
 
         if (!this.pathService.safeImagePath(sample.getSampleName())){
             log.warn("Sample uses an potentially hazardous name, stopping generation");
