@@ -53,10 +53,10 @@ public class ShamosHoey {
             LineSegment below = sweepStatus.below(segment);
             if (event.getType() == Event.EventType.LEFT) {
                 sweepStatus.insert(segment);
-                if (intersects(segment, above, numSegments) || intersects(segment, below, numSegments)) return true;
+                if (intersects(segment, above) || intersects(segment, below)) return true;
             } else {
 
-                if (intersects(above, below, numSegments)) return true;
+                if (intersects(above, below)) return true;
                 sweepStatus.delete(segment);
             }
         }
@@ -68,10 +68,9 @@ public class ShamosHoey {
      * Helper method that checks, if 2 lines intersect
      * @param line1 the first line
      * @param line2 the second line
-     * @param numSegments the amount of vertices to consider
      * @return true, if the lines intersect
      */
-    private static boolean intersects(LineSegment line1, LineSegment line2, int numSegments) {
+    private static boolean intersects(LineSegment line1, LineSegment line2) {
         if (line1 == null || line2 == null) return false;
 
         Vector2D a = line1.getA();
@@ -84,7 +83,7 @@ public class ShamosHoey {
         double ccw3 = cross(c, d, a);
         double ccw4 = cross(c, d, b);
 
-        boolean isNeighbour = areNeighbours(line1, line2, numSegments);
+        boolean isNeighbour = areNeighbours(line1, line2);
         if (ccw1 == 0 && ccw2 == 0 && ccw3 == 0 && ccw4 == 0) return checkCollinearLines(line1, line2, isNeighbour);
 
         if (isNeighbour) return ((ccw1 * ccw2 < 0) && (ccw3 * ccw4 < 0));
@@ -134,14 +133,9 @@ public class ShamosHoey {
      * Checks, if 2 line segments are neighbors
      * @param line1 the first line
      * @param line2 the second line
-     * @param numSegments the amount of vertices to consider
      * @return true, if both lines are neighbors, false otherwise
      */
-    private static boolean areNeighbours(LineSegment line1, LineSegment line2, int numSegments) {
-        int id1 = line1.getId();
-        int id2 = line2.getId();
-
-        return (Math.abs(id1 - id2) == 1) ||
-               (Math.abs(id1 - id2) == numSegments - 1);    //special case, first and last segment are also neighbors
+    private static boolean areNeighbours(LineSegment line1, LineSegment line2) {
+        return line1.isNeighbourOf(line2);
     }
 }

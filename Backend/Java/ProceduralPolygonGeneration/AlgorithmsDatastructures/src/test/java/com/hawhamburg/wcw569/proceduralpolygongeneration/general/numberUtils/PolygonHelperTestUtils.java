@@ -16,22 +16,15 @@ final class PolygonHelperTestUtils {
     private PolygonHelperTestUtils() {}
 
     /**
-     * Returns true if the polygon is simple.
-     * Adjacent edges may share their common endpoint,
-     * but may not overlap beyond that endpoint.
+     * Returns true if the polygon is simple under the relaxed rule:
+     * Any edges may share endpoints, but edges may not overlap
+     * beyond a shared endpoint or intersect anywhere else.
      */
     static boolean bruteForceIsSimple(Vector2D[] polygon) {
         int n = polygon.length;
 
         if (n < 3) {
             return false;
-        }
-
-        // Reject zero-length edges.
-        for (int i = 0; i < n; i++) {
-            if (samePoint(polygon[i], polygon[(i + 1) % n])) {
-                return false;
-            }
         }
 
         // Check every pair of edges.
@@ -43,55 +36,57 @@ final class PolygonHelperTestUtils {
                 Vector2D c = polygon[j];
                 Vector2D d = polygon[(j + 1) % n];
 
-                boolean adjacent =
-                        (i + 1) % n == j ||
-                                (j + 1) % n == i;
+                if (!segmentsIntersect(a, b, c, d)) {
+                    continue;
+                }
 
-                if (adjacent) {
-                    // Adjacent edges may touch at their common
-                    // endpoint, but must not overlap beyond it.
-                    Vector2D shared;
-                    Vector2D other1;
-                    Vector2D other2;
+                // Find a shared endpoint, regardless of edge IDs.
+                Vector2D shared = null;
+                Vector2D other1 = null;
+                Vector2D other2 = null;
 
-                    if (samePoint(b, c)) {
-                        shared = b;
-                        other1 = a;
-                        other2 = d;
-                    } else if (samePoint(a, d)) {
-                        shared = a;
-                        other1 = b;
-                        other2 = c;
-                    } else {
-                        // Defensive check for unexpected input.
-                        if (segmentsIntersect(a, b, c, d)) {
-                            return false;
-                        }
-                        continue;
-                    }
+                if (samePoint(a, c)) {
+                    shared = a;
+                    other1 = b;
+                    other2 = d;
+                } else if (samePoint(a, d)) {
+                    shared = a;
+                    other1 = b;
+                    other2 = c;
+                } else if (samePoint(b, c)) {
+                    shared = b;
+                    other1 = a;
+                    other2 = d;
+                } else if (samePoint(b, d)) {
+                    shared = b;
+                    other1 = a;
+                    other2 = c;
+                }
 
-                    if (cross(shared, other1, other2) == 0) {
-                        double dot =
-                                (other1.x() - shared.x())
-                                        * (other2.x() - shared.x())
-                                        + (other1.y() - shared.y())
-                                        * (other2.y() - shared.y());
-
-                        // Same ray from the shared endpoint:
-                        // the edges overlap beyond that point.
-                        if (dot > 0) {
-                            return false;
-                        }
-                    }
-
-                } else if (segmentsIntersect(a, b, c, d)) {
+                // No shared endpoint: the intersection is forbidden.
+                if (shared == null) {
                     return false;
+                }
+
+                // If collinear, reject overlapping edges that extend
+                // along the same ray from their shared endpoint.
+                if (cross(shared, other1, other2) == 0) {
+                    double dot =
+                            (other1.x() - shared.x())
+                                    * (other2.x() - shared.x())
+                                    + (other1.y() - shared.y())
+                                    * (other2.y() - shared.y());
+
+                    if (dot > 0) {
+                        return false;
+                    }
                 }
             }
         }
 
         return true;
     }
+
 
     private static boolean samePoint(Vector2D a, Vector2D b) {
         return a.x() == b.x() && a.y() == b.y();

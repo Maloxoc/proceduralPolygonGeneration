@@ -35,6 +35,15 @@ public class LineSegment {
         return a.y() + t * (b.y() - a.y());
     }
 
+    /**
+     * Checks, if this lineSegment shares a common endpoint with another lineSegment, therefore making them neighbors
+     * @param line2 the other lineSegment
+     * @return true, if they share at least one common point
+     */
+    public boolean isNeighbourOf(LineSegment line2) {
+        return this.a.equals(line2.a) || this.a.equals(line2.b) || this.b.equals(line2.a) || this.b.equals(line2.b);
+    }
+
     /*
     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
     @@@@@@@@@@@@@@@@@@@ GETTER @@@@@@@@@@@@@@@@@@@

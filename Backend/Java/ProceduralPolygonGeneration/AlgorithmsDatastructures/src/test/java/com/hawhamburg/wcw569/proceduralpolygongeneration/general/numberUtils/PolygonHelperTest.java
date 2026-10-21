@@ -1,6 +1,9 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.NotNull;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 
@@ -519,7 +522,67 @@ class PolygonHelperTest {
                     "Failed for polygon: " + Arrays.toString(polygon));
         }
     }
-    @RepeatedTest(1000)
+
+    @RepeatedTest(5)
+    void testBowTieMesh(){
+        Vector2D[] vertices = {
+                new Vector2D(0, 0),
+                new Vector2D(1, 1),
+                new Vector2D(2, 2),
+                new Vector2D(2, 0),
+                new Vector2D(1, 1),
+                new Vector2D(0, 2)
+        };
+
+        HalfEdgeMesh mesh = createBowTieMesh();
+
+        assertTrue(PolygonHelper.isSimpleMesh(mesh));
+        assertTrue(PolygonHelperTestUtils.bruteForceIsSimple(vertices));
+    }
+
+    private static @NotNull HalfEdgeMesh createBowTieMesh() {
+        HalfEdgeMesh mesh = new HalfEdgeMesh();
+        HalfEdgeVertex a = mesh.addVertex(new Vector2D(0, 0));
+        HalfEdgeVertex b = mesh.addVertex(new Vector2D(0, 2));
+        HalfEdgeVertex c = mesh.addVertex(new Vector2D(1, 1));
+        HalfEdgeVertex d = mesh.addVertex(new Vector2D(2, 2));
+        HalfEdgeVertex e = mesh.addVertex(new Vector2D(2, 0));
+
+        mesh.addEdge(a, b);
+        mesh.addEdge(b, c);
+        mesh.addEdge(c, a);
+
+        mesh.addEdge(c, d);
+        mesh.addEdge(d, e);
+        mesh.addEdge(e, c);
+        return mesh;
+    }
+
+    @RepeatedTest(5)
+    void testIncorrectBowTieMesh(){
+        Vector2D[] vertices = {
+                new Vector2D(0, 0),
+                new Vector2D(2, 2),
+                new Vector2D(2, 0),
+                new Vector2D(0, 2)
+        };
+
+        HalfEdgeMesh mesh = new HalfEdgeMesh();
+        HalfEdgeVertex a = mesh.addVertex(new Vector2D(0, 0));
+        HalfEdgeVertex b = mesh.addVertex(new Vector2D(2, 2));
+        HalfEdgeVertex c = mesh.addVertex(new Vector2D(2, 0));
+        HalfEdgeVertex d = mesh.addVertex(new Vector2D(0, 2));
+
+        mesh.addEdge(a, b);
+        mesh.addEdge(b, c);
+        mesh.addEdge(c, d);
+        mesh.addEdge(d, a);
+
+        assertFalse(PolygonHelper.isSimpleMesh(mesh));
+        assertFalse(PolygonHelperTestUtils.bruteForceIsSimple(vertices));
+    }
+
+    @RepeatedTest(2000)
     void testCompareAgainstBruteForceIsSimple(){
         compareAgainstBruteForce(3);
         compareAgainstBruteForce(5);
@@ -551,6 +614,21 @@ class PolygonHelperTest {
                         + "\nBrute force says simple: " + expected
                         + "\nShamos-Hoey says simple: " + actual
         );
+    }
+
+    @RepeatedTest(5)
+    void testEqualLines(){
+        Random random = new Random();
+        Vector2D a = new Vector2D(random.nextInt(-1, 2), random.nextInt(-1, 2));
+        Vector2D b = new Vector2D(random.nextInt(-1, 2), random.nextInt(-1, 2));
+
+        Vector2D[] vertices = {
+                a, b, a
+        };
+
+        boolean samePoint = a.equals(b);
+        assertEquals(samePoint, PolygonHelper.isSimplePolygon(vertices));
+        assertEquals(samePoint, PolygonHelperTestUtils.bruteForceIsSimple(vertices));
     }
 
 
