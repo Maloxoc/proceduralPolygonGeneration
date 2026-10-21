@@ -68,7 +68,11 @@ public class GeometryServiceImpl implements GeometryService {
 
         try (ExecutorService executorService = Executors.newFixedThreadPool(threads)) {
             for (int i = 0; i < max; i++) {
-                futures.add(executorService.submit(() -> new AnalysisSolution(mesh, sample, this.pathService.getImageOutDirectory(), OuterPolygonGenerator.class)));
+                futures.add(executorService.submit(() -> {
+                    SampleEntity copy = sample.copy();
+                    copy.setSampleName(sample.getSampleName() + UUID.randomUUID());
+                    return new AnalysisSolution(mesh, copy, this.pathService.getImageOutDirectory(), OuterPolygonGenerator.class);
+                }));
             }
         }
 
