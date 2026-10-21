@@ -239,6 +239,7 @@ public class GeometryHelper {
 
     @PublicMethod
     public static boolean isSimpleMesh(HalfEdgeMesh mesh) {
+        if (mesh == null) return false;
         int length = mesh.getEdges().size() / 2;
 
         Vector2D[][] lineSegments = new Vector2D[length][2];
