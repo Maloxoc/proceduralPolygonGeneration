@@ -33,11 +33,9 @@ public class AnalysisSolution {
             HalfEdgeMeshGenerator generator = generatorClass.getConstructor(HalfEdgeMesh.class).newInstance(mesh);
             generatedMesh = generator.generate(sample, path);
         } catch (NoSuchMethodException | InvocationTargetException | InstantiationException | IllegalAccessException e) {
-            this.stopWatch.stop();
             log.error("Error while instantiating HalfEdgeMeshGenerator", e);
             generatedMesh = null;
         } catch (ArithmeticException e) {
-            this.stopWatch.stop();
             log.error("Error while generating Half Edge Mesh", e);
             generatedMesh = null;
         }
