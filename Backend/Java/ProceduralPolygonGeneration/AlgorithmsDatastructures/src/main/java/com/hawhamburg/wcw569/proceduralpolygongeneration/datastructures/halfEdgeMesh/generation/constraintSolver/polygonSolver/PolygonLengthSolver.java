@@ -8,8 +8,8 @@ import org.ojalgo.optimisation.ExpressionsBasedModel;
 import org.ojalgo.optimisation.Optimisation;
 import org.ojalgo.optimisation.Variable;
 
-import static com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.PolygonHelper.isCCW;
-import static com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.PolygonHelper.isConvex;
+import static com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.GeometryHelper.isCCW;
+import static com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.GeometryHelper.isConvex;
 
 /**
  * Exposes functionality for solving a polygon given a collection of edge-directions and optionally different constraints.

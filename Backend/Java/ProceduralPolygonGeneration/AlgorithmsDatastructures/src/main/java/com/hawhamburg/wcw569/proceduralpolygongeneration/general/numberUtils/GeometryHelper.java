@@ -25,7 +25,7 @@ import java.util.Set;
  * Duplicate vertices are permitted, provided that at least three distinct
  * vertices remain.</p>
  */
-public class PolygonHelper {
+public class GeometryHelper {
     private static final double EPSILON = 1e-12;
 
     /**
