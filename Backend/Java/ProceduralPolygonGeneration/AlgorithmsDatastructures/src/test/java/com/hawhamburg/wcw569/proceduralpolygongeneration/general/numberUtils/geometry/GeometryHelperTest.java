@@ -10,6 +10,8 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.Random;
 
+import static com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.geometry.GeometryTestUtils.polygon;
+import static com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.geometry.GeometryTestUtils.v;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -388,7 +390,7 @@ class GeometryHelperTest {
         };
 
         assertTrue(GeometryHelper.isSimplePolygon(polygon));
-        assertTrue(GeometryHelperTestUtils.bruteForceIsSimple(polygon));
+        assertTrue(GeometryTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -401,7 +403,7 @@ class GeometryHelperTest {
         };
 
         assertTrue(GeometryHelper.isSimplePolygon(polygon));
-        assertTrue(GeometryHelperTestUtils.bruteForceIsSimple(polygon));
+        assertTrue(GeometryTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -414,7 +416,7 @@ class GeometryHelperTest {
         };
 
         assertFalse(GeometryHelper.isSimplePolygon(polygon));
-        assertFalse(GeometryHelperTestUtils.bruteForceIsSimple(polygon));
+        assertFalse(GeometryTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -428,7 +430,7 @@ class GeometryHelperTest {
         };
 
         assertFalse(GeometryHelper.isSimplePolygon(polygon));
-        assertFalse(GeometryHelperTestUtils.bruteForceIsSimple(polygon));
+        assertFalse(GeometryTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -439,7 +441,7 @@ class GeometryHelperTest {
         };
 
         assertFalse(GeometryHelper.isSimplePolygon(twoPoints));
-        assertFalse(GeometryHelperTestUtils.bruteForceIsSimple(twoPoints));
+        assertFalse(GeometryTestUtils.bruteForceIsSimple(twoPoints));
     }
 
     @RepeatedTest(5)
@@ -454,7 +456,7 @@ class GeometryHelperTest {
         };
 
         assertFalse(GeometryHelper.isSimplePolygon(polygon));
-        assertFalse(GeometryHelperTestUtils.bruteForceIsSimple(polygon));
+        assertFalse(GeometryTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -469,7 +471,7 @@ class GeometryHelperTest {
         };
 
         assertFalse(GeometryHelper.isSimplePolygon(polygon));
-        assertFalse(GeometryHelperTestUtils.bruteForceIsSimple(polygon));
+        assertFalse(GeometryTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -486,7 +488,7 @@ class GeometryHelperTest {
         };
 
         assertTrue(GeometryHelper.isSimplePolygon(polygon));
-        assertTrue(GeometryHelperTestUtils.bruteForceIsSimple(polygon));
+        assertTrue(GeometryTestUtils.bruteForceIsSimple(polygon));
     }
 
     @RepeatedTest(5)
@@ -518,7 +520,7 @@ class GeometryHelperTest {
                     "Failed for polygon: " + Arrays.toString(polygon)
             );
             assertFalse(
-                    GeometryHelperTestUtils.bruteForceIsSimple(polygon),
+                    GeometryTestUtils.bruteForceIsSimple(polygon),
                     "Failed for polygon: " + Arrays.toString(polygon));
         }
     }
@@ -537,7 +539,7 @@ class GeometryHelperTest {
         HalfEdgeMesh mesh = createBowTieMesh();
 
         assertTrue(GeometryHelper.isSimpleMesh(mesh));
-        assertTrue(GeometryHelperTestUtils.bruteForceIsSimple(vertices));
+        assertTrue(GeometryTestUtils.bruteForceIsSimple(vertices));
     }
 
     private static @NotNull HalfEdgeMesh createBowTieMesh() {
@@ -579,7 +581,7 @@ class GeometryHelperTest {
         mesh.addEdge(d, a);
 
         assertFalse(GeometryHelper.isSimpleMesh(mesh));
-        assertFalse(GeometryHelperTestUtils.bruteForceIsSimple(vertices));
+        assertFalse(GeometryTestUtils.bruteForceIsSimple(vertices));
     }
 
     @RepeatedTest(2000)
@@ -598,10 +600,10 @@ class GeometryHelperTest {
 
 
         Vector2D[] polygon =
-                GeometryHelperTestUtils.randomPolygon(bound, random, n);
+                GeometryTestUtils.randomPolygon(bound, random, n);
 
         boolean expected =
-                GeometryHelperTestUtils.bruteForceIsSimple(polygon);
+                GeometryTestUtils.bruteForceIsSimple(polygon);
 
         boolean actual =
                 GeometryHelper.isSimplePolygon(polygon);
@@ -628,34 +630,6 @@ class GeometryHelperTest {
 
         boolean samePoint = a.equals(b);
         assertEquals(samePoint, GeometryHelper.isSimplePolygon(vertices));
-        assertEquals(samePoint, GeometryHelperTestUtils.bruteForceIsSimple(vertices));
-    }
-
-
-    /*
-     * Test helpers
-     */
-
-    private static Vector2D v(double x, double y) {
-        return new Vector2D(x, y);
-    }
-
-    private static Vector2D[] polygon(double... coordinates) {
-        assertEquals(
-                0,
-                coordinates.length % 2,
-                "Polygon coordinates must contain x/y pairs."
-        );
-
-        Vector2D[] result = new Vector2D[coordinates.length / 2];
-
-        for (int i = 0; i < result.length; i++) {
-            result[i] = v(
-                    coordinates[i * 2],
-                    coordinates[i * 2 + 1]
-            );
-        }
-
-        return result;
+        assertEquals(samePoint, GeometryTestUtils.bruteForceIsSimple(vertices));
     }
 }

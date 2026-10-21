@@ -9,7 +9,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.TreeSet;
 
-import static com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.geometry.GeometryHelper.cross;
+import static com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.geometry.PointMath.cross;
 
 /**
  * Implementation of the <a href=https://euro.ecom.cmu.edu/people/faculty/mshamos/1976GeometricIntersection.pdf>Shamos-Hoey-Algorithm</a>
