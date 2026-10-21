@@ -13,7 +13,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdge
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator.TwoStepPolygonGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.PolygonHelper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.geometry.GeometryHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -87,7 +87,7 @@ public class GeometryServiceImpl implements GeometryService {
                 List<HalfEdge> polygonList = polygon.getPolygon();
                 halfEdges.addAll(polygonList);
                 Vector2D[] vertices = polygonList.stream().map(HalfEdge::getStartVertex).map(HalfEdgeVertex::getVector).toArray(Vector2D[]::new);
-                if (!PolygonHelper.isSimplePolygon(vertices)) {
+                if (!GeometryHelper.isSimplePolygon(vertices)) {
                     simple = false;
                     break;
                 }
