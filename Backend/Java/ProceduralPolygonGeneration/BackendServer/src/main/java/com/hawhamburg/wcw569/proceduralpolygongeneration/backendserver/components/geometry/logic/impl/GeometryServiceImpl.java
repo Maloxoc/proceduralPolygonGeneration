@@ -5,13 +5,10 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshGeneratorScanner;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator.OuterPolygonGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator.TwoStepPolygonGenerator;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.geometry.GeometryHelper;
 import lombok.extern.slf4j.Slf4j;
@@ -22,7 +19,10 @@ import org.springframework.util.StopWatch;
 
 import java.lang.reflect.InvocationTargetException;
 import java.text.DecimalFormat;
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.*;
 
 /**
@@ -57,6 +57,7 @@ public class GeometryServiceImpl implements GeometryService {
     //TODO: Unendlichkeitslinien
     //TODO: Vector2D.lenght == 0?
     private HalfEdgeMesh measureCurrentlySelectedPerformance(HalfEdgeMesh mesh, SampleEntity sample){
+        log.info("analysing performance of generation");
         sample.setSampleName((this.pathService.getUniqueName() + "/" + sample.getSampleName()));
 
         int max = 10000;
@@ -78,22 +79,7 @@ public class GeometryServiceImpl implements GeometryService {
             }
 
             iterationCounter++;
-            boolean simple = true;
-
-            Set<HalfEdge> halfEdges = new HashSet<>();
-            for (HalfEdge polygon : lastGeneratedMesh.getEdges()){
-                if (halfEdges.contains(polygon)) continue;
-
-                List<HalfEdge> polygonList = polygon.getPolygon();
-                halfEdges.addAll(polygonList);
-                Vector2D[] vertices = polygonList.stream().map(HalfEdge::getStartVertex).map(HalfEdgeVertex::getVector).toArray(Vector2D[]::new);
-                if (!GeometryHelper.isSimplePolygon(vertices)) {
-                    simple = false;
-                    break;
-                }
-            }
-
-            if (simple){
+            if (GeometryHelper.isSimpleMesh(lastGeneratedMesh)){
                 simpleCount++;
 
                 if (lastGeneratedMesh.equals(mesh)) unchangedCount++;
@@ -113,7 +99,7 @@ public class GeometryServiceImpl implements GeometryService {
     public HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, SampleEntity sample) {
         log.info("Generating new Half Edge Meshes");
 
-        if (sample.getSampleName().equals("analyse")) return measureCurrentlySelectedPerformance(mesh, sample);
+        if (sample.getSampleName().equals("analysis")) return measureCurrentlySelectedPerformance(mesh, sample);
 
         if (!this.pathService.safeImagePath(sample.getSampleName())){
             log.warn("Sample uses an potentially hazardous name, stopping generation");
