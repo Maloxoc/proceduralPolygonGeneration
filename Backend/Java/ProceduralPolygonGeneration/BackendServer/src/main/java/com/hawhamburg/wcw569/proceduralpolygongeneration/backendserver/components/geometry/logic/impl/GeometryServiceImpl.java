@@ -1,5 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.impl;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.AnalysisSolution;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.GeometryService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshCacheService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshGeneratorScanner;
@@ -8,9 +9,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator.OuterPolygonGenerator;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator.TwoStepPolygonGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.numberUtils.geometry.GeometryHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,10 +18,7 @@ import org.springframework.util.StopWatch;
 
 import java.lang.reflect.InvocationTargetException;
 import java.text.DecimalFormat;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.*;
 
 /**
@@ -61,37 +57,61 @@ public class GeometryServiceImpl implements GeometryService {
         sample.setSampleName((this.pathService.getUniqueName() + "/" + sample.getSampleName()));
 
         int max = 10000;
+        int threads = Runtime.getRuntime().availableProcessors();
+
+        StopWatch stopWatch = new StopWatch();
+        stopWatch.start();
+
+
+        List<Future<AnalysisSolution>> futures = new ArrayList<>(max);
+
+        try (ExecutorService executorService = Executors.newFixedThreadPool(threads)) {
+            for (int i = 0; i < max; i++) {
+                futures.add(executorService.submit(() -> new AnalysisSolution(mesh, sample, this.pathService.getImageOutDirectory(), OuterPolygonGenerator.class)));
+            }
+        }
+
+
         int iterationCounter = 0;
         int simpleCount = 0;
         int unchangedCount = 0;
-        StopWatch stopWatch = new StopWatch();
-        stopWatch.start();
+        long minTime = Long.MAX_VALUE;
+        long maxTime = Long.MIN_VALUE;
+
         HalfEdgeMesh lastGeneratedMesh = null;
         HalfEdgeMesh lastGeneratedChangedSimpleMesh = null;
-        for(int i = 0; i < max; i++) {
-            TwoStepPolygonGenerator generator = new OuterPolygonGenerator(mesh);
+        try {
+            for (Future<AnalysisSolution> future : futures) {
+                AnalysisSolution current = future.get();
+                if (!current.isSuccessful()) continue;
+                iterationCounter++;
 
-            try {
-                lastGeneratedMesh = generator.generate(sample, this.pathService.getImageOutDirectory());
-            } catch (ArithmeticException e) {
-                log.error("Error while generating Half Edge Meshes", e);
-                continue;
-            }
-
-            iterationCounter++;
-            if (GeometryHelper.isSimpleMesh(lastGeneratedMesh)){
+                if (!current.isSimpleMesh()) continue;
                 simpleCount++;
+                lastGeneratedMesh = current.getGeneratedMesh();
 
-                if (lastGeneratedMesh.equals(mesh)) unchangedCount++;
-                else lastGeneratedChangedSimpleMesh = lastGeneratedMesh;
+                if (current.isRemainsUnchanged()) unchangedCount++;
+                else {
+                    minTime = Math.min(minTime, current.getGenerationTime());
+                    maxTime = Math.max(maxTime, current.getGenerationTime());
+                    lastGeneratedChangedSimpleMesh = current.getGeneratedMesh();
+                }
             }
+        } catch (ExecutionException e) {
+            throw new IllegalStateException("Interrupted while waiting for generation tasks", e);
+        } catch (InterruptedException e) {
+            throw new IllegalStateException("Generation task failed", e.getCause());
         }
+
+
         stopWatch.stop();
 
         DecimalFormat df = new DecimalFormat("#.##");
         log.info("stopped generation after {} ms", stopWatch.getTotalTimeMillis());
         log.info("{} of {} generated meshes are completely simple ({}%)", simpleCount, iterationCounter, df.format((double) simpleCount / iterationCounter * 100.0));
         log.info("{} of {} simple meshes remain unchanged ({}%)", unchangedCount, simpleCount, df.format((double) unchangedCount / simpleCount * 100.0));
+        log.info("Minimal generation time: {}ms", minTime);
+        log.info("Maximal generation time: {}ms", maxTime);
         return lastGeneratedChangedSimpleMesh != null ? lastGeneratedChangedSimpleMesh : lastGeneratedMesh;
     }
 
