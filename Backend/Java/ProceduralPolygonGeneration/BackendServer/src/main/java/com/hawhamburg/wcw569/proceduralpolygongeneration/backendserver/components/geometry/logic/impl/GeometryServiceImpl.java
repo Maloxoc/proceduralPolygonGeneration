@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.AnalysisSolution;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.TimeSum;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.GeometryService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshCacheService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshGeneratorScanner;
@@ -75,8 +76,9 @@ public class GeometryServiceImpl implements GeometryService {
         int iterationCounter = 0;
         int simpleCount = 0;
         int unchangedCount = 0;
-        long minTime = Long.MAX_VALUE;
-        long maxTime = Long.MIN_VALUE;
+
+        TimeSum changedTime = new TimeSum("generation time for changed, simple meshes");
+        TimeSum simpleTime = new TimeSum("generation time for successful generations");
 
         HalfEdgeMesh lastGeneratedMesh = null;
         HalfEdgeMesh lastGeneratedChangedSimpleMesh = null;
@@ -89,11 +91,11 @@ public class GeometryServiceImpl implements GeometryService {
                 if (!current.isSimpleMesh()) continue;
                 simpleCount++;
                 lastGeneratedMesh = current.getGeneratedMesh();
+                simpleTime.addTime(current.getGenerationTime());
 
                 if (current.isRemainsUnchanged()) unchangedCount++;
                 else {
-                    minTime = Math.min(minTime, current.getGenerationTime());
-                    maxTime = Math.max(maxTime, current.getGenerationTime());
+                    changedTime.addTime(current.getGenerationTime());
                     lastGeneratedChangedSimpleMesh = current.getGeneratedMesh();
                 }
             }
@@ -110,8 +112,8 @@ public class GeometryServiceImpl implements GeometryService {
         log.info("stopped generation after {} ms", stopWatch.getTotalTimeMillis());
         log.info("{} of {} generated meshes are completely simple ({}%)", simpleCount, iterationCounter, df.format((double) simpleCount / iterationCounter * 100.0));
         log.info("{} of {} simple meshes remain unchanged ({}%)", unchangedCount, simpleCount, df.format((double) unchangedCount / simpleCount * 100.0));
-        log.info("Minimal generation time: {}ms", minTime);
-        log.info("Maximal generation time: {}ms", maxTime);
+        log.info("{}", changedTime);
+        log.info("{}", simpleTime);
         return lastGeneratedChangedSimpleMesh != null ? lastGeneratedChangedSimpleMesh : lastGeneratedMesh;
     }
 
