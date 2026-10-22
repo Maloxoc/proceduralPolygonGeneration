@@ -78,8 +78,9 @@ public class GeometryServiceImpl implements GeometryService {
         int simpleCount = 0;
         int unchangedCount = 0;
 
+        TimeSum successfulTime = new TimeSum("successful execution time");
+        TimeSum simpleTime = new TimeSum("generation time for simple generations");
         TimeSum changedTime = new TimeSum("generation time for changed, simple meshes");
-        TimeSum simpleTime = new TimeSum("generation time for successful generations");
 
         HalfEdgeMesh lastGeneratedMesh = null;
         HalfEdgeMesh lastGeneratedChangedSimpleMesh = null;
@@ -88,6 +89,7 @@ public class GeometryServiceImpl implements GeometryService {
                 AnalysisSolution current = future.get();
                 if (!current.isSuccessful()) continue;
                 iterationCounter++;
+                successfulTime.addTime(current.getGenerationTime());
 
                 if (!current.isSimpleMesh()) continue;
                 simpleCount++;
@@ -111,10 +113,12 @@ public class GeometryServiceImpl implements GeometryService {
 
         DecimalFormat df = new DecimalFormat("#.##");
         log.info("stopped generation after {} ms", stopWatch.getTotalTimeMillis());
+        log.info("{} of {} generations were successful ({}%)", iterationCounter, max, df.format((double) iterationCounter / max * 100.0));
         log.info("{} of {} generated meshes are completely simple ({}%)", simpleCount, iterationCounter, df.format((double) simpleCount / iterationCounter * 100.0));
         log.info("{} of {} simple meshes remain unchanged ({}%)", unchangedCount, simpleCount, df.format((double) unchangedCount / simpleCount * 100.0));
-        log.info("{}", changedTime);
+        log.info("{}", successfulTime);
         log.info("{}", simpleTime);
+        log.info("{}", changedTime);
         return lastGeneratedChangedSimpleMesh != null ? lastGeneratedChangedSimpleMesh : lastGeneratedMesh;
     }
 
