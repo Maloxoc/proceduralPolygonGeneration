@@ -28,6 +28,10 @@ import java.util.*;
 @TypeHierarchy("stepped")
 @PublicClass
 public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
+
+    // lines have a minimal length of 5 to avoid rounding errors (points are snapped to nearest integer value).
+    // 2 should suffice to account for floating point errors encountered while solving for the polygon, but 5 will be enough
+    static final double lowerBound = 5.0;
     final NumberIdDictionary directionDictionary;
     private static final Vector2D REFERENCE_VECTOR = Vector2D.RIGHT;
 

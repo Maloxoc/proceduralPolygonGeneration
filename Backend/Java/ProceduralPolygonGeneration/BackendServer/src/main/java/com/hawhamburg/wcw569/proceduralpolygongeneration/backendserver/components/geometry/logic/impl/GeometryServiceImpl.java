@@ -52,7 +52,6 @@ public class GeometryServiceImpl implements GeometryService {
     //TODO: Für Online Generation nicht geeignet, offline vielleicht schon
     //TODO: Analysieren, was mit und ohne Globalem Constraint passiert
     //TODO: Unendlichkeitslinien
-    //TODO: Vector2D.lenght == 0?
     private HalfEdgeMesh measureCurrentlySelectedPerformance(HalfEdgeMesh mesh, SampleEntity sample){
         log.info("analysing performance of generation");
         sample.setSampleName((this.pathService.getUniqueName() + "/" + sample.getSampleName()));

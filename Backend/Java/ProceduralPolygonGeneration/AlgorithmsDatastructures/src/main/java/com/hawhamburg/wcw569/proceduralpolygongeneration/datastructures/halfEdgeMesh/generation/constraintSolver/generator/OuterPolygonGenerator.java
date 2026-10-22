@@ -37,6 +37,6 @@ public class OuterPolygonGenerator extends TwoStepPolygonGenerator{
 
     @Override
     PolygonSolution solve(Vector2D[] directions, double[] desiredLengths, Generation generation) throws NoFeasibleSolutionException {
-        return PolygonLengthSolver.solve(directions, desiredLengths, 1);
+        return PolygonLengthSolver.solve(directions, desiredLengths, lowerBound);
     }
 }

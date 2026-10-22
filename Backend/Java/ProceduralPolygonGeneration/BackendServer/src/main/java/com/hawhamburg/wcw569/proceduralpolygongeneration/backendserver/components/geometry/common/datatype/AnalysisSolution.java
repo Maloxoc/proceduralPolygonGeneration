@@ -35,9 +35,6 @@ public class AnalysisSolution {
         } catch (NoSuchMethodException | InvocationTargetException | InstantiationException | IllegalAccessException e) {
             log.error("Error while instantiating HalfEdgeMeshGenerator", e);
             generatedMesh = null;
-        } catch (ArithmeticException e) {
-            log.error("Error while generating Half Edge Mesh", e);
-            generatedMesh = null;
         }
 
         this.generatedMesh = generatedMesh;
