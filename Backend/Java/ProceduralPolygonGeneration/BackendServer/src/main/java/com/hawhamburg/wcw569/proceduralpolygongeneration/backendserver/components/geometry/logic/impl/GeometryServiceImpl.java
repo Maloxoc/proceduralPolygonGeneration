@@ -49,9 +49,7 @@ public class GeometryServiceImpl implements GeometryService {
     }
 
     //TODO: hard coded to OuterPolygonGenerator
-    //TODO: Für Online Generation nicht geeignet, offline vielleicht schon
     //TODO: Analysieren, was mit und ohne Globalem Constraint passiert
-    //TODO: Unendlichkeitslinien
     private HalfEdgeMesh measureCurrentlySelectedPerformance(HalfEdgeMesh mesh, SampleEntity sample){
         log.info("analysing performance of generation");
         sample.setSampleName((this.pathService.getUniqueName() + "/" + sample.getSampleName()));

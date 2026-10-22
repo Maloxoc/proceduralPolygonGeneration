@@ -22,6 +22,9 @@ TODO:
     Schwierigkeiten, die bereits bei der Einhaltung der lokalen Eigenschaften in einem 2-Dimensionalen Polygon aufgetreten sind,
     wurde dieses Ziel verworfen. Diese Anwendung könnte Gegenstand einer weiteren Untersuchung dieses Ansatzes sein, müsste aber der
     Stabilisierung des Grundansatzes angeschlossen werden."
+TODO:
+    Für Online Generation nicht geeignet, offline vielleicht schon
+    Unendlichkeitslinien werden dadurch ausgelöst, dass nicht jede Richtung in der generierten Sequenz vorkommt. Das ist ein Feature, sollte aber irgendwie unterdrückt werden
 
 Aus WIP.java:
 TODO: Je größer die Zahlen in OJAlgo, desto schneller?
