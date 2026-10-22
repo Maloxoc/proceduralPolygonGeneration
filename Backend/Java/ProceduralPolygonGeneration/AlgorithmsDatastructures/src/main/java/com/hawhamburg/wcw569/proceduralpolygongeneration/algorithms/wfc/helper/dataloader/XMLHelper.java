@@ -56,7 +56,7 @@ public final class XMLHelper {
      * @param names Names of the child elements to include.
      * @return List of child elements with matching names.
      */
-    public static List<Element> elements(Element element, String... names){
+    static List<Element> elements(Element element, String... names){
         List<Element> result = new ArrayList<>();
         NodeList nodes = element.getChildNodes();
 
@@ -80,7 +80,7 @@ public final class XMLHelper {
      * @throws IOException if the File can not be read
      * @throws SAXException if the file is malformed
      */
-    public static Element getRoot(File xmlFile) throws IOException, SAXException {
+    static Element getRoot(File xmlFile) throws IOException, SAXException {
         Document document = XMLHelper.builder.parse(xmlFile);
         document.getDocumentElement().normalize();
         return document.getDocumentElement();

@@ -17,7 +17,7 @@ public class BitmapConverter {
      * @param height the desired height
      * @return a 2D bitmap
      */
-    public static int[][] to2D(int[] bitmapData, int width, int height) {
+    private static int[][] to2D(int[] bitmapData, int width, int height) {
         int[][] bitmap = new int[height][width];
         int prev = 0;
         int counter = 0;
@@ -37,7 +37,7 @@ public class BitmapConverter {
      * @param filename the name of the file
      * @throws IOException if an error occurs while saving the bitmap
      */
-    public static void saveBitmap(int[][] bitmap, Path path, String filename) throws IOException {
+    private static void saveBitmap(int[][] bitmap, Path path, String filename) throws IOException {
         try {
             BitmapMapIO.save(bitmap, path, filename);
         } catch (IOException ioe){
