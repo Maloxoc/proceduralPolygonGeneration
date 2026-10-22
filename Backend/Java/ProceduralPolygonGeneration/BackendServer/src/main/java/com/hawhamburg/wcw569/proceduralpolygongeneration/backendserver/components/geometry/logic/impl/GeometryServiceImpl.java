@@ -125,7 +125,7 @@ public class GeometryServiceImpl implements GeometryService {
     public HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, SampleEntity sample) {
         log.info("Generating new Half Edge Meshes");
 
-        if (sample.getSampleName().equals("analysis")) return measureCurrentlySelectedPerformance(mesh, sample);
+        if (sample.getSampleName().contains("analysis")) return measureCurrentlySelectedPerformance(mesh, sample);
 
         if (!this.pathService.safeImagePath(sample.getSampleName())){
             log.warn("Sample uses an potentially hazardous name, stopping generation");
