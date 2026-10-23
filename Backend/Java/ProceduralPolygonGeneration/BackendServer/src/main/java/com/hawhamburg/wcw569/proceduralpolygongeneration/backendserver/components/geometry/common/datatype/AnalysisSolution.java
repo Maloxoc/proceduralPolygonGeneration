@@ -1,5 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype;
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.LogField;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.Loggable;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
@@ -15,9 +17,7 @@ import java.nio.file.Path;
  * Stores data gathered by generating a new mesh
  */
 @Slf4j
-public class AnalysisSolution {
-    private final StopWatch stopWatch = new StopWatch();
-
+public class AnalysisSolution extends Loggable {
     @Getter
     private final HalfEdgeMesh generatedMesh;
     @Getter
@@ -25,8 +25,13 @@ public class AnalysisSolution {
     @Getter
     private final boolean remainsUnchanged;
 
+    @Getter
+    @LogField
+    private final long generationTime;
+
     public AnalysisSolution(HalfEdgeMesh mesh, Sample sample, Path path, Class<? extends HalfEdgeMeshGenerator> generatorClass) {
-        this.stopWatch.start();
+        StopWatch stopWatch = new StopWatch();
+        stopWatch.start();
 
         HalfEdgeMesh generatedMesh;
         try {
@@ -41,14 +46,11 @@ public class AnalysisSolution {
 
         this.isSimpleMesh = GeometryHelper.isSimpleMesh(generatedMesh);
         this.remainsUnchanged = mesh.equals(generatedMesh);
-        this.stopWatch.stop();
+        stopWatch.stop();
+        this.generationTime = stopWatch.getTotalTimeMillis();
     }
 
     public boolean isSuccessful(){
         return this.generatedMesh != null;
-    }
-
-    public long getGenerationTime(){
-        return this.stopWatch.getTotalTimeMillis();
     }
 }

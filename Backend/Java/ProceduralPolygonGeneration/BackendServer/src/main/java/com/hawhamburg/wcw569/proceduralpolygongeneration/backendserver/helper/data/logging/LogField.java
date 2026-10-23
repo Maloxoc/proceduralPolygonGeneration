@@ -13,12 +13,12 @@ import java.lang.annotation.Target;
  */
 @Target({ElementType.FIELD})
 @Retention(RetentionPolicy.RUNTIME)
-@interface LogField {
+public @interface LogField {
 
     /**
      * The key under which the datum will be logged
      */
-    String value() default "";
+    String name() default "";
 
     Class<? extends FieldFormatter> format() default DefaultFormatter.class;
 }

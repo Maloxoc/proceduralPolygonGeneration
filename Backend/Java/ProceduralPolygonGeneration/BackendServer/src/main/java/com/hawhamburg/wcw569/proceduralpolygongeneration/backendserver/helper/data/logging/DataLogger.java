@@ -21,25 +21,25 @@ public abstract class DataLogger<T extends Loggable> implements AutoCloseable{
     private final int writeThreshold;
     private int size = 0;
 
-    public DataLogger(Path path, T instance) throws IOException {
-        this(path, instance, 100);
+    public DataLogger(Path path, Class<T> template) throws IOException {
+        this(path, template, 100);
     }
 
-    private DataLogger(Path path, T instance, int writeThreshold) throws IOException {
+    private DataLogger(Path path, Class<T> template, int writeThreshold) throws IOException {
         this.values = new LinkedHashMap<>();
         this.writeThreshold = writeThreshold;
 
         Path parent = path.getParent();
         if (!parent.toFile().exists() && !parent.toFile().mkdirs()) throw new IOException("Couldn't create directory");
         this.writer = Files.newBufferedWriter(path, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-        this.init(instance);
+        this.init(template);
     }
 
     /**
      * Initializes the Logger
      */
-    private void init(T instance) throws IOException {
-        for (String header : instance.getDataHeaders()){
+    private void init(Class<T> template) throws IOException {
+        for (String header : Loggable.getDataHeaders(template)){
             this.values.put(header, new ArrayList<>());
         }
 
@@ -76,7 +76,7 @@ public abstract class DataLogger<T extends Loggable> implements AutoCloseable{
         int i = 0;
         while (i++ < this.size){
             for (String key : this.values.keySet()) {
-                String value = this.values.get(key).get(i);
+                String value = this.values.get(key).get(i - 1);
                 this.writeEntry(key, value);
             }
 

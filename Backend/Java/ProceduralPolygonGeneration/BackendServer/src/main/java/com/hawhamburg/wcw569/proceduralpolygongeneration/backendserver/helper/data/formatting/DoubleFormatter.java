@@ -8,7 +8,7 @@ import java.util.Locale;
  * Used to round doubles and floats
  */
 public class DoubleFormatter implements FieldFormatter{
-    private final static DecimalFormat f = new DecimalFormat("#,##", new DecimalFormatSymbols(Locale.GERMAN));
+    private final static DecimalFormat f = new DecimalFormat("#.##", new DecimalFormatSymbols(Locale.GERMAN));
 
     @Override
     public String format(Object value) {

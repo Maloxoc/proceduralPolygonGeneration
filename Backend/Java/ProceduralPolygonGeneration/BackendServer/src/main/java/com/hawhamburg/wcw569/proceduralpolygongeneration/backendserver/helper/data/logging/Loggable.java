@@ -21,11 +21,11 @@ public abstract class Loggable {
      * Gathers all names from fields marked with {@link LogField}
      * @return a sequential list of attribute-names to log
      */
-    List<String> getDataHeaders(){
-        Class<?> clazz = this.getClass();
+    static List<String> getDataHeaders(Class<? extends Loggable> startingPoint){
+        Class<?> clazz = startingPoint;
         List<String> headers = new ArrayList<>();
         while (Loggable.class.isAssignableFrom(clazz)){
-            headers.addAll(0, this.getDataHeaders(clazz));
+            headers.addAll(0, _getDataHeaders(clazz));
             clazz = clazz.getSuperclass();
         }
 
@@ -52,13 +52,13 @@ public abstract class Loggable {
      * @param clazz the class to gather the names from
      * @return a sequential list of attribute names within the given class
      */
-    private List<String> getDataHeaders(Class<?> clazz){
+    private static List<String> _getDataHeaders(Class<?> clazz){
         List<String> headers = new ArrayList<>();
         for (Field field : clazz.getDeclaredFields()) {
             if (field.isAnnotationPresent(LogField.class)) {
                 LogField annotation = field.getAnnotation(LogField.class);
 
-                String headerName = annotation.value();
+                String headerName = annotation.name();
                 if (headerName.isEmpty()) headerName = field.getName();
 
                 headers.add(headerName);
@@ -81,7 +81,7 @@ public abstract class Loggable {
                 field.setAccessible(true);
                 LogField annotation = field.getAnnotation(LogField.class);
 
-                String headerName = annotation.value();
+                String headerName = annotation.name();
                 if (headerName.isEmpty()) headerName = field.getName();
 
                 FieldFormatter formatter;
@@ -92,10 +92,9 @@ public abstract class Loggable {
                     formatter = new DefaultFormatter();
                 }
 
-                Object wrapper = new Object();
                 String representation = "";
                 try {
-                    representation = formatter.format(field.get(wrapper));
+                    representation = formatter.format(field.get(this));
                 } catch (IllegalAccessException e) {
                     log.error("Error while accessing field", e);
                 }
