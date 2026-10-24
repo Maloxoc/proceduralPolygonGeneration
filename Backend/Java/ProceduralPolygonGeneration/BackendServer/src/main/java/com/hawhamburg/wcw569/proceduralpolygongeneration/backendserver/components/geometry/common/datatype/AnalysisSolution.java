@@ -1,7 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.LogField;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.Loggable;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.annotations.LogField;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
@@ -17,7 +16,7 @@ import java.nio.file.Path;
  * Stores data gathered by generating a new mesh
  */
 @Slf4j
-public class AnalysisSolution extends Loggable {
+public class AnalysisSolution {
     @Getter
     private final HalfEdgeMesh generatedMesh;
     @Getter

@@ -1,21 +1,24 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.concrete;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.DataLogger;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.Loggable;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.writer.CSVRowWriter;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.util.Locale;
 
 /**
- * Logs data in a CSV file
+ * Logs data in a CSV file. Appends ".csv" to the path if it is missing, creates missing
+ * directories and writes the header only into new or empty files.
  */
-public class CSVDataLogger<T extends Loggable> extends DataLogger<T> {
-    private static final char DEFAULT_SEPARATOR = ';';
-    private boolean firstInLine = true;
+public class CSVDataLogger<T> extends DataLogger<T> {
 
-    public CSVDataLogger(Path path, Class<T> template) throws IOException {
-        super(getCSVPath(path), template);
+    public CSVDataLogger(Path path, Class<T> type) throws IOException {
+        this(path, type, CSVRowWriter.DEFAULT_SEPARATOR);
+    }
+
+    private CSVDataLogger(Path path, Class<T> type, char separator) throws IOException {
+        super(type, CSVRowWriter.open(withCSVExtension(path), separator));
     }
 
     /**
@@ -23,45 +26,8 @@ public class CSVDataLogger<T extends Loggable> extends DataLogger<T> {
      * @param path the path to check
      * @return a path ending with ".csv"
      */
-    private static Path getCSVPath(Path path) {
-        if (!path.getFileName().toString().toLowerCase().endsWith(".csv")) path = Paths.get(path + ".csv");
-        return path;
-    }
-
-    @Override
-    protected void prepareFile() throws IOException {
-        this.firstInLine = true;
-        for(String header : this.getHeaders()) {
-            this.addString(header);
-        }
-
-        this.endLine();
-    }
-
-    /**
-     * Writes a single value into the file
-     * @param string the value to write
-     * @throws IOException if an error occurs while writing
-     */
-    private void addString(String string) throws IOException {
-        if (firstInLine) firstInLine = false;
-        else this.writer.write(DEFAULT_SEPARATOR);
-        this.writer.write(string);
-    }
-
-    @Override
-    protected void writeEntry(String key, String value) throws IOException {
-        this.addString(value);
-    }
-
-    @Override
-    protected void endLine() throws IOException {
-        this.writer.newLine();
-        this.firstInLine = true;
-    }
-
-    @Override
-    protected void finish() throws IOException {
-        endLine();
+    private static Path withCSVExtension(Path path) {
+        String name = path.getFileName().toString();
+        return name.toLowerCase(Locale.ROOT).endsWith(".csv") ? path : path.resolveSibling(name + ".csv");
     }
 }

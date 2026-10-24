@@ -1,122 +1,77 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging;
 
-import java.io.BufferedWriter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.annotations.LogField;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.annotations.LogMethod;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.column.Column;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.column.ColumnResolver;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.writer.RowWriter;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.NotNull;
+
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
- * Utility class used to log {@link Loggable} data into different data formats
- * @param <T> The data to log
- *           TODO: remove T instance from constructor
+ * Utility class used to log arbitrary data annotated with {@link LogField} or
+ * {@link LogMethod} into different data formats. Logs are not thread-safe.
+ * @param <T> The class to log. Must contain at least one {@link LogField} or {@link LogMethod} member in its hierarchy.
  */
-public abstract class DataLogger<T extends Loggable> implements AutoCloseable{
-    protected final BufferedWriter writer;
-    private final Map<String, List<String>> values;
-    private final int writeThreshold;
-    private int size = 0;
-
-    public DataLogger(Path path, Class<T> template) throws IOException {
-        this(path, template, 100);
-    }
-
-    private DataLogger(Path path, Class<T> template, int writeThreshold) throws IOException {
-        this.values = new LinkedHashMap<>();
-        this.writeThreshold = writeThreshold;
-
-        Path parent = path.getParent();
-        if (!parent.toFile().exists() && !parent.toFile().mkdirs()) throw new IOException("Couldn't create directory");
-        this.writer = Files.newBufferedWriter(path, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-        this.init(template);
-    }
+public abstract class DataLogger<T> implements AutoCloseable{
+    private final List<Column> columns;
+    private final RowWriter writer;
 
     /**
-     * Initializes the Logger
+     * @param template the class to log, only used to read the annotations
+     * @param writer the destination. Closed by {@link #close()} or on failures
+     * @throws IllegalArgumentException if {@code template} has no loggable members or an invalid setup
      */
-    private void init(Class<T> template) throws IOException {
-        for (String header : Loggable.getDataHeaders(template)){
-            this.values.put(header, new ArrayList<>());
+    public DataLogger(Class<T> template, @NotNull RowWriter writer) throws IOException {
+        this.writer = writer;
+        try {
+            this.columns = ColumnResolver.resolve(template);
+            writer.writeHeader(this.getHeaders());
+        } catch (IOException | RuntimeException e) {
+            try {
+                writer.close();
+            } catch (IOException closeFailure) {
+                e.addSuppressed(closeFailure);
+            }
+
+            throw e;
         }
-
-        this.prepareFile();
     }
 
     /**
-     * Prepares the file, e.g. by adding initial values
-     */
-    protected abstract void prepareFile() throws IOException;
-
-    /**
-     * Adds a new entry to the logger. If at least {@link #writeThreshold} elements have accumulated,
-     * the logger will be {@link #flush}ed
+     * Appends one entry. The whole row is computed before anything is written,
+     * failing methods do not leave half-written lines behind
      * @param loggable the new entry
      */
-    public void log(T loggable) throws IOException {
-        Map<String, String> data = loggable.getData();
-        for (String key : data.keySet()){
-            this.values.get(key).add(data.get(key));
+    public void log(@NotNull T loggable) throws IOException {
+        List<String> row = new ArrayList<>(this.columns.size());
+        for (Column column : this.columns) {
+            row.add(column.render(loggable));
         }
 
-        size++;
-        if (this.size > this.writeThreshold){
-            flush();
-        }
+        this.writer.writeRow(row);
     }
 
     /**
      * Writes all accumulated data to the designated output file
      */
     private void flush() throws IOException {
-
-        int i = 0;
-        while (i++ < this.size){
-            for (String key : this.values.keySet()) {
-                String value = this.values.get(key).get(i - 1);
-                this.writeEntry(key, value);
-            }
-
-            this.endLine();
-        }
-
-        for (List<String> value : this.values.values()){
-            value.clear();
-        }
-        this.size = 0;
+        this.writer.flush();
     }
-
-    /**
-     * Adds the key-value-pair to the file
-     * @param key the key
-     * @param value the value
-     */
-    protected abstract void writeEntry(String key, String value) throws IOException;
-
-    /**
-     * Ends the current line
-     */
-    protected abstract void endLine() throws IOException;
 
     @Override
     public void close() throws IOException {
-        flush();
-        finish();
+        this.flush();
         this.writer.close();
     }
 
     /**
-     * finishes the file
-     */
-    protected abstract void finish() throws IOException;
-
-    /**
      * @return a list of all attribute's names handled by this logger
      */
-    protected List<String> getHeaders(){
-        return new ArrayList<>(this.values.keySet());
+    private List<String> getHeaders(){
+        return this.columns.stream().map(Column::name).toList();
     }
 }
