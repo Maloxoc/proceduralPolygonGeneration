@@ -171,7 +171,9 @@ public class GeometryServiceImpl implements GeometryService {
      */
     private Map<String, HalfEdgeMesh> runGenerationForTransformers(HalfEdgeMesh mesh, SampleEntity sample) {
         Map<String, HalfEdgeMesh> generatedMeshes = new HashMap<>();
-        try (ExecutorService executor = Executors.newFixedThreadPool(this.availableGenerators.size())) {
+
+        int cores = Runtime.getRuntime().availableProcessors();
+        try (ExecutorService executor = Executors.newFixedThreadPool(Math.min(this.availableGenerators.size(), cores))) {
             Map<String, Future<HalfEdgeMesh>> futures = new HashMap<>();
 
             for (Class<? extends HalfEdgeMeshGenerator> generatorClass : this.availableGenerators) {
