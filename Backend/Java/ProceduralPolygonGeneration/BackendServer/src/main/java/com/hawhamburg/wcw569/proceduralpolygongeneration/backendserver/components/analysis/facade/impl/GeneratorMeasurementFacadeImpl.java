@@ -36,7 +36,7 @@ class GeneratorMeasurementFacadeImpl implements GeneratorMeasurementFacade {
         if (!this.pathService.safeDataPath(path)) throw new IllegalArgumentException("Path not found");
 
         Class<? extends HalfEdgeMeshGenerator> generator = this.meshGeneratorScanner.getMeshGenerator(generatorDescriptor);
-        Path dataPath = this.pathService.getDataOutDirectory().resolve(path).resolve(this.pathService.getUniqueName());
+        Path dataPath = this.pathService.getDataOutDirectory().resolve(path).resolve(generatorDescriptor.replace('.', '/')).resolve(this.pathService.getUniqueName());
         Path imagePath = this.pathService.getImageOutDirectory();
 
         HalfEdgeMesh template = analysisTaskDTO.getMesh();
