@@ -7,6 +7,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshGeneratorScanner;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.concrete.CSVDataLogger;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator.OuterPolygonGenerator;
@@ -17,6 +18,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StopWatch;
 
+import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.text.DecimalFormat;
 import java.util.*;
@@ -84,9 +86,11 @@ public class GeometryServiceImpl implements GeometryService {
 
         HalfEdgeMesh lastGeneratedMesh = null;
         HalfEdgeMesh lastGeneratedChangedSimpleMesh = null;
-        try {
+
+        try (CSVDataLogger<AnalysisSolution> logger = new CSVDataLogger<>(this.pathService.getZIPOutDirectory().resolve(this.pathService.getUniqueName()), AnalysisSolution.class)) {
             for (Future<AnalysisSolution> future : futures) {
                 AnalysisSolution current = future.get();
+                logger.log(current);
                 if (!current.isSuccessful()) continue;
                 iterationCounter++;
                 successfulTime.addTime(current.getGenerationTime());
@@ -106,6 +110,8 @@ public class GeometryServiceImpl implements GeometryService {
             throw new IllegalStateException("Interrupted while waiting for generation tasks", e);
         } catch (InterruptedException e) {
             throw new IllegalStateException("Generation task failed", e.getCause());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
 
 

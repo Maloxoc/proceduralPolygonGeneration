@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.annotations.LogField;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.annotations.LogMethod;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
@@ -20,8 +21,10 @@ public class AnalysisSolution {
     @Getter
     private final HalfEdgeMesh generatedMesh;
     @Getter
+    @LogField
     private final boolean isSimpleMesh;
     @Getter
+    @LogField
     private final boolean remainsUnchanged;
 
     @Getter
@@ -49,6 +52,7 @@ public class AnalysisSolution {
         this.generationTime = stopWatch.getTotalTimeMillis();
     }
 
+    @LogMethod(order = -1)
     public boolean isSuccessful(){
         return this.generatedMesh != null;
     }
