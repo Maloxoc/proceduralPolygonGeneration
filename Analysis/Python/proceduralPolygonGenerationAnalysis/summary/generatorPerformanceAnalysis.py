@@ -309,25 +309,33 @@ def summarize_and_show(files: list[tuple[str, Path]]):
     show_summary(summary_frames)
 
 
-def summarize_path(path: Path, named=False):
+def gather_correct_files(path: Path, sub_path: Path, named: bool = False) -> list[tuple[str, Path]]:
     files: list[tuple[str, Path]] = []
     for file in path.iterdir():
-        if file.suffix == ".csv" and file.stem.lower().find("summary") < 0:
-            name = file.stem.lower()
-            if named:
-                name = input(f"name of {name}: ")
-            files.append((name, file))
+        name = file.stem.lower()
+        if file.is_file():
+            if file.suffix == ".csv" and file.stem.lower().find("summary") < 0:
+                if named:
+                    name = input(f"name of {sub_path.joinpath(name)}: ")
+                files.append((name, file))
 
+        elif file.is_dir():
+            files.extend(gather_correct_files(file, sub_path.joinpath(name), named))
+
+    return files
+
+
+def summarize_path(path: Path, named=False):
+    files: list[tuple[str, Path]] = gather_correct_files(path, Path(), named)
     summarize_and_show(files)
 
 
 if __name__ == '__main__':
     arguments = sys.argv[1:]
-    named = False
+    is_named = False
 
     for arg in arguments:
         if arg == "--toggle_named":
-            named = not named
+            is_named = not is_named
         else:
-            summarize_path(Path(arg), named)
-
+            summarize_path(Path(arg), is_named)
