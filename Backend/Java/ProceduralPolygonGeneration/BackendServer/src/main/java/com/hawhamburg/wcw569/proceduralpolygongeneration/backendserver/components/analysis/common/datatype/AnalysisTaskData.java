@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.analysis.common.datatype;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.annotations.LogField;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.annotations.LogMethod;
@@ -17,7 +17,7 @@ import java.nio.file.Path;
  * Stores data gathered by generating a new mesh
  */
 @Slf4j
-public class AnalysisSolution {
+public class AnalysisTaskData {
     @Getter
     private final HalfEdgeMesh generatedMesh;
     @Getter
@@ -31,7 +31,7 @@ public class AnalysisSolution {
     @LogField
     private final long generationTime;
 
-    public AnalysisSolution(HalfEdgeMesh mesh, Sample sample, Path path, Class<? extends HalfEdgeMeshGenerator> generatorClass) {
+    public AnalysisTaskData(HalfEdgeMesh mesh, Sample sample, Path path, Class<? extends HalfEdgeMeshGenerator> generatorClass) {
         StopWatch stopWatch = new StopWatch();
         stopWatch.start();
 

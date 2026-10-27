@@ -35,6 +35,9 @@ class PathServiceImpl implements PathService {
     @Value("${path.out.images}")
     private String imageOutPath;
 
+    @Value("${path.out.data}")
+    private String dataOutPath;
+
     @Value("${path.out.zip}")
     private String zipOutPath;
 
@@ -46,6 +49,7 @@ class PathServiceImpl implements PathService {
     private Path absoluteExtractedPath;
     private Path absoluteImagePath;
     private Path absoluteZIPPath;
+    private Path absoluteDataPath;
     private final ResourceUnpackService resourceUnpackService;
 
     @Autowired
@@ -66,6 +70,11 @@ class PathServiceImpl implements PathService {
     @Override
     public Path getImageOutDirectory() {
         return this.absoluteImagePath;
+    }
+
+    @Override
+    public Path getDataOutDirectory() {
+        return this.absoluteDataPath;
     }
 
     @Override
@@ -102,6 +111,11 @@ class PathServiceImpl implements PathService {
     }
 
     @Override
+    public boolean safeDataPath(@NonNull String toCheck) {
+        return this.isSafe(Path.of(this.imageOutPath, toCheck));
+    }
+
+    @Override
     public boolean isSafe(@NonNull Path toCheck) {
         Path normalized = toCheck.normalize();
         if (normalized.isAbsolute()) return false;
@@ -134,6 +148,7 @@ class PathServiceImpl implements PathService {
         this.absoluteExtractedPath = this.absoluteGeneratedPath.resolve(this.unpackedPath).resolve(this.extractedBasePath);
         this.absoluteImagePath = this.absoluteGeneratedPath.resolve(this.imageOutPath);
         this.absoluteZIPPath = this.absoluteGeneratedPath.resolve(this.zipOutPath);
+        this.absoluteDataPath = this.absoluteGeneratedPath.resolve(this.dataOutPath);
 
         createDirectories();
 

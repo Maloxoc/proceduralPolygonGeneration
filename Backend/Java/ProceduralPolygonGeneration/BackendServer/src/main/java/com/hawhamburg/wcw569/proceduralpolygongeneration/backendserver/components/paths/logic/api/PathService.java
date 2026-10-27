@@ -25,6 +25,11 @@ public interface PathService {
     Path getImageOutDirectory();
 
     /**
+     * @return the common output directory
+     */
+    Path getDataOutDirectory();
+
+    /**
      * @return the zip output directory
      */
     Path getZIPOutDirectory();
@@ -42,6 +47,13 @@ public interface PathService {
      * @return true, if the given String is safe (the path is not absolute and not leaving the designated location), false otherwise
      */
     boolean safeImagePath(@NonNull String toCheck);
+
+    /**
+     * Checks, if the resulting path of a String could potentially reference any directory outside the data directory.
+     * @param toCheck the String representation of a Path
+     * @return true, if the given String is safe (the path is not absolute and not leaving the designated location), false otherwise
+     */
+    boolean safeDataPath(@NonNull String toCheck);
 
     /**
      * Checks, if a given path could potentially reference any directory outside the image directory.

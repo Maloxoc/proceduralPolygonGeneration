@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.analysis.common.datatype.helper;
 
 import java.text.DecimalFormat;
 
