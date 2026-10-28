@@ -56,8 +56,6 @@ def add_time_chart(fig: go.Figure, data: pd.DataFrame,
         col=col,
     )
 
-    return fig
-
 
 def add_time_histogram(fig: go.Figure, data: pd.DataFrame,
                        median: float, mean: float,
@@ -119,7 +117,7 @@ def get_combined_figure(data: pd.DataFrame, name: str | None = None) -> go.Figur
     )
 
     add_time_chart(fig, data, median, mean, row=1, col=1, show_legend=True)
-    add_time_histogram(fig, data, median, mean, row=1, col=2, show_legend=False)
+    add_time_histogram(fig, data, median, mean, row=1, col=2, show_legend=True)
     fig.update_layout(
         legend=dict(orientation="h", yanchor="top", xanchor="center", x=0.5, y=-0.15),
     )
