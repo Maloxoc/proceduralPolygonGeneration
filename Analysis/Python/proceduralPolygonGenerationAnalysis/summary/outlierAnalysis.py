@@ -107,25 +107,31 @@ def add_time_histogram(fig: go.Figure, data: pd.DataFrame,
     )
 
 
+def get_combined_figure(data: pd.DataFrame, name: str | None = None) -> go.Figure:
+    median, mean = data["generationTime"].median(), data["generationTime"].mean()
+
+    name = name or "unnamed"
+
+    fig = make_subplots(
+        rows=1, cols=2,
+        horizontal_spacing=0.08,
+        subplot_titles=(f"{name} - development of generation time", f"{name} - distribution of generation times"),
+    )
+
+    add_time_chart(fig, data, median, mean, row=1, col=1, show_legend=True)
+    add_time_histogram(fig, data, median, mean, row=1, col=2, show_legend=False)
+    fig.update_layout(
+        legend=dict(orientation="h", yanchor="top", xanchor="center", x=0.5, y=-0.15),
+    )
+
+    return fig
+
+
 def show_time_graphs(path: Path):
     files: list[tuple[str, Path]] = gather_correct_files(path, Path(), False, predicates.non_summary_csv)
     for name, file in files:
         data = load_data(file)
-        median, mean = data["generationTime"].median(), data["generationTime"].mean()
-
-        name = name or "unnamed"
-
-        fig = make_subplots(
-            rows=1, cols=2,
-            horizontal_spacing=0.08,
-            subplot_titles=(f"{name} - development of generation time", f"{name} - distribution of generation times"),
-        )
-
-        add_time_chart(fig, data, median, mean, row=1, col=1, show_legend=True)
-        add_time_histogram(fig, data, median, mean, row=1, col=2, show_legend=False)
-        fig.update_layout(
-            legend=dict(orientation="h", yanchor="top", xanchor="center", x=0.5, y=-0.15),
-        )
+        fig = get_combined_figure(data, name)
 
         fig.show()
 
