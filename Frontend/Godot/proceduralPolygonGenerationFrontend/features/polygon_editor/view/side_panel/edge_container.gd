@@ -32,3 +32,4 @@ func set_points(p1: Vector2, p2: Vector2) -> void:
 
 func _on_button_pressed() -> void:
 	select.emit(point1, point2)
+	get_viewport().gui_release_focus()

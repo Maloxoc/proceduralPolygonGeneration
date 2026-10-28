@@ -3,9 +3,13 @@ extends PanelContainer
 class_name PolygonGenerationMenu
 
 signal load_generated_pressed(n: String, index: int)
+signal edge_selected(p1: Vector2, p2: Vector2)
+signal reset_local_pressed
+signal reset_global_pressed
+signal generate_pressed
 
 @onready var options := $Seperator/Options
-@onready var extend_button := $Seperator/Extend
+@onready var extend_button := $Seperator/PanelContainer/Extend
 @onready var name_edit := $Seperator/Options/GridContainer/HBoxContainer/NameContainer/Name
 @onready var size_edit := $Seperator/Options/GridContainer/HBoxContainer/WidthContainer/Size
 @onready var size_edit_label := $Seperator/Options/GridContainer/HBoxContainer/WidthContainer/HBoxContainer/Multiplier
@@ -29,6 +33,12 @@ var extended := false: set = _set_extended
 
 func get_sample() -> PolygonDTO.PolygonSample:
 	return self.current_sample
+
+func reset() -> void:
+	$Seperator/PanelContainer/SideControls/knownEdgesControler.reset()
+
+func create_new_edge(p1: Vector2, p2: Vector2) -> void:
+	$Seperator/PanelContainer/SideControls/knownEdgesControler.create_new_edge(p1, p2)
 
 func _on_extend_pressed() -> void:
 	extended = not extended
@@ -67,3 +77,19 @@ func _on_request_generator_pressed() -> void:
 
 func _on_dump_cache_pressed() -> void:
 	APIClient.fire_and_forget(APIConfig.endpoint.DUMP_CACHE)
+
+
+func _on_reset_local_pressed() -> void:
+	self.reset_local_pressed.emit()
+
+
+func _on_reset_global_pressed() -> void:
+	self.reset_global_pressed.emit()
+
+
+func _on_generate_pressed() -> void:
+	self.generate_pressed.emit()
+
+
+func _on_known_edges_controler_edge_selected(p1: Vector2, p2: Vector2) -> void:
+	self.edge_selected.emit(p1, p2)

@@ -131,7 +131,6 @@ func _on_zoom_out() -> void:
 	$HalfEdgeContainer.zoom(zoom_factor)
 
 func _handle_edge_selected(p1: Vector2, p2:Vector2) -> void:
-	$SideControls/knownEdgesControler._on_menu_toggle_toggled()
 	var edge := edge_representation.instantiate()
 	edge.set_points(p1, p2)
 	edge.activate_inputs()
@@ -147,10 +146,10 @@ func _on_reset_pressed() -> void:
 
 func _on_reset_backend_pressed() -> void:
 	_on_reset_pressed()
-	$SideControls/knownEdgesControler.reset()
+	$PolygonGenerationMenu.reset()
 
 func _on_new_edge_created(p1: Vector2, p2: Vector2) -> void:
-	$SideControls/knownEdgesControler.create_new_edge(p1, p2)
+	$PolygonGenerationMenu.create_new_edge(p1, p2)
 
 
 func _on_generate_pressed() -> void:

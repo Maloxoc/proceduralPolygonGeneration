@@ -1,15 +1,8 @@
 [gd_scene format=3 uid="uid://r2dbromw6352"]
 
 [ext_resource type="Script" uid="uid://qyr12l6sjkf6" path="res://features/polygon_editor/view/polygon_view.gd" id="1_fcli0"]
-[ext_resource type="PackedScene" uid="uid://tqwfhs3p0k" path="res://features/polygon_editor/view/side_panel/known_edges.tscn" id="3_js48s"]
 [ext_resource type="PackedScene" uid="uid://8dqw8ww6si5p" path="res://features/polygon_editor/view/half_edge_container.tscn" id="3_tg83r"]
 [ext_resource type="PackedScene" uid="uid://dbjmaxtuv4ll1" path="res://features/polygon_editor/view/generation/polygon_generation_menu.tscn" id="4_tg83r"]
-
-[sub_resource type="InputEventAction" id="InputEventAction_dc4qj"]
-action = &"accept_polygon"
-
-[sub_resource type="Shortcut" id="Shortcut_tg83r"]
-events = [SubResource("InputEventAction_dc4qj")]
 
 [node name="PolygonView" type="Control" unique_id=1062489208]
 layout_mode = 3
@@ -36,45 +29,6 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Klicken, ziehen und Loslassen, um eine Kante zu erstellen"
 
-[node name="SideControls" type="VBoxContainer" parent="." unique_id=40185231]
-z_index = 10
-layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -112.0
-grow_horizontal = 0
-grow_vertical = 2
-
-[node name="knownEdgesControler" parent="SideControls" unique_id=238016980 instance=ExtResource("3_js48s")]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 3
-mouse_force_pass_scroll_events = false
-
-[node name="ResetLocal" type="Button" parent="SideControls" unique_id=154976837]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 8
-shortcut = SubResource("Shortcut_tg83r")
-text = "Reset (local)
-"
-
-[node name="ResetGlobal" type="Button" parent="SideControls" unique_id=273872571]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 8
-shortcut = SubResource("Shortcut_tg83r")
-text = "Reset (global)
-"
-
-[node name="Generate" type="Button" parent="SideControls" unique_id=1254467783]
-layout_mode = 2
-size_flags_vertical = 8
-shortcut = SubResource("Shortcut_tg83r")
-text = "Generieren"
-
 [node name="PolygonGenerationMenu" parent="." unique_id=1201390685 instance=ExtResource("4_tg83r")]
 z_index = 4096
 layout_mode = 1
@@ -82,10 +36,10 @@ layout_mode = 1
 [node name="HalfEdgeContainer" parent="." unique_id=814272771 instance=ExtResource("3_tg83r")]
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
-[connection signal="edge_selected" from="SideControls/knownEdgesControler" to="." method="_handle_edge_selected"]
-[connection signal="pressed" from="SideControls/ResetLocal" to="." method="_on_reset_pressed"]
-[connection signal="pressed" from="SideControls/ResetGlobal" to="." method="_on_reset_backend_pressed"]
-[connection signal="pressed" from="SideControls/Generate" to="." method="_on_generate_pressed"]
+[connection signal="edge_selected" from="PolygonGenerationMenu" to="." method="_handle_edge_selected"]
+[connection signal="generate_pressed" from="PolygonGenerationMenu" to="." method="_on_generate_pressed"]
 [connection signal="load_generated_pressed" from="PolygonGenerationMenu" to="." method="_on_polygon_generation_menu_load_generated_pressed"]
+[connection signal="reset_global_pressed" from="PolygonGenerationMenu" to="." method="_on_reset_backend_pressed"]
+[connection signal="reset_local_pressed" from="PolygonGenerationMenu" to="." method="_on_reset_pressed"]
 [connection signal="new_edge_created" from="HalfEdgeContainer" to="." method="_on_new_edge_created"]
 [connection signal="new_mesh_received" from="HalfEdgeContainer" to="." method="_on_half_edge_container_new_mesh_received"]

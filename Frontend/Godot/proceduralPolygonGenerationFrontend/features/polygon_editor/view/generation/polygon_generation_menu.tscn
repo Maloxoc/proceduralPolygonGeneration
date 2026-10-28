@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://dbjmaxtuv4ll1"]
 
 [ext_resource type="Script" uid="uid://cbuxq1p0a7pwm" path="res://features/polygon_editor/view/generation/polygon_generation_menu.gd" id="1_wdr25"]
+[ext_resource type="PackedScene" uid="uid://tqwfhs3p0k" path="res://features/polygon_editor/view/side_panel/known_edges.tscn" id="2_ayueb"]
 [ext_resource type="Script" uid="uid://dppy3empo50ek" path="res://shared_ui/text_option_button/text_option_button.gd" id="2_dex75"]
 [ext_resource type="Script" uid="uid://c23v3efckelmc" path="res://features/polygon_editor/view/generation/type_desc_edit_container.gd" id="3_rf0n6"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_dc4qj"]
+action = &"accept_polygon"
+
+[sub_resource type="Shortcut" id="Shortcut_axd2t"]
+events = [SubResource("InputEventAction_dc4qj")]
 
 [node name="PolygonGenerationMenu" type="PanelContainer" unique_id=1201390685]
 self_modulate = Color(1, 1, 1, 0)
@@ -19,15 +26,56 @@ script = ExtResource("1_wdr25")
 [node name="Seperator" type="VSplitContainer" parent="." unique_id=707775193]
 layout_mode = 2
 mouse_filter = 2
+split_offsets = PackedInt32Array(31)
 dragger_visibility = 2
 drag_area_highlight_in_editor = true
+split_offset = 31
 
-[node name="Extend" type="Button" parent="Seperator" unique_id=430416200]
+[node name="PanelContainer" type="PanelContainer" parent="Seperator" unique_id=449192287]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Extend" type="Button" parent="Seperator/PanelContainer" unique_id=430416200]
 propagate_maximum_size = true
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 10
 text = "^"
+
+[node name="SideControls" type="VBoxContainer" parent="Seperator/PanelContainer" unique_id=1674814393]
+z_index = 10
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="knownEdgesControler" parent="Seperator/PanelContainer/SideControls" unique_id=238016980 instance=ExtResource("2_ayueb")]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 3
+mouse_force_pass_scroll_events = false
+
+[node name="ResetLocal" type="Button" parent="Seperator/PanelContainer/SideControls" unique_id=905012538]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+shortcut = SubResource("Shortcut_axd2t")
+text = "Reset (local)
+"
+
+[node name="ResetGlobal" type="Button" parent="Seperator/PanelContainer/SideControls" unique_id=2012101303]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+shortcut = SubResource("Shortcut_axd2t")
+text = "Reset (global)
+"
+
+[node name="Generate" type="Button" parent="Seperator/PanelContainer/SideControls" unique_id=1944730234]
+layout_mode = 2
+size_flags_vertical = 8
+shortcut = SubResource("Shortcut_axd2t")
+text = "Generieren"
 
 [node name="Options" type="PanelContainer" parent="Seperator" unique_id=683685786]
 layout_mode = 2
@@ -211,7 +259,11 @@ size_flags_vertical = 3
 text = "Load stored mesh"
 
 [connection signal="drag_ended" from="Seperator" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_seperator_drag_ended"]
-[connection signal="pressed" from="Seperator/Extend" to="." method="_on_extend_pressed"]
+[connection signal="pressed" from="Seperator/PanelContainer/Extend" to="." method="_on_extend_pressed"]
+[connection signal="edge_selected" from="Seperator/PanelContainer/SideControls/knownEdgesControler" to="." method="_on_known_edges_controler_edge_selected"]
+[connection signal="pressed" from="Seperator/PanelContainer/SideControls/ResetLocal" to="." method="_on_reset_local_pressed"]
+[connection signal="pressed" from="Seperator/PanelContainer/SideControls/ResetGlobal" to="." method="_on_reset_global_pressed"]
+[connection signal="pressed" from="Seperator/PanelContainer/SideControls/Generate" to="." method="_on_generate_pressed"]
 [connection signal="text_changed" from="Seperator/Options/GridContainer/HBoxContainer/NameContainer/Name" to="." method="_on_name_text_changed"]
 [connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/WidthContainer/Size" to="." method="_on_size_value_changed"]
 [connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/SeedContainer/Seed" to="." method="_on_seed_value_changed"]
