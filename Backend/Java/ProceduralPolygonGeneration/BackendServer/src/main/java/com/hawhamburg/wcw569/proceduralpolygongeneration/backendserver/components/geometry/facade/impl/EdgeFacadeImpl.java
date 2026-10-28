@@ -34,7 +34,6 @@ class EdgeFacadeImpl implements EdgeFacade {
         for (Edge edge : edges) {
             edgeDTOs.add(new EdgeDTO(edge));
         }
-        edgeService.getAllEdges();
 
         return edgeDTOs;
     }
