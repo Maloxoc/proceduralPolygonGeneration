@@ -15,13 +15,13 @@ import java.util.Set;
  * TODO: rename
  */
 @PublicClass
-public class WIPModel extends SimpleTiledIdModel {
+public class GlobalConstraintIdModel extends SimpleTiledIdModel {
     private final NumberIdDictionary directions;
     private double currentDirection = 0.0;
     private double startDirection = Double.NaN;
 
 
-    public WIPModel(int width, boolean completePolygon, Heuristic heuristic, Set<IdTile> tilesParameter, NumberIdDictionary directions){
+    public GlobalConstraintIdModel(int width, boolean completePolygon, Heuristic heuristic, Set<IdTile> tilesParameter, NumberIdDictionary directions){
         super(width, 1, completePolygon, heuristic, tilesParameter);
         this.directions = directions;
     }

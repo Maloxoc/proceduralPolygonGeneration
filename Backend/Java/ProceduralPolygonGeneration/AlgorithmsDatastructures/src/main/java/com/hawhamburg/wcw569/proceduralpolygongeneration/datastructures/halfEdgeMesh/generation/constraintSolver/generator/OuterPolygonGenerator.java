@@ -1,7 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.SimpleTiledIdModel;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.WIPModel;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.GlobalConstraintIdModel;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonLengthSolver;
@@ -32,7 +32,7 @@ public class OuterPolygonGenerator extends TwoStepPolygonGenerator{
         Set<IdTile> representation = this.extractRepresentation(generation);
         Sample sample = generation.getSample();
 
-        return new WIPModel(sample.getWidth(), sample.isPeriodic(), sample.getHeuristic(), representation, this.directionDictionary);
+        return new GlobalConstraintIdModel(sample.getWidth(), sample.isPeriodic(), sample.getHeuristic(), representation, this.directionDictionary);
     }
 
     @Override
