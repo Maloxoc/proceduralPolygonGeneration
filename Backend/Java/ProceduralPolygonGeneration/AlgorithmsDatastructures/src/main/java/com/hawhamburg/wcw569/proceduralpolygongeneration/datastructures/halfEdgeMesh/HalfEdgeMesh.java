@@ -2,7 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdg
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.helper.Translatable;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.QSet;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.QSet;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;

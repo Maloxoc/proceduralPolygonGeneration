@@ -8,7 +8,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.logic.api.TilesetService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.config.helper.Relativizer;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Tile;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.Tuple;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.Tuple;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;

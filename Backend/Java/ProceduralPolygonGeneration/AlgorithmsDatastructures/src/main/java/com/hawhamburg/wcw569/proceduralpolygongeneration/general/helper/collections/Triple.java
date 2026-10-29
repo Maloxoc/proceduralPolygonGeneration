@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections;
 
 /**
  * Stores 3 arbitrary values in a single instance

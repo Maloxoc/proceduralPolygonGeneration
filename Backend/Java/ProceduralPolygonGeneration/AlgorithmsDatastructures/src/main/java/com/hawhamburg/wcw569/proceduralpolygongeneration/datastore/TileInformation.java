@@ -1,7 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastore;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.Triple;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.Triple;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 
 import java.util.Objects;

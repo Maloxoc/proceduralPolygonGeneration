@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.exception;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.QSet;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.QSet;
 
 import java.util.ConcurrentModificationException;
 

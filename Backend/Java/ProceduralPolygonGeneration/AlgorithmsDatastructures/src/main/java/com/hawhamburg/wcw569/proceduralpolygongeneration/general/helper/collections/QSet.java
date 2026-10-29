@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.ConcurrentWriteException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.StateChangeAbortedException;

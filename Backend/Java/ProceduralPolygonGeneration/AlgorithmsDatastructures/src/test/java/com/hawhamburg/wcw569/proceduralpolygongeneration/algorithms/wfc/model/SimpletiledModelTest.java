@@ -5,7 +5,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.d
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Tile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.TileInformation;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.Tuple;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.Tuple;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;

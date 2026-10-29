@@ -3,7 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.
 import com.hawhamburg.wcw569.proceduralpolygongeneration.TestIOUtility;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Symmetry;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Tile;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.Tuple;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.Tuple;
 import org.junit.jupiter.api.Test;
 import org.xml.sax.SAXException;
 

@@ -1,7 +1,7 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.qsetTests;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.qsetTests;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.ConcurrentWriteException;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.QSet;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.QSet;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
