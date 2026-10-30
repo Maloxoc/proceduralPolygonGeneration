@@ -3,7 +3,6 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collect
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
 import java.util.NavigableMap;
 import java.util.Random;
 import java.util.TreeMap;
