@@ -136,6 +136,23 @@ public class HalfEdgeVertex implements Serializable, Translatable {
         return outgoingEdges;
     }
 
+    /**
+     * Collects all adjacent vertices to this vertex
+     * @return a set of adjacent vertices
+     */
+    public Set<HalfEdgeVertex> getAdjacentVertices() {
+        Set<HalfEdgeVertex> neighbouringVertices = new HashSet<>();
+        HalfEdge first = this.getRepresentative();
+        if (first == null) return neighbouringVertices;
+
+        HalfEdge current = first.getOppositeEdge();
+        while (current.getNext() != null && neighbouringVertices.add(current.getStartVertex())) {
+            current = current.getNext().getOppositeEdge();
+        }
+
+        return neighbouringVertices;
+    }
+
     @Override
     public boolean translate(Vector2D vector) {
         if (vector.equals(Vector2D.ZERO)) return false;

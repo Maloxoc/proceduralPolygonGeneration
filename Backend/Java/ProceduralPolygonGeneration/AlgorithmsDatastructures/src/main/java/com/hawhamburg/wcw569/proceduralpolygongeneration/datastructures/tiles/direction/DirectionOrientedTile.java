@@ -2,10 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.d
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.CircularTreeMap;
 
-import java.util.Iterator;
-import java.util.List;
-import java.util.NavigableMap;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * Represents a Vertex with direction-stubs that can be connected to
@@ -15,13 +12,10 @@ public class DirectionOrientedTile {
 
     private final double weight;
     private final NavigableMap<Double, DirectionOrientedTile> directionStubs;
+    private int openStubs = 0;
 
     DirectionOrientedTile(List<Double> directions){
         this(directions, 1);
-    }
-
-    DirectionOrientedTile getClearInstance(){
-        return new DirectionOrientedTile(this.directionStubs.keySet().stream().toList(), this.weight);
     }
 
     private DirectionOrientedTile(List<Double> directions, double weight){
@@ -30,11 +24,20 @@ public class DirectionOrientedTile {
 
         for (Double direction : directions){
             this.directionStubs.put(direction, null);
+            this.openStubs++;
         }
 
         for (Double direction : this.directionStubs.keySet()){
             System.out.println(direction);
         }
+    }
+
+    DirectionOrientedTile getClearInstance(){
+        return new DirectionOrientedTile(this.directionStubs.keySet().stream().toList(), this.weight);
+    }
+
+    boolean isSatisfied(){
+        return this.openStubs <= 0;
     }
 
 
@@ -58,4 +61,14 @@ public class DirectionOrientedTile {
         return Objects.hash(this.directionStubs);
     }
 
+    public double getWeight() {
+        return weight;
+    }
+
+    List<Double> getOpenDirections() {
+        return this.directionStubs.entrySet().stream()
+                .filter((e) -> e.getValue() == null)
+                .map(Map.Entry::getKey)
+                .toList();
+    }
 }
