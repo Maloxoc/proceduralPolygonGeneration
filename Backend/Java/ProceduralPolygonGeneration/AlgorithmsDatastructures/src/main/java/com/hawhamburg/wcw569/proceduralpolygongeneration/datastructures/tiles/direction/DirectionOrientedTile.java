@@ -36,6 +36,10 @@ public class DirectionOrientedTile {
         return new DirectionOrientedTile(this.directionStubs.keySet().stream().toList(), this.weight);
     }
 
+    boolean hasOpenStub(double direction){
+        return this.directionStubs.get(direction) == null;
+    }
+
     boolean isSatisfied(){
         return this.openStubs <= 0;
     }
@@ -70,5 +74,10 @@ public class DirectionOrientedTile {
                 .filter((e) -> e.getValue() == null)
                 .map(Map.Entry::getKey)
                 .toList();
+    }
+
+    void connect(DirectionOrientedTile other, double direction) {
+        this.openStubs--;
+        this.directionStubs.put(direction, other);
     }
 }

@@ -20,6 +20,7 @@ public class DirectionOrientedTileManager {
     private final Map<DirectionOrientedTile, List<DirectionOrientedTile>> neighbours;
 
     private int nodeCount;
+    private DirectionOrientedTile nucleus;
 
     /**
      * Stores which directionOrientedTiles can be compatible with a single direction
@@ -67,25 +68,45 @@ public class DirectionOrientedTileManager {
 
     /**
      * Returns a random compatible tile
+     * @param tile the tile to get a compatible tile for
      * @param outgoingAngle the angle of the outgoing edge
+     * @param random the random generator to use during selection
      * @return a tile compatible with the outgoing angle
-     * TODO: Tiles müssen verbunden werden
      */
-    public DirectionOrientedTile getCompatibleTile(double outgoingAngle){
+    private DirectionOrientedTile getCompatibleTile(DirectionOrientedTile tile, double outgoingAngle, Random random){
         double otherRadians = this.getNearestClusterCenter(outgoingAngle + Math.PI);
         OpenReferenceEntry possibleCandidates = this.openReferences.get(otherRadians);
-        if (possibleCandidates.isEmpty()) return createCompatibleTile(outgoingAngle);
+        if (!possibleCandidates.hasOtherOptions(tile)) return createCompatibleTile(tile, outgoingAngle, random);
 
-        else return getCompatibleTile(possibleCandidates);
+        else return getCompatibleTile(tile, possibleCandidates, random);
+    }
+
+    /**
+     * Creates a tile that is compatible with the original tile and the direction
+     * of the selected edge (one of its neighbors that has an edge in the opposing direction)
+     * @param tile the tile to select a neighbor from
+     * @param outgoingAngle the direction of the selected edge
+     * @param random the random generator to use during selection
+     * @return the newly created tile
+     */
+    private DirectionOrientedTile createCompatibleTile(DirectionOrientedTile tile, double outgoingAngle, Random random) {
+        List<DirectionOrientedTile> neighbours = this.neighbours.get(tile);
+        if (neighbours == null) throw new IllegalArgumentException("neighbours cannot be null during this stage");
+
+        double oppositeDirection = this.getNearestClusterCenter(outgoingAngle + Math.PI);
+        List<DirectionOrientedTile> possibleCandidates = neighbours.stream().filter(t -> t.hasOpenStub(oppositeDirection)).toList();
+        return this.randomSelection(possibleCandidates, random).getClearInstance();
     }
 
     /**
      * Returns a random compatible tile
      * @param possibleCandidates the possible candidates
-     * @return TODO
+     * @param random the random generator to use during selection
+     * @return a randomly selected possible neighbor
      */
-    private DirectionOrientedTile getCompatibleTile(OpenReferenceEntry possibleCandidates){
-        return null;
+    private DirectionOrientedTile getCompatibleTile(DirectionOrientedTile original, OpenReferenceEntry possibleCandidates, Random random){
+        List<DirectionOrientedTile> possibleSelections = possibleCandidates.getOpenReferencesWithout(original);
+        return this.randomSelection(possibleSelections, random);
     }
 
     /**
@@ -94,8 +115,6 @@ public class DirectionOrientedTileManager {
      * @throws AmbiguousDataException if the cluster centers are too close to each other
      */
     public void build(HalfEdgeMesh mesh) throws AmbiguousDataException {
-
-        //TODO: Nachbarschaft extrahieren
         if (this.built) this.reset();
         this.built = true;
         NavigableSet<Double> angles = precomputeAngles(mesh);
@@ -118,6 +137,8 @@ public class DirectionOrientedTileManager {
         for (Double direction : nucleus.getOpenDirections()){
             this.openReferences.get(direction).add(nucleus, this.neighbours.get(nucleus));
         }
+
+        this.nucleus = nucleus;
     }
 
     /**
@@ -132,7 +153,7 @@ public class DirectionOrientedTileManager {
         int currentSum = 0;
         for (Map.Entry<DirectionOrientedTile, Integer> entry : directionOrientedTileCounts.entrySet()) {
             currentSum += entry.getValue();
-            if (currentSum >= selectionThreshold) return entry.getKey();
+            if (currentSum >= selectionThreshold) return entry.getKey().getClearInstance();
         }
 
         throw new IllegalStateException("No nucleus found");
@@ -144,12 +165,25 @@ public class DirectionOrientedTileManager {
 
         int index = random.nextInt(openDirections.size());
         double direction = openDirections.get(index);
-        DirectionOrientedTile other = this.getCompatibleTile(direction);
+        DirectionOrientedTile other = this.getCompatibleTile(tile, direction, random);
 
         tile.connect(other, direction);
         other.connect(tile, this.getNearestClusterCenter(direction + Math.PI));
 
-        removeOpenReferences();
+        removeOpenReferences(tile, direction, other);
+    }
+
+    /**
+     * Removes two tiles from their respective open reference entries
+     * @param tile the first tile to remove
+     * @param direction the direction from which the first tile will be removed,
+     *                  the reverse direction from which the second tile will be removed
+     * @param other the second tile to remove
+     */
+    private void removeOpenReferences(DirectionOrientedTile tile, double direction, DirectionOrientedTile other) {
+        double opposite = this.getNearestClusterCenter(direction + Math.PI);
+        this.openReferences.get(direction).remove(tile);
+        this.openReferences.get(opposite).remove(other);
     }
 
     /**
@@ -187,7 +221,7 @@ public class DirectionOrientedTileManager {
     }
 
     /**
-     * Calculates the angles of outgoing edges from a vertex and rounds them to the newrest cluster center
+     * Calculates the angles of outgoing edges from a vertex and rounds them to the nearest cluster center
      * @param vertex the vertex to consider
      * @return a list of rounded directions in radians
      */
@@ -295,6 +329,10 @@ public class DirectionOrientedTileManager {
         }
     }
 
+    /**
+     * Selects the next unobserved tile based on the initially selected heuristic
+     * @return the next unobserved tile
+     */
     public DirectionOrientedTile nextUnobservedTile() {
         Iterator<Tuple<Double, DirectionOrientedTile>> iterator = switch (this.heuristic){
             case SCANLINE -> new ScanlineIterator();
@@ -338,12 +376,24 @@ public class DirectionOrientedTileManager {
         throw new IllegalStateException("No selection possible");
     }
 
+    /**
+     * If mesh-information has been
+     * @return true, if a mesh has been processed, false otherwise
+     */
     public boolean isBuilt() {
         return built;
     }
 
+    /**
+     * returns the amount of tiles currently handled by the manager
+     * @return the amount of observed nodes
+     */
     public int getNodeCount() {
         return nodeCount;
+    }
+
+    public DirectionOrientedTile getNucleus() {
+        return nucleus;
     }
 
     /**

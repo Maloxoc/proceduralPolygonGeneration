@@ -10,24 +10,29 @@ import java.util.List;
 class OpenReferenceEntry {
     private final List<DirectionOrientedTile> openReferences = new ArrayList<>();
     private final List<List<DirectionOrientedTile>> possibleNeighbours = new ArrayList<>();
-    private final List<Double> sumsOfWeights = new ArrayList<>();
-    private final List<Double> sumsOfWeightLogWeights = new ArrayList<>();
     private final List<Double> entropies = new ArrayList<>();
 
-    public boolean isEmpty() {
-        return this.openReferences.isEmpty();
+    boolean hasOtherOptions(DirectionOrientedTile than) {
+        if (this.openReferences.isEmpty()) return false;
+
+        //if only one element exists, is it the same instance to not look for?
+        return this.openReferences.size() != 1 || this.openReferences.getFirst() != than;
+    }
+
+    List<DirectionOrientedTile> getOpenReferencesWithout(DirectionOrientedTile original) {
+        List<DirectionOrientedTile> openReferencesWithout = new ArrayList<>(this.openReferences);
+        openReferencesWithout.removeIf(tile -> tile == original);
+        return openReferencesWithout;
     }
 
     public void add(DirectionOrientedTile tile, List<DirectionOrientedTile> neighbours){
         this.openReferences.add(tile);
         this.possibleNeighbours.add(neighbours);
 
-        //TODO: ???
-        this.sumsOfWeights.add(neighbours.stream().mapToDouble(DirectionOrientedTile::getWeight).sum());
-        this.sumsOfWeightLogWeights.add(neighbours.stream().mapToDouble(e -> {
-            double weight = sumsOfWeights.getLast();
-            return weight * Math.log(weight);
-        }).sum());
+        double sumOfWeights = neighbours.stream().mapToDouble(DirectionOrientedTile::getWeight).sum();
+        double sumOfWeightLogWeights = sumOfWeights * Math.log(sumOfWeights);
+        double entropy = Math.log(sumOfWeights) - sumOfWeightLogWeights / sumOfWeights;
+        this.entropies.add(entropy);
     }
 
     /**
@@ -61,11 +66,25 @@ class OpenReferenceEntry {
      * @param tile the tile to remove
      */
     void remove(DirectionOrientedTile tile){
-        int index = this.openReferences.indexOf(tile);
+        int index = this.indexOfInstance(tile);
         this.openReferences.remove(index);
         this.possibleNeighbours.remove(index);
-        this.sumsOfWeights.remove(index);
-        this.sumsOfWeightLogWeights.remove(index);
         this.entropies.remove(index);
+    }
+
+    /**
+     * Calculates the index of the instance given.
+     * @param tile the instance to search for
+     * @return the index of the instance or -1, if it is not inside this reference
+     */
+    private int indexOfInstance(DirectionOrientedTile tile) {
+        Iterator<DirectionOrientedTile> iterator = this.getListIterator();
+        int index = 0;
+        while (iterator.hasNext()) {
+            if (iterator.next() == tile) return index;
+            index++;
+        }
+
+        return -1;
     }
 }
