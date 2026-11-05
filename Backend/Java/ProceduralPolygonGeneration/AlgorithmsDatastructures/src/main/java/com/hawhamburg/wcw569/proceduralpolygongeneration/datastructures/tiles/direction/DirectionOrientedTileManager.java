@@ -26,10 +26,11 @@ public class DirectionOrientedTileManager {
      * Stores which directionOrientedTiles can be compatible with a single direction
      */
     private final NavigableMap<Double, List<DirectionOrientedTile>> referenceJoint;
-    private final Map<Double, OpenReferenceEntry> openReferences;      //TODO: Wrapperklasse, u.a. sumsOfWeights usw. Muss Differenz zurückgeben, um sumOfWeights neu zu belegen
+    private final Map<Double, OpenReferenceEntry> openReferences;
     private boolean built;
     private final Heuristic heuristic;
 
+    //TODO: currently, multiple edges between the same two vertices possible. This should not be possible
     public DirectionOrientedTileManager(Heuristic heuristic, double acceptanceThreshold) {
         if (heuristic == null) throw new IllegalArgumentException("heuristic cannot be null");
         this.acceptanceThreshold = acceptanceThreshold;

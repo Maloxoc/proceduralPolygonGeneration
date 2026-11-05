@@ -80,4 +80,8 @@ public class DirectionOrientedTile {
         this.openStubs--;
         this.directionStubs.put(direction, other);
     }
+
+    public List<DirectionOrientedTile> getSurroundingTiles() {
+        return this.directionStubs.values().stream().filter(Objects::nonNull).toList();
+    }
 }
