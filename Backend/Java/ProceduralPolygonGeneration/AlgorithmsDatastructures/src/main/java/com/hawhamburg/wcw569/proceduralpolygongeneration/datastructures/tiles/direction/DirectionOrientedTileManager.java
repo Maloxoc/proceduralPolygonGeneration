@@ -30,7 +30,6 @@ public class DirectionOrientedTileManager {
     private boolean built;
     private final Heuristic heuristic;
 
-    //TODO: currently, multiple edges between the same two vertices possible. This should not be possible
     public DirectionOrientedTileManager(Heuristic heuristic, double acceptanceThreshold) {
         if (heuristic == null) throw new IllegalArgumentException("heuristic cannot be null");
         this.acceptanceThreshold = acceptanceThreshold;
@@ -77,7 +76,7 @@ public class DirectionOrientedTileManager {
     private DirectionOrientedTile getCompatibleTile(DirectionOrientedTile tile, double outgoingAngle, Random random){
         double otherRadians = this.getNearestClusterCenter(outgoingAngle + Math.PI);
         OpenReferenceEntry possibleCandidates = this.openReferences.get(otherRadians);
-        if (!possibleCandidates.hasOtherOptions(tile)) return createCompatibleTile(tile, outgoingAngle, random);
+        if (!possibleCandidates.hasCompatibleTile(tile)) return createCompatibleTile(tile, outgoingAngle, random);
 
         else return getCompatibleTile(tile, possibleCandidates, random);
     }
@@ -106,7 +105,7 @@ public class DirectionOrientedTileManager {
      * @return a randomly selected possible neighbor
      */
     private DirectionOrientedTile getCompatibleTile(DirectionOrientedTile original, OpenReferenceEntry possibleCandidates, Random random){
-        List<DirectionOrientedTile> possibleSelections = possibleCandidates.getOpenReferencesWithout(original);
+        List<DirectionOrientedTile> possibleSelections = possibleCandidates.getCompatibleTiles(original);
         return this.randomSelection(possibleSelections, random);
     }
 
@@ -124,6 +123,22 @@ public class DirectionOrientedTileManager {
 
         for (HalfEdgeVertex vertex : mesh.getVertices()) {
             this.addVertex(vertex);
+        }
+
+        addNeighbours();
+    }
+
+    /**
+     * Experimental function that adds all compatible tiles as neighbors
+     */
+    private void addNeighbours() {
+        for (DirectionOrientedTile tile : this.directionOrientedTileCounts.keySet()) {
+            List<Double> directions = tile.getOpenDirections();
+            List<DirectionOrientedTile> neighbours = this.neighbours.get(tile);
+            for (double direction : directions) {
+                double opposite = this.getNearestClusterCenter(direction + Math.PI);
+                neighbours.addAll(this.referenceJoint.get(opposite));
+            }
         }
     }
 
@@ -204,7 +219,7 @@ public class DirectionOrientedTileManager {
      */
     private void addVertex(HalfEdgeVertex vertex) {
         List<Double> directions = this.getDirections(vertex);
-        Set<HalfEdgeVertex> adjacentVertices = vertex.getAdjacentVertices();
+        //Set<HalfEdgeVertex> adjacentVertices = vertex.getAdjacentVertices();
 
         DirectionOrientedTile preset = new DirectionOrientedTile(directions);
         this.directionOrientedTileCounts.putIfAbsent(preset, 0);
@@ -213,11 +228,6 @@ public class DirectionOrientedTileManager {
 
         for (double direction : directions) {
             this.referenceJoint.get(direction).add(preset);
-        }
-
-        List<DirectionOrientedTile> neighbours = this.neighbours.get(preset);
-        for (HalfEdgeVertex neighbour : adjacentVertices) {
-            neighbours.add(new DirectionOrientedTile(this.getDirections(neighbour)));
         }
     }
 
