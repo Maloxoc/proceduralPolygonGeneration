@@ -4,6 +4,8 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.He
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.backtracking.OperationInformation;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.backtracking.Rejections;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.AmbiguousDataException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.CircularTreeMap;
@@ -30,6 +32,8 @@ public class DirectionOrientedTileManager {
     private boolean built;
     private final Heuristic heuristic;
 
+    private final Deque<OperationInformation> stack;
+
     public DirectionOrientedTileManager(Heuristic heuristic, double acceptanceThreshold) {
         if (heuristic == null) throw new IllegalArgumentException("heuristic cannot be null");
         this.acceptanceThreshold = acceptanceThreshold;
@@ -42,6 +46,8 @@ public class DirectionOrientedTileManager {
 
         this.nodeCount = 0;
         this.heuristic = heuristic;
+
+        this.stack = new ArrayDeque<>();
     }
 
     /**
@@ -51,6 +57,8 @@ public class DirectionOrientedTileManager {
     public void clear() {
         this.openReferences.clear();
         this.referenceJoint.clear();
+        this.stack.clear();
+        this.nucleus = null;
 
         this.nodeCount = 0;
     }
@@ -64,49 +72,6 @@ public class DirectionOrientedTileManager {
         this.built = false;
         this.neighbours.clear();
         this.directionOrientedTileCounts.clear();
-    }
-
-    /**
-     * Returns a random compatible tile
-     * @param tile the tile to get a compatible tile for
-     * @param outgoingAngle the angle of the outgoing edge
-     * @param random the random generator to use during selection
-     * @return a tile compatible with the outgoing angle
-     */
-    private DirectionOrientedTile getCompatibleTile(DirectionOrientedTile tile, double outgoingAngle, Random random){
-        double otherRadians = this.getNearestClusterCenter(outgoingAngle + Math.PI);
-        OpenReferenceEntry possibleCandidates = this.openReferences.get(otherRadians);
-        if (!possibleCandidates.hasCompatibleTile(tile)) return createCompatibleTile(tile, outgoingAngle, random);
-
-        else return getCompatibleTile(tile, possibleCandidates, random);
-    }
-
-    /**
-     * Creates a tile that is compatible with the original tile and the direction
-     * of the selected edge (one of its neighbors that has an edge in the opposing direction)
-     * @param tile the tile to select a neighbor from
-     * @param outgoingAngle the direction of the selected edge
-     * @param random the random generator to use during selection
-     * @return the newly created tile
-     */
-    private DirectionOrientedTile createCompatibleTile(DirectionOrientedTile tile, double outgoingAngle, Random random) {
-        List<DirectionOrientedTile> neighbours = this.neighbours.get(tile);
-        if (neighbours == null) throw new IllegalArgumentException("neighbours cannot be null during this stage");
-
-        double oppositeDirection = this.getNearestClusterCenter(outgoingAngle + Math.PI);
-        List<DirectionOrientedTile> possibleCandidates = neighbours.stream().filter(t -> t.hasOpenStub(oppositeDirection)).toList();
-        return this.randomSelection(possibleCandidates, random).getClearInstance();
-    }
-
-    /**
-     * Returns a random compatible tile
-     * @param possibleCandidates the possible candidates
-     * @param random the random generator to use during selection
-     * @return a randomly selected possible neighbor
-     */
-    private DirectionOrientedTile getCompatibleTile(DirectionOrientedTile original, OpenReferenceEntry possibleCandidates, Random random){
-        List<DirectionOrientedTile> possibleSelections = possibleCandidates.getCompatibleTiles(original);
-        return this.randomSelection(possibleSelections, random);
     }
 
     /**
@@ -175,31 +140,98 @@ public class DirectionOrientedTileManager {
         throw new IllegalStateException("No nucleus found");
     }
 
-    public void observe(DirectionOrientedTile tile, Random random) {
+    /**
+     * Connects a tile to a random open direction. On a dead end, backtracks.
+     * @param tile the tile to connect
+     * @param random a random generator to use during selection
+     * @return true, if a connection was made or all Stubs are already connected, false if the search space is exhausted
+     */
+    public boolean observe(DirectionOrientedTile tile, Random random) {
         List<Double> openDirections = tile.getOpenDirections();
-        if (openDirections.isEmpty()) return;
+        if (openDirections.isEmpty()) return true;
 
-        int index = random.nextInt(openDirections.size());
-        double direction = openDirections.get(index);
-        DirectionOrientedTile other = this.getCompatibleTile(tile, direction, random);
+        DirectionOrientedTile current = tile;
+        double direction = openDirections.get(random.nextInt(openDirections.size()));
+        Rejections rejections = Rejections.none();
 
-        tile.connect(other, direction);
-        other.connect(tile, this.getNearestClusterCenter(direction + Math.PI));
+        while (true){
+            Candidate candidate = this.selectCandidate(current, direction, rejections, random);
+            if (candidate != null) {
+                this.apply(current, direction, candidate, rejections);
+                return true;
+            }
 
-        removeOpenReferences(tile, direction, other);
+            if (this.stack.isEmpty()) return false;
+
+            // dead end, undo the last operation and forbid its choice for that decision
+            OperationInformation last = this.stack.pollLast();
+            this.undo(last);
+            current = last.tile();
+            direction = last.direction();
+            rejections = last.rejections().with(last.other(), last.otherCreated());
+        }
     }
 
-    /**
-     * Removes two tiles from their respective open reference entries
-     * @param tile the first tile to remove
-     * @param direction the direction from which the first tile will be removed,
-     *                  the reverse direction from which the second tile will be removed
-     * @param other the second tile to remove
-     */
-    private void removeOpenReferences(DirectionOrientedTile tile, double direction, DirectionOrientedTile other) {
+    private Candidate selectCandidate(DirectionOrientedTile tile, double direction, Rejections rejections, Random random) {
         double opposite = this.getNearestClusterCenter(direction + Math.PI);
-        this.openReferences.get(direction).remove(tile);
-        this.openReferences.get(opposite).remove(other);
+
+        List<DirectionOrientedTile> existing = this.openReferences.get(opposite)
+                .getCompatibleTiles(tile)
+                .stream()
+                .filter(t -> !rejections.instances().contains(t))
+                .toList();
+        if (!existing.isEmpty()) return new Candidate(this.randomSelection(existing, random), false);
+
+        List<DirectionOrientedTile> neighbours = this.neighbours.get(tile);
+        if (neighbours == null) throw new IllegalArgumentException("neighbours cannot be null during this stage");
+
+        List<DirectionOrientedTile> prototypes = neighbours
+                .stream()
+                .distinct()
+                .filter(t -> t.hasOpenStub(opposite))
+                .filter(t -> !rejections.prototypes().contains(t))
+                .toList();
+
+        if (prototypes.isEmpty()) return null; // dead end
+
+        return new Candidate(this.randomSelection(prototypes, random), true);
+    }
+
+    private void apply(DirectionOrientedTile tile, double direction, Candidate candidate, Rejections rejections) {
+        double opposite = this.getNearestClusterCenter(direction + Math.PI);
+        DirectionOrientedTile other = candidate.created() ? candidate.tile().getClearInstance() : candidate.tile();
+
+        int tileIndex = this.openReferences.get(direction).remove(tile);
+        int otherIndex = candidate.created() ? -1 : this.openReferences.get(opposite).remove(other);
+
+        tile.connect(other, direction);
+        other.connect(tile, opposite);
+
+        if (candidate.created()){
+            this.nodeCount++;
+            List<DirectionOrientedTile> otherNeighbours = this.neighbours.get(other);
+            for (double d : other.getOpenDirections()) {
+                this.openReferences.get(d).add(other, otherNeighbours);
+            }
+        }
+
+        this.stack.push(new OperationInformation(tile, direction, tileIndex, other, opposite, otherIndex, candidate.created(), rejections));
+    }
+
+    private void undo(OperationInformation op) {
+        DirectionOrientedTile other = op.other();
+
+        if (op.otherCreated()) {
+            for (double d : other.getOpenDirections()) this.openReferences.get(d).remove(other);
+            this.nodeCount--;
+            other.disconnect(op.oppositeDirection());
+        } else {
+            other.disconnect(op.oppositeDirection());
+            this.openReferences.get(op.oppositeDirection()).add(op.otherIndex(), other, this.neighbours.get(other));
+        }
+
+        op.tile().disconnect(op.direction());
+        this.openReferences.get(op.direction()).add(op.tileIndex(), op.tile(), this.neighbours.get(op.tile()));
     }
 
     /**
@@ -353,10 +385,8 @@ public class DirectionOrientedTileManager {
 
         while (iterator.hasNext()){
             Tuple<Double, DirectionOrientedTile> nextEntry = iterator.next();
-            double nextDirection = nextEntry.getFirst();
             DirectionOrientedTile nextTile = nextEntry.getSecond();
             if (!nextTile.isSatisfied()) {
-                this.openReferences.get(nextDirection).remove(nextTile);
                 return nextTile;
             }
         }
@@ -370,21 +400,20 @@ public class DirectionOrientedTileManager {
      * @return a randomly picked weighted tile
      */
     private DirectionOrientedTile randomSelection(Collection<DirectionOrientedTile> tiles, Random random) {
-        double sumOfWeights = tiles.stream()
-                .mapToDouble(
-                        tile -> directionOrientedTileCounts.get(tile) * tile.getWeight()
-                )
-                .sum();
-
+        double sumOfWeights = tiles.stream().mapToDouble(this::weightOf).sum();
         double selectionThreshold = random.nextDouble(0, sumOfWeights);
 
         double currentSum = 0.0;
         for (DirectionOrientedTile tile : tiles) {
-            currentSum += tile.getWeight();
+            currentSum += this.weightOf(tile);
             if (currentSum >= selectionThreshold) return tile;
         }
 
         throw new IllegalStateException("No selection possible");
+    }
+
+    private double weightOf(DirectionOrientedTile tile) {
+        return this.directionOrientedTileCounts.get(tile) * tile.getWeight();
     }
 
     /**
@@ -449,7 +478,7 @@ public class DirectionOrientedTileManager {
         private final Iterator<Tuple<Double, DirectionOrientedTile>> iterator;
 
         private MRVIterator() {
-            TreeMap<Integer, Tuple<Double, DirectionOrientedTile>> tree = new TreeMap<>();
+            TreeMap<Integer, List<Tuple<Double, DirectionOrientedTile>>> tree = new TreeMap<>();
 
             for (Map.Entry<Double, OpenReferenceEntry> entry : openReferences.entrySet()) {
                 int index = 0;
@@ -458,12 +487,16 @@ public class DirectionOrientedTileManager {
                 Iterator<DirectionOrientedTile> iterator = openReferences.getListIterator();
                 while (iterator.hasNext()) {
                     DirectionOrientedTile tile = iterator.next();
-                    tree.put(openReferences.getRemainingValues(index), new Tuple<>(direction, tile));
+                    List<Tuple<Double, DirectionOrientedTile>> list = tree.computeIfAbsent(openReferences.getRemainingValues(index), _ -> new ArrayList<>());
+                    list.add(new Tuple<>(direction, tile));
                     index++;
                 }
             }
 
-            this.iterator = tree.values().iterator();
+            this.iterator = tree.values()
+                    .stream()
+                    .flatMap(List::stream)
+                    .iterator();
         }
 
         @Override
@@ -484,7 +517,7 @@ public class DirectionOrientedTileManager {
         private final Iterator<Tuple<Double, DirectionOrientedTile>> iterator;
 
         private EntropyIterator() {
-            TreeMap<Double, Tuple<Double, DirectionOrientedTile>> tree = new TreeMap<>();
+            TreeMap<Double, List<Tuple<Double, DirectionOrientedTile>>> tree = new TreeMap<>();
 
             for (Map.Entry<Double, OpenReferenceEntry> entry : openReferences.entrySet()) {
                 int index = 0;
@@ -493,12 +526,16 @@ public class DirectionOrientedTileManager {
                 Iterator<DirectionOrientedTile> iterator = openReferences.getListIterator();
                 while (iterator.hasNext()) {
                     DirectionOrientedTile tile = iterator.next();
-                    tree.put(openReferences.getEntropy(index), new Tuple<>(direction, tile));
+                    List<Tuple<Double, DirectionOrientedTile>> list = tree.computeIfAbsent(openReferences.getEntropy(index), _ -> new ArrayList<>());
+                    list.add(new Tuple<>(direction, tile));
                     index++;
                 }
             }
 
-            this.iterator = tree.values().iterator();
+            this.iterator = tree.values()
+                    .stream()
+                    .flatMap(List::stream)
+                    .iterator();
         }
 
         @Override
@@ -511,4 +548,6 @@ public class DirectionOrientedTileManager {
             return this.iterator.next();
         }
     }
+
+    private record Candidate(DirectionOrientedTile tile, boolean created){}
 }

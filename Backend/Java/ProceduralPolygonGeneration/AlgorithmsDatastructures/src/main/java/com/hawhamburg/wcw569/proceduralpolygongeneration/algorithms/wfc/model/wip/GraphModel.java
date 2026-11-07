@@ -46,7 +46,7 @@ public class GraphModel {
         for (int l = 0; l < limit; l++){
             DirectionOrientedTile tile = nextUnobservedTile();
             if (tile != null){
-                observe(tile, random);
+                if(!observe(tile, random)) return false;
                 //as the structure of the wave is discovered during the run, no propagation is needed
             }
             else {
@@ -70,8 +70,8 @@ public class GraphModel {
      * @param tile the tile to observe
      * @param random an RNG for collapsing the superposition
      */
-    private void observe(DirectionOrientedTile tile, Random random){
-        this.directionOrientedTileManager.observe(tile, random);
+    private boolean observe(DirectionOrientedTile tile, Random random){
+        return this.directionOrientedTileManager.observe(tile, random);
     }
 
     /**

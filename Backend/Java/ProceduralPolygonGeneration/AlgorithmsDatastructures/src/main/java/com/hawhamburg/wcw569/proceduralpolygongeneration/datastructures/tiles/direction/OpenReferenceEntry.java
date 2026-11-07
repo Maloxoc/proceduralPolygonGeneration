@@ -1,8 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 /**
  * TODO: Each entry in the openReferences list is to be treated as a single array entry in the original implementation
@@ -12,35 +10,25 @@ class OpenReferenceEntry {
     private final List<List<DirectionOrientedTile>> possibleNeighbours = new ArrayList<>();
     private final List<Double> entropies = new ArrayList<>();
 
-    boolean hasCompatibleTile(DirectionOrientedTile tile) {
-        if (this.openReferences.isEmpty()) return false;
-        List<DirectionOrientedTile> neighbours = tile.getSurroundingTiles();
-
-        //do only already-neighboring elements exist?
-        return !this.onlySameInstancesExist(neighbours);
-    }
-
     List<DirectionOrientedTile> getCompatibleTiles(DirectionOrientedTile original) {
-        List<DirectionOrientedTile> openReferencesWithout = new ArrayList<>(this.openReferences);
-        int originalIndex = this.indexOfInstance(original);
-        List<Integer> incompatibleIndices = original.getSurroundingTiles().stream().mapToInt(this::indexOfInstance).filter(i->i>=0).boxed().toList();
-
-        openReferencesWithout.remove(originalIndex);
-        for (int index : incompatibleIndices) {
-            openReferencesWithout.remove(index);
-        }
-
-        return openReferencesWithout;
+        Set<DirectionOrientedTile> excluded = Collections.newSetFromMap(new IdentityHashMap<>());
+        excluded.add(original);
+        excluded.addAll(original.getSurroundingTiles());    // no double edges between the same two tiles
+        return this.openReferences.stream().filter(t -> !excluded.contains(t)).toList();
     }
 
-    void add(DirectionOrientedTile tile, List<DirectionOrientedTile> neighbours){
-        this.openReferences.add(tile);
-        this.possibleNeighbours.add(neighbours);
+    void add(DirectionOrientedTile tile, List<DirectionOrientedTile> neighbours) {
+        this.add(this.openReferences.size(), tile, neighbours);
+    }
+
+    void add(int index, DirectionOrientedTile tile, List<DirectionOrientedTile> neighbours){
+        this.openReferences.add(index, tile);
+        this.possibleNeighbours.add(index, neighbours);
 
         double sumOfWeights = neighbours.stream().mapToDouble(DirectionOrientedTile::getWeight).sum();
         double sumOfWeightLogWeights = sumOfWeights * Math.log(sumOfWeights);
         double entropy = Math.log(sumOfWeights) - sumOfWeightLogWeights / sumOfWeights;
-        this.entropies.add(entropy);
+        this.entropies.add(index, entropy);
     }
 
     /**
@@ -72,12 +60,15 @@ class OpenReferenceEntry {
     /**
      * Removes the tile from the reference
      * @param tile the tile to remove
+     * @return the index the tile had
      */
-    void remove(DirectionOrientedTile tile){
+    int remove(DirectionOrientedTile tile){
         int index = this.indexOfInstance(tile);
+        if (index < 0) throw new IllegalStateException("tile is not an open reference");
         this.openReferences.remove(index);
         this.possibleNeighbours.remove(index);
         this.entropies.remove(index);
+        return index;
     }
 
     /**
@@ -94,13 +85,5 @@ class OpenReferenceEntry {
         }
 
         return -1;
-    }
-
-    private boolean onlySameInstancesExist(List<DirectionOrientedTile> neighbours){
-        if (this.openReferences.size() > neighbours.size()) return false;
-        for (DirectionOrientedTile tile : neighbours){
-            if (this.indexOfInstance(tile) != -1) return false;
-        }
-        return true;
     }
 }

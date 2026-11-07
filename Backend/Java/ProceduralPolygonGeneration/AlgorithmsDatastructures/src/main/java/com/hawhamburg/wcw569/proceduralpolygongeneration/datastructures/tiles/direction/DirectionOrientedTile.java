@@ -89,4 +89,12 @@ public class DirectionOrientedTile {
     public List<DirectionOrientedTile> getSurroundingTiles() {
         return this.directionStubs.values().stream().filter(Objects::nonNull).toList();
     }
+
+    void disconnect(double direction) {
+        if (!this.directionStubs.containsKey(direction)) throw new IllegalArgumentException("direction (%f) doesn't exist".formatted(direction));
+        if (this.directionStubs.get(direction) == null) throw new IllegalStateException("direction %f is not connected".formatted(direction));
+
+        this.directionStubs.put(direction, null);
+        this.openStubs++;
+    }
 }
