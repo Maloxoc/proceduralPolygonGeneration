@@ -172,6 +172,14 @@ public class DirectionOrientedTileManager {
         }
     }
 
+    /**
+     * Selects a suitable tile to connect a vertex from. Prefers already existing nodes, but can create new nodes if necessary
+     * @param tile the tile to find a suitable connection to
+     * @param direction the direction of the edge to be created
+     * @param rejections the previously banned tiles
+     * @param random the random generator to use during selection
+     * @return a Candidate for a new connection out of tile
+     */
     private Candidate selectCandidate(DirectionOrientedTile tile, double direction, Rejections rejections, Random random) {
         double opposite = this.getNearestClusterCenter(direction + Math.PI);
 
@@ -197,6 +205,13 @@ public class DirectionOrientedTileManager {
         return new Candidate(this.randomSelection(prototypes, random), true);
     }
 
+    /**
+     * Applies changes to the logical angle graph by connecting two tiles
+     * @param tile the first tile
+     * @param direction the direction of the connection out of the first tile
+     * @param candidate the tile (or its prototype) to connect to
+     * @param rejections the previously banned tiles (needed for backtracking)
+     */
     private void apply(DirectionOrientedTile tile, double direction, Candidate candidate, Rejections rejections) {
         double opposite = this.getNearestClusterCenter(direction + Math.PI);
         DirectionOrientedTile other = candidate.created() ? candidate.tile().getClearInstance() : candidate.tile();
@@ -218,6 +233,10 @@ public class DirectionOrientedTileManager {
         this.stack.push(new OperationInformation(tile, direction, tileIndex, other, opposite, otherIndex, candidate.created(), rejections));
     }
 
+    /**
+     * reverts an operation during backtracking
+     * @param op the operation to undo
+     */
     private void undo(OperationInformation op) {
         DirectionOrientedTile other = op.other();
 
@@ -412,6 +431,11 @@ public class DirectionOrientedTileManager {
         throw new IllegalStateException("No selection possible");
     }
 
+    /**
+     * calculates the absolute weight of a {@link DirectionOrientedTile}-prototype
+     * @param tile the prototype to calculate the weight of
+     * @return the weight of the tile multiplied by its occurrences
+     */
     private double weightOf(DirectionOrientedTile tile) {
         return this.directionOrientedTileCounts.get(tile) * tile.getWeight();
     }
@@ -432,6 +456,9 @@ public class DirectionOrientedTileManager {
         return nodeCount;
     }
 
+    /**
+     * @return the initial tile on which the graph grew on
+     */
     public DirectionOrientedTile getNucleus() {
         return nucleus;
     }
@@ -549,5 +576,10 @@ public class DirectionOrientedTileManager {
         }
     }
 
+    /**
+     * represents tiles that may be selected
+     * @param tile a concrete instance that may be selected
+     * @param created was the tile newly created?
+     */
     private record Candidate(DirectionOrientedTile tile, boolean created){}
 }

@@ -9,7 +9,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.di
 import java.util.Random;
 
 /**
- * TODO: Write documentation
+ * Represents a WFC model closely related to {@link DirectionOrientedTileManager}. The wave is discovered while the algorithm runs
  */
 public class GraphModel {
     private final DirectionOrientedTileManager directionOrientedTileManager;

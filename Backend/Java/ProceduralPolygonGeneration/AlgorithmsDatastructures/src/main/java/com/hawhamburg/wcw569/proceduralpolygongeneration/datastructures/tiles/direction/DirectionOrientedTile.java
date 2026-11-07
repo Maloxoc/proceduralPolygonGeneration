@@ -33,14 +33,25 @@ public class DirectionOrientedTile {
         }
     }
 
+    /**
+     * creates a new instance of this prototype tile. May be used on concrete tiles as well
+     * @return a new instance with the same, emptied direction stubs.
+     */
     DirectionOrientedTile getClearInstance(){
         return new DirectionOrientedTile(this.directionStubs.keySet().stream().toList(), this.weight);
     }
 
+    /**
+     * @param direction the direction to check
+     * @return true, if the specified direction has not been connected, false otherwise
+     */
     boolean hasOpenStub(double direction){
         return this.directionStubs.get(direction) == null;
     }
 
+    /**
+     * @return true, if all stubs have been connected, false otherwise
+     */
     boolean isSatisfied(){
         return this.openStubs <= 0;
     }
@@ -66,10 +77,16 @@ public class DirectionOrientedTile {
         return Objects.hash(this.directionStubs.keySet());
     }
 
+    /**
+     * @return the weight of this tile
+     */
     public double getWeight() {
         return weight;
     }
 
+    /**
+     * @return a List of open stubs in CCW order
+     */
     List<Double> getOpenDirections() {
         return this.directionStubs.entrySet().stream()
                 .filter((e) -> e.getValue() == null)
@@ -77,6 +94,11 @@ public class DirectionOrientedTile {
                 .toList();
     }
 
+    /**
+     * connects another tile to this tile in the specified connection
+     * @param other the tile to connect to
+     * @param direction the direction of the stub to occupy
+     */
     void connect(DirectionOrientedTile other, double direction) {
         if (other == null || other == this) throw new IllegalArgumentException("other must be a different instance");
         if (!this.directionStubs.containsKey(direction)) throw new IllegalArgumentException("direction (%f) doesn't exist".formatted(direction));
@@ -86,10 +108,17 @@ public class DirectionOrientedTile {
         this.directionStubs.put(direction, other);
     }
 
+    /**
+     * @return a List of tiles connected to this tile in CCW order
+     */
     public List<DirectionOrientedTile> getSurroundingTiles() {
         return this.directionStubs.values().stream().filter(Objects::nonNull).toList();
     }
 
+    /**
+     * disconnects a tile in a specified direction from this tile
+     * @param direction the direction to erase
+     */
     void disconnect(double direction) {
         if (!this.directionStubs.containsKey(direction)) throw new IllegalArgumentException("direction (%f) doesn't exist".formatted(direction));
         if (this.directionStubs.get(direction) == null) throw new IllegalStateException("direction %f is not connected".formatted(direction));

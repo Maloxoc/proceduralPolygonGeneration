@@ -3,7 +3,8 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.d
 import java.util.*;
 
 /**
- * TODO: Each entry in the openReferences list is to be treated as a single array entry in the original implementation
+ * Represents a collection of tiles, that have an open connection in a specific direction.
+ * Each entry in the {@link OpenReferenceEntry#openReferences} list is equivalent to a single array entry in the original {@link com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model} implementation
  */
 class OpenReferenceEntry {
     private final List<DirectionOrientedTile> openReferences = new ArrayList<>();
@@ -17,10 +18,21 @@ class OpenReferenceEntry {
         return this.openReferences.stream().filter(t -> !excluded.contains(t)).toList();
     }
 
+    /**
+     * Adds a new tile to the entry
+     * @param tile the tile to add
+     * @param neighbours the neighbors the tile can have
+     */
     void add(DirectionOrientedTile tile, List<DirectionOrientedTile> neighbours) {
         this.add(this.openReferences.size(), tile, neighbours);
     }
 
+    /**
+     * Adds a new tile to the entry in a specific position
+     * @param index the index of the new tile
+     * @param tile the tile to add
+     * @param neighbours the neighbors of the tile
+     */
     void add(int index, DirectionOrientedTile tile, List<DirectionOrientedTile> neighbours){
         this.openReferences.add(index, tile);
         this.possibleNeighbours.add(index, neighbours);
