@@ -5,10 +5,11 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collecti
 import java.util.*;
 
 /**
- * Represents a Vertex with direction-stubs that can be connected to
+ * Represents a Vertex with direction-stubs that can be connected to.
+ * Exact direction values are needed. To ensure correct calls, normalize the directions beforehand.
+ * Floating point rounding errors are not tolerated by this implementation.
  */
 public class DirectionOrientedTile {
-    private static final double EQUALITY_THRESHOLD = 1e-5;
 
     private final double weight;
     private final NavigableMap<Double, DirectionOrientedTile> directionStubs;
@@ -54,7 +55,7 @@ public class DirectionOrientedTile {
 
         Iterator<Double> iterator = other.directionStubs.keySet().iterator();
         for (Double direction : this.directionStubs.keySet()){
-            if (Math.abs(direction - iterator.next()) > EQUALITY_THRESHOLD) return false;
+            if (!Objects.equals(direction, iterator.next())) return false;
         }
 
         return true;
@@ -62,7 +63,7 @@ public class DirectionOrientedTile {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.directionStubs);
+        return Objects.hash(this.directionStubs.keySet());
     }
 
     public double getWeight() {
@@ -77,6 +78,10 @@ public class DirectionOrientedTile {
     }
 
     void connect(DirectionOrientedTile other, double direction) {
+        if (other == null || other == this) throw new IllegalArgumentException("other must be a different instance");
+        if (!this.directionStubs.containsKey(direction)) throw new IllegalArgumentException("direction (%f) doesn't exist".formatted(direction));
+        if (this.directionStubs.get(direction) != null) throw new IllegalArgumentException("connection to direction %f already exist".formatted(direction));
+
         this.openStubs--;
         this.directionStubs.put(direction, other);
     }
