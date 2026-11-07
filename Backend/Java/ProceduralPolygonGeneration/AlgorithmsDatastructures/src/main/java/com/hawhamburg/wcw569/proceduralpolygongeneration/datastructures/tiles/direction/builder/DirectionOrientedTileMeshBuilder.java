@@ -26,7 +26,7 @@ public class DirectionOrientedTileMeshBuilder {
             this.knownElements = Collections.newSetFromMap(new IdentityHashMap<>());
 
             this.nextElement = switch (mode){
-                case DFS -> openedElements::pop;
+                case DFS -> openedElements::pollLast;
                 case BFS -> openedElements::poll;
             };
 
