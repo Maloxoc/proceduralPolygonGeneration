@@ -12,20 +12,28 @@ class OpenReferenceEntry {
     private final List<List<DirectionOrientedTile>> possibleNeighbours = new ArrayList<>();
     private final List<Double> entropies = new ArrayList<>();
 
-    boolean hasOtherOptions(DirectionOrientedTile than) {
+    boolean hasCompatibleTile(DirectionOrientedTile tile) {
         if (this.openReferences.isEmpty()) return false;
+        List<DirectionOrientedTile> neighbours = tile.getSurroundingTiles();
 
-        //if only one element exists, is it the same instance to not look for?
-        return this.openReferences.size() != 1 || this.openReferences.getFirst() != than;
+        //do only already-neighboring elements exist?
+        return !this.onlySameInstancesExist(neighbours);
     }
 
-    List<DirectionOrientedTile> getOpenReferencesWithout(DirectionOrientedTile original) {
+    List<DirectionOrientedTile> getCompatibleTiles(DirectionOrientedTile original) {
         List<DirectionOrientedTile> openReferencesWithout = new ArrayList<>(this.openReferences);
-        openReferencesWithout.removeIf(tile -> tile == original);
+        int originalIndex = this.indexOfInstance(original);
+        List<Integer> incompatibleIndices = original.getSurroundingTiles().stream().mapToInt(this::indexOfInstance).filter(i->i>=0).boxed().toList();
+
+        openReferencesWithout.remove(originalIndex);
+        for (int index : incompatibleIndices) {
+            openReferencesWithout.remove(index);
+        }
+
         return openReferencesWithout;
     }
 
-    public void add(DirectionOrientedTile tile, List<DirectionOrientedTile> neighbours){
+    void add(DirectionOrientedTile tile, List<DirectionOrientedTile> neighbours){
         this.openReferences.add(tile);
         this.possibleNeighbours.add(neighbours);
 
@@ -86,5 +94,13 @@ class OpenReferenceEntry {
         }
 
         return -1;
+    }
+
+    private boolean onlySameInstancesExist(List<DirectionOrientedTile> neighbours){
+        if (this.openReferences.size() > neighbours.size()) return false;
+        for (DirectionOrientedTile tile : neighbours){
+            if (this.indexOfInstance(tile) != -1) return false;
+        }
+        return true;
     }
 }
