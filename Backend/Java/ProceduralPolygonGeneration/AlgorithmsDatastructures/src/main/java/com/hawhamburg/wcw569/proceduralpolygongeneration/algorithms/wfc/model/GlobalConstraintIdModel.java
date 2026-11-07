@@ -12,7 +12,6 @@ import java.util.Set;
 
 /**
  * Model class ported from <a href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/Model.cs">Model.cs</a>
- * TODO: rename
  */
 @PublicClass
 public class GlobalConstraintIdModel extends SimpleTiledIdModel {
