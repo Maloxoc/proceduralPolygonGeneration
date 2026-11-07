@@ -49,7 +49,6 @@ public class DirectionOrientedTileMeshBuilder {
         }
 
         private void addElement(DirectionOrientedTile element){
-            if (!this.knownElements.add(element)) return;
             for (DirectionOrientedTile surroundingTile : element.getSurroundingTiles()){
                 if (this.knownElements.add(surroundingTile)) this.openedElements.add(surroundingTile);
             }
