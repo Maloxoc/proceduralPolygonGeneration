@@ -2,7 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdg
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.LinearHalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
@@ -15,7 +15,7 @@ import java.util.List;
  */
 @TypeHierarchy("direct")
 @PublicClass
-public abstract class DirectHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator {
+public abstract class DirectHalfEdgeMeshGenerator extends LinearHalfEdgeMeshGenerator {
     protected DirectHalfEdgeMeshGenerator(HalfEdgeMesh mesh) {
         super(mesh);
     }

@@ -5,7 +5,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.LinearHalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonLengthSolver;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.polygonSolver.PolygonSolution;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
@@ -27,7 +27,7 @@ import java.util.*;
  */
 @TypeHierarchy("stepped")
 @PublicClass
-public abstract class TwoStepPolygonGenerator extends HalfEdgeMeshGenerator {
+public abstract class TwoStepPolygonGenerator extends LinearHalfEdgeMeshGenerator {
 
     // lines have a minimal length of 5 to avoid rounding errors (points are snapped to nearest integer value).
     // a value > sqrt(2) should suffice, but to account for floating point errors encountered while solving for the polygon, 5 will be enough

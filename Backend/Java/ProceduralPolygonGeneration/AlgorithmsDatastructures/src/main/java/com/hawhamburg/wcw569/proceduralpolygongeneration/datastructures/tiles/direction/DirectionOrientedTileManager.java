@@ -30,11 +30,15 @@ public class DirectionOrientedTileManager {
     private final NavigableMap<Double, List<DirectionOrientedTile>> referenceJoint;
     private final Map<Double, OpenReferenceEntry> openReferences;
     private boolean built;
-    private final Heuristic heuristic;
+    private Heuristic heuristic;
 
     private final Deque<OperationInformation> stack;
 
-    public DirectionOrientedTileManager(Heuristic heuristic, double acceptanceThreshold) {
+    public DirectionOrientedTileManager(double acceptanceThreshold) {
+        this(Heuristic.SCANLINE, acceptanceThreshold);
+    }
+
+    private DirectionOrientedTileManager(Heuristic heuristic, double acceptanceThreshold) {
         if (heuristic == null) throw new IllegalArgumentException("heuristic cannot be null");
         this.acceptanceThreshold = acceptanceThreshold;
 
@@ -461,6 +465,10 @@ public class DirectionOrientedTileManager {
      */
     public DirectionOrientedTile getNucleus() {
         return nucleus;
+    }
+
+    public void setHeuristic(Heuristic heuristic) {
+        this.heuristic = heuristic;
     }
 
     /**

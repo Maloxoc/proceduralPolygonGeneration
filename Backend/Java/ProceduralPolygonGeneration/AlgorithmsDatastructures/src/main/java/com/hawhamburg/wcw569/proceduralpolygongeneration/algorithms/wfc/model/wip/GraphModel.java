@@ -18,16 +18,24 @@ import java.util.Random;
 public class GraphModel {
     private final DirectionOrientedTileManager directionOrientedTileManager;
     private final GraphDrawer drawer = new GraphDrawer(5.0, 500.0, 100, 10);
+    private GraphDrawing drawing;
 
-    GraphModel(Heuristic heuristic) {
-        this.directionOrientedTileManager = new DirectionOrientedTileManager(heuristic, Math.toRadians(0.1));
+    public GraphModel() {
+        this.directionOrientedTileManager = new DirectionOrientedTileManager(Math.toRadians(0.1));
     }
 
     /**
      * initializes the Model with the desired preset
      */
-    public void init(HalfEdgeMesh mesh){
+    public void init(HalfEdgeMesh mesh) {
         this.directionOrientedTileManager.build(mesh);
+    }
+
+    /**
+     * sets te heuristic to a new value
+     */
+    public void setHeuristic(Heuristic heuristic) {
+        this.directionOrientedTileManager.setHeuristic(heuristic);
     }
 
     /**
@@ -104,11 +112,15 @@ public class GraphModel {
     /**
      * extracts a possible half edge mesh from the calculated wave
      */
-    public HalfEdgeMesh generate(int seed, int limit, int attempts){
+    public boolean generate(int seed, int limit, int attempts){
         Optional<GraphDrawing> drawing = _generate(seed, limit, attempts);
-        //noinspection OptionalIsPresent
-        if (drawing.isEmpty()) return null;
+        drawing.ifPresent(graphDrawing -> this.drawing = graphDrawing);
 
-        return GraphMeshBuilder.build(drawing.get());
+        return drawing.isPresent();
+    }
+
+    public HalfEdgeMesh getMesh(){
+        if (this.drawing == null) return null;
+        return GraphMeshBuilder.build(this.drawing);
     }
 }
