@@ -85,7 +85,7 @@ public class TileGraph {
      * @param index the index of the direction to query
      * @return the direction as a Vector
      */
-    public Vector2D getDirection(int index){
+    Vector2D getDirection(int index){
         return new Vector2D(this.ux[index], this.uy[index]);
     }
 }

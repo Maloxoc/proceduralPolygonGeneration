@@ -122,7 +122,7 @@ public class DirectionOrientedTile {
     /**
      * @return a List of tiles connected to this tile in CCW order
      */
-    public List<DirectionOrientedTile> getSurroundingTiles() {
+    List<DirectionOrientedTile> getSurroundingTiles() {
         return this.directionStubs.values().stream().filter(Objects::nonNull).toList();
     }
 
