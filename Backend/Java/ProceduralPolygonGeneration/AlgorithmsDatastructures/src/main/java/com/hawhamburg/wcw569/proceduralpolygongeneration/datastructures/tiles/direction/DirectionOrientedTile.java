@@ -95,6 +95,17 @@ public class DirectionOrientedTile {
     }
 
     /**
+     * @return a map of all connected directions and the tiles they are connected to
+     */
+    public Map<Double, DirectionOrientedTile> getConnections(){
+        Map<Double, DirectionOrientedTile> connections = new LinkedHashMap<>();
+        for (Map.Entry<Double, DirectionOrientedTile> e : this.directionStubs.entrySet()){
+            if (e.getValue() != null) connections.put(e.getKey(), e.getValue());
+        }
+        return connections;
+    }
+
+    /**
      * connects another tile to this tile in the specified connection
      * @param other the tile to connect to
      * @param direction the direction of the stub to occupy

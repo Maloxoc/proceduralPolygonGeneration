@@ -4,8 +4,12 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.He
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.DirectionOrientedTile;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.DirectionOrientedTileManager;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.builder.DirectionOrientedTileMeshBuilder;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.builder.GraphDrawer;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.builder.GraphDrawing;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.builder.GraphMeshBuilder;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.builder.TileGraph;
 
+import java.util.Optional;
 import java.util.Random;
 
 /**
@@ -13,6 +17,7 @@ import java.util.Random;
  */
 public class GraphModel {
     private final DirectionOrientedTileManager directionOrientedTileManager;
+    private final GraphDrawer drawer = new GraphDrawer(5.0, 500.0, 100, 10);
 
     GraphModel(Heuristic heuristic) {
         this.directionOrientedTileManager = new DirectionOrientedTileManager(heuristic, Math.toRadians(0.1));
@@ -31,7 +36,7 @@ public class GraphModel {
      * @param limit how many iterations are allowed before returning the state of the wave/ returning a success
      * @return true, if the algorithm succeeds, false otherwise
      */
-    public boolean run(int seed, int limit){
+    private boolean run(int seed, int limit){
         if (!this.directionOrientedTileManager.isBuilt()) throw new IllegalStateException("Model is not initialized");
 
         clear();
@@ -82,13 +87,28 @@ public class GraphModel {
     }
 
     /**
+     * Generates a topology and a planar drawing for it. Retries with a different seed if no drawing exists
+     */
+    private Optional<GraphDrawing> _generate(int seed, int limit, int attempts){
+        for (int attempt = 0; attempt < attempts; attempt++){
+            if (!run(seed + attempt, limit)) continue;
+
+            TileGraph graph = TileGraph.of(this.directionOrientedTileManager.getNucleus());
+            Optional<GraphDrawing> drawing = this.drawer.draw(graph, new Random(seed + attempt));
+            if (drawing.isPresent()) return drawing;
+        }
+
+        return Optional.empty();
+    }
+
+    /**
      * extracts a possible half edge mesh from the calculated wave
      */
-    public HalfEdgeMesh getSolution(){
-        DirectionOrientedTile nucleus = this.directionOrientedTileManager.getNucleus();
-        if (nucleus == null) throw new IllegalStateException("no nucleus was selected, indicating the algorithm was not run");
-        DirectionOrientedTileMeshBuilder builder = new DirectionOrientedTileMeshBuilder(nucleus);
+    public HalfEdgeMesh generate(int seed, int limit, int attempts){
+        Optional<GraphDrawing> drawing = _generate(seed, limit, attempts);
+        //noinspection OptionalIsPresent
+        if (drawing.isEmpty()) return null;
 
-        return builder.build();
+        return GraphMeshBuilder.build(drawing.get());
     }
 }
