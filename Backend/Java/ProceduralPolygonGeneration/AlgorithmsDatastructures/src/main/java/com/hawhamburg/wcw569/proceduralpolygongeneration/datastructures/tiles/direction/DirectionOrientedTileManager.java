@@ -357,7 +357,7 @@ public class DirectionOrientedTileManager {
         Iterator<Double> iterator = angles.iterator();
 
         while (iterator.hasNext()) {
-            centerSet.add(findClusterCenter(iterator));
+            centerSet.add(findClusterCenter(iterator, angles));
         }
 
         ambiguityCheck(centerSet);
@@ -369,17 +369,19 @@ public class DirectionOrientedTileManager {
      * @param iterator the iterator over the sorted data
      * @return the center of the cluster
      */
-    private double findClusterCenter(Iterator<Double> iterator) {
+    private double findClusterCenter(Iterator<Double> iterator, NavigableSet<Double> angles) {
         double min = iterator.next();
-        double current = min;
+        double last = min;
         while (iterator.hasNext()) {
             // < === acceptance threshold === > A < === acceptance threshold === >< === acceptance threshold === > B < === acceptance threshold === >
             // therefore, needs twice the acceptance threshold
-            if (current - min > this.acceptanceThreshold * 2) continue;
-            current = iterator.next();
+            Double current = angles.higher(last);
+            if (current == null) break;
+            if (current - min > this.acceptanceThreshold * 2) break;
+            last = iterator.next();
         }
 
-        return min + (current - min) / 2;
+        return min + (last - min) / 2;
     }
 
     /**
