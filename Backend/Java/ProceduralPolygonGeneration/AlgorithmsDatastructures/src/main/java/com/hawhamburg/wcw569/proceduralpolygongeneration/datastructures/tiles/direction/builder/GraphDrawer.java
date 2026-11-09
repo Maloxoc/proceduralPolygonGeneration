@@ -140,7 +140,7 @@ public class GraphDrawer {
             line[1] = positions[e.getSecond()];
         }
 
-        return ShamosHoey.apply(lines);
+        return !ShamosHoey.apply(lines);
     }
 
     /**
