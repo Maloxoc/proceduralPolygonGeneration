@@ -53,7 +53,6 @@ public class GraphModel {
 
         if (limit < 0){
             limit = 100;
-            System.out.println("limit is set to " + limit);
         }
 
         for (int l = 0; l < limit; l++){
