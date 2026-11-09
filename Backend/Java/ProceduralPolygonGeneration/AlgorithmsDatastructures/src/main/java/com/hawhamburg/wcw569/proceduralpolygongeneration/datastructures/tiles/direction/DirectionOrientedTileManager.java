@@ -106,10 +106,13 @@ public class DirectionOrientedTileManager {
         for (DirectionOrientedTile tile : this.directionOrientedTileCounts.keySet()) {
             List<Double> directions = tile.getOpenDirections();
             List<DirectionOrientedTile> neighbours = this.neighbours.get(tile);
+            Set<DirectionOrientedTile> neighbourSet = new HashSet<>();
             for (double direction : directions) {
                 double opposite = this.getNearestClusterCenter(direction + Math.PI);
-                neighbours.addAll(this.referenceJoint.get(opposite));
+                neighbourSet.addAll(this.referenceJoint.get(opposite));
             }
+
+            neighbours.addAll(neighbourSet);
         }
     }
 
