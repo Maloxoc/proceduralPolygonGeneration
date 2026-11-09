@@ -73,6 +73,7 @@ public class GeometryServiceImpl implements GeometryService {
 
         this.meshCacheService.saveMesh(mesh, this.defaultTypeDescriptor);
         Map<String, HalfEdgeMesh> generatedMeshes = runGenerationForTransformers(mesh, sample);
+        log.info("Generated Half Edge Meshes");
 
         if (generatedMeshes.isEmpty()) {
             return mesh;
