@@ -136,7 +136,7 @@ def show_time_graphs(path: Path):
 
 if __name__ == "__main__":
     arguments = sys.argv[1:]
-    set_default_viewer("browser")
+    set_default_viewer("default")
 
     for arg in arguments:
         show_time_graphs(Path(arg))
