@@ -3,9 +3,9 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.helper.Helper;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.Tuple;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
-import org.yaml.snakeyaml.util.Tuple;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -178,9 +178,9 @@ public abstract class Model {
         while (!stack.isEmpty()){
             Tuple<Integer, Integer> pair = stack.pop();
 
-            int x1 = pair._1() % MX;
-            int y1 = pair._1() / MX;
-            int t1 = pair._2();
+            int x1 = pair.getFirst() % MX;
+            int y1 = pair.getFirst() / MX;
+            int t1 = pair.getSecond();
 
             for (int d = 0; d < 4; d++){
                 int x2 = x1 + dx[d];
