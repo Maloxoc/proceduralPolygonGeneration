@@ -3,6 +3,10 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.d
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey.ShamosHoey;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.Tuple;
+import org.ojalgo.matrix.decomposition.SingularValue;
+import org.ojalgo.matrix.store.MatrixStore;
+import org.ojalgo.matrix.store.R064Store;
+import org.ojalgo.array.Array1D;
 
 import java.util.*;
 
@@ -10,7 +14,6 @@ import java.util.*;
  * Implementation of Merrell's  Graph Drawing Proposal Algorithm (Algorithm 3)
  */
 public class GraphDrawer {
-    private static final double EPS = 1e-9;
     private static final int PROJECTION_ITERATIONS = 1000;
 
     private final double minLength, maxLength;
@@ -169,22 +172,22 @@ public class GraphDrawer {
          */
         static Space build(TileGraph g, boolean[] free, Vector2D[] points){
             int n = g.size();
-            int m = g.edgeCount();
+            int edges = g.edgeCount();
             int vars = 0;
             int[] posVar = new int[n];
-            int[] lenVar = new int[m];
+            int[] lenVar = new int[edges];
             for (int v = 0; v < n; v++){
                 posVar[v] = free[v] ? vars : -1;
                 if (free[v]) vars += 2;
             }
-            for (int e = 0; e < m; e++){
+            for (int e = 0; e < edges; e++){
                 Tuple<Integer, Integer> ends = g.edge(e);
                 lenVar[e] = (free[ends.getFirst()] || free[ends.getSecond()]) ? vars++ : -1;
             }
 
             //p_b - p_a - s*u = 0, fixed positions are moved to the right hand side
             List<double[]> rows = new ArrayList<>();
-            for (int e = 0; e < m; e++){
+            for (int e = 0; e < edges; e++){
                 if (lenVar[e] < 0) continue;
 
                 int a = g.edge(e).getFirst();
@@ -207,56 +210,48 @@ public class GraphDrawer {
                 }
             }
 
-            double[][] mat = rows.toArray(new double[0][]);
-            int rank = 0;
-            int[] pivotCols = new int[vars];
-            for (int col = 0; col < vars && rank < mat.length; col++){
-                int best = rank;
-                for (int r = rank + 1; r < mat.length; r++){
-                    if (Math.abs(mat[r][col]) > Math.abs(mat[best][col])) best = r;
-                }
-                if (Math.abs(mat[best][col]) < EPS) continue;
+            if (vars == 0) return new Space(0, posVar, lenVar, new double[0], new ArrayList<>());
 
-                double[] tmp = mat[best];
-                mat[best] = mat[rank];
-                mat[rank] = tmp;
-                double pivot = mat[rank][col];
+            // pad with zero rows: ojAlgo's SVD is "thin", V is only vars x vars if rows >= vars
+            int m = Math.max(rows.size(), vars);
+            R064Store a = R064Store.FACTORY.make(m, vars);
+            double[] rhs = new double[m];
+            for (int r = 0; r < rows.size(); r++) {
+                double[] row = rows.get(r);
+                for (int c = 0; c < vars; c++) a.set(r, c, row[c]);
+                rhs[r] = row[vars];
+            }
 
-                for (int c = col; c <= vars; c++) mat[rank][c] /= pivot;
-                for (int r = 0; r < mat.length; r++){
-                    if (r == rank) continue;
-                    double f = mat[r][col];
-                    if (f == 0) continue;
-                    for (int c = col; c <= vars; c++) mat[r][c] -= f * mat[rank][c];
-                }
-                pivotCols[rank++] = col;
-            }
-            for (int r = rank; r < mat.length; r++){
-                if (Math.abs(mat[r][vars]) > 1e-7) return null;     //overconstrained --> free more vertices
-            }
+            SingularValue<Double> svd = SingularValue.R064.make(a);
+            svd.decompose(a);
+            MatrixStore<Double> u = svd.getU();
+            MatrixStore<Double> v = svd.getV();
+            Array1D<Double> sigma = svd.getSingularValues();   // descending, length = vars
+
+            double tol = 1e-10 * Math.max(1.0, sigma.doubleValue(0));
 
             double[] particular = new double[vars];
-            boolean[] isPivot = new boolean[vars];
-            for (int r = 0; r < rank; r++){
-                particular[pivotCols[r]] = mat[r][vars];
-                isPivot[pivotCols[r]] = true;
+            List<double[]> basis = new ArrayList<>();
+            for (int i = 0; i < vars; i++) {
+                double[] vi = new double[vars];
+                for (int k = 0; k < vars; k++) vi[k] = v.doubleValue(k, i);
+
+                double s = sigma.doubleValue(i);
+                if (s > tol) {
+                    double coefficient = 0;
+                    for (int r = 0; r < m; r++) coefficient += u.doubleValue(r, i) * rhs[r];
+                    coefficient /= s;
+                    for (int k = 0; k < vars; k++) particular[k] += coefficient * vi[k];
+                } else {
+                    basis.add(vi);                               // orthonormal already
+                }
             }
 
-            List<double[]> basis = new ArrayList<>();
-            for (int f = 0; f < vars; f++){
-                if (isPivot[f]) continue;
-                double[] v = new double[vars];
-                v[f] = 1;
-                for (int r = 0; r < rank; r++) v[pivotCols[r]] = -mat[r][f];
-
-                for (double[] b : basis){
-                    double dot = dot(v, b);
-                    for (int i = 0; i < vars; i++) v[i] -= dot * b[i];
-                }
-                double norm = Math.sqrt(dot(v, v));
-                if (norm < EPS) continue;
-                for (int i = 0; i < vars; i++) v[i] /= norm;
-                basis.add(v);
+            // consistency: A x' = b ?
+            for (double[] row : rows) {
+                double residual = -row[vars];
+                for (int c = 0; c < vars; c++) residual += row[c] * particular[c];
+                if (Math.abs(residual) > 1e-7) return null;      // overconstrained --> free more vertices
             }
 
             return new Space(vars, posVar, lenVar, particular, basis);
