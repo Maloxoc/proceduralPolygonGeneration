@@ -27,10 +27,6 @@ public class DirectionOrientedTile {
             this.directionStubs.put(direction, null);
             this.openStubs++;
         }
-
-        for (Double direction : this.directionStubs.keySet()){
-            System.out.println(direction);
-        }
     }
 
     /**
