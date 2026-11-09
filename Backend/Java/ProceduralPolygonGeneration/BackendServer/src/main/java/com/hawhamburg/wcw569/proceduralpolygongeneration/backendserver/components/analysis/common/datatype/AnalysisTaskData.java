@@ -31,6 +31,14 @@ public class AnalysisTaskData {
     @LogField
     private final long generationTime;
 
+    @Getter
+    @LogField
+    private final double sizePercentageVertices;
+
+    @Getter
+    @LogField
+    private final double sizePercentageEdges;
+
     public AnalysisTaskData(HalfEdgeMesh mesh, Sample sample, Path path, Class<? extends HalfEdgeMeshGenerator> generatorClass) {
         StopWatch stopWatch = new StopWatch();
         stopWatch.start();
@@ -50,6 +58,14 @@ public class AnalysisTaskData {
         this.remainsUnchanged = mesh.equals(generatedMesh);
         stopWatch.stop();
         this.generationTime = stopWatch.getTotalTimeMillis();
+
+        if (this.generatedMesh != null) {
+            this.sizePercentageVertices = (double) generatedMesh.getVertices().size() / mesh.getVertices().size();
+            this.sizePercentageEdges = (double) generatedMesh.getEdges().size() / mesh.getEdges().size();
+        } else  {
+            this.sizePercentageVertices = Double.NaN;
+            this.sizePercentageEdges = Double.NaN;
+        }
     }
 
     @LogMethod(order = -1)

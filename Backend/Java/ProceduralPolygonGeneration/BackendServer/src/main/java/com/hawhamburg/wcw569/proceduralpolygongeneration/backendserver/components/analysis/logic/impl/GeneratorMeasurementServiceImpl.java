@@ -54,6 +54,7 @@ class GeneratorMeasurementServiceImpl implements GeneratorMeasurementService {
         int iterationCounter = 0;
         int simpleCount = 0;
         int unchangedCount = 0;
+        double maxSize = 0;
 
         TimeSum successfulTime = new TimeSum("successful execution time");
         TimeSum simpleTime = new TimeSum("generation time for simple generations");
@@ -78,7 +79,10 @@ class GeneratorMeasurementServiceImpl implements GeneratorMeasurementService {
                 if (current.isRemainsUnchanged()) unchangedCount++;
                 else {
                     changedTime.addTime(current.getGenerationTime());
-                    lastGeneratedChangedSimpleMesh = current.getGeneratedMesh();
+                    if (maxSize < current.getSizePercentageVertices()){
+                        maxSize = current.getSizePercentageVertices();
+                        lastGeneratedChangedSimpleMesh = current.getGeneratedMesh();
+                    }
                 }
             }
         } catch (ExecutionException e) {
