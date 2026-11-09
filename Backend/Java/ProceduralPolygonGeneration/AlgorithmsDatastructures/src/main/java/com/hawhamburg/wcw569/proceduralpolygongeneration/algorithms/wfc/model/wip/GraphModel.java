@@ -110,7 +110,11 @@ public class GraphModel {
     }
 
     /**
-     * extracts a possible half edge mesh from the calculated wave
+     * Tries to generate a concrete graph drawing from the input
+     * @param seed the seed to use
+     * @param limit how many iterations the algorithm should observe before returning
+     * @param attempts how many attempts should be tried to draw the resulting graph
+     * @return true, if the graph can be drawn, false otherwise
      */
     public boolean generate(int seed, int limit, int attempts){
         Optional<GraphDrawing> drawing = _generate(seed, limit, attempts);
@@ -118,7 +122,9 @@ public class GraphModel {
 
         return drawing.isPresent();
     }
-
+    /**
+     * extracts a possible half edge mesh from the calculated wave
+     */
     public HalfEdgeMesh getMesh(){
         if (this.drawing == null) return null;
         return GraphMeshBuilder.build(this.drawing);
