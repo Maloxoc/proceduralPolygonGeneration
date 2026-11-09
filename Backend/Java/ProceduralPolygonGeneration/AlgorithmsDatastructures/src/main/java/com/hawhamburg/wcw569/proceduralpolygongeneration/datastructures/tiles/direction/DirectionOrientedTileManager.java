@@ -327,7 +327,7 @@ public class DirectionOrientedTileManager {
         if (difToFloor > difToCeil) nearestCenter = ceilValue;
         else nearestCenter = floorValue;
 
-        if (Math.abs(nearestCenter - radians) < this.acceptanceThreshold) throw new IllegalArgumentException("Provided angle does not fall into any angle clusters");
+        if (Math.abs(nearestCenter - radians) > this.acceptanceThreshold) throw new IllegalArgumentException("Provided angle does not fall into any angle clusters");
         return nearestCenter;
     }
 
