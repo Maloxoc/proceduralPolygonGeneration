@@ -193,8 +193,8 @@ public class GraphDrawer {
                 int b = g.getEdges().get(e).getSecond();
 
                 Vector2D u_dir = g.getDirection(e);
-                Vector2D pa_dir =points[a];
-                Vector2D pb_dir =points[b];
+                Vector2D pa_dir = points[a];
+                Vector2D pb_dir = points[b];
 
                 double[] u = new double[]{u_dir.x(), u_dir.y()};
                 double[] pa = new double[]{pa_dir.x(), pa_dir.y()};
