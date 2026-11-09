@@ -18,6 +18,7 @@ import java.util.*;
  */
 public class DirectionOrientedTileManager {
     private final double acceptanceThreshold;
+    private final double closurePriority;
     private final Map<DirectionOrientedTile, Integer> directionOrientedTileCounts;
     private final Map<DirectionOrientedTile, List<DirectionOrientedTile>> neighbours;
 
@@ -34,13 +35,14 @@ public class DirectionOrientedTileManager {
 
     private final Deque<OperationInformation> stack;
 
-    public DirectionOrientedTileManager(double acceptanceThreshold) {
-        this(Heuristic.SCANLINE, acceptanceThreshold);
+    public DirectionOrientedTileManager(double closurePriority, double acceptanceThreshold) {
+        this(closurePriority, acceptanceThreshold, Heuristic.SCANLINE);
     }
 
-    private DirectionOrientedTileManager(Heuristic heuristic, double acceptanceThreshold) {
+    private DirectionOrientedTileManager(double closurePriority, double acceptanceThreshold, Heuristic heuristic) {
         if (heuristic == null) throw new IllegalArgumentException("heuristic cannot be null");
         this.acceptanceThreshold = acceptanceThreshold;
+        this.closurePriority = closurePriority;
 
         this.directionOrientedTileCounts = new HashMap<>();
         this.neighbours = new HashMap<>();
@@ -192,13 +194,15 @@ public class DirectionOrientedTileManager {
     private Candidate selectCandidate(DirectionOrientedTile tile, double direction, Rejections rejections, Random random) {
         double opposite = this.getNearestClusterCenter(direction + Math.PI);
 
-        List<DirectionOrientedTile> existing = this.openReferences.get(opposite)
-                .getCompatibleTiles(tile)
-                .stream()
-                .filter(t -> !rejections.instances().contains(t))
-                .toList();
-        //TODO Random generator rausnehmen
-        if (!existing.isEmpty()) return new Candidate(this.randomSelection(existing, random), false);
+        if (random.nextDouble() < this.closurePriority) {
+            List<DirectionOrientedTile> existing = this.openReferences.get(opposite)
+                    .getCompatibleTiles(tile)
+                    .stream()
+                    .filter(t -> !rejections.instances().contains(t))
+                    .toList();
+
+            if (!existing.isEmpty()) return new Candidate(this.randomSelection(existing, random), false);
+        }
 
         List<DirectionOrientedTile> neighbours = this.neighbours.get(tile);
         if (neighbours == null) throw new IllegalArgumentException("neighbours cannot be null during this stage");

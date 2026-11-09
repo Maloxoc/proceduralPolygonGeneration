@@ -21,7 +21,7 @@ public class GraphModel {
     private GraphDrawing drawing;
 
     public GraphModel() {
-        this.directionOrientedTileManager = new DirectionOrientedTileManager(Math.toRadians(0.1));
+        this.directionOrientedTileManager = new DirectionOrientedTileManager(0.75, Math.toRadians(0.5));
     }
 
     /**
