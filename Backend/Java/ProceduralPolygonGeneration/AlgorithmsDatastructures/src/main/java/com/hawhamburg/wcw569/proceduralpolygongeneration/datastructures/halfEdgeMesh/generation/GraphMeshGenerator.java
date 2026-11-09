@@ -5,6 +5,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicConstructor;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypeHierarchy;
 
 import java.nio.file.Path;
@@ -16,7 +17,9 @@ import java.util.Set;
 @TypeHierarchy("graph")
 public class GraphMeshGenerator extends HalfEdgeMeshGenerator{
     private final GraphModel model;
-    GraphMeshGenerator(HalfEdgeMesh mesh) {
+
+    @PublicConstructor
+    public GraphMeshGenerator(HalfEdgeMesh mesh) {
         super(mesh);
         this.model = new GraphModel();
         this.model.init(mesh);
