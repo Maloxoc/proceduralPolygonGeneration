@@ -14,13 +14,11 @@ public class GraphDrawer {
     private static final int PROJECTION_ITERATIONS = 1000;
 
     private final double minLength, maxLength;
-    private final int freeingRounds;            //I
     private final int samplesPerRound;          //J
 
-    public GraphDrawer(double minLength, double maxLength, int freeingRounds, int samplesPerRound){
+    public GraphDrawer(double minLength, double maxLength, int samplesPerRound){
         this.minLength = minLength;
         this.maxLength = maxLength;
-        this.freeingRounds = freeingRounds;
         this.samplesPerRound = samplesPerRound;
     }
 
@@ -54,7 +52,7 @@ public class GraphDrawer {
         boolean[] free = new boolean[n];
         for (int v = 1; v < n; v++) free[v] = !placed[v];
 
-        for (int i = 0; i < this.freeingRounds; i++){
+        for (int i = 0; i < n; i++){
             Space space = Space.build(g, free, points);             //line 5, null if overconstrained
             if (space != null){
                 for (int j = 0; j < this.samplesPerRound; j++){     //line 6
@@ -64,7 +62,7 @@ public class GraphDrawer {
                     Vector2D[] positions = points.clone();
                     space.writePositions(solution, positions);
                     if (this.isAcceptable(g, positions)){           //line 8
-                        return Optional.of(new GraphDrawing(g.getTiles(), positions, g.getEdges()));
+                        return Optional.of(new GraphDrawing(positions, g.getEdges()));
                     }
                 }
             }
@@ -171,7 +169,7 @@ public class GraphDrawer {
          */
         static Space build(TileGraph g, boolean[] free, Vector2D[] points){
             int n = g.size();
-            int m = g.getEdges().size();
+            int m = g.edgeCount();
             int vars = 0;
             int[] posVar = new int[n];
             int[] lenVar = new int[m];
@@ -180,7 +178,7 @@ public class GraphDrawer {
                 if (free[v]) vars += 2;
             }
             for (int e = 0; e < m; e++){
-                Tuple<Integer, Integer> ends = g.getEdges().get(e);
+                Tuple<Integer, Integer> ends = g.edge(e);
                 lenVar[e] = (free[ends.getFirst()] || free[ends.getSecond()]) ? vars++ : -1;
             }
 
@@ -189,8 +187,8 @@ public class GraphDrawer {
             for (int e = 0; e < m; e++){
                 if (lenVar[e] < 0) continue;
 
-                int a = g.getEdges().get(e).getFirst();
-                int b = g.getEdges().get(e).getSecond();
+                int a = g.edge(e).getFirst();
+                int b = g.edge(e).getSecond();
 
                 Vector2D u_dir = g.getDirection(e);
                 Vector2D pa_dir = points[a];

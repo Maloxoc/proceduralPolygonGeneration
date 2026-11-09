@@ -17,7 +17,7 @@ import java.util.Random;
  */
 public class GraphModel {
     private final DirectionOrientedTileManager directionOrientedTileManager;
-    private final GraphDrawer drawer = new GraphDrawer(50.0, 500.0, 100, 10);
+    private final GraphDrawer drawer = new GraphDrawer(50.0, 500.0, 10);
     private GraphDrawing drawing;
 
     public GraphModel() {

@@ -68,6 +68,20 @@ public class TileGraph {
     }
 
     /**
+     * @return the amount of vertices in the graph
+     */
+    int edgeCount(){
+        return edges.size();
+    }
+
+    /**
+     * @return the edge tuple on index e
+     */
+    Tuple<Integer, Integer> edge(int e){
+        return edges.get(e);
+    }
+
+    /**
      * @return the tiles
      */
     public List<DirectionOrientedTile> getTiles() {

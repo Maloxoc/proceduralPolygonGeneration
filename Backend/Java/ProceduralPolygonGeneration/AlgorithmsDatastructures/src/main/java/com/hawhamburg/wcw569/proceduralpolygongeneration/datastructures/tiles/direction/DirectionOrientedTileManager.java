@@ -197,6 +197,7 @@ public class DirectionOrientedTileManager {
                 .stream()
                 .filter(t -> !rejections.instances().contains(t))
                 .toList();
+        //TODO Random generator rausnehmen
         if (!existing.isEmpty()) return new Candidate(this.randomSelection(existing, random), false);
 
         List<DirectionOrientedTile> neighbours = this.neighbours.get(tile);
