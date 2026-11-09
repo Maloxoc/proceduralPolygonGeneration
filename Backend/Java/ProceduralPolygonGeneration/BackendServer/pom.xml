@@ -5,12 +5,12 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.2.0-M2</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.haw-hamburg.wcw569.proceduralpolygongeneration</groupId>
     <artifactId>BackendServer</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0</version>
     <name>ProceduralPolygonGenerationBackendServer</name>
     <description>ProceduralPolygonGeneration: Backend Server</description>
     <url/>
@@ -72,7 +72,7 @@
         <dependency>
             <groupId>com.haw-hamburg.wcw569.proceduralpolygongeneration</groupId>
             <artifactId>AlgorithmsDatastructures</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>1.0</version>
         </dependency>
 
     </dependencies>
