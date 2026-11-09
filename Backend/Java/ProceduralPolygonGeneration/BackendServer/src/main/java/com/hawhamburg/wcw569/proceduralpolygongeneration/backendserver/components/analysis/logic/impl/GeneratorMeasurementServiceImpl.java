@@ -7,7 +7,6 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.concrete.CSVDataLogger;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator.OuterPolygonGenerator;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StopWatch;
@@ -33,21 +32,20 @@ class GeneratorMeasurementServiceImpl implements GeneratorMeasurementService {
         log.info("analysing performance of generation");
         sample.setSampleName(halfEdgeMeshGenerator.getSimpleName() + "/" + sample.getSampleName());
 
-        int max = 10000;
         int threads = Runtime.getRuntime().availableProcessors();
 
         StopWatch stopWatch = new StopWatch();
         stopWatch.start();
 
 
-        List<Future<AnalysisTaskData>> futures = new ArrayList<>(max);
+        List<Future<AnalysisTaskData>> futures = new ArrayList<>(runs);
 
         try (ExecutorService executorService = Executors.newFixedThreadPool(threads)) {
-            for (int i = 0; i < max; i++) {
+            for (int i = 0; i < runs; i++) {
                 futures.add(executorService.submit(() -> {
                     SampleEntity copy = sample.copy();
                     copy.setSampleName(sample.getSampleName() + UUID.randomUUID());
-                    return new AnalysisTaskData(template, copy, imagePath, OuterPolygonGenerator.class);
+                    return new AnalysisTaskData(template, copy, imagePath, halfEdgeMeshGenerator);
                 }));
             }
         }
@@ -96,7 +94,7 @@ class GeneratorMeasurementServiceImpl implements GeneratorMeasurementService {
 
         DecimalFormat df = new DecimalFormat("#.##");
         log.info("stopped generation after {} ms", stopWatch.getTotalTimeMillis());
-        log.info("{} of {} generations were successful ({}%)", iterationCounter, max, df.format((double) iterationCounter / max * 100.0));
+        log.info("{} of {} generations were successful ({}%)", iterationCounter, runs, df.format((double) iterationCounter / runs * 100.0));
         log.info("{} of {} generated meshes are completely simple ({}%)", simpleCount, iterationCounter, df.format((double) simpleCount / iterationCounter * 100.0));
         log.info("{} of {} simple meshes remain unchanged ({}%)", unchangedCount, simpleCount, df.format((double) unchangedCount / simpleCount * 100.0));
         log.info("{}", successfulTime);
