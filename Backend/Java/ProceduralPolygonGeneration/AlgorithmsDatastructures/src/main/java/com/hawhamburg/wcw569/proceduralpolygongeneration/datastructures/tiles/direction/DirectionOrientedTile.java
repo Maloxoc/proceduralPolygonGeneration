@@ -42,7 +42,7 @@ public class DirectionOrientedTile {
      * @return true, if the specified direction has not been connected, false otherwise
      */
     boolean hasOpenStub(double direction){
-        return this.directionStubs.get(direction) == null;
+        return this.directionStubs.get(direction) == null && this.directionStubs.containsKey(direction);
     }
 
     /**
