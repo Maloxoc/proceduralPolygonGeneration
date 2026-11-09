@@ -28,3 +28,8 @@ Once the project is imported:
 
 ### Starting in Debug Mode:
 If you are starting the project in the Godot Editor, it is in Debug mode automatically
+
+## License
+The Godot License can be found in the *Godot_LICENSE* file. Alternatively, it can be read on [the official site](https://godotengine.org/license/)
+
+This project uses [GUT (Godot Unit Test)](https://github.com/bitwes/Gut/tree/main) to test some features. It's License can be found in [addons/gut/LICENSE.md](addons/gut/LICENSE.md)
