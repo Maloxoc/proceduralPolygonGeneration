@@ -98,4 +98,10 @@ class OpenReferenceEntry {
 
         return -1;
     }
+
+    void clear() {
+        this.openReferences.clear();
+        this.possibleNeighbours.clear();
+        this.entropies.clear();
+    }
 }

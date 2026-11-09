@@ -59,8 +59,9 @@ public class DirectionOrientedTileManager {
      * Does not clear the preset data, use {@link #build(HalfEdgeMesh)} instead.
      */
     public void clear() {
-        this.openReferences.clear();
-        this.referenceJoint.clear();
+        for (OpenReferenceEntry openReferenceEntry : openReferences.values()) {
+            openReferenceEntry.clear();
+        }
         this.stack.clear();
         this.nucleus = null;
 
@@ -75,6 +76,7 @@ public class DirectionOrientedTileManager {
 
         this.built = false;
         this.neighbours.clear();
+        this.referenceJoint.clear();
         this.directionOrientedTileCounts.clear();
     }
 
