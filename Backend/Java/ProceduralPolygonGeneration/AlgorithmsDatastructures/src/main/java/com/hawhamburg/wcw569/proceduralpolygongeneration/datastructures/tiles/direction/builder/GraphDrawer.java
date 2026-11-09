@@ -4,10 +4,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey.S
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.Tuple;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.Random;
+import java.util.*;
 
 /**
  * Implementation of Merrell's  Graph Drawing Proposal Algorithm (Algorithm 3)
@@ -38,7 +35,9 @@ public class GraphDrawer {
         int n = g.size();
         boolean[] placed = new boolean[n];
         placed[0] = true;
-        return draw(g, new Vector2D[n], placed, random);
+        Vector2D[] points = new Vector2D[n];
+        Arrays.fill(points, Vector2D.ZERO);
+        return draw(g, points, placed, random);
     }
 
     /**
