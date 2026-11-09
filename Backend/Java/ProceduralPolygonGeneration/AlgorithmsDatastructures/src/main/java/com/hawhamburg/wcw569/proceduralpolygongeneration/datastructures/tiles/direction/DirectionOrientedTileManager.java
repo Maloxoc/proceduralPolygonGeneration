@@ -138,7 +138,7 @@ public class DirectionOrientedTileManager {
      */
     private DirectionOrientedTile getNucleus(Random random) {
         int availableTiles = this.directionOrientedTileCounts.values().stream().mapToInt(Integer::intValue).sum();
-        int selectionThreshold = random.nextInt(1, availableTiles);
+        int selectionThreshold = random.nextInt(0, availableTiles);
 
         int currentSum = 0;
         for (Map.Entry<DirectionOrientedTile, Integer> entry : directionOrientedTileCounts.entrySet()) {
