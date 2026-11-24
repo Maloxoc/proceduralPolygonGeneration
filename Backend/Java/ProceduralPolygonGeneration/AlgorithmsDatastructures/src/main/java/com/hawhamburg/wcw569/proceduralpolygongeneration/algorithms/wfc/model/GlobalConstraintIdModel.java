@@ -50,7 +50,24 @@ public class GlobalConstraintIdModel extends SimpleTiledIdModel {
     private double getWeight(boolean[] w, int t) {
         double possibleDirection = currentDirection + directions.getValue(t) - Math.PI;
         if (!Double.isNaN(this.startDirection)) possibleDirection += this.startDirection;
-        return w[t] && (-Math.PI <= possibleDirection && Math.PI >= possibleDirection) ? weights[t] : 0.0;
+
+        if (w[t]) return weights[t] * easeOut(possibleDirection);
+        else return 0.0;
+    }
+
+    /**
+     * Clamps the possible direction between 0 and 1. If it exits the safe are (-360° - 360°), the weight begins to drop quadratically
+     * @param possibleDirection the possibleDirection to clamp between 0 and 1
+     * @return the clamped possibleDirection
+     */
+    private static double easeOut(double possibleDirection){
+        possibleDirection = Math.abs(possibleDirection);
+        if (possibleDirection <= Math.PI) return 1;
+        if (possibleDirection <= Math.TAU) {
+            double divergence = 1 - ((Math.abs(possibleDirection) - Math.PI) / Math.PI);
+            return divergence * divergence;
+        }
+        else return 0;
     }
 
     /**
