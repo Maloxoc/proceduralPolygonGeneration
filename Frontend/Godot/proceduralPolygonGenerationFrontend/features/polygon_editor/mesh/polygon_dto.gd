@@ -6,6 +6,10 @@ class PolygonSample extends DTO:
 
 	@warning_ignore("shadowed_global_identifier")
 	var seed := -1
+	var sampleLimit := -1
+	var i := 1
+	var j := 1
+	var closurePriority := 1.0
 	var sizeChange := 1.0
 	var heuristic := "entropy"
 

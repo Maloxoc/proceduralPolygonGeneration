@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.analysis.logic.api;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 
@@ -21,5 +21,5 @@ public interface GeneratorMeasurementService {
      * @return an arbitrary generated {@link HalfEdgeMesh}. The method tries to select a simple, changed mesh.
      * Should no such meshes be generated, the last generated mesh will be returned. If no meshes were generated, null is returned
      */
-    HalfEdgeMesh analyzeGenerator(Class<? extends HalfEdgeMeshGenerator> halfEdgeMeshGenerator, Path dataPath, Path imagePath, int runs, HalfEdgeMesh template, SampleEntity sample);
+    HalfEdgeMesh analyzeGenerator(Class<? extends HalfEdgeMeshGenerator> halfEdgeMeshGenerator, Path dataPath, Path imagePath, int runs, HalfEdgeMesh template, PolygonSample sample);
 }

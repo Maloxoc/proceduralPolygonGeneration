@@ -18,7 +18,7 @@ import java.util.*;
  */
 public class DirectionOrientedTileManager {
     private final double acceptanceThreshold;
-    private final double closurePriority;
+    private double closurePriority;
     private final Map<DirectionOrientedTile, Integer> directionOrientedTileCounts;
     private final Map<DirectionOrientedTile, List<DirectionOrientedTile>> neighbours;
 
@@ -481,6 +481,10 @@ public class DirectionOrientedTileManager {
 
     public void setHeuristic(Heuristic heuristic) {
         this.heuristic = heuristic;
+    }
+
+    public void setClosurePriority(double closurePriority) {
+        this.closurePriority = closurePriority;
     }
 
     /**

@@ -1,7 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.SimpleTiledIdModel;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeVertex;
@@ -38,7 +38,7 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
         PartGeneration partGeneration = (PartGeneration) generation;
 
         Set<IdTile> representation = this.extractRepresentation(generation);
-        Sample sample = generation.getSample();
+        PolygonSample sample = generation.getSample();
 
         SimpleTiledIdModel model = new SimpleTiledIdModel(sample.getWidth(), 1, sample.isPeriodic(), sample.getHeuristic(), representation);
 
@@ -68,7 +68,7 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
     }
 
     @Override
-    public HalfEdgeMesh generate(Sample sample, Path path){
+    public HalfEdgeMesh generate(PolygonSample sample, Path path){
         sample.setWidth(8);
         return super.generate(sample, path);
     }
@@ -117,7 +117,7 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
     }
 
     @Override
-    protected Generation createGeneration(Sample sample, Path path){
+    protected Generation createGeneration(PolygonSample sample, Path path){
         return new PartGeneration(sample, path, this.getRandomPolygon());
     }
 
@@ -128,7 +128,7 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
         private final Vector2D vector;
         private final Vector2D startPoint;
 
-        PartGeneration(Sample sample, Path path, HalfEdge polygon) {
+        PartGeneration(PolygonSample sample, Path path, HalfEdge polygon) {
             super(sample, path);
             this.polygon = polygon.getPolygon();
 

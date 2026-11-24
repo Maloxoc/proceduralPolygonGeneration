@@ -11,6 +11,10 @@ import lombok.Setter;
 public class PolygonSampleDTO {
     private String sampleName;
     private String Heuristic;
+    private int sampleLimit;
+    private int i;
+    private int j;
+    private double closurePriority;
 
     private int seed;
     private double sizeChange;

@@ -1,7 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.wip.GraphModel;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
@@ -26,8 +26,11 @@ public class GraphMeshGenerator extends HalfEdgeMeshGenerator{
     }
 
     @Override
-    GenerationResult tryGenerate(Sample sample, Path path) {
+    GenerationResult tryGenerate(PolygonSample sample, Path path) {
         this.model.setHeuristic(sample.getHeuristic());
+        this.model.setI(sample.getI());
+        this.model.setJ(sample.getJ());
+        this.model.setClosurePriority(sample.getClosurePriority());
         Optional<Integer> successfulSeed = findSuccessfulSeed(model, sample);
 
         if (successfulSeed.isEmpty()) {
@@ -43,7 +46,7 @@ public class GraphMeshGenerator extends HalfEdgeMeshGenerator{
      * @param sample the sample to use
      * @return the successful seed, should it be found
      */
-    private Optional<Integer> findSuccessfulSeed(GraphModel model, Sample sample) {
+    private Optional<Integer> findSuccessfulSeed(GraphModel model, PolygonSample sample) {
         int fixedSeed = sample.getSeed();
         boolean useFixed = fixedSeed >= 0;
         int attempts = useFixed ? 1 : SEED_RETRIES;

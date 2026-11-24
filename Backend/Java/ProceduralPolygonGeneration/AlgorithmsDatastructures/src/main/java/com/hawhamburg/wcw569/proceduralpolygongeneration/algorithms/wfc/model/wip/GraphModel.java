@@ -17,11 +17,11 @@ import java.util.Random;
  */
 public class GraphModel {
     private final DirectionOrientedTileManager directionOrientedTileManager;
-    private final GraphDrawer drawer = new GraphDrawer(50.0, 500.0, 10);
+    private final GraphDrawer drawer = new GraphDrawer(50.0, 500.0, 5, 10);
     private GraphDrawing drawing;
 
     public GraphModel() {
-        this.directionOrientedTileManager = new DirectionOrientedTileManager(0.75, Math.toRadians(0.5));
+        this.directionOrientedTileManager = new DirectionOrientedTileManager(1, Math.toRadians(1));
     }
 
     /**
@@ -36,6 +36,18 @@ public class GraphModel {
      */
     public void setHeuristic(Heuristic heuristic) {
         this.directionOrientedTileManager.setHeuristic(heuristic);
+    }
+
+    public void setI(int i) {
+        this.drawer.setFreeableNeighbours(i);
+    }
+
+    public void setJ(int j) {
+        this.drawer.setSamplesPerRound(j);
+    }
+
+    public void setClosurePriority(double closurePriority) {
+        this.directionOrientedTileManager.setClosurePriority(closurePriority);
     }
 
     /**

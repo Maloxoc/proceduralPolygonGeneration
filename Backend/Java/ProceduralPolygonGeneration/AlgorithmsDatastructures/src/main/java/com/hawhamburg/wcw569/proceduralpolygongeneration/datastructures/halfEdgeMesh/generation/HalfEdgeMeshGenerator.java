@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
@@ -41,7 +41,7 @@ public abstract class HalfEdgeMeshGenerator {
      * @return a newly generated {@link HalfEdgeMesh} locally similar to {@link #mesh}
      */
     @PublicMethod
-    public HalfEdgeMesh generate(Sample sample, Path path) {
+    public HalfEdgeMesh generate(PolygonSample sample, Path path) {
         for (int attempt = 0; attempt < RETRIES; attempt++) {
             GenerationResult result = tryGenerate(sample, path);
             if (result.isSuccessful()) return this.translateMesh(result.mesh());
@@ -58,7 +58,7 @@ public abstract class HalfEdgeMeshGenerator {
      * @param path where to store the generated files
      * @return the newly generated mesh or the initial mesh if no solution could be found
      */
-    abstract GenerationResult tryGenerate(Sample sample, Path path);
+    abstract GenerationResult tryGenerate(PolygonSample sample, Path path);
 
     /**
      * Finds a seed that was not attempted yet

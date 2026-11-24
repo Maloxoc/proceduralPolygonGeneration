@@ -2,6 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.componen
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.annotations.LogField;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.annotations.LogMethod;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
@@ -39,7 +40,7 @@ public class AnalysisTaskData {
     @LogField
     private final double sizePercentageEdges;
 
-    public AnalysisTaskData(HalfEdgeMesh mesh, Sample sample, Path path, Class<? extends HalfEdgeMeshGenerator> generatorClass) {
+    public AnalysisTaskData(HalfEdgeMesh mesh, PolygonSample sample, Path path, Class<? extends HalfEdgeMeshGenerator> generatorClass) {
         StopWatch stopWatch = new StopWatch();
         stopWatch.start();
 

@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.direct.edgeChain;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
@@ -95,14 +95,14 @@ public abstract class AbstractAngleRepresentation extends EdgeChainRepresentatio
     }
 
     @Override
-    protected Generation createGeneration(Sample sample, Path path) {
+    protected Generation createGeneration(PolygonSample sample, Path path) {
         return new AngleGeneration(sample, path);
     }
 
     protected class AngleGeneration extends DirectGeneration {
         private Vector2D lastVector;
 
-        AngleGeneration(Sample sample, Path path) {
+        AngleGeneration(PolygonSample sample, Path path) {
             super(sample, path);
             this.lastVector = REFERENCE_VECTOR;       //Start with a vector in x direction (could be any vector)
         }

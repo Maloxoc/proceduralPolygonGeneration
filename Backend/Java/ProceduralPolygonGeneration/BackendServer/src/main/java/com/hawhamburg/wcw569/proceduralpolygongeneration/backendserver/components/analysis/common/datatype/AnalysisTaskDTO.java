@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.analysis.common.datatype;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import lombok.Getter;
 import lombok.Setter;
@@ -35,5 +35,5 @@ public class AnalysisTaskDTO {
     /**
      * The sample to use
      */
-    private SampleEntity sample;
+    private PolygonSample sample;
 }

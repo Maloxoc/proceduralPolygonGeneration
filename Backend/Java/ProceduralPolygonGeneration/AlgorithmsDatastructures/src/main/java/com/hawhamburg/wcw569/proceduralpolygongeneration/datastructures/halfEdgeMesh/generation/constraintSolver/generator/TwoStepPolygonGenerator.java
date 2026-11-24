@@ -1,6 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.constraintSolver.generator;
 
 
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdge;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
@@ -179,7 +180,7 @@ public abstract class TwoStepPolygonGenerator extends LinearHalfEdgeMeshGenerato
     }
 
     @Override
-    protected Generation createGeneration(Sample sample, Path path){
+    protected Generation createGeneration(PolygonSample sample, Path path){
         return new SteppedGeneration(sample, path);
     }
 
@@ -187,7 +188,7 @@ public abstract class TwoStepPolygonGenerator extends LinearHalfEdgeMeshGenerato
         //Use a list as storage for possible lengths per direction to account for frequency
         private final Map<Long, List<Double>> possibleLengths;
 
-        SteppedGeneration(Sample sample, Path path) {
+        SteppedGeneration(PolygonSample sample, Path path) {
             super(sample, path);
             this.possibleLengths = new HashMap<>();
         }

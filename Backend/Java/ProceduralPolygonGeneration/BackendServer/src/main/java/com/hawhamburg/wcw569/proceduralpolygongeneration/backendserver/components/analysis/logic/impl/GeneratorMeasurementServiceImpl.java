@@ -1,10 +1,10 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.analysis.logic.impl;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.analysis.logic.api.GeneratorMeasurementService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.analysis.common.datatype.AnalysisTaskData;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.analysis.common.datatype.helper.TimeSum;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.analysis.logic.api.GeneratorMeasurementService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.helper.data.logging.concrete.CSVDataLogger;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 import lombok.extern.slf4j.Slf4j;
@@ -28,7 +28,7 @@ class GeneratorMeasurementServiceImpl implements GeneratorMeasurementService {
 
     @Override
     //TODO: Analysieren, was mit und ohne Globalem Constraint passiert
-    public HalfEdgeMesh analyzeGenerator(Class<? extends HalfEdgeMeshGenerator> halfEdgeMeshGenerator, Path dataPath, Path imagePath, int runs, HalfEdgeMesh template, SampleEntity sample) {
+    public HalfEdgeMesh analyzeGenerator(Class<? extends HalfEdgeMeshGenerator> halfEdgeMeshGenerator, Path dataPath, Path imagePath, int runs, HalfEdgeMesh template, PolygonSample sample) {
         log.info("analysing performance of generation");
         sample.setSampleName(halfEdgeMeshGenerator.getSimpleName() + "/" + sample.getSampleName());
 
@@ -43,7 +43,7 @@ class GeneratorMeasurementServiceImpl implements GeneratorMeasurementService {
         try (ExecutorService executorService = Executors.newFixedThreadPool(threads)) {
             for (int i = 0; i < runs; i++) {
                 futures.add(executorService.submit(() -> {
-                    SampleEntity copy = sample.copy();
+                    PolygonSample copy = sample.copy();
                     copy.setSampleName(sample.getSampleName() + UUID.randomUUID());
                     return new AnalysisTaskData(template, copy, imagePath, halfEdgeMeshGenerator);
                 }));

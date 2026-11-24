@@ -1,7 +1,7 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.SimpleTiledIdModel;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.id.IdTile;
@@ -11,7 +11,10 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarch
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 
 @TypeHierarchy("linear")
@@ -31,7 +34,7 @@ public abstract class LinearHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator 
     protected abstract Set<IdTile> extractRepresentation(Generation generation);
 
     @Override
-    GenerationResult tryGenerate(Sample sample, Path path) {
+    GenerationResult tryGenerate(PolygonSample sample, Path path) {
         Generation generation = createGeneration(sample, path);
         SimpleTiledIdModel model = createModel(generation);
 
@@ -49,7 +52,7 @@ public abstract class LinearHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator 
      * @param sample the sample to be used
      * @return an {@link Generation} instance storing the information needed for a single generation run
      */
-    protected Generation createGeneration(Sample sample, Path path) {
+    protected Generation createGeneration(PolygonSample sample, Path path) {
         return new Generation(sample, path);
     }
 
@@ -61,7 +64,7 @@ public abstract class LinearHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator 
     protected SimpleTiledIdModel createModel(Generation generation) {
         Set<IdTile> representation = this.extractRepresentation(generation);
 
-        Sample sample = generation.getSample();
+        PolygonSample sample = generation.getSample();
         return new SimpleTiledIdModel(sample.getWidth(), 1, sample.isPeriodic(), sample.getHeuristic(), representation);
     }
 
@@ -71,7 +74,7 @@ public abstract class LinearHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator 
      * @param sample the sample to use
      * @return the successful seed, should it be found
      */
-    private Optional<Integer> findSuccessfulSeed(SimpleTiledIdModel model, Sample sample) {
+    private Optional<Integer> findSuccessfulSeed(SimpleTiledIdModel model, PolygonSample sample) {
         int fixedSeed = sample.getSeed();
         boolean useFixed = fixedSeed >= 0;
         int attempts = useFixed ? 1 : SEED_RETRIES;
@@ -93,7 +96,7 @@ public abstract class LinearHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator 
      * @return the {@link GenerationResult} containing the generated {@link HalfEdgeMesh}
      */
     private GenerationResult loadGeneratedStructure(SimpleTiledIdModel model, Generation generation, int seed) {
-        Sample sample = generation.getSample();
+        PolygonSample sample = generation.getSample();
         Path path = generation.getPath();
 
         String generationName = "%s-%s".formatted(sample.getSampleName(), seed);
@@ -138,15 +141,15 @@ public abstract class LinearHalfEdgeMeshGenerator extends HalfEdgeMeshGenerator 
      * Utility class responsible for storing per-generation parameters
      */
     protected static class Generation{
-        private final Sample sample;
+        private final PolygonSample sample;
         private final Path path;
 
-        protected Generation(Sample sample, Path path) {
+        protected Generation(PolygonSample sample, Path path) {
             this.sample = sample;
             this.path = path;
         }
 
-        public Sample getSample() {
+        public PolygonSample getSample() {
             return sample;
         }
 

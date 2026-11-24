@@ -3,10 +3,10 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.d
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey.ShamosHoey;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.Tuple;
+import org.ojalgo.array.Array1D;
 import org.ojalgo.matrix.decomposition.SingularValue;
 import org.ojalgo.matrix.store.MatrixStore;
 import org.ojalgo.matrix.store.R064Store;
-import org.ojalgo.array.Array1D;
 
 import java.util.*;
 
@@ -17,11 +17,21 @@ public class GraphDrawer {
     private static final int PROJECTION_ITERATIONS = 1000;
 
     private final double minLength, maxLength;
-    private final int samplesPerRound;          //J
+    private int freeableNeighbours;          //I
+    private int samplesPerRound;          //J
 
-    public GraphDrawer(double minLength, double maxLength, int samplesPerRound){
+    public GraphDrawer(double minLength, double maxLength, int samplesPerRound, int freeableNeighbours) {
         this.minLength = minLength;
         this.maxLength = maxLength;
+        this.samplesPerRound = samplesPerRound;
+        this.freeableNeighbours = freeableNeighbours;
+    }
+
+    public void setFreeableNeighbours(int freeableNeighbours) {
+        this.freeableNeighbours = freeableNeighbours;
+    }
+
+    public void setSamplesPerRound(int samplesPerRound) {
         this.samplesPerRound = samplesPerRound;
     }
 
@@ -55,7 +65,7 @@ public class GraphDrawer {
         boolean[] free = new boolean[n];
         for (int v = 1; v < n; v++) free[v] = !placed[v];
 
-        for (int i = 0; i < n; i++){
+        for (int i = 0; i < this.freeableNeighbours; i++){
             Space space = Space.build(g, free, points);             //line 5, null if overconstrained
             if (space != null){
                 for (int j = 0; j < this.samplesPerRound; j++){     //line 6

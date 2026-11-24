@@ -143,19 +143,45 @@ step = 0.1
 value = 2.0
 allow_greater = true
 
-[node name="SeedContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/HBoxContainer" unique_id=1633712791]
+[node name="SeedAndLimitContainer" type="HBoxContainer" parent="Seperator/Options/GridContainer/HBoxContainer" unique_id=956607868]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SeedContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/HBoxContainer/SeedAndLimitContainer" unique_id=1633712791]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 0
 
-[node name="Label" type="Label" parent="Seperator/Options/GridContainer/HBoxContainer/SeedContainer" unique_id=1305639194]
+[node name="Label" type="Label" parent="Seperator/Options/GridContainer/HBoxContainer/SeedAndLimitContainer/SeedContainer" unique_id=1305639194]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 mouse_filter = 0
 text = "Seed:"
 
-[node name="Seed" type="SpinBox" parent="Seperator/Options/GridContainer/HBoxContainer/SeedContainer" unique_id=991147071]
+[node name="Seed" type="SpinBox" parent="Seperator/Options/GridContainer/HBoxContainer/SeedAndLimitContainer/SeedContainer" unique_id=991147071]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+min_value = -1.0
+max_value = 10000.0
+value = -1.0
+rounded = true
+
+[node name="LimitContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/HBoxContainer/SeedAndLimitContainer" unique_id=873893460]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+
+[node name="Label" type="Label" parent="Seperator/Options/GridContainer/HBoxContainer/SeedAndLimitContainer/LimitContainer" unique_id=348296881]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Limit:"
+
+[node name="Limit" type="SpinBox" parent="Seperator/Options/GridContainer/HBoxContainer/SeedAndLimitContainer/LimitContainer" unique_id=708438436]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
@@ -166,7 +192,7 @@ rounded = true
 
 [node name="HeuristicContainer" type="VBoxContainer" parent="Seperator/Options/GridContainer/HBoxContainer" unique_id=1494512239]
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 2
 mouse_filter = 0
 
 [node name="Label" type="Label" parent="Seperator/Options/GridContainer/HBoxContainer/HeuristicContainer" unique_id=719524425]
@@ -190,6 +216,92 @@ popup/item_2/text = "MRV"
 popup/item_2/id = 2
 script = ExtResource("2_dex75")
 metadata/_custom_type_script = "uid://dppy3empo50ek"
+
+[node name="MeshControlls" type="HBoxContainer" parent="Seperator/Options/GridContainer" unique_id=1284995681]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Seperator/Options/GridContainer/MeshControlls" unique_id=1826355264]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="i" type="VBoxContainer" parent="Seperator/Options/GridContainer/MeshControlls/HBoxContainer" unique_id=391504439]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Label" type="Label" parent="Seperator/Options/GridContainer/MeshControlls/HBoxContainer/i" unique_id=540559063]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "i:"
+
+[node name="i" type="SpinBox" parent="Seperator/Options/GridContainer/MeshControlls/HBoxContainer/i" unique_id=1508877636]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+min_value = 1.0
+max_value = 10000.0
+value = 1.0
+rounded = true
+allow_greater = true
+
+[node name="j" type="VBoxContainer" parent="Seperator/Options/GridContainer/MeshControlls/HBoxContainer" unique_id=1021652106]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Label" type="Label" parent="Seperator/Options/GridContainer/MeshControlls/HBoxContainer/j" unique_id=1956651897]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "j:"
+
+[node name="j" type="SpinBox" parent="Seperator/Options/GridContainer/MeshControlls/HBoxContainer/j" unique_id=1449852129]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+min_value = 1.0
+max_value = 10000.0
+value = 1.0
+rounded = true
+allow_greater = true
+
+[node name="closurePriority" type="VBoxContainer" parent="Seperator/Options/GridContainer/MeshControlls" unique_id=234291552]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Seperator/Options/GridContainer/MeshControlls/closurePriority" unique_id=1089360630]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="Label" type="Label" parent="Seperator/Options/GridContainer/MeshControlls/closurePriority/HBoxContainer" unique_id=363298973]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "closure priority:"
+
+[node name="priorityLabel" type="Label" parent="Seperator/Options/GridContainer/MeshControlls/closurePriority/HBoxContainer" unique_id=2039602949]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="priority" type="HSlider" parent="Seperator/Options/GridContainer/MeshControlls/closurePriority" unique_id=1585016188]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+max_value = 1.0
+step = 0.005
+value = 1.0
+allow_greater = true
+
+[node name="Padding1" type="VBoxContainer" parent="Seperator/Options/GridContainer/MeshControlls" unique_id=265501245]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Padding2" type="VBoxContainer" parent="Seperator/Options/GridContainer/MeshControlls" unique_id=636560293]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="LoadContainer" type="HBoxContainer" parent="Seperator/Options/GridContainer" unique_id=210412347]
 layout_mode = 2
@@ -266,8 +378,12 @@ text = "Load stored mesh"
 [connection signal="pressed" from="Seperator/PanelContainer/SideControls/Generate" to="." method="_on_generate_pressed"]
 [connection signal="text_changed" from="Seperator/Options/GridContainer/HBoxContainer/NameContainer/Name" to="." method="_on_name_text_changed"]
 [connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/WidthContainer/Size" to="." method="_on_size_value_changed"]
-[connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/SeedContainer/Seed" to="." method="_on_seed_value_changed"]
+[connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/SeedAndLimitContainer/SeedContainer/Seed" to="." method="_on_seed_value_changed"]
+[connection signal="value_changed" from="Seperator/Options/GridContainer/HBoxContainer/SeedAndLimitContainer/LimitContainer/Limit" to="." method="_on_limit_value_changed"]
 [connection signal="item_selected" from="Seperator/Options/GridContainer/HBoxContainer/HeuristicContainer/Heuristic" to="." method="_on_heuristic_item_selected"]
+[connection signal="value_changed" from="Seperator/Options/GridContainer/MeshControlls/HBoxContainer/i/i" to="." method="_on_i_value_changed"]
+[connection signal="value_changed" from="Seperator/Options/GridContainer/MeshControlls/HBoxContainer/j/j" to="." method="_on_j_value_changed"]
+[connection signal="value_changed" from="Seperator/Options/GridContainer/MeshControlls/closurePriority/priority" to="." method="_on_priority_value_changed"]
 [connection signal="editing_toggled" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_type_desc_edit_editing_toggled"]
 [connection signal="text_changed" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_type_desc_edit_text_changed"]
 [connection signal="item_selected" from="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer/TypeDescEdit/Overlay/ItemSelection" to="Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer" method="_on_item_selection_item_selected"]

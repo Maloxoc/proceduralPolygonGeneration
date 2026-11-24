@@ -13,10 +13,15 @@ signal generate_pressed
 @onready var name_edit := $Seperator/Options/GridContainer/HBoxContainer/NameContainer/Name
 @onready var size_edit := $Seperator/Options/GridContainer/HBoxContainer/WidthContainer/Size
 @onready var size_edit_label := $Seperator/Options/GridContainer/HBoxContainer/WidthContainer/HBoxContainer/Multiplier
-@onready var seed_edit := $Seperator/Options/GridContainer/HBoxContainer/SeedContainer/Seed
+@onready var seed_edit := $Seperator/Options/GridContainer/HBoxContainer/SeedAndLimitContainer/SeedContainer/Seed
 @onready var heur_edit := $Seperator/Options/GridContainer/HBoxContainer/HeuristicContainer/Heuristic
 @onready var type_desc_edit := $Seperator/Options/GridContainer/LoadContainer/TypeDescEditContainer
 @onready var index_box := $Seperator/Options/GridContainer/LoadContainer/IndexBox
+@onready var i_edit := $Seperator/Options/GridContainer/MeshControlls/HBoxContainer/i/i
+@onready var j_edit := $Seperator/Options/GridContainer/MeshControlls/HBoxContainer/j/j
+@onready var limit_edit := $Seperator/Options/GridContainer/HBoxContainer/SeedAndLimitContainer/LimitContainer/Limit
+@onready var priority_edit := $Seperator/Options/GridContainer/MeshControlls/closurePriority/priority
+@onready var priority_edit_label := $Seperator/Options/GridContainer/MeshControlls/closurePriority/HBoxContainer/priorityLabel
 
 var current_sample := PolygonDTO.PolygonSample.new()
 
@@ -25,8 +30,13 @@ func _ready() -> void:
 	current_sample.seed = seed_edit.value
 	current_sample.sizeChange = size_edit.value
 	current_sample.heuristic = heur_edit.get_item_text(heur_edit.get_selected_id())
+	current_sample.sampleLimit = limit_edit.value
+	current_sample.closurePriority = priority_edit.value
+	current_sample.i = i_edit.value
+	current_sample.j = j_edit.value
 	
 	size_edit_label.text = str(current_sample.sizeChange)
+	priority_edit_label.text = str(current_sample.closurePriority)
 	options.visible = false
 
 var extended := false: set = _set_extended
@@ -65,7 +75,19 @@ func _on_seed_value_changed(value: float) -> void:
 
 func _on_heuristic_item_selected(index: int) -> void:
 	self.current_sample.heuristic = self.heur_edit.get_item_text(index)
+	
+func _on_priority_value_changed(value: float) -> void:
+	self.current_sample.closurePriority = value
+	priority_edit_label.text = str(value)
 
+func _on_limit_value_changed(value: float) -> void:
+	self.current_sample.limit = int(value)
+
+func _on_i_value_changed(value: float) -> void:
+	self.current_sample.i = int(value)
+
+func _on_j_value_changed(value: float) -> void:
+	self.current_sample.j = int(value)
 
 func _on_load_generated_pressed() -> void:
 	load_generated_pressed.emit(type_desc_edit.text, int(index_box.value))

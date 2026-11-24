@@ -1,13 +1,12 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.impl;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.HalfEdgeMeshDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.PolygonSampleDTO;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.common.datatype.helper.HalfEdgeMeshDTOConverter;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.facade.api.GeometryFacade;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.GeometryService;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.conversion.TypeConverter;
 import lombok.extern.slf4j.Slf4j;
@@ -36,23 +35,15 @@ class GeometryFacadeImpl implements GeometryFacade {
     public HalfEdgeMeshDTO generateNewMesh(@RequestBody PolygonSampleDTO polygonSampleDTO) {
         HalfEdgeMesh inMesh = HalfEdgeMeshDTOConverter.meshFromDTO(polygonSampleDTO.getMesh());
 
-        SampleEntity sample = new SampleEntity();
-        sample.setName("");
-        sample.setHeight(1);
-        sample.setSize(-1);
-        sample.setN(1);
-        sample.setSampleLimit(-1);
-        sample.setSymmetry(0);
-        sample.setBlackBackground(false);
-        sample.setDeletable(true);
-        sample.setGround(false);
-
+        PolygonSample sample = new PolygonSample();
         sample.setSampleName(polygonSampleDTO.getSampleName());
-        sample.setWidth((int) (inMesh.getEdges().size() * polygonSampleDTO.getSizeChange()));
         sample.setSeed(polygonSampleDTO.getSeed());
-        sample.setHeuristic(TypeConverter.convert(polygonSampleDTO.getHeuristic(), Heuristic.ENTROPY));
-        sample.setModelType(Model.Available.SIMPLEID);
-        sample.setPeriodicInput(false);
+        sample.setHeuristic(TypeConverter.convert(polygonSampleDTO.getHeuristic(), Heuristic.SCANLINE));
+        sample.setWidth((int) (inMesh.getEdges().size() * polygonSampleDTO.getSizeChange()));
+        sample.setClosurePriority(polygonSampleDTO.getClosurePriority());
+        sample.setI(polygonSampleDTO.getI());
+        sample.setJ(polygonSampleDTO.getJ());
+        sample.setSampleLimit(polygonSampleDTO.getSampleLimit());
         sample.setPeriodic(false);
 
         HalfEdgeMesh outMesh = this.geometryService.generateNewMesh(inMesh, sample);

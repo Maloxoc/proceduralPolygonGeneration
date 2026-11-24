@@ -5,7 +5,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.analysis.logic.api.GeneratorMeasurementService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshGeneratorScanner;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,7 +40,7 @@ class GeneratorMeasurementFacadeImpl implements GeneratorMeasurementFacade {
         Path imagePath = this.pathService.getImageOutDirectory();
 
         HalfEdgeMesh template = analysisTaskDTO.getMesh();
-        SampleEntity sample = analysisTaskDTO.getSample();
+        PolygonSample sample = analysisTaskDTO.getSample();
 
         return generatorMeasurementService.analyzeGenerator(generator, dataPath, imagePath, runs, template, sample);
     }

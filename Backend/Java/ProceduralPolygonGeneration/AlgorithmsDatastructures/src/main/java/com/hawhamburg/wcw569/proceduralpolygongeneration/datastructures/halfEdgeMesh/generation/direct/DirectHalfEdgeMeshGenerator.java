@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.direct;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.Sample;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.LinearHalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
@@ -38,14 +38,14 @@ public abstract class DirectHalfEdgeMeshGenerator extends LinearHalfEdgeMeshGene
     protected abstract HalfEdgeMesh decode(List<Long> representation, Generation generation);
 
     @Override
-    protected Generation createGeneration(Sample sample, Path path){
+    protected Generation createGeneration(PolygonSample sample, Path path){
         return new DirectGeneration(sample, path);
     }
 
     protected class DirectGeneration extends Generation {
         private final List<Long> directRepresentation;
 
-        protected DirectGeneration(Sample sample, Path path) {
+        protected DirectGeneration(PolygonSample sample, Path path) {
             super(sample, path);
             this.directRepresentation = encode(getMesh());
         }

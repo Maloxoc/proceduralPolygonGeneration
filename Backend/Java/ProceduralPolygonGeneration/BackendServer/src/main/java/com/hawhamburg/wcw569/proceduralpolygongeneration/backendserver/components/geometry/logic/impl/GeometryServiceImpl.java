@@ -6,7 +6,7 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.component
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshCacheService;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.geometry.logic.api.MeshGeneratorScanner;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.paths.logic.api.PathService;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.backendserver.components.proceduralGeneration.dataaccess.entity.SampleEntity;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.HalfEdgeMeshGenerator;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.hierarchicalNaming.TypePath;
@@ -50,7 +50,7 @@ public class GeometryServiceImpl implements GeometryService {
         this.availableGenerators = meshGeneratorScanner.getConcreteMeshGenerators();
     }
 
-    private HalfEdgeMesh measureCurrentlySelectedPerformance(HalfEdgeMesh mesh, SampleEntity sample){
+    private HalfEdgeMesh measureCurrentlySelectedPerformance(HalfEdgeMesh mesh, PolygonSample sample){
         AnalysisTaskDTO  analysisTaskDTO = new AnalysisTaskDTO();
         analysisTaskDTO.setRuns(10000);
         analysisTaskDTO.setPath(sample.getSampleName());
@@ -61,7 +61,7 @@ public class GeometryServiceImpl implements GeometryService {
     }
 
     @Override
-    public HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, SampleEntity sample) {
+    public HalfEdgeMesh generateNewMesh(HalfEdgeMesh mesh, PolygonSample sample) {
         log.info("Generating new Half Edge Meshes");
 
         if (sample.getSampleName().toLowerCase().contains("analysis")) return measureCurrentlySelectedPerformance(mesh, sample);
@@ -102,7 +102,7 @@ public class GeometryServiceImpl implements GeometryService {
      * @param sample the sample to adhere to
      * @return the last mesh that has finished generation
      */
-    private Map<String, HalfEdgeMesh> runGenerationForTransformers(HalfEdgeMesh mesh, SampleEntity sample) {
+    private Map<String, HalfEdgeMesh> runGenerationForTransformers(HalfEdgeMesh mesh, PolygonSample sample) {
         Map<String, HalfEdgeMesh> generatedMeshes = new HashMap<>();
 
         int cores = Runtime.getRuntime().availableProcessors();
@@ -136,7 +136,7 @@ public class GeometryServiceImpl implements GeometryService {
      * @param sample the sample to use
      * @return the newly generated mesh
      */
-    private HalfEdgeMesh generateNewMesh(Class<? extends HalfEdgeMeshGenerator> representationClass, HalfEdgeMesh mesh, SampleEntity sample) {
+    private HalfEdgeMesh generateNewMesh(Class<? extends HalfEdgeMeshGenerator> representationClass, HalfEdgeMesh mesh, PolygonSample sample) {
         try {
             HalfEdgeMeshGenerator representation = representationClass.getConstructor(HalfEdgeMesh.class).newInstance(mesh);
             sample = sample.copy();
