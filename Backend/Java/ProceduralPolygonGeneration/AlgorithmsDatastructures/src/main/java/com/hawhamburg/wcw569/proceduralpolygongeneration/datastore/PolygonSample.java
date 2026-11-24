@@ -17,7 +17,6 @@ public class PolygonSample {
     private int i;
     private int j;
     private double closurePriority;
-    private double clusterThreshold;
 
     public PolygonSample copy(){
         PolygonSample sample = new PolygonSample();
