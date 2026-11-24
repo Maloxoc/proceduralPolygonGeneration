@@ -48,7 +48,7 @@ public abstract class HalfEdgeMeshGenerator {
             if (!result.shouldRetry()) return this.getMesh();
         }
 
-        System.out.printf("Failed to generate after %d retries%n", RETRIES);
+        System.out.printf("Failed to generate after %d retries (%s)%n", RETRIES, this.getClass().getSimpleName());
         return this.getMesh();
     }
 
