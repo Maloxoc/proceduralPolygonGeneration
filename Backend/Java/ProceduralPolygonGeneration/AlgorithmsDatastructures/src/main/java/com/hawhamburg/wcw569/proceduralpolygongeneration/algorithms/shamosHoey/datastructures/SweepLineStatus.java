@@ -2,7 +2,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey.
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey.ShamosHoey;
 
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -18,7 +18,7 @@ import java.util.List;
  */
 public class SweepLineStatus {
     private static final double EQUAL_THRESHOLD = 1e-12;
-    private final List<LineSegment> segments = new LinkedList<>();
+    private final List<LineSegment> segments = new ArrayList<>();
     private double sweepX = Double.NEGATIVE_INFINITY;
 
     /**
