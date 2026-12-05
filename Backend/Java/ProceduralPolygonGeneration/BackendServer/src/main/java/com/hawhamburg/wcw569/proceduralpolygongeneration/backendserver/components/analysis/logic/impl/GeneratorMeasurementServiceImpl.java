@@ -27,7 +27,6 @@ import java.util.concurrent.Future;
 class GeneratorMeasurementServiceImpl implements GeneratorMeasurementService {
 
     @Override
-    //TODO: Analysieren, was mit und ohne Globalem Constraint passiert
     public HalfEdgeMesh analyzeGenerator(Class<? extends HalfEdgeMeshGenerator> halfEdgeMeshGenerator, Path dataPath, Path imagePath, int runs, HalfEdgeMesh template, PolygonSample sample) {
         log.info("analysing performance of generation");
         sample.setSampleName(halfEdgeMeshGenerator.getSimpleName() + "/" + sample.getSampleName());

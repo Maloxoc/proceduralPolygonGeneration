@@ -15,7 +15,7 @@ import java.io.ObjectInputStream;
  * Loads Meshes on startup.
  * WARNING: this component introduces a security risk as it tries to deserialize arbitrary byte-data.
  * this is a security vulnerability and should be addressed
- * TODO: security vulnerability
+ * TODO: security vulnerability by loading plain bytecode
  */
 @Slf4j
 @Component
