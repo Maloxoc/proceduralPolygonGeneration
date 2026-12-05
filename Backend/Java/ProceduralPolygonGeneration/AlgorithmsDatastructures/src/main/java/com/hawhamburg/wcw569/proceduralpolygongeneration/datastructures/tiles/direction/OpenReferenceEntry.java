@@ -8,7 +8,7 @@ import java.util.*;
  */
 class OpenReferenceEntry {
     private final List<DirectionOrientedTile> openReferences = new ArrayList<>();
-    private final List<List<DirectionOrientedTile>> possibleNeighbours = new ArrayList<>();
+    private final List<Integer> possibleNeighbours = new ArrayList<>();
     private final List<Double> entropies = new ArrayList<>();
 
     List<DirectionOrientedTile> getCompatibleTiles(DirectionOrientedTile original) {
@@ -31,14 +31,14 @@ class OpenReferenceEntry {
      * Adds a new tile to the entry in a specific position
      * @param index the index of the new tile
      * @param tile the tile to add
-     * @param neighbours the neighbors of the tile
+     * @param neighbours the amount of neighbors of the tile
      */
     void add(int index, DirectionOrientedTile tile, List<DirectionOrientedTile> neighbours){
         this.openReferences.add(index, tile);
-        this.possibleNeighbours.add(index, neighbours);
+        this.possibleNeighbours.add(index, neighbours.size());
 
         double sumOfWeights = neighbours.stream().mapToDouble(DirectionOrientedTile::getWeight).sum();
-        double sumOfWeightLogWeights = sumOfWeights * Math.log(sumOfWeights);
+        double sumOfWeightLogWeights = neighbours.stream().mapToDouble(t -> t.getWeight() * Math.log(t.getWeight())).sum();
         double entropy = Math.log(sumOfWeights) - sumOfWeightLogWeights / sumOfWeights;
         this.entropies.add(index, entropy);
     }
@@ -57,7 +57,7 @@ class OpenReferenceEntry {
      * @return the amount of possible neighbors
      */
     int getRemainingValues(int index){
-        return this.possibleNeighbours.get(index).size();
+        return this.possibleNeighbours.get(index);
     }
 
     /**
