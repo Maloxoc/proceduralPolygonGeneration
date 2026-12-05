@@ -79,8 +79,8 @@ class GeneratorMeasurementServiceImpl implements GeneratorMeasurementService {
                 if (current.isRemainsUnchanged()) unchangedCount++;
                 else {
                     changedTime.addTime(current.getGenerationTime());
-                    if (maxSize < current.getSizePercentageVertices()){
-                        maxSize = current.getSizePercentageVertices();
+                    if (maxSize < current.getFinalSizeVertices()){
+                        maxSize = current.getFinalSizeVertices();
                         lastGeneratedChangedSimpleMesh = current.getGeneratedMesh();
                     }
                 }
