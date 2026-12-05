@@ -3,9 +3,10 @@ This package contains the sources for the used algorithms and datastructures. It
 
 ## Requirements
 1. Java (26+ Recommended)
+2. Maven (3.9+ Recommended)
 
 ## Installing the package
-1. `.\mvnw.cmd package`
+1. `mvn install`
 
 ## THIRD-PARTY Libraries:
 All third-party libraries will be listed here. Their licenses can be found in the directory "LICENSES".
