@@ -53,7 +53,7 @@ public abstract class Model {
     /**
      * initializes the Model.
      */
-    void init(){
+    private void init(){
         wave = new boolean[MX * MY][];
         compatible = new int[wave.length][][];
 
