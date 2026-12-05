@@ -3,6 +3,7 @@ package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdg
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.exception.FailedGenerationException;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicClass;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.marker.PublicMethod;
@@ -21,7 +22,7 @@ import java.util.Set;
 public abstract class HalfEdgeMeshGenerator {
     private final static int RETRIES = 25;
     final static int SEED_RETRIES = 100;
-    private final static int MAX_SEED = 10000;
+    private final static int MAX_SEED = 100000;
 
     private final HalfEdgeMesh mesh;
     private final Random random;
@@ -45,11 +46,10 @@ public abstract class HalfEdgeMeshGenerator {
         for (int attempt = 0; attempt < RETRIES; attempt++) {
             GenerationResult result = tryGenerate(sample, path);
             if (result.isSuccessful()) return this.translateMesh(result.mesh());
-            if (!result.shouldRetry()) return this.getMesh();
+            if (!result.shouldRetry()) throw new FailedGenerationException("Failed to generate after %d seed retries (%s)".formatted(SEED_RETRIES, this.getClass().getSimpleName()));
         }
 
-        System.out.printf("Failed to generate after %d retries (%s)%n", RETRIES, this.getClass().getSimpleName());
-        return this.getMesh();
+        throw new FailedGenerationException("Failed to generate after %d retries (%s)".formatted(RETRIES, this.getClass().getSimpleName()));
     }
 
     /**
