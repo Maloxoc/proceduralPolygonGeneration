@@ -102,7 +102,7 @@ public class DirectionOrientedTileManager {
     }
 
     /**
-     * Experimental function that adds all compatible tiles as neighbors
+     * Adds all compatible tiles as neighbors
      */
     private void addNeighbours() {
         for (DirectionOrientedTile tile : this.directionOrientedTileCounts.keySet()) {
