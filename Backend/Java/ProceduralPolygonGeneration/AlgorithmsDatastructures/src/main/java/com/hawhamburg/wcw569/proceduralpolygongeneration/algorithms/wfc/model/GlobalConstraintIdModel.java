@@ -16,12 +16,12 @@ import java.util.Set;
 @PublicClass
 public class GlobalConstraintIdModel extends SimpleTiledIdModel {
     private final NumberIdDictionary directions;
-    private double currentDirection = 0.0;
-    private double startDirection = Double.NaN;
+    private double outerAngleSum = 0.0;
+    private double currentAngle = 0.0;
 
 
-    public GlobalConstraintIdModel(int width, boolean completePolygon, Heuristic heuristic, Set<IdTile> tilesParameter, NumberIdDictionary directions){
-        super(width, 1, completePolygon, heuristic, tilesParameter);
+    public GlobalConstraintIdModel(int width, boolean completePolygon, Set<IdTile> tilesParameter, NumberIdDictionary directions){
+        super(width, 1, completePolygon, Heuristic.SCANLINE, tilesParameter);
         this.directions = directions;
     }
 
@@ -32,9 +32,8 @@ public class GlobalConstraintIdModel extends SimpleTiledIdModel {
 
         int r = Helper.random(distribution, random.nextDouble());
 
-        double nextDirection = directions.getValue(r);
-        if (Double.isNaN(startDirection)) startDirection = nextDirection;
-        this.currentDirection += nextDirection - Math.PI;
+        this.outerAngleSum += getOuterAngle(r);
+        this.currentAngle = directions.getValue(r);
 
         for (int t = 0; t < T; t++) {
             if (conditionFunction(w, r, t)) ban(node, t);
@@ -48,11 +47,21 @@ public class GlobalConstraintIdModel extends SimpleTiledIdModel {
      * @return the weight of the element represented by t
      */
     private double getWeight(boolean[] w, int t) {
-        double possibleDirection = currentDirection + directions.getValue(t) - Math.PI;
-        if (!Double.isNaN(this.startDirection)) possibleDirection += this.startDirection;
+        double possibleSum = outerAngleSum + getOuterAngle(t);
 
-        if (w[t]) return weights[t] * easeOut(possibleDirection);
+        if (w[t]) return weights[t] * easeOut(possibleSum);
         else return 0.0;
+    }
+
+    /**
+     * Calculates the outer angle
+     * @param t the id of the direction to use next
+     * @return the outer angle between the current and next direction
+     */
+    private double getOuterAngle(int t) {
+        double nextAngle = directions.getValue(t);
+        if (nextAngle < currentAngle) nextAngle += Math.TAU;
+        return nextAngle - currentAngle - Math.PI;
     }
 
     /**
@@ -62,9 +71,9 @@ public class GlobalConstraintIdModel extends SimpleTiledIdModel {
      */
     private static double easeOut(double possibleDirection){
         possibleDirection = Math.abs(possibleDirection);
-        if (possibleDirection <= Math.PI) return 1;
-        if (possibleDirection <= Math.TAU) {
-            double divergence = 1 - ((Math.abs(possibleDirection) - Math.PI) / Math.PI);
+        if (possibleDirection <= Math.TAU) return 1;
+        if (possibleDirection <= 2 * Math.TAU) {
+            double divergence = 1 - ((Math.abs(possibleDirection) - Math.TAU) / Math.TAU);
             return divergence * divergence;
         }
         else return 0;
@@ -79,5 +88,12 @@ public class GlobalConstraintIdModel extends SimpleTiledIdModel {
      */
     private boolean conditionFunction(boolean[] w, int r, int t) {
         return w[t] != (t == r);
+    }
+
+    @Override
+    public boolean run(int seed, int limit){
+        outerAngleSum = 0.0;
+        currentAngle = 0.0;
+        return super.run(seed, limit);
     }
 }
