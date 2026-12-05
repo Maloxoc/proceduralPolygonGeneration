@@ -1,10 +1,10 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.backtracking;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.backtracking;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.DirectionOrientedTile;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.DirectionOrientedTileManager;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.Primitive;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.PrimitiveManager;
 
 /**
- * Represents an operation performed by {@link DirectionOrientedTileManager}
+ * Represents an operation performed by {@link PrimitiveManager}
  * @param tile the tile that was observed
  * @param direction the direction in which the tile was observed
  * @param tileIndex position in openReference[direction], for exact restore
@@ -15,10 +15,10 @@ import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.di
  * @param rejections bans that were active when this choice was made
  */
 public record OperationInformation(
-        DirectionOrientedTile tile,
+        Primitive tile,
         double direction,
         int tileIndex,
-        DirectionOrientedTile other,
+        Primitive other,
         double oppositeDirection,
         int otherIndex,
         boolean otherCreated,

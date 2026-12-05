@@ -1,6 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.builder;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.builder;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.DirectionOrientedTile;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.Primitive;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.Tuple;
 
@@ -10,7 +10,7 @@ import java.util.*;
  * Snapshot of the connected topology. Vertex 0 is the nucleus
  */
 public class TileGraph {
-    private final List<DirectionOrientedTile> tiles;
+    private final List<Primitive> tiles;
 
     /**
      * contains edges in the form of {@code {from, to}}. {@code from} has the lower index
@@ -23,10 +23,10 @@ public class TileGraph {
         this.edges = new ArrayList<>();
     }
 
-    public static TileGraph of(DirectionOrientedTile nucleus){
+    public static TileGraph of(Primitive nucleus){
         TileGraph g = new TileGraph();
-        Map<DirectionOrientedTile, Integer> index = new IdentityHashMap<>();
-        Deque<DirectionOrientedTile> queue = new ArrayDeque<>();
+        Map<Primitive, Integer> index = new IdentityHashMap<>();
+        Deque<Primitive> queue = new ArrayDeque<>();
 
         index.put(nucleus, 0);
         g.tiles.add(nucleus);
@@ -34,8 +34,8 @@ public class TileGraph {
 
         //BFS
         while (!queue.isEmpty()){
-            DirectionOrientedTile tile = queue.poll();
-            for (DirectionOrientedTile neighbour : tile.getConnections().values()){
+            Primitive tile = queue.poll();
+            for (Primitive neighbour : tile.getConnections().values()){
                 int id = g.tiles.size();
                 if (index.putIfAbsent(neighbour, id) == null){
                     g.tiles.add(neighbour);
@@ -46,7 +46,7 @@ public class TileGraph {
 
         List<Vector2D> directions = new ArrayList<>();
         for (int a = 0; a < g.tiles.size(); a++){
-            for (Map.Entry<Double, DirectionOrientedTile> e : g.tiles.get(a).getConnections().entrySet()){
+            for (Map.Entry<Double, Primitive> e : g.tiles.get(a).getConnections().entrySet()){
                 int b = index.get(e.getValue());
                 if (a < b){
                     g.edges.add(new Tuple<>(a, b));
@@ -84,7 +84,7 @@ public class TileGraph {
     /**
      * @return the tiles
      */
-    public List<DirectionOrientedTile> getTiles() {
+    public List<Primitive> getTiles() {
         return tiles;
     }
 

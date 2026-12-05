@@ -1,41 +1,40 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.wip;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Heuristic;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.DirectionOrientedTile;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.DirectionOrientedTileManager;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.builder.GraphDrawer;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.builder.GraphDrawing;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.builder.GraphMeshBuilder;
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.builder.TileGraph;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.Primitive;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.PrimitiveManager;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.builder.GraphDrawer;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.builder.GraphDrawing;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.builder.GraphMeshBuilder;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.builder.TileGraph;
 
 import java.util.Optional;
 import java.util.Random;
 
 /**
- * Represents a WFC model closely related to {@link DirectionOrientedTileManager}. The wave is discovered while the algorithm runs
+ * Represents a WFC model closely related to {@link PrimitiveManager}. The wave is discovered while the algorithm runs
  */
 public class GraphModel {
-    private final DirectionOrientedTileManager directionOrientedTileManager;
+    private final PrimitiveManager primitiveManager;
     private final GraphDrawer drawer = new GraphDrawer(50.0, 500.0, 5, 10);
     private GraphDrawing drawing;
 
     public GraphModel() {
-        this.directionOrientedTileManager = new DirectionOrientedTileManager(1, Math.toRadians(1));
+        this.primitiveManager = new PrimitiveManager(1, Math.toRadians(1));
     }
 
     /**
      * initializes the Model with the desired preset
      */
     public void init(HalfEdgeMesh mesh) {
-        this.directionOrientedTileManager.build(mesh);
+        this.primitiveManager.build(mesh);
     }
 
     /**
      * sets te heuristic to a new value
      */
     public void setHeuristic(Heuristic heuristic) {
-        this.directionOrientedTileManager.setHeuristic(heuristic);
+        this.primitiveManager.setHeuristic(heuristic);
     }
 
     public void setI(int i) {
@@ -47,7 +46,7 @@ public class GraphModel {
     }
 
     public void setClosurePriority(double closurePriority) {
-        this.directionOrientedTileManager.setClosurePriority(closurePriority);
+        this.primitiveManager.setClosurePriority(closurePriority);
     }
 
     /**
@@ -57,24 +56,24 @@ public class GraphModel {
      * @return true, if the algorithm succeeds, false otherwise
      */
     private boolean run(int seed, int limit){
-        if (!this.directionOrientedTileManager.isBuilt()) throw new IllegalStateException("Model is not initialized");
+        if (!this.primitiveManager.isBuilt()) throw new IllegalStateException("Model is not initialized");
 
         clear();
         Random random = new Random(seed);
-        this.directionOrientedTileManager.startGeneration(random);
+        this.primitiveManager.startGeneration(random);
 
         if (limit < 0){
             limit = 100;
         }
 
         for (int l = 0; l < limit; l++){
-            DirectionOrientedTile tile = nextUnobservedTile();
+            Primitive tile = nextUnobservedTile();
             if (tile != null){
                 if(!observe(tile, random)) return false;
                 //as the structure of the wave is discovered during the run, no propagation is needed
             }
             else {
-                return this.directionOrientedTileManager.getNodeCount() > 0;
+                return this.primitiveManager.getNodeCount() > 0;
             }
         }
 
@@ -85,8 +84,8 @@ public class GraphModel {
      * searches for the next unobserved tile and returns it
      * @return the chosen tile or {@code null} if no nodes are available
      */
-    private DirectionOrientedTile nextUnobservedTile(){
-        return this.directionOrientedTileManager.nextUnobservedTile();
+    private Primitive nextUnobservedTile(){
+        return this.primitiveManager.nextUnobservedTile();
     }
 
     /**
@@ -94,15 +93,15 @@ public class GraphModel {
      * @param tile the tile to observe
      * @param random an RNG for collapsing the superposition
      */
-    private boolean observe(DirectionOrientedTile tile, Random random){
-        return this.directionOrientedTileManager.observe(tile, random);
+    private boolean observe(Primitive tile, Random random){
+        return this.primitiveManager.observe(tile, random);
     }
 
     /**
      * cleans the Model and returns to its initial state
      */
     private void clear(){
-        this.directionOrientedTileManager.clear();
+        this.primitiveManager.clear();
     }
 
     /**
@@ -112,7 +111,7 @@ public class GraphModel {
         for (int attempt = 0; attempt < attempts; attempt++){
             if (!run(seed + attempt, limit)) continue;
 
-            TileGraph graph = TileGraph.of(this.directionOrientedTileManager.getNucleus());
+            TileGraph graph = TileGraph.of(this.primitiveManager.getNucleus());
             Optional<GraphDrawing> drawing = this.drawer.draw(graph, new Random(seed + attempt));
             if (drawing.isPresent()) return drawing;
         }

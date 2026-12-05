@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.helper.collections.CircularTreeMap;
 
@@ -9,17 +9,17 @@ import java.util.*;
  * Exact direction values are needed. To ensure correct calls, normalize the directions beforehand.
  * Floating point rounding errors are not tolerated by this implementation.
  */
-public class DirectionOrientedTile {
+public class Primitive {
 
     private final double weight;
-    private final NavigableMap<Double, DirectionOrientedTile> directionStubs;
+    private final NavigableMap<Double, Primitive> directionStubs;
     private int openStubs = 0;
 
-    DirectionOrientedTile(List<Double> directions){
+    Primitive(List<Double> directions){
         this(directions, 1);
     }
 
-    private DirectionOrientedTile(List<Double> directions, double weight){
+    private Primitive(List<Double> directions, double weight){
         this.weight = weight;
         this.directionStubs = new CircularTreeMap<>();
 
@@ -33,8 +33,8 @@ public class DirectionOrientedTile {
      * creates a new instance of this prototype tile. May be used on concrete tiles as well
      * @return a new instance with the same, emptied direction stubs.
      */
-    DirectionOrientedTile getClearInstance(){
-        return new DirectionOrientedTile(this.directionStubs.keySet().stream().toList(), this.weight);
+    Primitive getClearInstance(){
+        return new Primitive(this.directionStubs.keySet().stream().toList(), this.weight);
     }
 
     /**
@@ -56,7 +56,7 @@ public class DirectionOrientedTile {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof DirectionOrientedTile other)) return false;
+        if (!(o instanceof Primitive other)) return false;
 
         if (this.directionStubs.size() != other.directionStubs.size()) return false;
 
@@ -93,9 +93,9 @@ public class DirectionOrientedTile {
     /**
      * @return a map of all connected directions and the tiles they are connected to
      */
-    public Map<Double, DirectionOrientedTile> getConnections(){
-        Map<Double, DirectionOrientedTile> connections = new LinkedHashMap<>();
-        for (Map.Entry<Double, DirectionOrientedTile> e : this.directionStubs.entrySet()){
+    public Map<Double, Primitive> getConnections(){
+        Map<Double, Primitive> connections = new LinkedHashMap<>();
+        for (Map.Entry<Double, Primitive> e : this.directionStubs.entrySet()){
             if (e.getValue() != null) connections.put(e.getKey(), e.getValue());
         }
         return connections;
@@ -106,7 +106,7 @@ public class DirectionOrientedTile {
      * @param other the tile to connect to
      * @param direction the direction of the stub to occupy
      */
-    void connect(DirectionOrientedTile other, double direction) {
+    void connect(Primitive other, double direction) {
         if (other == null || other == this) throw new IllegalArgumentException("other must be a different instance");
         if (!this.directionStubs.containsKey(direction)) throw new IllegalArgumentException("direction (%f) doesn't exist".formatted(direction));
         if (this.directionStubs.get(direction) != null) throw new IllegalArgumentException("connection to direction %f already exist".formatted(direction));
@@ -118,7 +118,7 @@ public class DirectionOrientedTile {
     /**
      * @return a List of tiles connected to this tile in CCW order
      */
-    List<DirectionOrientedTile> getSurroundingTiles() {
+    List<Primitive> getSurroundingTiles() {
         return this.directionStubs.values().stream().filter(Objects::nonNull).toList();
     }
 

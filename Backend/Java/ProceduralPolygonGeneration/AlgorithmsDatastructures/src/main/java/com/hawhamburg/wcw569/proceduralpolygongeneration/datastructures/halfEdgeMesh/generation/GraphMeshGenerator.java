@@ -1,6 +1,6 @@
 package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.wip.GraphModel;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.GraphModel;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastore.PolygonSample;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.HalfEdgeMesh;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.halfEdgeMesh.generation.state.GenerationResult;

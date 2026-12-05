@@ -1,6 +1,6 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.backtracking;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.backtracking;
 
-import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.DirectionOrientedTile;
+import com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.Primitive;
 
 import java.util.Collections;
 import java.util.HashSet;
@@ -10,8 +10,8 @@ import java.util.Set;
 /**
  * Tiles that must not be chosen again for (tile, direction) decision
  */
-public record Rejections(Set<DirectionOrientedTile> instances,
-                  Set<DirectionOrientedTile> prototypes){
+public record Rejections(Set<Primitive> instances,
+                  Set<Primitive> prototypes){
 
     /**
      * Empty Rejections
@@ -26,10 +26,10 @@ public record Rejections(Set<DirectionOrientedTile> instances,
      * @param created is it a newly created tile?
      * @return the new ban-list
      */
-    public Rejections with(DirectionOrientedTile other, boolean created) {
-        Set<DirectionOrientedTile> inst = Collections.newSetFromMap(new IdentityHashMap<>());
+    public Rejections with(Primitive other, boolean created) {
+        Set<Primitive> inst = Collections.newSetFromMap(new IdentityHashMap<>());
         inst.addAll(instances);
-        Set<DirectionOrientedTile> prot = new HashSet<>(prototypes);
+        Set<Primitive> prot = new HashSet<>(prototypes);
         if (created) prot.add(other);
         else inst.add(other);
         return new Rejections(inst, prot);

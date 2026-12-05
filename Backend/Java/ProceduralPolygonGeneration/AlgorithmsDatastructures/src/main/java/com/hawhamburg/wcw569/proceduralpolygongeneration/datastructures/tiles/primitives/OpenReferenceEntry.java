@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives;
 
 import java.util.*;
 
@@ -7,12 +7,12 @@ import java.util.*;
  * Each entry in the {@link OpenReferenceEntry#openReferences} list is equivalent to a single array entry in the original {@link com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.wfc.model.Model} implementation
  */
 class OpenReferenceEntry {
-    private final List<DirectionOrientedTile> openReferences = new ArrayList<>();
+    private final List<Primitive> openReferences = new ArrayList<>();
     private final List<Integer> possibleNeighbours = new ArrayList<>();
     private final List<Double> entropies = new ArrayList<>();
 
-    List<DirectionOrientedTile> getCompatibleTiles(DirectionOrientedTile original) {
-        Set<DirectionOrientedTile> excluded = Collections.newSetFromMap(new IdentityHashMap<>());
+    List<Primitive> getCompatibleTiles(Primitive original) {
+        Set<Primitive> excluded = Collections.newSetFromMap(new IdentityHashMap<>());
         excluded.add(original);
         excluded.addAll(original.getSurroundingTiles());    // no double edges between the same two tiles
         return this.openReferences.stream().filter(t -> !excluded.contains(t)).toList();
@@ -23,7 +23,7 @@ class OpenReferenceEntry {
      * @param tile the tile to add
      * @param neighbours the neighbors the tile can have
      */
-    void add(DirectionOrientedTile tile, List<DirectionOrientedTile> neighbours) {
+    void add(Primitive tile, List<Primitive> neighbours) {
         this.add(this.openReferences.size(), tile, neighbours);
     }
 
@@ -33,11 +33,11 @@ class OpenReferenceEntry {
      * @param tile the tile to add
      * @param neighbours the amount of neighbors of the tile
      */
-    void add(int index, DirectionOrientedTile tile, List<DirectionOrientedTile> neighbours){
+    void add(int index, Primitive tile, List<Primitive> neighbours){
         this.openReferences.add(index, tile);
         this.possibleNeighbours.add(index, neighbours.size());
 
-        double sumOfWeights = neighbours.stream().mapToDouble(DirectionOrientedTile::getWeight).sum();
+        double sumOfWeights = neighbours.stream().mapToDouble(Primitive::getWeight).sum();
         double sumOfWeightLogWeights = neighbours.stream().mapToDouble(t -> t.getWeight() * Math.log(t.getWeight())).sum();
         double entropy = Math.log(sumOfWeights) - sumOfWeightLogWeights / sumOfWeights;
         this.entropies.add(index, entropy);
@@ -47,7 +47,7 @@ class OpenReferenceEntry {
      * Returns an iterator of the list of open references
      * @return the iterator
      */
-    Iterator<DirectionOrientedTile> getListIterator(){
+    Iterator<Primitive> getListIterator(){
         return this.openReferences.iterator();
     }
 
@@ -74,7 +74,7 @@ class OpenReferenceEntry {
      * @param tile the tile to remove
      * @return the index the tile had
      */
-    int remove(DirectionOrientedTile tile){
+    int remove(Primitive tile){
         int index = this.indexOfInstance(tile);
         if (index < 0) throw new IllegalStateException("tile is not an open reference");
         this.openReferences.remove(index);
@@ -88,8 +88,8 @@ class OpenReferenceEntry {
      * @param tile the instance to search for
      * @return the index of the instance or -1, if it is not inside this reference
      */
-    private int indexOfInstance(DirectionOrientedTile tile) {
-        Iterator<DirectionOrientedTile> iterator = this.getListIterator();
+    private int indexOfInstance(Primitive tile) {
+        Iterator<Primitive> iterator = this.getListIterator();
         int index = 0;
         while (iterator.hasNext()) {
             if (iterator.next() == tile) return index;

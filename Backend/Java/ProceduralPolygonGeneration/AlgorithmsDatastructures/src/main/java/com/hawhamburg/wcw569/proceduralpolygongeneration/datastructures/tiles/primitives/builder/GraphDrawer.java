@@ -1,4 +1,4 @@
-package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.direction.builder;
+package com.hawhamburg.wcw569.proceduralpolygongeneration.datastructures.tiles.primitives.builder;
 
 import com.hawhamburg.wcw569.proceduralpolygongeneration.algorithms.shamosHoey.ShamosHoey;
 import com.hawhamburg.wcw569.proceduralpolygongeneration.general.Vector2D;
