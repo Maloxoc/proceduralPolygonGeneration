@@ -32,7 +32,7 @@ public abstract class TwoStepPolygonGenerator extends LinearHalfEdgeMeshGenerato
     // lines have a minimal length of 5 to avoid rounding errors (points are snapped to nearest integer value).
     // a value > sqrt(2) should suffice, but to account for floating point errors encountered while solving for the polygon, 5 will be enough
     static final double lowerBound = 5.0;
-    final NumberIdDictionary directionDictionary;
+    private final NumberIdDictionary directionDictionary;
     private static final Vector2D REFERENCE_VECTOR = Vector2D.RIGHT;
 
     TwoStepPolygonGenerator(HalfEdgeMesh mesh) {
@@ -52,6 +52,8 @@ public abstract class TwoStepPolygonGenerator extends LinearHalfEdgeMeshGenerato
             for (Long neighborID : neighbourhood.get(id)) {
                 manager.addNeighbourTo(id, neighborID, IdTileManager.Direction.LEFT);
                 manager.addNeighbourTo(neighborID, id, IdTileManager.Direction.RIGHT);
+                manager.addNeighbourTo(id, id, IdTileManager.Direction.UP);
+                manager.addNeighbourTo(id, id, IdTileManager.Direction.DOWN);
             }
         }
 
@@ -174,7 +176,7 @@ public abstract class TwoStepPolygonGenerator extends LinearHalfEdgeMeshGenerato
      * @param direction the absolute direction
      * @return the ID of the direction
      */
-    long directionID(Vector2D direction) {
+    private long directionID(Vector2D direction) {
         return this.directionDictionary.getId(REFERENCE_VECTOR.angleTo(direction));
     }
 

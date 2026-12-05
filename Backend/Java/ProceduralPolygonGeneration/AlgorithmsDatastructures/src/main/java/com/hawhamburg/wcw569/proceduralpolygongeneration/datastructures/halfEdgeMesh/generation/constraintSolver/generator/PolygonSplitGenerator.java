@@ -37,16 +37,10 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
     protected SimpleTiledIdModel createModel(Generation generation) {
         PartGeneration partGeneration = (PartGeneration) generation;
 
-        Set<IdTile> representation = this.extractRepresentation(generation);
-        PolygonSample sample = generation.getSample();
+        Set<IdTile> representation = this.extractRepresentation(partGeneration);
+        PolygonSample sample = partGeneration.getSample();
 
-        SimpleTiledIdModel model = new SimpleTiledIdModel(sample.getWidth(), 1, sample.isPeriodic(), sample.getHeuristic(), representation);
-
-        long firstID = directionID(partGeneration.getStartVector());
-        long lastID = directionID(partGeneration.getStartVector());
-        model.observe(0, 0, firstID);
-        model.observe(generation.getSample().getWidth() - 1, 0, lastID);
-        return model;
+        return new SimpleTiledIdModel(sample.getWidth(), 1, false, sample.getHeuristic(), representation);
     }
 
     @Override
@@ -69,7 +63,6 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
 
     @Override
     public HalfEdgeMesh generate(PolygonSample sample, Path path){
-        sample.setWidth(8);
         return super.generate(sample, path);
     }
 
@@ -124,19 +117,18 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
 
     private static class PartGeneration extends SteppedGeneration {
         private final List<HalfEdge> polygon;
-        private final Vector2D startVector;
         private final Vector2D vector;
         private final Vector2D startPoint;
 
         PartGeneration(PolygonSample sample, Path path, HalfEdge polygon) {
             super(sample, path);
-            this.polygon = polygon.getPolygon();
+            List<HalfEdge> polygonList = polygon.getPolygon();
+            int opIndex = polygonList.size() / 2;
 
-            int opIndex = this.polygon.size() / 2;
+            this.polygon = polygonList;
 
             HalfEdge startEdge = this.polygon.getFirst();
             HalfEdge endEdge = this.polygon.get(opIndex);
-            this.startVector = startEdge.getVector();
 
             this.startPoint = startEdge.getStartVertex().getVector();
             Vector2D endPoint = endEdge.getEndVertex().getVector();
@@ -146,10 +138,6 @@ public class PolygonSplitGenerator extends TwoStepPolygonGenerator {
 
         List<HalfEdge> getPolygon() {
             return polygon;
-        }
-
-        Vector2D getStartVector() {
-            return startVector;
         }
 
         Vector2D getStartPoint() {
