@@ -45,7 +45,11 @@ public final class PolygonLengthSolver {
         int dirAmount = directions.length;
         directions = ScaleUtils.normalize(directions);
 
-        validateSolverInputs(directions, desiredLengths);
+        if (desiredEnd == null) {
+            desiredEnd = Vector2D.ZERO;
+        }
+
+        validateSolverInputs(directions, desiredLengths, desiredEnd.equals(Vector2D.ZERO));
 
         double maxDesiredLength = ScaleUtils.max(desiredLengths);
         double scaleFactor = 1.0 / Math.max(maxDesiredLength, 1.0);
@@ -54,13 +58,10 @@ public final class PolygonLengthSolver {
         Vector2D[] scaledOuterPolygon = ScaleUtils.scale(outerPolygon, scaleFactor);
 
         ExpressionsBasedModel model = new ExpressionsBasedModel();
+        model.options.time_abort = 5_000;
 
         if (desiredStart != null) {
             desiredStart = desiredStart.mul(scaleFactor);
-        }
-
-        if (desiredEnd == null) {
-            desiredEnd = Vector2D.ZERO;
         }
 
         desiredEnd = desiredEnd.mul(scaleFactor);
@@ -141,11 +142,12 @@ public final class PolygonLengthSolver {
      * Validates the solver inputs
      * @param directions the directions
      * @param desiredLengths the desired lengths
+     * @param polygon a polygon is represented
      * @throws IllegalArgumentException if the inputs are invalid
      */
-    private static void validateSolverInputs(Vector2D[] directions, double[] desiredLengths) {
+    private static void validateSolverInputs(Vector2D[] directions, double[] desiredLengths, boolean polygon) {
         int dirAmount = directions.length;
-        if (dirAmount < 3) {
+        if (dirAmount < 3 && polygon) {
             throw new IllegalArgumentException("A polygon needs at least 3 edges");
         }
 
