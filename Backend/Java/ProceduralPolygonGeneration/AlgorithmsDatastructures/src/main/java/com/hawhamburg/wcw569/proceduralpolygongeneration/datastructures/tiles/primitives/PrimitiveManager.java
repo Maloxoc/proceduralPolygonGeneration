@@ -175,7 +175,7 @@ public class PrimitiveManager {
             if (this.stack.isEmpty()) return false;
 
             // dead end, undo the last operation and forbid its choice for that decision
-            OperationInformation last = this.stack.pollLast();
+            OperationInformation last = this.stack.poll();
             this.undo(last);
             current = last.tile();
             direction = last.direction();
