@@ -361,9 +361,13 @@ public class PrimitiveManager {
         NavigableSet<Double> centerSet = new TreeSet<>();
         Iterator<Double> iterator = angles.iterator();
 
+        if (angles.isEmpty()) return centerSet;
+
         while (iterator.hasNext()) {
             centerSet.add(findClusterCenter(iterator, angles));
         }
+
+        stitchClusters(angles, centerSet);
 
         ambiguityCheck(centerSet);
         return centerSet;
@@ -390,21 +394,50 @@ public class PrimitiveManager {
     }
 
     /**
+     * If necessary, combines clusters close to 0 and TAU
+     * @param angles the possible angles
+     * @param centerSet the linear cluster centers
+     * @throws AmbiguousDataException if the clusters are too close to each other
+     */
+    private void stitchClusters(NavigableSet<Double> angles, NavigableSet<Double> centerSet) throws AmbiguousDataException {
+        double first = angles.first();
+        double last = angles.last();
+        if (centerSet.size() > 1 && first + (2 * Math.PI - last) <= 2 * acceptanceThreshold){
+            double firstCenter = centerSet.first();
+            double lastCenter = centerSet.last();
+
+            double firstClusterEnd = first + (firstCenter - first) * 2;
+            double lastClusterStart = last - (last - lastCenter) * 2;
+
+            double difference = Math.TAU - lastClusterStart + firstClusterEnd;
+            if (difference > 2 * this.acceptanceThreshold) throw new AmbiguousDataException("Ambiguous cluster centers detected with centers at %f and %f".formatted(firstCenter, lastCenter));
+
+            centerSet.remove(firstCenter);
+            centerSet.remove(lastCenter);
+            centerSet.add((lastClusterStart + difference) % Math.TAU);
+        }
+    }
+
+    /**
      * Checks, if ambiguous clusters have been inserted
      * @param centerSet a sorted set containing the cluster center
      * @throws AmbiguousDataException if ambiguous cluster centers have been detected
      */
     private void ambiguityCheck(NavigableSet<Double> centerSet) throws AmbiguousDataException {
+        if (centerSet.size() < 2) return;
+
         Iterator<Double> iterator = centerSet.iterator();
         double first = iterator.next();
-        double current = iterator.next();
         while (iterator.hasNext()) {
+            double current = iterator.next();
             // < === acceptance threshold === > A < === acceptance threshold === >< === acceptance threshold === > B < === acceptance threshold === >
             // therefore, needs twice the acceptance threshold
             if (current - first < 2 * this.acceptanceThreshold) throw new AmbiguousDataException("Ambiguous cluster centers detected with centers at %f and %f".formatted(first, current));
             first = current;
-            current = iterator.next();
         }
+
+        double circularDistance = Math.TAU - centerSet.last() + centerSet.first();
+        if (circularDistance < 2 * this.acceptanceThreshold) throw new AmbiguousDataException("Ambiguous cluster centers detected with centers at %f and %f".formatted(centerSet.first(), centerSet.last()));
     }
 
     /**
