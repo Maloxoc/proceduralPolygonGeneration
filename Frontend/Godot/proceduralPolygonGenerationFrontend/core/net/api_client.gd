@@ -54,7 +54,7 @@ func request_with_typed(api: APIConfig.endpoint, data, return_type: APIConfig.pa
 	var header: Array[String] = config["header"]
 	var method: HTTPClient.Method = config["method"]
 	
-	if GlobalConsts.DEBUG:
+	if GlobalConsts.URL_DEBUG:
 		print(config)
 	
 	var url := base_url + "/{0}".format([endpoint])

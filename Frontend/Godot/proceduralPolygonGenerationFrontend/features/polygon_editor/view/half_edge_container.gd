@@ -10,6 +10,7 @@ var local_position: Node2D
 var local_mouse_pos: Label
 var global_mouse_pos: Label
 var selected_node_pos: Label
+var print_mesh_button: Button
 
 var edge: Node = null
 
@@ -19,18 +20,29 @@ func _ready() -> void:
 	drawline = $PositionAbstraction/DrawLine
 	local_position = $PositionAbstraction
 	
-	if GlobalConsts.DEBUG:
+	if GlobalConsts.MOUSE_DEBUG:
 		local_mouse_pos = $PanelContainer/VBoxContainer/LocalMousePosition
 		global_mouse_pos = $PanelContainer/VBoxContainer/GlobalMousePosition
-		selected_node_pos = $PanelContainer/VBoxContainer/SelectedNodePosition
-	
 	else:
+		$PanelContainer/VBoxContainer.remove_child($PanelContainer/VBoxContainer/LocalMousePosition)
+		$PanelContainer/VBoxContainer.remove_child($PanelContainer/VBoxContainer/GlobalMousePosition)
+	
+	if GlobalConsts.POS_DEBUG:
+		selected_node_pos = $PanelContainer/VBoxContainer/SelectedNodePosition
+	else:
+		$PanelContainer/VBoxContainer.remove_child($PanelContainer/VBoxContainer/SelectedNodePosition)
+	
+	if GlobalConsts.MESH_DEBUG:
+		print_mesh_button = $PanelContainer/VBoxContainer/debug_print
+	else:
+		$PanelContainer/VBoxContainer.remove_child($PanelContainer/VBoxContainer/debug_print)
+	
+	if !(local_mouse_pos or global_mouse_pos or selected_node_pos or print_mesh_button):
 		remove_child($PanelContainer)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	# INFO: Muss überarbeitet werden
 	if edge:
 		edge.move_to_point(local_position.get_local_mouse_position())
 		if mesh_controller.get_vertex_count() > 0:
@@ -68,9 +80,11 @@ func _process(_delta: float) -> void:
 	else:
 		mesh_controller.clear_visible_polygon()
 	
-	if GlobalConsts.DEBUG:
+	if GlobalConsts.MOUSE_DEBUG:
 		set_local_mouse_pos()
 		set_global_mouse_pos()
+	
+	if GlobalConsts.POS_DEBUG:
 		set_selected_node_pos()
 
 func _handle_new_edge_created(p1: Vector2, p2: Vector2) -> void:
@@ -117,12 +131,12 @@ func get_selected_point() -> Vector2:
 
 func set_local_mouse_pos() -> void:
 	var mouse_pos := local_position.get_local_mouse_position()
-	var text := _to_coordinate_string(mouse_pos)
+	var text := "Local Mouse Position:\n" + _to_coordinate_string(mouse_pos)
 	local_mouse_pos.text = text
 	
 func set_global_mouse_pos() -> void:
 	var mouse_pos := get_local_mouse_position()
-	var text := _to_coordinate_string(mouse_pos)
+	var text := "Global Mouse Position:\n" + _to_coordinate_string(mouse_pos)
 	global_mouse_pos.text = text
 
 func set_selected_node_pos() -> void:
@@ -133,11 +147,11 @@ func set_selected_node_pos() -> void:
 	
 	selected_node_pos.visible = true
 		
-	var text := _to_coordinate_string(selected_pos)
+	var text := "Global Node Position:\n" + _to_coordinate_string(selected_pos)
 	selected_node_pos.text = text
 
 func _to_coordinate_string(p: Vector2) -> String:
-	var out := "x: {0}\ny: {1}".format([p.x, p.y])
+	var out := "    x: {0}\n    y: {1}".format([p.x, p.y])
 	return out
 
 func load_mesh(n: String, i: int) -> void:

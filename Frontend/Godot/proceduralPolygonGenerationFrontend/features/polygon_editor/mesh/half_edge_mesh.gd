@@ -131,7 +131,7 @@ func _update_polygonal_status(edge: HalfEdge) -> void:
 		edge.represents_polygon = poly_count
 		polygon_representations.append(edge)
 		poly_count += 1
-		if GlobalConsts.DEBUG:
+		if GlobalConsts.MESH_DEBUG:
 			print("new loop detected. Current count: ", poly_count)
 	
 	elif not _is_correct_polygon(edge):
@@ -271,7 +271,7 @@ func _demote_polygon(edge: HalfEdge) -> void:
 		
 		next = next.next
 	
-	if GlobalConsts.DEBUG:
+	if GlobalConsts.MESH_DEBUG:
 		print("Error occured while trying to demote a polygon")
 
 func _remove_polygon(index: int) -> void:
@@ -282,7 +282,7 @@ func _remove_polygon(index: int) -> void:
 	polygon_representations.remove_at(index)
 	poly_count -= 1
 	
-	if GlobalConsts.DEBUG:
+	if GlobalConsts.MESH_DEBUG:
 		print("removed polygon at index ", index)
 		print("Current count: ", poly_count)
 
