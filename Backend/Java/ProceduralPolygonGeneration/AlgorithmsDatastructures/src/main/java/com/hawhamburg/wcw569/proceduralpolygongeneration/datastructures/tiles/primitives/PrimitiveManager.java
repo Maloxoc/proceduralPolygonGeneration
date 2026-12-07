@@ -332,7 +332,7 @@ public class PrimitiveManager {
         if (difToFloor > difToCeil) nearestCenter = ceilValue;
         else nearestCenter = floorValue;
 
-        if (Math.abs(nearestCenter - radians) > this.acceptanceThreshold) throw new IllegalArgumentException("Provided angle does not fall into any angle clusters");
+        if ((difToFloor > this.acceptanceThreshold) && (difToCeil > this.acceptanceThreshold)) throw new IllegalArgumentException("Provided angle does not fall into any angle clusters");
         return nearestCenter;
     }
 
