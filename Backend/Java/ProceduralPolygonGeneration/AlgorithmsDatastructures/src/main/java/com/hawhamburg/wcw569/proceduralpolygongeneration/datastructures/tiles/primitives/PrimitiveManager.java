@@ -414,7 +414,7 @@ public class PrimitiveManager {
 
             centerSet.remove(firstCenter);
             centerSet.remove(lastCenter);
-            centerSet.add((lastClusterStart + difference) % Math.TAU);
+            centerSet.add((lastClusterStart + difference / 2) % Math.TAU);
         }
     }
 
