@@ -7,7 +7,7 @@ def gather_correct_files(path: Path,
                          sub_path: Path,
                          named: bool,
                          predicate: Callable[[Path], bool],
-                         rename: bool = True) \
+                         rename: bool = False) \
         -> list[tuple[str, Path]]:
     """
     Gathers all files with certain properties within a specified directory and it's subdirectories
