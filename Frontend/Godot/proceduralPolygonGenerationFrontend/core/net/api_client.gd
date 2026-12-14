@@ -13,7 +13,7 @@
 ## there's no need to handle a failure case inside them.
 extends Node
 
-var base_url := GlobalConsts.BASE_URL
+var base_url := URLConfig.get_url_string()
 
 ## Sends the request and discards the response — for calls where you don't
 ## need to react to the result.
@@ -53,11 +53,11 @@ func request_with_typed(api: APIConfig.endpoint, data, return_type: APIConfig.pa
 	var endpoint: String = config["endpoint"]
 	var header: Array[String] = config["header"]
 	var method: HTTPClient.Method = config["method"]
+	var url := base_url + "/{0}".format([endpoint])
 	
 	if GlobalConsts.URL_DEBUG:
-		print(config)
+		print("URL: ", url, config)
 	
-	var url := base_url + "/{0}".format([endpoint])
 	var response_data = await _start_request(url, header, method, data, return_type)
 
 	if response_data["err"] == ERR_PARSE_ERROR:
