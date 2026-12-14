@@ -13,8 +13,8 @@ To run the Project, you must satisfy the following requirements:
 2. `java -jar .\target\BackendServer-1.0.jar`
 
 ### Changing configurations
-If the default port (8080) is already occupied, a custom port can be specified via the "--server.port" argument. Example `java -jar .\target\BackendServer-1.0.jar --server.port=8000`
-Another default generator can be requested via the "--default.generator" argument. Example: `java -jar .\target\BackendServer-1.0.jar --default.generator=generator.linear.stepped.splitter`
+- If the default port (8080) is already occupied, a custom port can be specified via the "--server.port" argument. Example `java -jar .\target\BackendServer-1.0.jar --server.port=8000`
+- Another default generator can be requested via the "--default.generator" argument. Example: `java -jar .\target\BackendServer-1.0.jar --default.generator=generator.linear.stepped.splitter`
 
 ### Starting in Debug Mode:
 1. `.\mvnw.cmd package`
